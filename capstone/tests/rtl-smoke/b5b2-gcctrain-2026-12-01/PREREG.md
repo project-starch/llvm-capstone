@@ -90,3 +90,21 @@ output hashes are equal across CF, CS and PLM.
   lines; the specdiff uses the files.
 - The memory check (train item 6) for gcc: the run completes at 962M on all three twins.
 - Nothing else changes. The board lane arms the session on board 3 after the attribution session's .done.
+
+## Amendment 2 (runtime lane, 2026-12-01): the C10 rule, which this file omitted; before any boot
+
+This file did not state how preflight's C10 is applied, and the payloads are above its 20 MB working budget: CF and CS
+21,662,216 B, PLM 21,661,704 B. The board lane's orchestrator (orch-gtr.sh, sha16 dad0dfe8bf223918) already applies
+the Plain campaign's rule and cites it as this file's. It is written here before any boot. Nothing else changes.
+
+- **C10:** a payload above 20 MB proceeds only if preflight's ONLY block is C10's 20 MB working budget. The boot's
+  log line cites a boot of the same size on that seal. Any other block stops the session. There is no DECLARED bake.
+- **The size proofs**, read in the orchestrators' logs:
+  - CF, 21,662,216 B on b42c8c644: camp2cb1-b2-20261126T1809 02 CF-B5TL1-g3 (board 2), RUN END rc=0, done seen; also
+    camp8-b3-20261126T2207's CF-B5TL1-x264b rows on board 3.
+  - CS, 21,662,216 B on 14f2ef81a: camp2-b1-20261126T1544 03 CS-B5TL1-g3 (board 1), RUN END rc=0, done seen.
+  - PLM, 21,661,704 B on 8db8f9cda: plm4-b2-20261130T0704 02 PLM-x264b (board 2), READ. On board 3 the first PLM
+    boot is still its Tier 1 and size proof, as "The session" says.
+- **Not a gate here:** dev's DECLARED mode (fw-declared-payload.py at 8e31ba987891 reads every concatenated archive). It
+  passed the Table 3 payloads, but this session is armed on preflight 6daffca3824c with the size rule, and it is not
+  changed while it waits.
