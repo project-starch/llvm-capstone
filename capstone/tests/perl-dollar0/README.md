@@ -40,6 +40,7 @@ These are the instruments behind three sections of `capstone/docs/ref/nested-all
 - `twin-env4.sh NAME KERNEL` runs env4: test.pl with every script a native natperl process. `env4/T3Times.pm`, loaded
   through PERL5OPT, logs each perl's own CPU and its descendants' CPU at exit. The stage's run.sh is
   `env4/B5TLP-native/stage/run.sh`; its inputs are SPEC's and are not committed.
+- `results-env4.txt` holds nat4d's result lines, made by `results-env4.py`.
 
 The edited perl.c and SPEC's test tree are not committed, because they are licensed SPEC source. Paths read `<hdd>/`
 for the lab disk.

@@ -1,0 +1,37 @@
+# nat4d (trap-route twin, fpga-final, 2026-12-01 05:35-05:44 +08), env4 v3 read against 1de182c6a058: result lines only (results-env4.py)
+## capture c9fc2c3da1d45248 initramfs cf9a43a899c6b3ad
+@@T3-SELFTEST rc=3 lines: T3T 1 52 36 111 0 198 1 -e|
+@@T3-SELFTEST PASS
+@@SPEC-END 0 run native-times 0 rc=0 up0=6.91 up1=491.20 processes=1239
+@@T3-TESTOUT b41ee90a9ea04241 15555 B; lines 318; not-ok 1
+@@QSTEP-END B5TLP-native rc=0
+lines 317; depth counts {1: 317}; scripts 317 (distinct names 317); fork copies at depth 1 0
+scripts own CPU 424.10 s; their waited-for descendants 0.00 s; share of descendants 0.00 %
+  descendants    0.00 s own    0.02 s  base/cond.t
+  descendants    0.00 s own    0.01 s  base/if.t
+  descendants    0.00 s own    0.10 s  base/lex.t
+  descendants    0.00 s own    0.06 s  base/num.t
+  descendants    0.00 s own    0.01 s  base/pat.t
+  descendants    0.00 s own    0.05 s  base/rs.t
+  descendants    0.00 s own    0.03 s  base/term.t
+  descendants    0.00 s own    0.02 s  base/while.t
+  descendants    0.00 s own    0.03 s  cmd/elsif.t
+  descendants    0.00 s own    0.03 s  cmd/for.t
+  descendants    0.00 s own    0.05 s  cmd/mod.t
+  descendants    0.00 s own    0.06 s  cmd/subval.t
+perls started below the scripts (depth >= 2): 0, own CPU 0.00 s
+test.out b41ee90a9ea04241 15555 B; EQUALS SPEC's
+## the 12 scripts with the most own CPU
+  own  120.68 s descendants  0.00 s re/pat_psycho.t
+  own   53.71 s descendants  0.00 s uni/variables.t
+  own   29.63 s descendants  0.00 s re/reg_email.t
+  own   12.23 s descendants  0.00 s re/regexp_qr_embed.t
+  own    9.54 s descendants  0.00 s re/regexp_notrie.t
+  own    9.52 s descendants  0.00 s re/regexp_qr.t
+  own    9.26 s descendants  0.00 s re/regexp.t
+  own    9.25 s descendants  0.00 s re/regexp_trielist.t
+  own    8.94 s descendants  0.00 s re/regexp_noamp.t
+  own    8.56 s descendants  0.00 s re/pat_rt_report.t
+  own    8.33 s descendants  0.00 s re/regex_sets_compat.t
+  own    6.37 s descendants  0.00 s op/smartmatch.t
+scripts with descendants ticks > 0: 0

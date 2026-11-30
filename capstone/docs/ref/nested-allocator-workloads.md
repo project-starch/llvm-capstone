@@ -10696,6 +10696,40 @@ open, printf and split, which test.pl's scripts use themselves. On the host, its
 with a child logs its child's ticks as descendants. Nothing else changes. The self-test gate has now caught two
 instrument defects before any reading.
 
+### Result: env4. The children test.pl's scripts start carry no measurable CPU. Across 317 native scripts, their descendants accrued 0 ticks against the scripts' own 424.10 s (trap-route twin, fpga-final, nat4d, 2026-12-01 05:35-05:44 +08, read against 1de182c6a058 with Amendments 1-3; result lines in `tests/perl-dollar0/results-env4.txt`)
+
+**The run.**
+- The self-test passed: its script logged 1.11 s of its own CPU and 1.98 s for its perl child. So the instrument
+  counts a child's work.
+- test.pl then ran with every script a native natperl process, and logged 317 scripts (317 distinct names). The 3
+  `-T` scripts are among them: only PERL5OPT is ignored under taint, and the `-M` comes from the command line.
+
+**Predictions.** Every prediction held:
+- test.out equals SPEC's (`b41ee90a`);
+- 317 scripts were logged, against the predicted 300 or more;
+- the process count is 1,239, above 317. The harness's own forks (`sh` for each `$cmd |`) are in that count, so it
+  does not separate the scripts' children;
+- the share is 0.00 %, inside the lean of under 10 %.
+
+**The reading.**
+- **No script's descendants accrued a tick:** Σ cutime + cstime is 0 over all 317 scripts.
+- The scripts' own CPU is 424.10 s. re/pat_psycho.t alone is 120.68 s; uni/variables.t and re/reg_email.t follow at
+  53.71 and 29.63 s.
+- No perl ran below a script: no depth-2 line, and no script's descendants show the ticks a natperl start costs on
+  the twin.
+- So whatever children the scripts start natively are short programs that accrue no tick of CPU, or there are none.
+
+**What it settles for the perlbench test.pl footing.** M-17's consequence was that the domain arm skips the
+children a native arm runs. That work is below the instrument's resolution: zero ticks in every one of the 317
+scripts, against 424 s of script CPU. So it does not bias a time comparison by a measurable amount.
+
+This reading is CPU seconds on the twin. Each script's descendants are bounded at under one tick (10 ms) of
+accounted CPU, so the total is under 3.2 s, under 0.75 % of the scripts' CPU. The fork system call itself runs in the
+script's context, so its kernel time is in the script's own CPU.
+
+M-17 stays as filed: a domain's perl cannot start a child. The perlbench test.pl row cites it, together with this
+measurement.
+
 ## Table 3 on the trap-route twin (2026-11-30 / 12-01; instruments and result lines in `tests/table3-twin/`)
 
 **What was run.**
