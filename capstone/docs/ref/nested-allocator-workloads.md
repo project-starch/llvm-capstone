@@ -10674,6 +10674,20 @@ The harness exited 255, because the added `times()` call in its `-e` died the sa
 
 The readings and predictions are unchanged. The boot is nat4b.
 
+#### Amendment 2 to env4 (written 2026-12-01 05:34 +08, after nat4b, before nat4c): SPEC's perl ignores PERL5OPT, so the module goes on the command line
+
+nat4b's self-test stopped the stage, as it was built to. The script ran (rc 3, and the child answered) and logged
+nothing. SPEC's perl does not read PERL5OPT: `#if !defined(SPEC) /* SPEC CPU - Do not honor environment variables
+*/` (perl.c:2021). So v1's scripts never loaded the module either.
+
+**v3:**
+- `sw/perl` execs `natperl -I/tmp/nt/lib -MT3Times "$@"`, so every test script loads the module.
+- A perl that a script starts through `$^X` does not load it. Its CPU is in the script's descendants' ticks, which is
+  the reading, so the depth-2 lines are dropped from the readings.
+- The self-test now requires one depth-1 line with descendants' ticks above 0.
+
+A host run with the module on the command line logged the script alone, with its child's 6 ticks as descendants.
+
 ## Table 3 on the trap-route twin (2026-11-30 / 12-01; instruments and result lines in `tests/table3-twin/`)
 
 **What was run.**
