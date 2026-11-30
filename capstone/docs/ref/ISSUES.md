@@ -8,7 +8,7 @@ Convention: **R-n** = RTL/hardware, **C-n** = our compiler/toolchain, **I-n** = 
 software). An S-n is promoted to R-n/C-n only when the origin is demonstrated, never on suspicion.
 Status: `OPEN` · `CHARACTERISED` (mechanism known, unfixed) · `WORKED AROUND` · `FIXED` · `CLOSED`.
 
-Last updated 2026-10-16 (audit pass over the headings against caplifive_sublet_d93a8d66b; see docs/history/16-10-2026_07-00-00_rtl-audit-sublet.md). I-17 added 2026-11-28. Line B dispositions 2026-11-28 (rtl lane): S-21, S-22, S-25, S-26, S-29, R-44 and R-69 carry their Line B status against b42c8c644, R-77's status leads with "not measured on silicon", and S-35 states its owed control; the other headings have not been re-audited against the Line B seals (b42c8c644, 14f2ef81a). The registry was split on 2026-09-09: this file was meant to list only what is still OPEN, and now also carries FIXED entries whose evidence is recent; resolved and retracted entries are in [`ISSUES-ARCHIVE.md`](ISSUES-ARCHIVE.md), verbatim and by ID. R-26 and R-27 archived 2026-09-09 (fixed in RTL, in the flashed bitstream 66c4e7517).
+Last updated 2026-10-16 (audit pass over the headings against caplifive_sublet_d93a8d66b; see docs/history/16-10-2026_07-00-00_rtl-audit-sublet.md). I-17 added 2026-11-28. M-17 added 2026-12-01 (nested lane). Line B dispositions 2026-11-28 (rtl lane): S-21, S-22, S-25, S-26, S-29, R-44 and R-69 carry their Line B status against b42c8c644, R-77's status leads with "not measured on silicon", and S-35 states its owed control; the other headings have not been re-audited against the Line B seals (b42c8c644, 14f2ef81a). The registry was split on 2026-09-09: this file was meant to list only what is still OPEN, and now also carries FIXED entries whose evidence is recent; resolved and retracted entries are in [`ISSUES-ARCHIVE.md`](ISSUES-ARCHIVE.md), verbatim and by ID. R-26 and R-27 archived 2026-09-09 (fixed in RTL, in the flashed bitstream 66c4e7517).
 
 ---
 
@@ -11317,6 +11317,42 @@ return on P1. Next steps:
 - the beat is no longer a candidate (a P1 boot without it returned). Non-returns: F 2 of 2, P1 1 of 3, too few to
   tell the bitstreams apart; more boots on each would give the rate;
 - then, if a boot stops, a capture reduced to the frame where it stops, for a folder under `tests/fpga-repros/`.
+
+### M-17 — in a trap-route domain, perl's `system()`, backticks, pipe opens and `fork` start no child: fork answers ENOSYS, and `system()` leaves `$?` stale `CHARACTERISED 2026-12-01 (nested lane): measured on the twin on two kernels, mechanism from source; the domain's ENOSYS is by design, the perl port's use of fork is the open part; unfixed`
+
+**Reading.** env2's probe2.pl, under natperl and under B5TL1's perl image, on the trap-route twin. Boots ch-f
+(fpga-final) and ch-p (fpga-psel). Result lines are in `tests/perl-dollar0/results-ch.txt`.
+
+| child started by | native | domain (both kernels) |
+|---|---|---|
+| `system("/bin/sh -c 'echo X > f'")` | 0, file `[X]` | **-1**, no file |
+| `` `echo Y` `` | `[Y]`, `$?` 0 | **`[]`, `$?` -1** |
+| `system('/bin/false')`, `system('/bin/sh','-c','exit 7')` | 256, 1792 | **-1, -1** |
+| `system("sh -c 'sleep 2; echo Z > f'")` | 2.03 s, file present | **0.00 s, no file, even 4 s later** |
+| `system('/nonexistent-probe')` (negative control) | -1, errno 2 | -1, **errno 38** |
+| `open $p, '-|', '/bin/echo', 'P'` | `[P]` | **open fails** |
+| `fork` + `waitpid` (child exits 9) | 2304, file present | **undef**, no file |
+
+**Mechanism.**
+- fork from a domain is `ENOSYS` by design (`docs/design/delegated-threads-model.md`, "Not supported"). The domain
+  runtime serves `posix_spawn` and exec in place instead.
+- perl 5.22 forks for all four forms above.
+- `pp_system` returns -1 on a fork failure with errno other than EAGAIN, and does not set `$?`
+  (`500.perlbench_r/src/pp_sys.c:4290-4304`). So code that reads `$?` after `system()` sees the previous value.
+  env1's `rc=0` was that value (lane doc, "Result: env2").
+
+**Consequence.** On Line B's protected perl arm, any test or workload that starts a process gets -1 or an empty
+capture where native runs the child, and a `$?` read after `system()` can look like success. perlbench test.pl's
+test.out equals SPEC's on the loader kernel all the same (lane doc, the pselect6 loader pair). So no line of test.out
+depends on a child running, but a perlbench test.pl number on the protected arm must cite this entry. Whether the refrate
+and train workloads start a process is not checked here.
+
+**What would close it.**
+- A perl port whose `system()`, backticks and pipe opens use `posix_spawn`, measured with probe2.pl's native/domain
+  pair; or
+- the lead's ruling that test.pl on Line B is read with this limit stated.
+
+Siblings: none in the registry. The design note above is the source of the ENOSYS.
 
 ### C-59 — `isValidInsnFormat` and fifteen more symbols were defined at external linkage in BOTH the RISCV and the Capstone target, so a static build of LLVM could not link `FIXED 2026-11-20 (lane compiler/c59-odr-rest): no strong external symbol is defined in both targets any more; a full BUILD_SHARED_LIBS=OFF build was not run`
 

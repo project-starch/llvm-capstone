@@ -32,6 +32,7 @@ These are the instruments behind three sections of `capstone/docs/ref/nested-all
 - `twin-child.sh NAME KERNEL` runs `env2/probe2.pl` under natperl and B5TL1's perl image, with no stage. Each child
   started by `system()`, a backtick, a pipe open or `fork` leaves a file, so the boot tells a child that never ran
   from a status that never came back (boots ch-f on fpga-final and ch-p on fpga-psel).
+- `results-ch.txt` holds the result lines of ch-f and ch-p: every CHILD line, the smoke control and the fault count.
 
 The edited perl.c and SPEC's test tree are not committed, because they are licensed SPEC source. Paths read `<hdd>/`
 for the lab disk.

@@ -1,0 +1,43 @@
+# ch-f and ch-p (trap-route twin, 2026-12-01 05:05-05:06 +08), env2 read against 8dbab3a8e222: result lines only
+## ch-f capture 972e8bf2ba187ccb initramfs fefa310a401a76e3 kernel d149f4eb54f60d5b
+okTRAPTEST: control smoke.dom rc=7
+CHILD native sh-write ret=0 status=0 up-diff=0.04 file-now=[X]
+CHILD native backtick out=[Y] status=0
+CHILD native /bin/false status=256
+CHILD native sh-exit-7 status=1792
+CHILD native sh-sleep2-write status=0 up-diff=2.03 file-now=[Z] file-after-4s=[Z]
+CHILD native nonexistent status=-1 errno=2
+CHILD native pipe-open [P] status=0
+CHILD native fork pid=positive waitpid=the-pid status=2304 file=[F]
+CHILD native END
+CHILD domain sh-write ret=-1 status=0 up-diff=0.01 file-now=ABSENT
+CHILD domain backtick out=[] status=-1
+CHILD domain /bin/false status=-1
+CHILD domain sh-exit-7 status=-1
+CHILD domain sh-sleep2-write status=-1 up-diff=0.00 file-now=ABSENT file-after-4s=ABSENT
+CHILD domain nonexistent status=-1 errno=38
+CHILD domain pipe-open no-open
+CHILD domain fork pid=undef waitpid=-2 status=-1 file=ABSENT
+CHILD domain END
+fault lines (sublet: fault) in the capture: 0
+## ch-p capture a455018c105f6d19 initramfs a9fce372bc7b052b kernel b0d4ff87f236d2ed
+okTRAPTEST: control smoke.dom rc=7
+CHILD native sh-write ret=0 status=0 up-diff=0.03 file-now=[X]
+CHILD native backtick out=[Y] status=0
+CHILD native /bin/false status=256
+CHILD native sh-exit-7 status=1792
+CHILD native sh-sleep2-write status=0 up-diff=2.04 file-now=[Z] file-after-4s=[Z]
+CHILD native nonexistent status=-1 errno=2
+CHILD native pipe-open [P] status=0
+CHILD native fork pid=positive waitpid=the-pid status=2304 file=[F]
+CHILD native END
+CHILD domain sh-write ret=-1 status=0 up-diff=0.02 file-now=ABSENT
+CHILD domain backtick out=[] status=-1
+CHILD domain /bin/false status=-1
+CHILD domain sh-exit-7 status=-1
+CHILD domain sh-sleep2-write status=-1 up-diff=0.00 file-now=ABSENT file-after-4s=ABSENT
+CHILD domain nonexistent status=-1 errno=38
+CHILD domain pipe-open no-open
+CHILD domain fork pid=undef waitpid=-2 status=-1 file=ABSENT
+CHILD domain END
+fault lines (sublet: fault) in the capture: 0

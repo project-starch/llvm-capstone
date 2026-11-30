@@ -10346,7 +10346,7 @@ musl's `select` always passes a pack, `{0, _NSIG/8}`, even with no mask. This co
 this stripped image, so the mechanism is the one consistent reading, not a traced one.
 
 **A reading no prediction covered.** In the domain, `system('/bin/sleep', 3)` returned `$?` = 0 in 0 s, while
-natperl's waited 3 s. No fault line, and no test in test.pl fails on it. Unexplained, and not followed here.
+natperl's waited 3 s. No fault line, and no test in test.pl fails on it. Unexplained, and not followed here. *(Explained 2026-12-01 by env2, below: the fork fails with ENOSYS, and `$?` was never set.)*
 
 **For the perlbench test.pl footing.** A test.out equal to SPEC's on Line B needs three things:
 - the `$0` edit (cause 28, leaky-magic.t);
@@ -10488,6 +10488,45 @@ comes. No `sublet: fault` line.
 - **C:** env1's `/bin/sleep` reading is narrowed to that program.
 
 N=1 per kernel, twin only.
+
+### Result: env2. B, not the predicted A. A domain's child never starts: fork answers ENOSYS. env1's `rc=0` was a stale `$?`, not a status (trap-route twin, 2026-12-01 05:05-05:06 +08, read against 8dbab3a8e222; result lines in `tests/perl-dollar0/results-ch.txt`; ISSUES M-17)
+
+**pnat, on both kernels, reads as the host.**
+- status 0, 256, 1792;
+- sleep2 2.03-2.04 s, with its file present at once;
+- the negative control -1 with errno 2;
+- `[Y]`, `[P]`, and fork 2304;
+- every file present.
+
+**pdom reads the same on both kernels:**
+- `system()` returns -1 at once (up-diff 0.00-0.02 s), for the shell form, the list form and `/bin/false` alike.
+- The negative control reads errno 38 (ENOSYS), where native reads 2 (ENOENT).
+- The backtick reads `[]`, and the pipe open fails.
+- `fork` returns undef.
+- No file appears, at once or after 4 s.
+- No `sublet: fault` line.
+
+So no child starts. The prediction (A) fails, and the lean is withdrawn.
+
+**Mechanism, from source.**
+- The trap route answers fork with ENOSYS by design (`docs/design/delegated-threads-model.md`, "Not supported":
+  "a domain cannot be duplicated by Linux. `posix_spawn` and exec in place work").
+- perl 5.22's `system()`, backticks and pipe opens all fork first.
+- When fork fails with an errno other than EAGAIN, `pp_system` returns -1 and does not set `$?` (`pp_sys.c:4290-4304`
+  in SPEC's tree).
+- `pp_backtick` does set `$?` to -1 when its popen fails.
+- probe2's first line prints `ret=-1 status=0`: the call's return is -1 while `$?` still holds its initial 0. After
+  the backtick, every `$?` reads -1.
+
+**This corrects env1's record.** env1 read `$?` after `system('/bin/sleep', 3)`, and its `rc=0` (e2, e3f, e3p) was
+`$?`'s initial value. It was never a child's status, and the 0.01 s is the failed fork. It is now explained, not
+"unexplained".
+
+**For the perlbench test.pl footing.** On the protected arm, every test.pl case that starts a process gets -1 or an
+empty capture where native runs the child. test.out still equals SPEC's on the loader kernel (e3p). So no line of
+test.out depends on a child running, or each such test passes on -1 as well. That is a statement about test.out, not
+a check of every test, and it is why M-17 is filed before any perlbench test.pl number on the protected arm is used.
+The fix is the perl port's: a `posix_spawn`-based `system()`/`popen`. That is a port change and the lead's call.
 
 ## Table 3 on the trap-route twin (2026-11-30 / 12-01; instruments and result lines in `tests/table3-twin/`)
 
