@@ -8077,6 +8077,17 @@ reference.
   profile) where Plain's reads `67 64 00 1f …` (High, level 3.1), and SPEC's own JM decoder (ldecod) rejects B5TL1's
   stream with exit status 244 while it decodes Plain's (compiler c4/kernels/ktest/QPDEC1.log). That the full
   156-frame test stream also fails to decode is predicted by the same mechanism and **not yet shown**.
+- **The candidate fix, tested in isolation (compiler lane, origin/compiler/stage2-trap-spec 3e49b494644c,
+  tests/x264-word-size/FULL-STREAM.md; read at source by the runtime lane):** with `WORD_SIZE = sizeof(intptr_t)` in
+  osdep.h (36 objects recompiled, x264_r.strip.dom 0dcbce43a7be0d65), B5TL1's x264 writes the full 156-frame test
+  stream **byte-identical to the Plain-matched x264's** (fe7092b29993f6e5): eddbb3318627f3b0…, 2,116,664 B, both on
+  the twin in one boot. That stream decodes completely and exactly: SPEC's JM decoder and x264, built natively from
+  SPEC's own sources, first reproduce the twin's input (c3a3d3e2…) and the twin's stream (eddbb331…) by sha256; the
+  native decode reads rc 0, 156 frames, and with upstream's `--dump-yuv` every decoded frame equals the encoder's
+  deblocked reconstruction (4d22a3c20074d3a5 on both sides; shifted-frame pairs read unequal, so the compare can
+  fail). The twin's own decodes are void (its RAM filesystem filled after 133 and 135 frames). **Not shown:** B5TL1's
+  own decoder reading the stream to the end, the unpatched stream's decode beyond its first header, and the fix's
+  time effect. Nothing is applied to any campaign image; that is the lead's decision.
 - **What still holds:** gen and run rc 0, and x264's reconstructed frames (frame_0/50/100/150/155.yuv and BuckBunny.yuv)
   equal to the reference: SPEC's own validation compares only those. The encoder's decisions are the same; only the
   bit writer differs.
@@ -8162,7 +8173,8 @@ natives (B5TL1's pair by the lead's train rule), the Plain kernel (Linux 6.1, NO
 stock OpenSBI with FW_FAST_RDTIME, the campaign's own overlays with only the natives replaced. Board 2, every boot read
 and graded at source; every hash equal to the Plain twin replay's (x264's log.dec, timing, excluded). The Plain
 grader reads x264 MISS because its X264_REF is the malformed Capstone stream; Plain's stream
-(eddbb331) equals the Plain twin's; a full decode of it is still owed (the compiler's FULL1). Full and +Spatial are the campaign's means (previous
+(eddbb331) equals the Plain twin's, and it is valid H.264: it is the stream the fixed Capstone x264 also writes, and
+it decodes completely and exactly (3e49b494644c, the x264 retraction above). Full and +Spatial are the campaign's means (previous
 entries). **N is 3 for the short stages, 2 for g1b's four and 1 for x264**; board 1's three long boots on rvbase read
 nothing (ISSUES I-18) and rerun on board 2.
 
