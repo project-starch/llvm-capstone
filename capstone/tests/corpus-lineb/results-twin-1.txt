@@ -1,0 +1,162 @@
+# Line B corpus, twin readings part 1 (nested lane, 2026-12-01): result lines only
+## twin-lb1: capture c91782502734482c, initramfs 09d6330bf938985c, BOOT: EOF
+## twin-lb2: capture acfd2df087ded65c, initramfs 40c89d662e1e41fb, BOOT: EOF
+## twin-pgmm1: capture ff4f15a5349278b4, initramfs d5b8d63f4a73202d, BOOT: EOF
+## lineb-cases.py read twin-lb1 (plain-temporal x3, wmem both arms)
+memcached-plain control bounds-malloc    fault     (expected fault)
+memcached-plain control uaf-malloc       fault     (expected fault)
+memcached-plain 00_0d4901071c74_restart_line_freed_at_entry_but_not_ CAUGHT  cause=25 pc=0x3ff7fe1e04 in mct_read_probe; by probe: the fault is at the labell
+memcached-plain 01_e7793811f8c8_logger_write_to_watcher_freed_by_the CAUGHT  cause=25 pc=0x3ff7fe1de8 in mct_write_probe; by probe: the fault is at the label
+memcached-plain 02_3bc58f6ea55a_logger_loop_condition_still_reads_th CAUGHT  cause=25 pc=0x3ff7fe1e68 in mct_read_probe; by probe: the fault is at the labell
+TALLY memcached-plain CAUGHT=3 of 3
+ffmpeg-plain control bounds-malloc    fault     (expected fault)
+ffmpeg-plain control uaf-malloc       fault     (expected fault)
+ffmpeg-plain 00_716d2a47c565_ops_dispatch_interior_alias_after_fr CAUGHT  cause=25 pc=0x3ff7fe1e2c in fft_read_probe; by probe: the fault is at the labell
+ffmpeg-plain 01_c98810ab47fa_hw_base_encode_list_walk_reads_freed CAUGHT  cause=25 pc=0x3ff7fe1e1c in fft_read_probe; by probe: the fault is at the labell
+ffmpeg-plain 02_43de8b328b62_lzf_write_cursor_stale_after_realloc CAUGHT  cause=25 pc=0x3ff7fe1f64 in fft_write_probe; by probe: the fault is at the label
+ffmpeg-plain 03_dc87758775e2_aviobuf_checksum_ptr_stale_after_rea CAUGHT  cause=25 pc=0x3ff7fe1e88 in fft_read_probe; by probe: the fault is at the labell
+ffmpeg-plain 04_4b2248594c7f_jpeg2000_packed_headers_stream_stale CAUGHT  cause=25 pc=0x3ff7fe1fbc in fft_read_probe; by probe: the fault is at the labell
+ffmpeg-plain 05_d6458f6a8bf1_aacdec_tag_che_map_keeps_freed_eleme CAUGHT  cause=25 pc=0x3ff7fe1e6c in fft_read_probe; by probe: the fault is at the labell
+ffmpeg-plain 06_e8714f6f93d1_h264_delayed_pic_holds_interior_poin CAUGHT  cause=25 pc=0x3ff7fe1ea4 in fft_write_probe; by probe: the fault is at the label
+ffmpeg-plain 07_a43e9cdd442b_isom_extradata_freed_before_callee_f CAUGHT  cause=25 pc=0x3ff7fe1db8 in fft_read_probe; by probe: the fault is at the labell
+ffmpeg-plain 08_8a4ea9644833_diracdec_realloc_on_the_wrong_field  CAUGHT  cause=25 pc=0x3ff7fe20a4 in fft_read_probe; by probe: the fault is at the labell
+ffmpeg-plain 09_265731f201f1_tx_subcontext_field_left_dangling_on CAUGHT  cause=25 pc=0x3ff7fe1e20 in fft_read_probe; by probe: the fault is at the labell
+ffmpeg-plain 10_e7a65142b972_aacpsy_clears_the_local_not_the_fiel CAUGHT  cause=25 pc=0x3ff7fe1e30 in fft_read_probe; by probe: the fault is at the labell
+ffmpeg-plain 11_ba28222a14ab_ratecontrol_expr_field_not_cleared   CAUGHT  cause=25 pc=0x3ff7fe1e04 in fft_read_probe; by probe: the fault is at the labell
+ffmpeg-plain 12_2e04d35c69e6_vlc_buf_freed_by_callee_then_read    CAUGHT  cause=25 pc=0x3ff7fe1ec4 in fft_read_probe; by probe: the fault is at the labell
+TALLY ffmpeg-plain CAUGHT=13 of 13
+wireshark-plain control bounds-malloc    fault     (expected fault)
+wireshark-plain control uaf-malloc       fault     (expected fault)
+wireshark-plain 00_f3c2e6087e7b_k12_callee_frees_its_own_argument    CAUGHT  cause=25 pc=0x3ff7fe1e04 in wst_read_probe; by probe: the fault is at the labell
+wireshark-plain 01_7dcf69480de8_peak_trc_callee_frees_state_struct   CAUGHT  cause=25 pc=0x3ff7fe1e04 in wst_read_probe; by probe: the fault is at the labell
+wireshark-plain 02_0fc7f3781351_wspstat_container_freed_before_its_c CAUGHT  cause=25 pc=0x3ff7fe1ecc in wst_read_probe; by probe: the fault is at the labell
+wireshark-plain 03_012a179785ab_filesystem_alias_named_copy_is_not_a CAUGHT  cause=25 pc=0x3ff7fe1ec0 in wst_read_probe; by probe: the fault is at the labell
+wireshark-plain 04_07ffcf90426b_extcap_one_help_string_stored_in_man CAUGHT  cause=25 pc=0x3ff7fe2050 in wst_read_probe; by probe: the fault is at the labell
+wireshark-plain 05_fb46cda19602_wtap_close_inner_loop_rewinds_outer_ CAUGHT  cause=25 pc=0x3ff7fe1f48 in wst_read_probe; by probe: the fault is at the labell
+wireshark-plain 06_d3e3c00fbbe2_prefs_static_filter_label_not_cleare CAUGHT  cause=25 pc=0x3ff7fe1e04 in wst_read_probe; by probe: the fault is at the labell
+wireshark-plain 07_8dc7d164dcdb_prefs_reset_not_idempotent           CAUGHT  cause=25 pc=0x3ff7fe1e04 in wst_read_probe; by probe: the fault is at the labell
+wireshark-plain 08_48a00fd55671_ftype_string_freed_twice_by_caller_a CAUGHT  cause=25 pc=0x3ff7fe1e30 in wst_read_probe; by probe: the fault is at the labell
+wireshark-plain 09_cfc15838bdec_capture_ifinfo_out_parameter_left_un CAUGHT  cause=25 pc=0x3ff7fe1e04 in wst_read_probe; by probe: the fault is at the labell
+TALLY wireshark-plain CAUGHT=10 of 10
+wmem-malloc control uaf-chunk        complete  (expected complete)
+wmem-malloc control uaf-jumbo        fault     (expected fault)
+wmem-malloc control bounds-chunk     complete  (expected complete)
+wmem-malloc 00_3c8be14c82_rpcrdma_write_offsets_global           MISSED  reached (the case printed `WM_DEFECT case=0 ready`, the last thing before its de
+wmem-malloc 01_c14d731e45_cms_oid_global                         MISSED  reached (the case printed `WM_DEFECT case=1 ready`, the last thing before its de
+wmem-malloc 02_99da8c2cdc_mdb_address_column                     MISSED  reached (the case printed `WM_DEFECT case=2 ready`, the last thing before its de
+wmem-malloc 03_6eab9f83ab_cola_info_column                       MISSED  reached (the case printed `WM_DEFECT case=3 ready`, the last thing before its de
+wmem-malloc 04_b48759e4a4_qnet6_col_set_str                      MISSED  reached (the case printed `WM_DEFECT case=4 ready`, the last thing before its de
+wmem-malloc 05_5a109265a6_usbll_address_struct                   MISSED  reached (the case printed `WM_DEFECT case=5 ready`, the last thing before its de
+wmem-malloc 06_a8b16d74e1_x509if_last_dn_static                  MISSED  reached (the case printed `WM_DEFECT case=6 ready`, the last thing before its de
+wmem-malloc 07_fb504bc76c_mysql_auth_method                      MISSED  reached (the case printed `WM_DEFECT case=7 ready`, the last thing before its de
+wmem-malloc 08_31ab1a0a17_sip_cseq_method                        MISSED  reached (the case printed `WM_DEFECT case=8 ready`, the last thing before its de
+wmem-malloc 09_693dc40936_geonw_proto_data_tvb                   MISSED  reached (the case printed `WM_DEFECT case=9 ready`, the last thing before its de
+wmem-malloc 10_6fd3af5e99_t38_reassembly_buffer                  MISSED  reached (the case printed `WM_DEFECT case=10 ready`, the last thing before its d
+wmem-malloc 11_3a5f82dfb5_http_header_map                        MISSED  reached (the case printed `WM_DEFECT case=11 ready`, the last thing before its d
+wmem-malloc 12_90bb3a5c9e_xml_root_name_recycled                 MISSED  reached (the case printed `WM_DEFECT case=12 ready`, the last thing before its d
+wmem-malloc 13_0261fd7da6_http_range_cursor_past_chunk           MISSED  reached (the case printed `WM_DEFECT case=13 ready`, the last thing before its d
+wmem-malloc 14_1d8acb21ab_solaredge_payload_six_past             MISSED  reached (the case printed `WM_DEFECT case=14 ready`, the last thing before its d
+wmem-malloc 15_d24613c461_opcua_padding_below_chunk              MISSED  reached (the case printed `WM_DEFECT case=15 ready`, the last thing before its d
+wmem-malloc 16_e8ef9df09d_dcp_etsi_rs_parity_write               MISSED  reached (the case printed `WM_DEFECT case=16 ready`, the last thing before its d
+wmem-malloc 17_5a560f3f6a_dns_one_byte_write                     MISSED  reached (the case printed `WM_DEFECT case=17 ready`, the last thing before its d
+wmem-malloc 18_716a200295_rtps_batch_sample_info_unguarded       MISSED  reached (the case printed `WM_DEFECT case=18 ready`, the last thing before its d
+wmem-malloc 19_4a4871a831_ntlmssp_blob_length_before_check       MISSED  reached (the case printed `WM_DEFECT case=19 ready`, the last thing before its d
+wmem-malloc 20_ed20250c13_proto_undecoded_bitmap_unbounded       MISSED  reached (the case printed `WM_DEFECT case=20 ready`, the last thing before its d
+wmem-malloc 21_69dac89280_tcp_flags_str_sixteen_bytes            MISSED  reached (the case printed `WM_DEFECT case=21 ready`, the last thing before its d
+wmem-malloc 22_c702b44a01_usbhid_output_usages_freed_twice       MISSED  reached (the case printed `WM_DEFECT case=22 ready`, the last thing before its d
+TALLY wmem-malloc MISSED=23 of 23
+wmem-pools control uaf-chunk        fault     (expected fault)
+wmem-pools control uaf-jumbo        fault     (expected fault)
+wmem-pools control bounds-chunk     fault     (expected fault)
+wmem-pools 00_3c8be14c82_rpcrdma_write_offsets_global           CAUGHT  cause=25 pc=0x3ff7fe20cc in wm_probe; by probe: the fault is in wm_probe, the ca
+wmem-pools 01_c14d731e45_cms_oid_global                         CAUGHT  cause=25 pc=0x3ff7fe20f4 in wm_probe; by probe: the fault is in wm_probe, the ca
+wmem-pools 02_99da8c2cdc_mdb_address_column                     CAUGHT  cause=25 pc=0x3ff7fe2064 in wm_probe; by probe: the fault is in wm_probe, the ca
+wmem-pools 03_6eab9f83ab_cola_info_column                       CAUGHT  cause=25 pc=0x3ff7fe2068 in wm_probe; by probe: the fault is in wm_probe, the ca
+wmem-pools 04_b48759e4a4_qnet6_col_set_str                      CAUGHT  cause=25 pc=0x3ff7fe20dc in wm_probe; by probe: the fault is in wm_probe, the ca
+wmem-pools 05_5a109265a6_usbll_address_struct                   CAUGHT  cause=25 pc=0x3ff7fe2034 in wm_probe; by probe: the fault is in wm_probe, the ca
+wmem-pools 06_a8b16d74e1_x509if_last_dn_static                  CAUGHT  cause=25 pc=0x3ff7fe2090 in wm_probe; by probe: the fault is in wm_probe, the ca
+wmem-pools 07_fb504bc76c_mysql_auth_method                      CAUGHT  cause=25 pc=0x3ff7fe20a0 in wm_probe; by probe: the fault is in wm_probe, the ca
+wmem-pools 08_31ab1a0a17_sip_cseq_method                        CAUGHT  cause=25 pc=0x3ff7fe20fc in wm_probe; by probe: the fault is in wm_probe, the ca
+wmem-pools 09_693dc40936_geonw_proto_data_tvb                   CAUGHT  cause=25 pc=0x3ff7fe20cc in wm_probe; by probe: the fault is in wm_probe, the ca
+wmem-pools 10_6fd3af5e99_t38_reassembly_buffer                  CAUGHT  cause=25 pc=0x3ff7fe2068 in wm_probe; by probe: the fault is in wm_probe, the ca
+wmem-pools 11_3a5f82dfb5_http_header_map                        CAUGHT  cause=25 pc=0x3ff7fe20d8 in wm_probe; by probe: the fault is in wm_probe, the ca
+wmem-pools 12_90bb3a5c9e_xml_root_name_recycled                 CAUGHT  cause=25 pc=0x3ff7fe20f8 in wm_probe; by probe: the fault is in wm_probe, the ca
+wmem-pools 13_0261fd7da6_http_range_cursor_past_chunk           CAUGHT  cause=28 pc=0x3ff7fe20ec in wm_probe; by probe: the fault is in wm_probe, the ca
+wmem-pools 14_1d8acb21ab_solaredge_payload_six_past             CAUGHT  cause=28 pc=0x3ff7fe2104 in wm_probe; by probe: the fault is in wm_probe, the ca
+wmem-pools 15_d24613c461_opcua_padding_below_chunk              CAUGHT  cause=28 pc=0x3ff7fe20bc in wm_probe; by probe: the fault is in wm_probe, the ca
+wmem-pools 16_e8ef9df09d_dcp_etsi_rs_parity_write               CAUGHT  cause=28 pc=0x3ff7fe20e8 in wm_write_probe; by probe: the fault is in wm_write_p
+wmem-pools 17_5a560f3f6a_dns_one_byte_write                     CAUGHT  cause=28 pc=0x3ff7fe20b0 in wm_write_probe; by probe: the fault is in wm_write_p
+wmem-pools 18_716a200295_rtps_batch_sample_info_unguarded       CAUGHT  cause=28 pc=0x3ff7fe20c8 in wm_write_probe; by probe: the fault is in wm_write_p
+wmem-pools 19_4a4871a831_ntlmssp_blob_length_before_check       CAUGHT  cause=28 pc=0x3ff7fe209c in wm_probe; by probe: the fault is in wm_probe, the ca
+wmem-pools 20_ed20250c13_proto_undecoded_bitmap_unbounded       CAUGHT  cause=28 pc=0x3ff7fe20b4 in wm_write_probe; by probe: the fault is in wm_write_p
+wmem-pools 21_69dac89280_tcp_flags_str_sixteen_bytes            CAUGHT  cause=28 pc=0x3ff7fe20b0 in wm_write_probe; by probe: the fault is in wm_write_p
+wmem-pools 22_c702b44a01_usbhid_output_usages_freed_twice       CAUGHT  cause=25 pc=0x3ff7fe4368 in wmem_block_sublet_free; by function: the fault is at
+TALLY wmem-pools CAUGHT=23 of 23
+## lineb-cases.py read twin-lb2 (FFmpeg pool, memcached allocators, both arms)
+pool-malloc control bounds-malloc    fault     (expected fault)
+pool-malloc control uaf-malloc       fault     (expected fault)
+pool-malloc control pool-return-90   complete  (expected complete)
+pool-malloc 00_461fb22053_af_join_dedup_bound                    MISSED  reached (the case printed VERDICT DEFECT-REPRODUCED) and completed with no fault
+pool-malloc 01_1886c3269d_h264_refs_partial_clear                MISSED  reached (the case printed VERDICT DEFECT-REPRODUCED) and completed with no fault
+pool-malloc 02_316531e61c_vidstab_parked_plane_pointer           MISSED  reached (the case printed VERDICT DEFECT-REPRODUCED) and completed with no fault
+pool-malloc 03_5c66a3ab51_vvc_nonref_output_releases_tabs        MISSED  reached (the case printed VERDICT DEFECT-REPRODUCED) and completed with no fault
+TALLY pool-malloc MISSED=4 of 4
+pool-pools control bounds-malloc    fault     (expected fault)
+pool-pools control uaf-malloc       fault     (expected fault)
+pool-pools control pool-return-90   fault     (expected fault)
+pool-pools 00_461fb22053_af_join_dedup_bound                    CAUGHT  cause=25 pc=0x3ff7f01ec8 in ff2_case_run; by function: the fault is in ff2_case_
+pool-pools 01_1886c3269d_h264_refs_partial_clear                CAUGHT  cause=25 pc=0x3ff7f01bd8 in ff2_case_run; by function: the fault is in ff2_case_
+pool-pools 02_316531e61c_vidstab_parked_plane_pointer           CAUGHT  cause=25 pc=0x3ff7f01ac4 in ff2_case_run; by function: the fault is in ff2_case_
+pool-pools 03_5c66a3ab51_vvc_nonref_output_releases_tabs        CAUGHT  cause=25 pc=0x3ff7f01c54 in ff2_case_run; by function: the fault is in ff2_case_
+TALLY pool-pools CAUGHT=4 of 4
+mc-malloc control bounds-malloc    fault     (expected fault)
+mc-malloc control uaf-malloc       fault     (expected fault)
+mc-malloc control chunk-free-90    complete  (expected complete)
+mc-malloc 00_7af02b0c87_rbuf_copied_after_cache_free           MISSED  reached (the case printed VERDICT DEFECT-REPRODUCED) and completed with no fault
+mc-malloc 01_0ad4de66ae_io_walk_reads_freed_link               MISSED  reached (the case printed VERDICT DEFECT-REPRODUCED) and completed with no fault
+mc-malloc 02_59bd02ce29_tail_repair_frees_referenced_item      MISSED  reached (the case printed VERDICT DEFECT-REPRODUCED) and completed with no fault
+mc-malloc 03_a8c4a82787_refcount_overflow_frees_linked_item    MISSED  reached (the case printed VERDICT DEFECT-REPRODUCED) and completed with no fault
+mc-malloc 04_152ddb68f7_unlocked_refcount_drift                MISSED  reached (the case printed VERDICT DEFECT-REPRODUCED) and completed with no fault
+mc-malloc 05_2d61f18_item_data_one_past                        MISSED  reached (the case printed VERDICT DEFECT-REPRODUCED) and completed with no fault
+mc-malloc 06_78eb770_suffix_write_no_space                     MISSED  reached (the case printed VERDICT DEFECT-REPRODUCED) and completed with no fault
+mc-malloc 07_ecdb011_unterminated_key_read                     MISSED  reached (the case printed VERDICT DEFECT-REPRODUCED) and completed with no fault
+mc-malloc 08_e8364b5_ascii_all_spaces_scan_past_rbuf           CAUGHT  cause=28 pc=0x3ff7fe1c0c in mc_case_body; by function: the fault is in mc_case_b
+TALLY mc-malloc CAUGHT=1 MISSED=8 of 9
+mc-pools control bounds-malloc    fault     (expected fault)
+mc-pools control uaf-malloc       fault     (expected fault)
+mc-pools control chunk-free-90    fault     (expected fault)
+mc-pools 00_7af02b0c87_rbuf_copied_after_cache_free           CAUGHT  cause=25 pc=0x3ff7fc1988 in read_probe; by probe: the fault is at the labelled p
+mc-pools 01_0ad4de66ae_io_walk_reads_freed_link               CAUGHT  cause=25 pc=0x3ff7fe1988 in read_probe; by probe: the fault is at the labelled p
+mc-pools 02_59bd02ce29_tail_repair_frees_referenced_item      CAUGHT  cause=25 pc=0x3ff7fe195c in read_probe; by probe: the fault is at the labelled p
+mc-pools 03_a8c4a82787_refcount_overflow_frees_linked_item    CAUGHT  cause=25 pc=0x3ff7fe195c in read_probe; by probe: the fault is at the labelled p
+mc-pools 04_152ddb68f7_unlocked_refcount_drift                CAUGHT  cause=25 pc=0x3ff7fe195c in read_probe; by probe: the fault is at the labelled p
+mc-pools 05_2d61f18_item_data_one_past                        NO-READING:control-failed  the FIXED run of the same image did not finish with VERDICT FIXED and exit 0
+mc-pools 06_78eb770_suffix_write_no_space                     CAUGHT  cause=28 pc=0x3ff7fe1968 in write_probe; by probe: the fault is at the labelled 
+mc-pools 07_ecdb011_unterminated_key_read                     CAUGHT  cause=28 pc=0x3ff7fe195c in read_probe; by probe: the fault is at the labelled p
+mc-pools 08_e8364b5_ascii_all_spaces_scan_past_rbuf           CAUGHT  cause=28 pc=0x3ff7fe1af4 in mc_case_body; by function: the fault is in mc_case_b
+TALLY mc-pools CAUGHT=8 NO-READING=1 of 9
+## read-pgmm.py twin-pgmm1 (PostgreSQL mmgr-repros, both arms; PG's own run-defects.py)
+malloc control uaf-chunk      complete  (expected complete)
+malloc 00_1f5b6a5e5d_tuplestore_double_free           temporal  MISSED  reached (the hosted driver's ready mark) and completed with no fault
+malloc 01_3549ffb6af_vacuum_dead_items_stale_struct   temporal  MISSED  reached (the hosted driver's ready mark) and completed with no fault
+malloc 02_ed394c4bdf_live_parts_stale_alias           temporal  MISSED  reached (the hosted driver's ready mark) and completed with no fault
+malloc 03_a61592253e_pgoutput_entry_cxt_teardown      temporal  MISSED  reached (the hosted driver's ready mark) and completed with no fault
+malloc 04_9e0b4b1ab5_reorderbuffer_spec_insert_lsn    temporal  MISSED  reached (the hosted driver's ready mark) and completed with no fault
+TALLY malloc temporal/MISSED=5
+pools control uaf-chunk      fault     (expected fault)
+pools  00_1f5b6a5e5d_tuplestore_double_free           temporal  CAUGHT  cause=25 pc=0x3ff7fc8ac8 in GetMemoryChunkMethodID; by function: GetMemoryChunkM
+pools  01_3549ffb6af_vacuum_dead_items_stale_struct   temporal  CAUGHT  cause=25 pc=0x3ff7fc1b00 in pg_probe; by probe: the pc lies in pg_probe, the lab
+pools  02_ed394c4bdf_live_parts_stale_alias           temporal  CAUGHT  cause=25 pc=0x3ff7fc1b18 in pg_probe; by probe: the pc lies in pg_probe, the lab
+pools  03_a61592253e_pgoutput_entry_cxt_teardown      temporal  CAUGHT  cause=25 pc=0x3ff7fc1b4c in pg_probe; by probe: the pc lies in pg_probe, the lab
+pools  04_9e0b4b1ab5_reorderbuffer_spec_insert_lsn    temporal  CAUGHT  cause=25 pc=0x3ff7fc1c40 in pg_probe; by probe: the pc lies in pg_probe, the lab
+TALLY pools temporal/CAUGHT=5
+## plans: each stage's plan.json sha256 and its images
+memcached-plain abc7ef2499c8c577 virtual-mallocng steps 8 images 4
+ffmpeg-plain 6c03a666bb4ae11a virtual-mallocng steps 28 images 14
+wireshark-plain 5f13f7bd25f6bc8d virtual-mallocng steps 22 images 11
+wmem-malloc 9a5f0c31059f3e82 virtual-wmem steps 49 images 26
+wmem-pools 8a87861ea0f0b204 virtual-wmem-pools steps 49 images 26
+pool-malloc 2492829f48f9e911 virtual-ffmpeg-pool-stock steps 11 images 6
+pool-pools b3c82f1ebdd00c72 virtual-ffmpeg-pool-sublet steps 11 images 6
+mc-malloc a73006890fe15e33 virtual-memcached-stock steps 21 images 11
+mc-pools 456f3e3771ff1e41 virtual-memcached-sublet steps 21 images 11

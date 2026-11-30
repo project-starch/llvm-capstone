@@ -11098,3 +11098,65 @@ one its native reference was checked against. Nothing else changes.
 
 **For the board lane.** Its READ gate is console-level, and it relays this reader's output beside it. That is
 unchanged. Only the reader's exit status for ff changes.
+
+## The security corpus on Line B (2026-12-01; instruments and result lines in `tests/corpus-lineb/`)
+
+The paper's security corpus is 159 cases in 9 applications (`\qeSecurityCases`). Per application, nested-allocator
+cases plus system-allocator cases:
+
+| SQLite | PostgreSQL | CPython | mruby | Perl | memcached | Wireshark | FFmpeg | PHP |
+|---|---|---|---|---|---|---|---|---|
+| 19 + 0 | 5 + 0 | 20 + 3 | 4 + 6 | 2 + 3 | 5 + 3 | 14 + 10 | 4 + 13 | 33 + 15 |
+
+Before today, Line B had only the SQLite and PHP engine repros (the nested-corpus boot). This section brings five
+more corpora to the trap route, on the twin:
+- the three plain-temporal corpora (the system cases of memcached, FFmpeg and Wireshark);
+- Wireshark's wmem-repros, PostgreSQL's mmgr-repros, FFmpeg's pool-repros and memcached's allocator-repros (the
+  nested cases).
+
+**Method.** `lineb-cases.py` reuses trap/eval's own one-boot runner, `tools/run-virtual-cases.py` (b5b2/wt-trap, which
+contains the paper's corpus commit ea9e89bea). Its plan, observations and judge run unchanged; only the transport is
+new. One deviation, stated in the kit's README: a zero-size label no longer shadows the sized function that contains
+the pc. Without it, wmem's `wm_defect_probe` named every probe fault, and every wmem control read "none".
+
+PostgreSQL reads through its own runner, run-defects.py, the same way. The builds use each port's own recipe on the
+corpus SDK of the SQLite and PHP builds. Every image scans ILLEGAL=0 and carries `trap_altstack`.
+
+### Twin readings, part 1 (twin-pgmm1, twin-lb1, twin-lb2; 2026-12-01 05:53-06:07 +08, lock request to done)
+
+Every control of every arm read as its configuration expects.
+
+| corpus | the paper's cases | malloc arm | protected arm |
+|---|---|---|---|
+| memcached plain-temporal | 3 system | 3 CAUGHT (`virtual-mallocng`, the only arm) | |
+| FFmpeg plain-temporal | 13 system | 13 CAUGHT | |
+| Wireshark plain-temporal | 10 system | 10 CAUGHT | |
+| Wireshark wmem-repros | 14 nested (+ 9 spatial) | 23 MISSED | 23 CAUGHT |
+| PostgreSQL mmgr-repros | 5 nested | 5 MISSED | 5 CAUGHT (4 at pg_probe, 1 at a declared site) |
+| FFmpeg pool-repros | 4 nested | 4 MISSED | 4 CAUGHT |
+| memcached allocator-repros | 5 nested (+ 4 spatial) | 8 MISSED, 1 CAUGHT (08, spatial) | 8 CAUGHT, 1 NO-READING (05, spatial) |
+
+**For the paper's cases**, all 26 system cases and all 28 nested cases read CAUGHT on the protected arm. On the malloc
+arm every nested case reads MISSED. The paper states that shape.
+
+These are twin readings. They become the board's predictions, and the board boot needs its own pre-registration.
+
+**A finding outside the paper's count: memcached allocator case 05's FIXED run faults on the protected arm.**
+- The fault is cause 24 (a load through an untagged value) in `do_slabs_free`, called from `slabs_free`.
+- The same image's malloc arm prints `VERDICT FIXED` and exits 0. So the Sublet allocator path (patch 0006) loses a
+  tag on this case's free pattern.
+- Case 05 is spatial, so it does not enter the paper's 5 + 3. The port's other 8 fixed runs pass. Not attributed further
+  yet.
+
+**First-pass instruments, superseded and not committed.**
+- `build-plain.sh` + `read-plain.py` built without the runner's `-DCORPUS_VIRTUAL` and judged by hand-written rules.
+  They read 26 CAUGHT as well.
+- `read-wmem.py` used run-defects.py's probe names, which predate the label. It read every wmem row NO-READING
+  (control-failed), and that told the instrument apart from the subject.
+
+**Still to carry over:**
+- SQLite's 17 control runs;
+- CPython: 20 nested (the hosted pymalloc replay) and 3 system scripts;
+- mruby 4 + 6 and Perl 2 + 3, triggers on the interpreter images. Their nested/system split is not reconstructed for
+  Perl (and case 07 for mruby), because the paper's count derivation is not in either repo;
+- PHP's 33 + 15, whose partition over zend-alloc, plain-temporal and engine repros is also unreconstructed.
