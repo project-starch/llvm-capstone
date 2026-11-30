@@ -13600,7 +13600,7 @@ change should re-check it.
 on `lsu_ctrl.valid`. Gating on the write-back port's trans_id instead would record the junk above for every plain
 store.
 
-### I-17 — the JTAG load of a board image times out in GDB with the debug module busy (abstractcs 0x8001102), on two seals and two boards; one rerun has recovered every instance so far `OPEN — infra, filed 2026-11-28 at its third instance; cause unknown, not attributed`
+### I-17 — the JTAG load of a board image times out in GDB with the debug module busy (abstractcs 0x8001102), on three seals and two boards; one rerun has recovered every instance so far `OPEN — infra, filed 2026-11-28 at its third instance (fourth 2026-11-30, rvbase); cause unknown, not attributed`
 
 **What is seen.** The console's power cycle and the image upload complete, then the JTAG load stops in GDB:
 `Timed out after 120s waiting for busy to go low (abstractcs=0x8001102)`, ActionTimeout waiting for the `(gdb)`
@@ -13611,17 +13611,21 @@ prompt, no console byte, no capture ("stopped before the continue"). The seal re
    VOID by its own rule (R-79's entry, "Owed").
 2. 2026-11-27 02:08Z, board 2, b42c8c644: placement PL3 (stage2-placement-b42). Not after a flash.
 3. 2026-11-27 07:25 local, board 1, 14f2ef81a: the campaign's CS-B5TL1-x264b, its first attempt. Not after a flash.
+4. 2026-11-30 16:51-17:02Z, board 2, **rvbase 8db8f9cda** (the third seal): the Plain campaign's plm4 row 03
+   PLM-g1b, its first attempt, the third boot after the flash. The wrapper's single rerun read: all four stages PASS,
+   hashes equal to the Plain twin's, times within 0.02 % of the two earlier PLM-g1b boots (uart sha16 39f08a416a8ba809;
+   the first attempt kept as `plm4-b2-20261130T0704-03-PLM-g1b.failed-start-1`).
 
-**What recovered it.** In instances 2 and 3 the wrapper's single rerun (run-one-i-rt, with the rerun-order fix:
-the failed holder stops before the idle wait) reached the console and read; both rows are graded and their first
-attempts kept beside them (`*.failed-start-1`). Instance 1 predates that wrapper.
+**What recovered it.** In instances 2, 3 and 4 the wrapper's single rerun (run-one-i-rt, with the rerun-order fix:
+the failed holder stops before the idle wait) reached the console and read; each row is graded and its first
+attempt kept beside it (`*.failed-start-1`). Instance 1 predates that wrapper.
 
 **What it is not.** It is not the console-socket fault of 26 Nov (engineio's write loop ending during a long upload,
 fixed on board/console-reconnect 76bfcbb876ea): the power cycle succeeded in every instance.
 
 **What to do with a new instance.** Report it; a rerun that also fails stops the session, and the board is checked
 before any other boot. No mechanism is proposed: the debug module, the probe, the cable and OpenOCD's adapter
-timing are all open, and N = 3 over two seals and two boards does not separate them.
+timing are all open, and N = 4 over three seals and two boards does not separate them.
 
 ### I-18 — board 1 under the Plain seal rvbase 8db8f9cda goes silent in the middle of long runs: /init's 120 s heartbeat stops and the runner ends the boot on 1,200 s of silence; the same images run to the end on board 2 `OPEN — filed 2026-11-30, three of three long boots on board 1; cause unknown (a stop of the board under rvbase and a console loss are both open)`
 
