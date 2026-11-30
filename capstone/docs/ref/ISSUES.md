@@ -13623,10 +13623,22 @@ rc=3 "SILENCE 1200 s without a new byte"; the readback after each still names 8d
 **What it is not:** the images (the same five payloads ran every boot to the end on board 2, 286 heartbeats in one
 x264b), and board 1 in general (its 9-hour x264b boots on 14f2ef81a and b42c8c644 read cleanly the same week).
 
-**Open:** board 1 had never run rvbase before (P1's Plain rows ran on boards 2 and 3). rvbase's WNS is +0.177 ns
-against the Line B seals' about +0.6, so a marginal path on board 1's part is one candidate; a console path that stops
-under this seal is another. Nothing read after a stop separates them yet (a debug-aperture read of the stopped core
-would). **Until then rvbase does not run on board 1.**
+**Open:** board 1 had never run rvbase before (P1's Plain rows ran on boards 2 and 3).
+- **Corrected 2026-11-30 (rtl):** this entry first named rvbase's "+0.177 ns WNS" against the Line B seals' "+0.6" as a
+  timing candidate. That was wrong: +0.177 ns is the design-wide WNS on a MIG path, b42c8c644 reads the same +0.177
+  while running long boots on board 1, and rvbase's core clock clk_out1 has +11.231 ns. Timing does not separate them.
+- **Candidates:** a board-1 DDR margin under rvbase's placement (the MIG's placement differs per bitstream), which would
+  show as a silent kernel death; a console-relay loss. The runner's own logs (board lane) show, in all three stops, the
+  bytes stopping first, the lease renewal to board 1's console host timing out 2-5 min later, then the namespace lost;
+  board 1 on 14f2ef81a and board 3 show one isolated renew failure in 9 h and no namespace loss, board 2 under rvbase
+  none. A dead core does not make the console host's HTTP API time out, which favours the console path, but a
+  board-side reset dropping the USB-UART is not excluded.
+- **What would separate them** (rtl): after a stop, over JTAG halt the hart and read dpc, dcsr.cause and mcycle twice
+  (a running core moves them); read the UART's LSR at 0x10000014 over the system bus (THR empty with no data: the
+  kernel stopped writing); read kernel text from DRAM and compare with the Image; and a bare DRAM stress image on
+  board 1 under rvbase against the same image under b42c8c644. The runner should also timestamp the socket's
+  disconnect and poll the console host's health every 30 s. rvbase has no Capstone LED aperture mux.
+- **Until then rvbase does not run on board 1.**
 
 **A grading defect found beside it:** the session's orchestrator reported "four boots read" while the grader read NO
 READING for three of them; the board lane has been asked to fix that gate and negative-test it on these captures.
