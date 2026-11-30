@@ -10754,6 +10754,39 @@ wall of 1.01 s with 0 descendants' CPU. That is the case the CPU reading cannot 
 If a script shows forks beyond the ticker and a wall/CPU gap, its children's wall time is sized there, script by
 script.
 
+#### Amendment 5 to env4 (written 2026-12-01 05:57 +08, after nat4e, before nat4f): two instrument defects in v4, found in nat4e's own lines
+
+nat4e (05:46-05:55) logged all 317 scripts. Its self-test passed, and test.out again equals SPEC's. Two defects make
+its fork column unusable for runtime's question.
+
+**1. The init forks in the background.**
+- init-twin-onlyp's per-second MemAvailable sampler (awk, cat and sleep each second) forks about 1.9 times a second,
+  inside every script's window.
+- Fork counts follow wall time: re/pat_psycho.t has 215 forks over 113 s.
+- A child that only sleeps adds one or two forks and seconds of wall, and the sampler's forks grow with that wall. So
+  the excess over the background cannot see the case the question is about.
+
+**2. Five scripts read -1 at exit.** They change `$/` or the I/O layers, and the module's readline read
+`/proc/stat` (and in two of them `/proc/self/stat`) wrongly:
+- io/argv.t, io/crlf_through.t and io/through.t;
+- op/reset.t;
+- run/switch0.t (`-0`).
+
+**v5:**
+- every read in T3Times runs under `local $/ = "\n"`. On the host, a `-0` script with `$/ = "\0"` now logs its
+  forks and wall;
+- the stage boots `env4/init-twin-onlyp-ns`: init-twin-onlyp without the sampler, as init-t3 already is for
+  Table 3. A fork inside a script's window is then that script's tree's, or the 120 s ticker's.
+
+**Readings (nat4f):**
+- the scripts with forks above 0, with their wall and own CPU;
+- for those scripts, wall minus own CPU, which bounds their children's wall.
+
+**Predictions:**
+- at most 6 scripts read a fork that is not theirs (the 120 s ticker over about 480 s);
+- no script starts more than 2 children;
+- those scripts' wall minus own CPU totals under 5 s.
+
 ## Table 3 on the trap-route twin (2026-11-30 / 12-01; instruments and result lines in `tests/table3-twin/`)
 
 **What was run.**

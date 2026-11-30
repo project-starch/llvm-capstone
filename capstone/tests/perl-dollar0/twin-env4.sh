@@ -10,7 +10,7 @@ main() {
   local SP=<hdd>/capstone/trapk/fpga/spec W=<hdd>/capstone/trapk
   [ ! -e "$D" ] || { echo "STOP $D exists"; return 2; }
   mkdir -p $D/ovl/stages $D/ovl/probes
-  cp -a $R/init-twin-onlyp $D/ovl/init; cp -a $SP/SP-B5TL1-g3/ovl/smoke.dom $D/ovl/
+  cp -a $R/env4/init-twin-onlyp-ns $D/ovl/init; cp -a $SP/SP-B5TL1-g3/ovl/smoke.dom $D/ovl/
   cp -a $R/env4/probes.list $D/ovl/; cp -a $R/env4/B5TLP-native $D/ovl/stages/B5TLP-native
   [ -z "$(find $D/ovl -type l)" ] || { echo "STOP symlinks in the overlay"; return 2; }
   [ -x $D/ovl/init ] && [ "$(stat -c %a $D/ovl/init)" = 755 ] || { echo "STOP /init is not executable"; return 2; }
