@@ -11,7 +11,9 @@ same formula), with what a board capture needs:
   @@SPEC-END lines, or a capture with no stage, exits 2.
 - **Outputs.** Per command, the board's output check against the twin's same command: the @@B5-ORACLE lines for SQLite
   (its st.out carries timings), the @@B5-OUT sha256 for every other stage, plus the @@B5-CHECK lines where the stage
-  prints them. OUTPUT ... SAME or DIFFERS. rc != 0 is reported.
+  prints them. OUTPUT ... SAME or DIFFERS.
+- **Status.** A command FAILED when its rc differs from the twin's same command (v2, 2026-12-01: the FFmpeg driver's
+  success status is 5, FFAPP_M5_ALL, so "rc != 0" read every twin-f3 command as failed; the board lane found it).
 - **A full table.** The log records 2^20 interrupts and counts the rest as lost. A command whose window ends after the
   last recorded interrupt is TRUNCATED: its run time is read, its cycles are not.
 - **Pairs across boots.** Stages named <x>-a and <x>-b (php, cpython) are one pair, u1 p1 from -a and p2 u2 from -b.
@@ -103,9 +105,9 @@ for pair in a[1:]:
                 bad = 1
                 for l in sorted(set(mine) ^ set(ref))[:12]:
                     print(f'  {"board" if l in mine else "twin "}: {l}')
-            if rc:
-                print(f'FAILED {st} {arm} rc={rc}'); bad = 1
             tw = T[st]['cmds'][arm]
+            if rc != tw[1]:
+                print(f'FAILED {st} {arm} rc={rc}, the twin\'s rc={tw[1]}'); bad = 1
             ratio = (u1 - u0) / (tw[3] - tw[2])
             if u1 > times[-1]:
                 print(f'CMD {st} {arm} rc={rc} run {u1 - u0:.2f} s (board/twin {ratio:.3f}) TRUNCATED: the table ends at '

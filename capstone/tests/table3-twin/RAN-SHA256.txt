@@ -32,3 +32,4 @@ e62d28db1c491bf7  t3/make-payload-t3.sh
 670842cab1f6c2f5  t3/t3-read-board.py
 735207c28dafe666  t3/cpy-keep.txt
 f8ca3d51f0f6de0d  splice.py (scratch)
+49a75ffd39bc187c  t3/t3-read-board.py (v2, Amendment 2: rc graded against the twin's)

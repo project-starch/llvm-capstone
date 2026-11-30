@@ -1,4 +1,5 @@
-### twin-m3 against itself (reproduces results-v2): t3-read-board.py read-ticklog.py --icount-shift 7 twin-m3/boot.log:twin-m3/boot.log
+# t3-read-board.py v2 (rc graded against the twin's), sha256 49a75ffd39bc187c; every twin capture read against itself, then the negative controls
+### twin-m3 against itself: t3-read-board.py read-ticklog.py --icount-shift 7 twin-m3/boot.log:twin-m3/boot.log
 CAPTURE twin-m3/boot.log TABLE sha256 3d625c2164a9839821fbd1e357566510e57897fbf9f794e4dc5433ec30d5efc5 n=181284 lost=0 fw_ok=1 f=1,000,000,002 last-interrupt 1823.02 s
 OUTPUT t3-memcached u1 SAME as the twin (5 graded lines)
 CMD t3-memcached u1 rc=0 run 436.41 s (board/twin 1.000) ticks 43610 cycles 3,409,375,000 outside-kernel 3,225,304,899 program 3,199,567,427
@@ -13,71 +14,60 @@ PAIR t3-memcached cycles outside the kernel: stock 3,225,298,130.50 protected 3,
 PAIR t3-memcached program instructions: stock 3,199,568,822.50 protected 3,203,884,028.00 change +0.135 % (repeat spread stock 0.000 %, protected 0.000 %)
 END ok
 exit 0
-### 90 spliced lines: t3-read-board.py read-ticklog.py --icount-shift 7 scratch/m3-spliced.log:twin-m3/boot.log
-CAPTURE scratch/m3-spliced.log TABLE sha256 3d625c2164a9839821fbd1e357566510e57897fbf9f794e4dc5433ec30d5efc5 n=181284 lost=0 fw_ok=1 f=1,000,000,002 last-interrupt 1823.02 s
-OUTPUT t3-memcached u1 SAME as the twin (5 graded lines)
-CMD t3-memcached u1 rc=0 run 436.41 s (board/twin 1.000) ticks 43610 cycles 3,409,375,000 outside-kernel 3,225,304,899 program 3,199,567,427
-OUTPUT t3-memcached p1 SAME as the twin (5 graded lines)
-CMD t3-memcached p1 rc=0 run 437.74 s (board/twin 1.000) ticks 43733 cycles 3,419,765,625 outside-kernel 3,229,919,831 program 3,203,882,830
-OUTPUT t3-memcached p2 SAME as the twin (5 graded lines)
-CMD t3-memcached p2 rc=0 run 437.74 s (board/twin 1.000) ticks 43735 cycles 3,419,766,913 outside-kernel 3,229,952,199 program 3,203,885,226
-OUTPUT t3-memcached u2 SAME as the twin (5 graded lines)
-CMD t3-memcached u2 rc=0 run 436.41 s (board/twin 1.000) ticks 43601 cycles 3,409,375,000 outside-kernel 3,225,291,362 program 3,199,570,218
-PAIR t3-memcached run time: stock 436.41 protected 437.74 change +0.305 % (repeat spread stock 0.000 %, protected 0.000 %)
-PAIR t3-memcached cycles outside the kernel: stock 3,225,298,130.50 protected 3,229,936,015.00 change +0.144 % (repeat spread stock 0.000 %, protected 0.001 %)
-PAIR t3-memcached program instructions: stock 3,199,568,822.50 protected 3,203,884,028.00 change +0.135 % (repeat spread stock 0.000 %, protected 0.000 %)
+### twin-s3 against itself: t3-read-board.py read-ticklog.py --icount-shift 7 twin-s3/boot.log:twin-s3/boot.log
+CAPTURE twin-s3/boot.log TABLE sha256 a6f35d21253460d76b31d195ff8a133d7222832d3cfbaae3280c2e0426a4630e n=277059 lost=0 fw_ok=1 f=1,000,000,001 last-interrupt 2779.32 s
+OUTPUT t3-sqlite u1 SAME as the twin (32 graded lines)
+CMD t3-sqlite u1 rc=0 run 31.42 s (board/twin 1.000) ticks 3141 cycles 245,390,625 outside-kernel 187,585,255 program 183,608,078
+OUTPUT t3-sqlite p1 SAME as the twin (32 graded lines)
+CMD t3-sqlite p1 rc=0 run 31.61 s (board/twin 1.000) ticks 3160 cycles 246,874,900 outside-kernel 188,913,395 program 184,912,370
+OUTPUT t3-sqlite p2 SAME as the twin (32 graded lines)
+CMD t3-sqlite p2 rc=0 run 31.61 s (board/twin 1.000) ticks 3160 cycles 246,874,999 outside-kernel 188,907,296 program 184,917,226
+OUTPUT t3-sqlite u2 SAME as the twin (32 graded lines)
+CMD t3-sqlite u2 rc=0 run 31.41 s (board/twin 1.000) ticks 3140 cycles 245,312,648 outside-kernel 187,589,456 program 183,606,836
+OUTPUT t3-mruby u1 SAME as the twin (1 graded lines)
+CMD t3-mruby u1 rc=0 run 593.34 s (board/twin 1.000) ticks 59333 cycles 4,635,390,535 outside-kernel 4,450,788,539 program 4,420,026,691
+OUTPUT t3-mruby p1 SAME as the twin (1 graded lines)
+CMD t3-mruby p1 rc=0 run 603.57 s (board/twin 1.000) ticks 60356 cycles 4,715,312,499 outside-kernel 4,527,027,053 program 4,495,722,253
+OUTPUT t3-mruby p2 SAME as the twin (1 graded lines)
+CMD t3-mruby p2 rc=0 run 603.59 s (board/twin 1.000) ticks 60358 cycles 4,715,468,749 outside-kernel 4,527,026,847 program 4,495,727,397
+OUTPUT t3-mruby u2 SAME as the twin (1 graded lines)
+CMD t3-mruby u2 rc=0 run 593.56 s (board/twin 1.000) ticks 59355 cycles 4,637,109,374 outside-kernel 4,451,441,832 program 4,420,657,994
+PAIR t3-sqlite run time: stock 31.42 protected 31.61 change +0.621 % (repeat spread stock 0.032 %, protected 0.000 %)
+PAIR t3-sqlite cycles outside the kernel: stock 187,587,355.50 protected 188,910,345.50 change +0.705 % (repeat spread stock 0.002 %, protected 0.003 %)
+PAIR t3-sqlite program instructions: stock 183,607,457.00 protected 184,914,798.00 change +0.712 % (repeat spread stock 0.001 %, protected 0.003 %)
+PAIR t3-mruby run time: stock 593.45 protected 603.58 change +1.707 % (repeat spread stock 0.037 %, protected 0.003 %)
+PAIR t3-mruby cycles outside the kernel: stock 4,451,115,185.50 protected 4,527,026,950.00 change +1.705 % (repeat spread stock 0.015 %, protected 0.000 %)
+PAIR t3-mruby program instructions: stock 4,420,342,342.50 protected 4,495,724,825.00 change +1.705 % (repeat spread stock 0.014 %, protected 0.000 %)
 END ok
 exit 0
-### a dropped @@SPEC-END: t3-read-board.py read-ticklog.py --icount-shift 7 scratch/m3-drop.log:twin-m3/boot.log
-CAPTURE scratch/m3-drop.log TABLE sha256 3d625c2164a9839821fbd1e357566510e57897fbf9f794e4dc5433ec30d5efc5 n=181284 lost=0 fw_ok=1 f=1,000,000,002 last-interrupt 1823.02 s
-ERROR scratch/m3-drop.log t3-memcached: 3 @@SPEC-END lines, 4 declared
-exit 2
-### a changed output hash: t3-read-board.py read-ticklog.py --icount-shift 7 scratch/m3-out.log:twin-m3/boot.log
-CAPTURE scratch/m3-out.log TABLE sha256 3d625c2164a9839821fbd1e357566510e57897fbf9f794e4dc5433ec30d5efc5 n=181284 lost=0 fw_ok=1 f=1,000,000,002 last-interrupt 1823.02 s
-OUTPUT t3-memcached u1 SAME as the twin (5 graded lines)
-CMD t3-memcached u1 rc=0 run 436.41 s (board/twin 1.000) ticks 43610 cycles 3,409,375,000 outside-kernel 3,225,304,899 program 3,199,567,427
-OUTPUT t3-memcached p1 DIFFERS as the twin (5 graded lines)
-  board: OUT sha256=0000fbebea12e7b318b99d75bde89d47786cd06991d39f271ea4c50c8927dd12 bytes=304
-  twin : OUT sha256=6832fbebea12e7b318b99d75bde89d47786cd06991d39f271ea4c50c8927dd12 bytes=304
-CMD t3-memcached p1 rc=0 run 437.74 s (board/twin 1.000) ticks 43733 cycles 3,419,765,625 outside-kernel 3,229,919,831 program 3,203,882,830
-OUTPUT t3-memcached p2 SAME as the twin (5 graded lines)
-CMD t3-memcached p2 rc=0 run 437.74 s (board/twin 1.000) ticks 43735 cycles 3,419,766,913 outside-kernel 3,229,952,199 program 3,203,885,226
-OUTPUT t3-memcached u2 SAME as the twin (5 graded lines)
-CMD t3-memcached u2 rc=0 run 436.41 s (board/twin 1.000) ticks 43601 cycles 3,409,375,000 outside-kernel 3,225,291,362 program 3,199,570,218
-PAIR t3-memcached run time: stock 436.41 protected 437.74 change +0.305 % (repeat spread stock 0.000 %, protected 0.000 %)
-PAIR t3-memcached cycles outside the kernel: stock 3,225,298,130.50 protected 3,229,936,015.00 change +0.144 % (repeat spread stock 0.000 %, protected 0.001 %)
-PAIR t3-memcached program instructions: stock 3,199,568,822.50 protected 3,203,884,028.00 change +0.135 % (repeat spread stock 0.000 %, protected 0.000 %)
-END bad
-exit 1
-### up1 past the table's end: t3-read-board.py read-ticklog.py --icount-shift 7 scratch/m3-trunc.log:twin-m3/boot.log
-CAPTURE scratch/m3-trunc.log TABLE sha256 3d625c2164a9839821fbd1e357566510e57897fbf9f794e4dc5433ec30d5efc5 n=181284 lost=0 fw_ok=1 f=1,000,000,002 last-interrupt 1823.02 s
-OUTPUT t3-memcached u1 SAME as the twin (5 graded lines)
-CMD t3-memcached u1 rc=0 run 436.41 s (board/twin 1.000) ticks 43610 cycles 3,409,375,000 outside-kernel 3,225,304,899 program 3,199,567,427
-OUTPUT t3-memcached p1 SAME as the twin (5 graded lines)
-CMD t3-memcached p1 rc=0 run 437.74 s (board/twin 1.000) ticks 43733 cycles 3,419,765,625 outside-kernel 3,229,919,831 program 3,203,882,830
-OUTPUT t3-memcached p2 SAME as the twin (5 graded lines)
-CMD t3-memcached p2 rc=0 run 437.74 s (board/twin 1.000) ticks 43735 cycles 3,419,766,913 outside-kernel 3,229,952,199 program 3,203,885,226
-OUTPUT t3-memcached u2 SAME as the twin (5 graded lines)
-CMD t3-memcached u2 rc=0 run 516.41 s (board/twin 1.183) TRUNCATED: the table ends at 1823.02 s, before up1
-PAIR t3-memcached run time: stock 476.41 protected 437.74 change -8.117 % (repeat spread stock 16.792 %, protected 0.000 %)
-PAIR t3-memcached cycles outside the kernel: not read (a TRUNCATED window)
-PAIR t3-memcached program instructions: not read (a TRUNCATED window)
-END bad
-exit 1
-### PHP across two boots: t3-read-board.py read-ticklog.py --icount-shift 7 twin-pa4/boot.log:twin-pa4/boot.log twin-pb4/boot.log:twin-pb4/boot.log
-CAPTURE twin-pa4/boot.log TABLE sha256 f58b230f7c255928c6a70e5b6d09dee51ca073dd6bed0eb2c204a63fd5359e37 n=536332 lost=0 fw_ok=1 f=1,000,000,001 last-interrupt 5372.05 s
-OUTPUT t3-php-a u1 SAME as the twin (1 graded lines)
-CMD t3-php-a u1 rc=0 run 2619.40 s (board/twin 1.000) ticks 261939 cycles 20,463,984,286 outside-kernel 16,916,435,883 program 16,703,368,617
-OUTPUT t3-php-a p1 SAME as the twin (1 graded lines)
-CMD t3-php-a p1 rc=0 run 2635.55 s (board/twin 1.000) ticks 263553 cycles 20,590,156,251 outside-kernel 17,047,963,911 program 16,833,939,874
-CAPTURE twin-pb4/boot.log TABLE sha256 b0f3fab143184f320e59504b6f9621d86f021d4bcbefb5760189771b2e8dca88 n=536102 lost=0 fw_ok=1 f=1,000,000,001 last-interrupt 5369.75 s
-OUTPUT t3-php-b p2 SAME as the twin (1 graded lines)
-CMD t3-php-b p2 rc=0 run 2636.23 s (board/twin 1.000) ticks 263622 cycles 20,595,468,749 outside-kernel 17,047,900,633 program 16,833,928,478
-OUTPUT t3-php-b u2 SAME as the twin (1 graded lines)
-CMD t3-php-b u2 rc=0 run 2616.43 s (board/twin 1.000) ticks 261641 cycles 20,440,781,337 outside-kernel 16,916,544,467 program 16,703,380,717
-PAIR t3-php run time: stock 2,617.91 protected 2,635.89 change +0.687 % (repeat spread stock 0.113 %, protected 0.026 %)
-PAIR t3-php cycles outside the kernel: stock 16,916,490,175.00 protected 17,047,932,272.00 change +0.777 % (repeat spread stock 0.001 %, protected 0.000 %)
-PAIR t3-php program instructions: stock 16,703,374,667.00 protected 16,833,934,176.00 change +0.782 % (repeat spread stock 0.000 %, protected 0.000 %)
+### twin-f3 against itself: t3-read-board.py read-ticklog.py --icount-shift 7 twin-f3/boot.log:twin-f3/boot.log
+CAPTURE twin-f3/boot.log TABLE sha256 2b861332f1ddf1a1c36bd8f0b09098bfbb1648a10b1f3a35924ae271c1f6f36a n=66636 lost=0 fw_ok=1 f=1,000,000,004 last-interrupt 675.11 s
+OUTPUT t3-ffmpeg u1 SAME as the twin (1 graded lines)
+CMD t3-ffmpeg u1 rc=5 run 124.33 s (board/twin 1.000) ticks 12432 cycles 971,250,000 outside-kernel 900,030,068 program 892,317,869
+OUTPUT t3-ffmpeg p1 SAME as the twin (1 graded lines)
+CMD t3-ffmpeg p1 rc=5 run 124.28 s (board/twin 1.000) ticks 12427 cycles 970,859,376 outside-kernel 899,756,380 program 892,051,578
+OUTPUT t3-ffmpeg p2 SAME as the twin (1 graded lines)
+CMD t3-ffmpeg p2 rc=5 run 124.28 s (board/twin 1.000) ticks 12427 cycles 970,857,673 outside-kernel 899,754,322 program 892,052,752
+OUTPUT t3-ffmpeg u2 SAME as the twin (1 graded lines)
+CMD t3-ffmpeg u2 rc=5 run 124.32 s (board/twin 1.000) ticks 12431 cycles 971,171,874 outside-kernel 900,013,966 program 892,315,790
+PAIR t3-ffmpeg run time: stock 124.33 protected 124.28 change -0.036 % (repeat spread stock 0.008 %, protected 0.000 %)
+PAIR t3-ffmpeg cycles outside the kernel: stock 900,022,017.00 protected 899,755,351.00 change -0.030 % (repeat spread stock 0.002 %, protected 0.000 %)
+PAIR t3-ffmpeg program instructions: stock 892,316,829.50 protected 892,052,165.00 change -0.030 % (repeat spread stock 0.000 %, protected 0.000 %)
+END ok
+exit 0
+### twin-g4 against itself: t3-read-board.py read-ticklog.py --icount-shift 7 twin-g4/boot.log:twin-g4/boot.log
+CAPTURE twin-g4/boot.log TABLE sha256 473da6965d039aa92feb3ce1ea9bab20a7de54a7fff4dff69d201f5f0cccbf0e n=299129 lost=0 fw_ok=1 f=1,000,000,001 last-interrupt 3000.79 s
+OUTPUT t3-postgres u1 SAME as the twin (18 graded lines)
+CMD t3-postgres u1 rc=0 run 468.87 s (board/twin 1.000) ticks 46881 cycles 3,662,968,750 outside-kernel 2,792,086,890 program 2,751,735,206
+OUTPUT t3-postgres p1 SAME as the twin (18 graded lines)
+CMD t3-postgres p1 rc=0 run 495.10 s (board/twin 1.000) ticks 49506 cycles 3,867,890,624 outside-kernel 2,899,797,749 program 2,856,472,621
+OUTPUT t3-postgres p2 SAME as the twin (18 graded lines)
+CMD t3-postgres p2 rc=0 run 494.82 s (board/twin 1.000) ticks 49477 cycles 3,865,703,126 outside-kernel 2,898,847,601 program 2,855,556,982
+OUTPUT t3-postgres u2 SAME as the twin (18 graded lines)
+CMD t3-postgres u2 rc=0 run 468.67 s (board/twin 1.000) ticks 46864 cycles 3,661,406,250 outside-kernel 2,792,112,468 program 2,751,783,584
+PAIR t3-postgres run time: stock 468.77 protected 494.96 change +5.587 % (repeat spread stock 0.043 %, protected 0.057 %)
+PAIR t3-postgres cycles outside the kernel: stock 2,792,099,679.00 protected 2,899,322,675.00 change +3.840 % (repeat spread stock 0.001 %, protected 0.033 %)
+PAIR t3-postgres program instructions: stock 2,751,759,395.00 protected 2,856,014,801.50 change +3.789 % (repeat spread stock 0.002 %, protected 0.032 %)
 END ok
 exit 0
 ### CPython across two boots (c4a + c4b): t3-read-board.py read-ticklog.py --icount-shift 7 twin-c4a/boot.log:twin-c4a/boot.log twin-c4b/boot.log:twin-c4b/boot.log
@@ -96,5 +86,88 @@ PAIR t3-cpython cycles outside the kernel: stock 8,333,410,916.50 protected 8,47
 PAIR t3-cpython program instructions: stock 8,267,359,390.50 protected 8,404,403,690.50 change +1.658 % (repeat spread stock 0.000 %, protected 0.000 %)
 END ok
 exit 0
+### PHP across two boots (pa4 + pb4): t3-read-board.py read-ticklog.py --icount-shift 7 twin-pa4/boot.log:twin-pa4/boot.log twin-pb4/boot.log:twin-pb4/boot.log
+CAPTURE twin-pa4/boot.log TABLE sha256 f58b230f7c255928c6a70e5b6d09dee51ca073dd6bed0eb2c204a63fd5359e37 n=536332 lost=0 fw_ok=1 f=1,000,000,001 last-interrupt 5372.05 s
+OUTPUT t3-php-a u1 SAME as the twin (1 graded lines)
+CMD t3-php-a u1 rc=0 run 2619.40 s (board/twin 1.000) ticks 261939 cycles 20,463,984,286 outside-kernel 16,916,435,883 program 16,703,368,617
+OUTPUT t3-php-a p1 SAME as the twin (1 graded lines)
+CMD t3-php-a p1 rc=0 run 2635.55 s (board/twin 1.000) ticks 263553 cycles 20,590,156,251 outside-kernel 17,047,963,911 program 16,833,939,874
+CAPTURE twin-pb4/boot.log TABLE sha256 b0f3fab143184f320e59504b6f9621d86f021d4bcbefb5760189771b2e8dca88 n=536102 lost=0 fw_ok=1 f=1,000,000,001 last-interrupt 5369.75 s
+OUTPUT t3-php-b p2 SAME as the twin (1 graded lines)
+CMD t3-php-b p2 rc=0 run 2636.23 s (board/twin 1.000) ticks 263622 cycles 20,595,468,749 outside-kernel 17,047,900,633 program 16,833,928,478
+OUTPUT t3-php-b u2 SAME as the twin (1 graded lines)
+CMD t3-php-b u2 rc=0 run 2616.43 s (board/twin 1.000) ticks 261641 cycles 20,440,781,337 outside-kernel 16,916,544,467 program 16,703,380,717
+PAIR t3-php run time: stock 2,617.91 protected 2,635.89 change +0.687 % (repeat spread stock 0.113 %, protected 0.026 %)
+PAIR t3-php cycles outside the kernel: stock 16,916,490,175.00 protected 17,047,932,272.00 change +0.777 % (repeat spread stock 0.001 %, protected 0.000 %)
+PAIR t3-php program instructions: stock 16,703,374,667.00 protected 16,833,934,176.00 change +0.782 % (repeat spread stock 0.000 %, protected 0.000 %)
+END ok
+exit 0
+### 90 spliced lines (m3): t3-read-board.py read-ticklog.py --icount-shift 7 scratch/m3-spliced.log:twin-m3/boot.log
+CAPTURE scratch/m3-spliced.log TABLE sha256 3d625c2164a9839821fbd1e357566510e57897fbf9f794e4dc5433ec30d5efc5 n=181284 lost=0 fw_ok=1 f=1,000,000,002 last-interrupt 1823.02 s
+OUTPUT t3-memcached u1 SAME as the twin (5 graded lines)
+CMD t3-memcached u1 rc=0 run 436.41 s (board/twin 1.000) ticks 43610 cycles 3,409,375,000 outside-kernel 3,225,304,899 program 3,199,567,427
+OUTPUT t3-memcached p1 SAME as the twin (5 graded lines)
+CMD t3-memcached p1 rc=0 run 437.74 s (board/twin 1.000) ticks 43733 cycles 3,419,765,625 outside-kernel 3,229,919,831 program 3,203,882,830
+OUTPUT t3-memcached p2 SAME as the twin (5 graded lines)
+CMD t3-memcached p2 rc=0 run 437.74 s (board/twin 1.000) ticks 43735 cycles 3,419,766,913 outside-kernel 3,229,952,199 program 3,203,885,226
+OUTPUT t3-memcached u2 SAME as the twin (5 graded lines)
+CMD t3-memcached u2 rc=0 run 436.41 s (board/twin 1.000) ticks 43601 cycles 3,409,375,000 outside-kernel 3,225,291,362 program 3,199,570,218
+PAIR t3-memcached run time: stock 436.41 protected 437.74 change +0.305 % (repeat spread stock 0.000 %, protected 0.000 %)
+PAIR t3-memcached cycles outside the kernel: stock 3,225,298,130.50 protected 3,229,936,015.00 change +0.144 % (repeat spread stock 0.000 %, protected 0.001 %)
+PAIR t3-memcached program instructions: stock 3,199,568,822.50 protected 3,203,884,028.00 change +0.135 % (repeat spread stock 0.000 %, protected 0.000 %)
+END ok
+exit 0
+### a dropped @@SPEC-END (m3): t3-read-board.py read-ticklog.py --icount-shift 7 scratch/m3-drop.log:twin-m3/boot.log
+CAPTURE scratch/m3-drop.log TABLE sha256 3d625c2164a9839821fbd1e357566510e57897fbf9f794e4dc5433ec30d5efc5 n=181284 lost=0 fw_ok=1 f=1,000,000,002 last-interrupt 1823.02 s
+ERROR scratch/m3-drop.log t3-memcached: 3 @@SPEC-END lines, 4 declared
+exit 2
+### a changed output hash (m3): t3-read-board.py read-ticklog.py --icount-shift 7 scratch/m3-out.log:twin-m3/boot.log
+CAPTURE scratch/m3-out.log TABLE sha256 3d625c2164a9839821fbd1e357566510e57897fbf9f794e4dc5433ec30d5efc5 n=181284 lost=0 fw_ok=1 f=1,000,000,002 last-interrupt 1823.02 s
+OUTPUT t3-memcached u1 SAME as the twin (5 graded lines)
+CMD t3-memcached u1 rc=0 run 436.41 s (board/twin 1.000) ticks 43610 cycles 3,409,375,000 outside-kernel 3,225,304,899 program 3,199,567,427
+OUTPUT t3-memcached p1 DIFFERS as the twin (5 graded lines)
+  board: OUT sha256=0000fbebea12e7b318b99d75bde89d47786cd06991d39f271ea4c50c8927dd12 bytes=304
+  twin : OUT sha256=6832fbebea12e7b318b99d75bde89d47786cd06991d39f271ea4c50c8927dd12 bytes=304
+CMD t3-memcached p1 rc=0 run 437.74 s (board/twin 1.000) ticks 43733 cycles 3,419,765,625 outside-kernel 3,229,919,831 program 3,203,882,830
+OUTPUT t3-memcached p2 SAME as the twin (5 graded lines)
+CMD t3-memcached p2 rc=0 run 437.74 s (board/twin 1.000) ticks 43735 cycles 3,419,766,913 outside-kernel 3,229,952,199 program 3,203,885,226
+OUTPUT t3-memcached u2 SAME as the twin (5 graded lines)
+CMD t3-memcached u2 rc=0 run 436.41 s (board/twin 1.000) ticks 43601 cycles 3,409,375,000 outside-kernel 3,225,291,362 program 3,199,570,218
+PAIR t3-memcached run time: stock 436.41 protected 437.74 change +0.305 % (repeat spread stock 0.000 %, protected 0.000 %)
+PAIR t3-memcached cycles outside the kernel: stock 3,225,298,130.50 protected 3,229,936,015.00 change +0.144 % (repeat spread stock 0.000 %, protected 0.001 %)
+PAIR t3-memcached program instructions: stock 3,199,568,822.50 protected 3,203,884,028.00 change +0.135 % (repeat spread stock 0.000 %, protected 0.000 %)
+END bad
+exit 1
+### up1 past the table's end (m3): t3-read-board.py read-ticklog.py --icount-shift 7 scratch/m3-trunc.log:twin-m3/boot.log
+CAPTURE scratch/m3-trunc.log TABLE sha256 3d625c2164a9839821fbd1e357566510e57897fbf9f794e4dc5433ec30d5efc5 n=181284 lost=0 fw_ok=1 f=1,000,000,002 last-interrupt 1823.02 s
+OUTPUT t3-memcached u1 SAME as the twin (5 graded lines)
+CMD t3-memcached u1 rc=0 run 436.41 s (board/twin 1.000) ticks 43610 cycles 3,409,375,000 outside-kernel 3,225,304,899 program 3,199,567,427
+OUTPUT t3-memcached p1 SAME as the twin (5 graded lines)
+CMD t3-memcached p1 rc=0 run 437.74 s (board/twin 1.000) ticks 43733 cycles 3,419,765,625 outside-kernel 3,229,919,831 program 3,203,882,830
+OUTPUT t3-memcached p2 SAME as the twin (5 graded lines)
+CMD t3-memcached p2 rc=0 run 437.74 s (board/twin 1.000) ticks 43735 cycles 3,419,766,913 outside-kernel 3,229,952,199 program 3,203,885,226
+OUTPUT t3-memcached u2 SAME as the twin (5 graded lines)
+CMD t3-memcached u2 rc=0 run 516.41 s (board/twin 1.183) TRUNCATED: the table ends at 1823.02 s, before up1
+PAIR t3-memcached run time: stock 476.41 protected 437.74 change -8.117 % (repeat spread stock 16.792 %, protected 0.000 %)
+PAIR t3-memcached cycles outside the kernel: not read (a TRUNCATED window)
+PAIR t3-memcached program instructions: not read (a TRUNCATED window)
+END bad
+exit 1
+### f3 with p1's rc 5 changed to 1: t3-read-board.py read-ticklog.py --icount-shift 7 scratch/f3-rc.log:twin-f3/boot.log
+CAPTURE scratch/f3-rc.log TABLE sha256 2b861332f1ddf1a1c36bd8f0b09098bfbb1648a10b1f3a35924ae271c1f6f36a n=66636 lost=0 fw_ok=1 f=1,000,000,004 last-interrupt 675.11 s
+OUTPUT t3-ffmpeg u1 SAME as the twin (1 graded lines)
+CMD t3-ffmpeg u1 rc=5 run 124.33 s (board/twin 1.000) ticks 12432 cycles 971,250,000 outside-kernel 900,030,068 program 892,317,869
+OUTPUT t3-ffmpeg p1 SAME as the twin (1 graded lines)
+FAILED t3-ffmpeg p1 rc=1, the twin's rc=5
+CMD t3-ffmpeg p1 rc=1 run 124.28 s (board/twin 1.000) ticks 12427 cycles 970,859,376 outside-kernel 899,756,380 program 892,051,578
+OUTPUT t3-ffmpeg p2 SAME as the twin (1 graded lines)
+CMD t3-ffmpeg p2 rc=5 run 124.28 s (board/twin 1.000) ticks 12427 cycles 970,857,673 outside-kernel 899,754,322 program 892,052,752
+OUTPUT t3-ffmpeg u2 SAME as the twin (1 graded lines)
+CMD t3-ffmpeg u2 rc=5 run 124.32 s (board/twin 1.000) ticks 12431 cycles 971,171,874 outside-kernel 900,013,966 program 892,315,790
+PAIR t3-ffmpeg run time: stock 124.33 protected 124.28 change -0.036 % (repeat spread stock 0.008 %, protected 0.000 %)
+PAIR t3-ffmpeg cycles outside the kernel: stock 900,022,017.00 protected 899,755,351.00 change -0.030 % (repeat spread stock 0.002 %, protected 0.000 %)
+PAIR t3-ffmpeg program instructions: stock 892,316,829.50 protected 892,052,165.00 change -0.030 % (repeat spread stock 0.000 %, protected 0.000 %)
+END bad
+exit 1
 ### t3-read.py (the old reader) on the spliced capture
 CMD lines read: 0

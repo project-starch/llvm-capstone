@@ -10877,3 +10877,28 @@ Nothing in the payloads changes. This states what the pre-registration left impl
 
 The board's gate should wait for `TRAPTEST: done`, or the 14,400 s stage bound, whichever comes first, and then
 release the board.
+
+#### Amendment 2 to the Table 3 board pre-registration: the reader grades a command's status against the twin's (written 2026-12-01 05:21 host time (+08), 21:21Z on Nov 30, before any boot; found by the board lane)
+
+**The defect.** t3-read-board.py v1 (`670842ca`, the pre-registration's) printed FAILED for every command with rc ≠ 0.
+FFmpeg's decode driver returns 5 on success (`FFAPP_M5_ALL`), so v1 read twin-f3 against itself as four FAILED
+commands with exit 1. The ff boot would have read "bad" by construction.
+
+The pre-registration's controls covered m3, the splices and PHP, and missed this. No control read every twin capture
+against itself.
+
+**The fix (v2, `49a75ffd`).** A command FAILS when its rc differs from the twin's same command. The twin's rc is the
+one its native reference was checked against. Nothing else changes.
+
+**Controls, rerun with v2** (`tests/table3-twin/reader-controls.txt`):
+- Every twin capture read against itself exits 0 (m3, s3, f3, g4, c4a+c4b, pa4+pb4). Each pair's change equals
+  results-v2's, and c4's equals results-c4.
+- The negative controls read as before:
+  - a dropped end line exits 2;
+  - a changed hash gives DIFFERS;
+  - a table cut short gives TRUNCATED;
+  - 90 spliced lines change nothing.
+- A new control: f3 with p1's rc changed from 5 to 1 prints `FAILED t3-ffmpeg p1 rc=1, the twin's rc=5`, exit 1.
+
+**For the board lane.** Its READ gate is console-level, and it relays this reader's output beside it. That is
+unchanged. Only the reader's exit status for ff changes.
