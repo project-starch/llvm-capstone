@@ -1161,9 +1161,10 @@ silicon-specific is the cost of a delegated round.
 > **Owed, stated plainly (2026-11-28).** Whether this instance is R-80 is unread, and nothing scheduled reads it:
 > - the discriminating control, R-80's unfixed arm b5b2-ldcexc2 on the diagnostic seal 28fcbb646, which must WEDGE
 >   on silicon, has never been run (its pattern pre-registered at llvm-capstone land/rtl-crevoke4b c7877d008be7);
-> - the fixed arm has read AS PREDICTED on a5c45a46d and 14f2ef81a, but not on b42c8c644 itself;
+> - the fixed arm has read AS PREDICTED on a5c45a46d, on 14f2ef81a, and on b42c8c644 itself (0x18 0x1,
+>   crevcost-bare-2026-11-28, board 3, 2026-11-30);
 > - so R-80's fix on silicon is NOT DISCRIMINATING, and S-35 stays ORIGIN UNATTRIBUTED.
-> - As of 2026-11-28 neither reading is scheduled; the 28fcbb646 control needs its own flash.
+> - The 28fcbb646 control needs its own flash and is not scheduled (2026-11-30).
 
 Siblings: R-80 (the mechanism this shape is, DEMONSTRATED IN RTL SIMULATION: a faulting LDC that is not popped starves the
 write buffer's cache update; fix a5c45a46d). M-16 (P1 tshark stop: the same LSU head, a different store side, below). R-77 (the
@@ -4871,7 +4872,7 @@ eb0c93868, read at 82af380a4, s2pre-wt .sup/hdrbad1, dirty=no).
     a real functional risk inside the guarantee for hardening outside it.
   - (A) is closed the same way: fail-open at LCC selector 0 only, row D11 of the format plan's table.
 
-### R-80 — an LDC whose access faults is not popped: it re-presents every cycle as a capability read on load port 1, starves the write buffer's cache update, and behind a store backlog wedges the core with its fault never taken `OPEN 2026-11-25 — DEMONSTRATED IN RTL SIMULATION (b5b2-ldcexc2, on 47d749153 and 28fcbb646; claim-audited); FIX IN RTL (capstone-ariane b5b2-ldcfix a5c45a46d, a faulting LDC pops), simulated; SYNTHESISED in a5c45a46d and in b42c8c644 (which adds R-77's fix); ON SILICON, NOT YET DISCRIMINATING: the fixed arm b5b2-ldcexc2 reads SR 2 0x18 0x1 (one cause-24 trap, no wedge) AS PREDICTED on a5c45a46d (board 3, board/meas-pw c198c50f159e) and on 14f2ef81a (board 1, f47b2a686ce2; b42c8c644 + the spatial-only parameter, ldcexc2's column equal to b42c8c644's), while the unfixed 28fcbb646 control that must wedge on silicon is unread, so the readings show the fixed arm completing, not the wedge gone; on b42c8c644 itself not yet read; the silicon candidate is S-35 (B5T mcf on 904cd9c6b), its pattern pre-registered for the diagnostic seal 28fcbb646 (llvm-capstone land/rtl-crevoke4b c7877d008be7)`
+### R-80 — an LDC whose access faults is not popped: it re-presents every cycle as a capability read on load port 1, starves the write buffer's cache update, and behind a store backlog wedges the core with its fault never taken `OPEN 2026-11-25 — DEMONSTRATED IN RTL SIMULATION (b5b2-ldcexc2, on 47d749153 and 28fcbb646; claim-audited); FIX IN RTL (capstone-ariane b5b2-ldcfix a5c45a46d, a faulting LDC pops), simulated; SYNTHESISED in a5c45a46d and in b42c8c644 (which adds R-77's fix); ON SILICON, NOT YET DISCRIMINATING: the fixed arm b5b2-ldcexc2 reads SR 2 0x18 0x1 (one cause-24 trap, no wedge) AS PREDICTED on a5c45a46d (board 3, board/meas-pw c198c50f159e) and on 14f2ef81a (board 1, f47b2a686ce2; b42c8c644 + the spatial-only parameter, ldcexc2's column equal to b42c8c644's), while the unfixed 28fcbb646 control that must wedge on silicon is unread, so the readings show the fixed arm completing, not the wedge gone; on b42c8c644 itself AS PREDICTED (0x18 0x1, crevcost-bare-2026-11-28, board 3, 2026-11-30); the silicon candidate is S-35 (B5T mcf on 904cd9c6b), its pattern pre-registered for the diagnostic seal 28fcbb646 (llvm-capstone land/rtl-crevoke4b c7877d008be7)`
 
 Siblings: S-35 (the silicon wedge whose shape this is). R-77 (the probe deny's 25 rides the same path and breaks a hang only for
 an LDC at the commit head). R-29 / S-10b (the D$ hold next to it; not involved). The record is llvm-capstone

@@ -1,0 +1,20 @@
+GOOD rc 0
+EXACT sublet-life
+EXACT csmint-vm
+EXACT csmint-vm-nc
+EXACT csmint-pmp
+EXACT b5b2-ldcexc2
+PASS  crevcost-c1k: cycles 70360 per-node 70.3 walks 0 (0.000/n) acc 4086 (4.082/n) l1d 2
+PASS  crevcost-s1k: cycles 212203 per-node 212.0 walks 2981 (2.978/n) acc 4086 (4.082/n) l1d 2707
+PASS  crevcost-c100k: cycles 9000000 per-node 90.0 walks 400 (0.004/n) acc 408004 (4.080/n) l1d 500000
+PASS  crevcost-c100k-t: cycles 9100000 per-node 90.9 walks 450 (0.004/n) acc 410004 (4.100/n) l1d 500100 replays 30 traps 40 at-site 40 handler 9000
+PASS  crevcost-s100k: cycles 20000000 per-node 200.0 walks 300003 (3.000/n) acc 408004 (4.080/n) l1d 700000
+PAIR  p14 crevcost-c100k-t == crevcost-c100k (0x1234 / 0x1234)
+CREVCOST-GRADE: ALL PASS over 10 images
+
+bad-id rc 2 | MISS  crevcost-c100k: cycles 9000000 per-node 90.0 walks 400 (0.004/n) acc 408004 (4.080/n) l1d 500000 MISSES ['p11 0x800186a8 id != 0x800186a7'] / CREVCOST-GRADE: 1 failing over 10 images
+bad-csmint rc 2 | MISS  csmint-vm [(4, '0xe', '0xf')] / CREVCOST-GRADE: 1 failing over 10 images
+bad-pair rc 2 | MISS  p14 crevcost-c100k-t != crevcost-c100k (0x9999 / 0x1234) / CREVCOST-GRADE: 1 failing over 10 images
+bad-scatter rc 2 | MISS  crevcost-s100k: cycles 20000000 per-node 200.0 walks 1000 (0.010/n) acc 408004 (4.080/n) l1d 700000 MISSES ['p3 0x3e8 scattered walks outside [2.8 n, 3.2 n]'] / CREVCOST-GRADE: 1 failing over 10 images
+void-timer rc 2 | VOID  crevcost-c100k-t: cycles 9100000 per-node 90.9 walks 450 (0.004/n) acc 410004 (4.100/n) l1d 500100 replays 30 traps 40 at-site 0 handler 9000 MISSES ['p5 0x1e replays not in [1, p8]'] / CREVCOST-GRADE: 1 failing over 10 images
+empty rc 1 NO DATA: no image could be read in /tmp/ccg-i0lozlt3/empty

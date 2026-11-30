@@ -1,0 +1,20 @@
+EXACT sublet-life
+EXACT csmint-vm
+EXACT csmint-vm-nc
+EXACT csmint-pmp
+EXACT b5b2-ldcexc2
+PASS  crevcost-c1k: cycles 26051 per-node 26.0 walks 0 (0.000/n) acc 4086 (4.082/n) l1d 1
+PASS  crevcost-s1k: cycles 99976 per-node 99.9 walks 2981 (2.978/n) acc 4086 (4.082/n) l1d 2690
+PASS  crevcost-c100k: cycles 7043527 per-node 70.4 walks 775 (0.008/n) acc 407821 (4.078/n) l1d 197744
+PASS  crevcost-s100k: cycles 10749760 per-node 107.5 walks 303101 (3.031/n) acc 407821 (4.078/n) l1d 299455
+PASS  crevcost-c100k-t: cycles 7049761 per-node 70.5 walks 816 (0.008/n) acc 407923 (4.079/n) l1d 197866 replays 17 traps 28 at-site 28 handler 3085
+PASS  crevcost-s100k-t: cycles 10744481 per-node 107.4 walks 303245 (3.032/n) acc 407995 (4.080/n) l1d 299478 replays 29 traps 29 at-site 29 handler 1986
+PASS  crevcost-c450k: cycles 31948492 per-node 71.0 walks 3594 (0.008/n) acc 1835166 (4.078/n) l1d 900477
+PASS  crevcost-s450k: cycles 48685914 per-node 108.2 walks 1364039 (3.031/n) acc 1835166 (4.078/n) l1d 1361532
+PASS  crevcost-c450k-t: cycles 31967305 per-node 71.0 walks 3729 (0.008/n) acc 1835628 (4.079/n) l1d 901192 replays 77 traps 148 at-site 148 handler 15049
+PASS  crevcost-s450k-t: cycles 48721325 per-node 108.3 walks 1364694 (3.033/n) acc 1835952 (4.080/n) l1d 1361572 replays 131 traps 131 at-site 131 handler 8256
+PAIR  p14 crevcost-c100k-t == crevcost-c100k (0x55f621f537fddaed / 0x55f621f537fddaed)
+PAIR  p14 crevcost-c450k-t == crevcost-c450k (0x8511d3d32d9ae0a1 / 0x8511d3d32d9ae0a1)
+PAIR  p14 crevcost-s100k-t == crevcost-s100k (0xfc5c662df0cc30ef / 0xfc5c662df0cc30ef)
+PAIR  p14 crevcost-s450k-t == crevcost-s450k (0x3c3a1c5247ddb653 / 0x3c3a1c5247ddb653)
+CREVCOST-GRADE: ALL PASS over 15 images
