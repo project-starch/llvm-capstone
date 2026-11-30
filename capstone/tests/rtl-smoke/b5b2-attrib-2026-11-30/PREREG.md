@@ -77,3 +77,33 @@ Plain twin replay's (x264 is not in the kit; log.dec does not occur). Read into 
   - lbm and nab are the compute-bound stages; xz the large-buffer one.
 - **Does not establish:** anything about P1's split, which was never measured this way; perlbench's last step apart
   from the hash-function change; x264.
+
+## Amendment 1 (runtime lane, 2026-11-30): the twin replay read; before any boot
+
+**Result: every stage of every group reaches QSTEP-END rc=0, and every output hash equals the Plain twin replay's, on
+both A3 and A2.** The session may be armed.
+
+- **Recipe:** twin-attrib.py (this folder) on qemu-crv, `-cpu rv64,sstc=false` with the campaign twins' Line B
+  properties (trap route, supervisor refs, raw moves), sbi-keep-run fw-y (keep-tags on), 962M, under the global QEMU
+  lock; A3 with `sublet.dom_binfmt=1`. A3 ran 20:51-21:00, A2 21:18-21:28 (local time).
+- **What was booted is what the board boots:** each configuration's Image was found byte-for-byte inside its
+  SHA256SUMS fw_payload.bin at 0x200000, all eight (A2's Image inside an A3 payload reads not found, the control).
+- **Grading:** grade-attrib-twin.py (not committed; scratch beside the images) runs grade-spec-chain-v2-plain.py with
+  the Plain campaign's stage-root on each boot log, then compares every stage's output hashes with
+  plaincamp/twin/PLM-<g>/grade/<stage>/result.json. **Positive control:** a copy of A3-g3's log with one hash digit
+  changed (t1.c) reads `differ 1 -> NOT EQUAL`, exit 1.
+
+| group | stage | A3 | A2 |
+|---|---|---|---|
+| g3 | gcc | PASS, 5 of 5 equal | PASS, 5 of 5 equal |
+| g2i | imagick | PASS, 8 of 8 | PASS, 8 of 8 |
+| g4mk | perlbench | PASS, 557 of 557 | PASS, 557 of 557 |
+| g1b | lbm, nab, xz, mcf | PASS; 4, 5, 26, 5 equal | PASS; 4, 5, 26, 5 equal |
+
+Every boot printed `control plain-smoke rc=7`. A2's boot is the Plain kernel (Linux 6.1.0 #16, no Capstone series) on
+the keep-tags firmware and the Line B cpu: on the twin it boots and runs every stage. Whether it does on b42c8c644 is
+the session's step 2 (Tier 1), as registered.
+
+**Unchanged:** the session, order, gates and predictions above. The board lane arms orch-attrib.sh (sha16
+4ec2d64951771bba, whose four stubbed dry runs this lane read at source on 2026-11-30: pos DONE 25 of 25 READ; gate STOP
+rc 1; t1fail STOP rc 4; silent STOP rc 3) on board 3 with b42c8c644 resident, after preflight's exit line.
