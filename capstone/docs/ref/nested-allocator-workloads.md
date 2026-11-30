@@ -10400,6 +10400,42 @@ accepted as the one known difference) stays the lead's.
   read against e3f.
 - **Either boot ends without the stage's end line, or with a fault:** no reading for that arm.
 
+### Result: the pselect6 loader pair. Every prediction held: with the loader, test.out equals SPEC's and the grader reads PASS; the control is e2 again (trap-route twin, 2026-12-01 03:52-04:58 +08, read against d58569a18763; result lines in `tests/perl-dollar0/results-e3.txt`)
+
+The two overlays' files are identical (`overlay.sha256` equal), so the arms differ in the kernel alone.
+
+**e3f, fpga-final: as e2.**
+- pdom's two selects read `n=-1 errno=38` in 0 s.
+- `op/sselect.t` fails tests 13 and 14 (`diff=0 under=1`).
+- test.out is e2's byte for byte (`4069b871`, 15,562 B). Its diff from SPEC's is two lines:
+  - line 187, `t/op/sselect ... FAILED at test 14` for `ok`;
+  - line 318, `op/sselect.t` for `All tests successful.`
+- The grader reads MISS, specdiff 1/2. No `sublet: fault` line.
+
+**e3p, fpga-psel (the loader):**
+- pdom's two selects read native's: `n=0 errno=25`, time-diff 3, uptime-diff 3.03 and 3.01.
+- test.out is SPEC's own file, `b41ee90a`, 15,555 B, and `op/sselect.t` reads `ok`. test.err has no sselect line.
+- The grader reads PASS, specdiff 2/2. This is the outcome the pre-registration called HIT. No `sublet: fault` line.
+
+**Both arms:**
+- pdom's `/bin/sleep 3` returns rc 0 in 0 s, as in e2 (uptime-diff 0.02 and 0.01). This is still unexplained.
+- makerand.out is e2's (`539d02dc`).
+
+**A reading no prediction covered.** Both probes print `time=3` and `time=16` where e2 printed the host's date.
+fpga-final's `.config` has `CONFIG_RTC_CLASS` unset, so the clock starts at the epoch; e2's Image.twin printed the
+host's date. Every probe line is a difference of two readings, so no reading depends on it.
+
+**For the perlbench test.pl footing.** With the `$0` edit, PATH in run.sh's environment and the runtime lane's
+pselect6 loader (1d4ecda3f49f), Line B's perlbench test.pl gives SPEC's test.out on the trap-route twin. N=1, twin
+only, and no cost is read. run1's run times (1,708.6 s and 1,673.3 s) are not a comparison.
+
+Two choices remain the lead's:
+- whether the loader enters the campaign kernel, or sselect.t stays the one known difference;
+- whether the `$0` and PATH arms enter.
+
+The loader's own limit is unchanged: a process that installs a caught signal handler is killed on the trap route.
+sselect.t installs none.
+
 ## Table 3 on the trap-route twin (2026-11-30 / 12-01; instruments and result lines in `tests/table3-twin/`)
 
 **What was run.**

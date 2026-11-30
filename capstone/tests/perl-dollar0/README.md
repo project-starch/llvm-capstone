@@ -26,6 +26,9 @@ These are the instruments behind three sections of `capstone/docs/ref/nested-all
   diff. It is not the capture.
 - `results-e2.txt` holds the result lines of env1's boot (twin-env.sh, `twin-e2`): the probes' PROBE lines, the B5TLP
   grade, the fault count, and the test.out difference from SPEC's.
+- `results-e3.txt` holds the result lines of the loader pair (twin-psel.sh, `twin-e3f` and `twin-e3p`), made by
+  `results-e3.py`: results-e2.txt's lines plus the unified diff of test.out against SPEC's and every sselect line.
+  Run on twin-e2, the script reproduces every line of results-e2.txt (the control).
 
 The edited perl.c and SPEC's test tree are not committed, because they are licensed SPEC source. Paths read `<hdd>/`
 for the lab disk.
