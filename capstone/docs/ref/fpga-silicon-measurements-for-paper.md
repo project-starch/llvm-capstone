@@ -8016,6 +8016,13 @@ The paper prints an estimate for a core without the lifetime hardware. This is t
 
 ## Line B on silicon: the arms, and what the 26-28 Nov readings establish (runtime lane, 2026-11-28)
 
+**gcc is read on train only (the lead's rule, 2026-12-01).** Every Line B gcc row below ran SPEC's **test** input
+(t1.c, about 3-6 s): the campaign's Full/+Spatial rows, the ports pairs, stage 2's gcc GO and the Line B/Plain row.
+They stay as records of what ran and are **not readings of gcc**; no geometric mean below should be quoted with gcc test
+in it. gcc on train01 (the paper's footing) for all three arms is pre-registered as b5b2-gcctrain-2026-12-01
+(runtime/b5b2-linux 903690978afb). Without gcc: Full over +Spatial 1.0083 over seven stages (with gcc test: 1.0086);
+Full and +Spatial over Plain 1.146 and 1.137 (with gcc test: 1.201 and 1.191).
+
 Line B is the hardware Section 5 specifies. Its final seals, all sealed and graded by the board and rtl lanes:
 - **Full** b42c8c644 (`caplifive_ids55-…-r80-r77_b42c8c644.bit`, sha256 6a09f34d50842e01…, clk_out1 WNS +0.605 ns,
   150,303 LUT), qualified by the silicon kits b5b2n 21/21, crevoke4b 16/16 and wapflu on two boards;
@@ -8188,7 +8195,8 @@ nothing (ISSUES I-18) and rerun on board 2.
 | xz | 4,415.17 | 1.063 | 1.062 | 1.058 |
 | mcf | 4,641.29 | 1.372 | 1.300 | 1.219 |
 | x264 (run) | 31,371.50 | 1.046 | 1.043 | 0.928 |
-| **geometric mean** | | **1.201** | **1.191** | 1.087 |
+| **geometric mean, eight stages incl. gcc test (not a reading: gcc is train only)** | | 1.201 | 1.191 | 1.087 |
+| **geometric mean, seven stages without gcc** | | **1.146** | **1.137** | |
 
 - **On the paper's footing for the seven stages other than gcc:** Full 1.146, +Spatial 1.137. Without x264 too (its
   Capstone encode is malformed, previous entries): 1.164 and 1.153.
