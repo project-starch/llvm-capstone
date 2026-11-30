@@ -1,0 +1,73 @@
+# Table 3 twin boots under init-t3 v1 (k1 with the MemAvailable sampler, c2/m2/p2 without), 2026-11-30 +08: result lines only.
+# VOID as readings: every boot also ran the tick kernel's built-in /stages/B5TL1-525.x264_r first (3600 s watchdog), whose domain
+# counts in opcount's image region, and the 3600 s watchdog cut t3-cpython's p2/u2 and t3-php's p1/u2.
+== twin-k1 capture a5bb19300e704417 opcount 242357804896ad18
+TRAPTEST: watchdog killed sh /stages/B5TL1-525.x264_r/stage/run.sh after 3600s
+TRAPTEST: stage B5TL1-525.x264_r rc=137
+TRAPTEST: stage T1-sqlite rc=0
+TRAPTEST: stage T2-mruby rc=0
+TRAPTEST: stage ZZ-TICK-dump rc=0
+TABLE sha256 ed3751497e4118bc496395f555b7392a5719b9d1ef1cc80fe07998f2b320d460 n=723453 lost=0 fw_ok=1 f=1,000,000,000 unit 1/128 fw_fixed 251.0 k_entry 170.0
+CMD t3-sqlite u1 rc=0 run 41.10 s ticks 4109 cycles 321,015,601 outside-kernel 221,704,863 program 216,349,244 hpm3 41,089,996,928 K-entries 25,105 MTI 2,973
+CMD t3-sqlite p1 rc=0 run 41.62 s ticks 4161 cycles 325,078,212 outside-kernel 223,975,813 program 218,566,981 hpm3 41,610,011,136 K-entries 25,384 MTI 2,988
+CMD t3-sqlite p2 rc=0 run 41.40 s ticks 4139 cycles 323,359,464 outside-kernel 223,311,415 program 217,937,861 hpm3 41,390,011,392 K-entries 25,212 MTI 2,970
+CMD t3-sqlite u2 rc=0 run 41.43 s ticks 4142 cycles 323,593,687 outside-kernel 222,652,353 program 217,262,960 hpm3 41,419,991,936 K-entries 25,322 MTI 2,961
+CMD t3-mruby u1 rc=0 run 779.34 s ticks 77933 cycles 6,088,515,625 outside-kernel 5,101,714,008 program 5,044,574,928 hpm3 779,330,000,000 K-entries 196,696 MTI 69,018
+CMD t3-mruby p1 rc=0 run 791.84 s ticks 79183 cycles 6,186,171,788 outside-kernel 5,185,817,367 program 5,127,797,333 hpm3 791,829,988,864 K-entries 199,517 MTI 70,193
+CMD t3-mruby p2 rc=0 run 792.42 s ticks 79241 cycles 6,190,703,124 outside-kernel 5,188,012,559 program 5,129,920,983 hpm3 792,409,999,872 K-entries 199,925 MTI 70,189
+CMD t3-mruby u2 rc=0 run 778.79 s ticks 77878 cycles 6,084,218,751 outside-kernel 5,099,449,546 program 5,042,375,864 hpm3 778,780,000,128 K-entries 196,296 MTI 69,025
+PAIR t3-sqlite run time: stock 41.27 protected 41.51 change +0.594 % (repeat spread stock 0.800 %, protected 0.530 %)
+PAIR t3-sqlite cycles outside the kernel: stock 222,178,608.00 protected 223,643,614.00 change +0.659 % (repeat spread stock 0.426 %, protected 0.297 %)
+PAIR t3-sqlite program instructions: stock 216,806,102.00 protected 218,252,421.00 change +0.667 % (repeat spread stock 0.421 %, protected 0.288 %)
+PAIR t3-mruby run time: stock 779.06 protected 792.13 change +1.677 % (repeat spread stock 0.071 %, protected 0.073 %)
+PAIR t3-mruby cycles outside the kernel: stock 5,100,581,777.00 protected 5,186,914,963.00 change +1.693 % (repeat spread stock 0.044 %, protected 0.042 %)
+PAIR t3-mruby program instructions: stock 5,043,475,396.00 protected 5,128,859,158.00 change +1.693 % (repeat spread stock 0.044 %, protected 0.041 %)
+KEY-MATCH program in every window 21,214,786,154 against the image region 18,551,892,076: +2,662,894,078 = +14.3538 % (NO MATCH at 0.1 %)
+END
+ALL image 18551892076
+== twin-c2 capture 2cb9c0f3e9fa9266 opcount ba277de74515f07a
+TRAPTEST: watchdog killed sh /stages/B5TL1-525.x264_r/stage/run.sh after 3600s
+TRAPTEST: stage B5TL1-525.x264_r rc=137
+TRAPTEST: watchdog killed sh /stages/T1-cpython/stage/run.sh after 3600s
+TRAPTEST: stage T1-cpython rc=137
+TRAPTEST: stage ZZ-TICK-dump rc=0
+TABLE sha256 3005345dbe204895f079bf3cd1484dff776fad4f714fb2e0d50ecbb11da8f4fb n=726099 lost=0 fw_ok=1 f=1,000,000,000 unit 1/128 fw_fixed 251.0 k_entry 170.0
+CMD t3-cpython u1 rc=0 run 1140.87 s ticks 114078 cycles 8,912,968,750 outside-kernel 8,340,317,734 program 8,274,192,292 hpm3 1,140,860,000,000 K-entries 169,616 MTI 110,276
+CMD t3-cpython p1 rc=0 run 1159.39 s ticks 115930 cycles 9,057,656,250 outside-kernel 8,478,037,986 program 8,410,963,948 hpm3 1,159,380,000,000 K-entries 171,534 MTI 112,128
+PAIR t3-cpython: not a u1 p1 p2 u2 stage (['p1', 'u1'])
+KEY-MATCH program in every window 16,685,156,240 against the image region 20,146,656,945: -3,461,500,705 = -17.1815 % (NO MATCH at 0.1 %)
+END
+ALL image 20146656945
+== twin-m2 capture cb5d3759903c2488 opcount 0182e82976430e65
+TRAPTEST: watchdog killed sh /stages/B5TL1-525.x264_r/stage/run.sh after 3600s
+TRAPTEST: stage B5TL1-525.x264_r rc=137
+TRAPTEST: stage T1-memcached rc=0
+TRAPTEST: stage ZZ-TICK-dump rc=0
+TABLE sha256 d1ad1c9afab4d7732fc05138d16004ee3d98f335224d5cf7ec2972cb56d5a8da n=542680 lost=0 fw_ok=1 f=1,000,000,001 unit 1/128 fw_fixed 251.0 k_entry 170.0
+CMD t3-memcached u1 rc=0 run 443.68 s ticks 44301 cycles 3,466,171,875 outside-kernel 3,225,366,498 program 3,199,567,987 hpm3 443,670,000,000 K-entries 66,521 MTI 42,842
+CMD t3-memcached p1 rc=0 run 437.73 s ticks 43734 cycles 3,419,687,412 outside-kernel 3,229,928,390 program 3,203,886,104 hpm3 437,719,988,736 K-entries 68,132 MTI 42,731
+CMD t3-memcached p2 rc=0 run 437.75 s ticks 43739 cycles 3,419,843,838 outside-kernel 3,229,928,633 program 3,203,881,967 hpm3 437,740,011,264 K-entries 68,140 MTI 42,740
+CMD t3-memcached u2 rc=0 run 436.42 s ticks 43605 cycles 3,409,453,125 outside-kernel 3,225,289,526 program 3,199,571,121 hpm3 436,410,000,000 K-entries 66,364 MTI 42,683
+PAIR t3-memcached run time: stock 440.05 protected 437.74 change -0.525 % (repeat spread stock 1.650 %, protected 0.005 %)
+PAIR t3-memcached cycles outside the kernel: stock 3,225,328,012.00 protected 3,229,928,511.50 change +0.143 % (repeat spread stock 0.002 %, protected 0.000 %)
+PAIR t3-memcached program instructions: stock 3,199,569,554.00 protected 3,203,884,035.50 change +0.135 % (repeat spread stock 0.000 %, protected 0.000 %)
+KEY-MATCH program in every window 12,806,907,179 against the image region 15,262,785,960: -2,455,878,781 = -16.0906 % (NO MATCH at 0.1 %)
+END
+ALL image 15262785960
+== twin-p2 capture 782bca726beb76b1 opcount 8b42df9d59f48a7d
+TRAPTEST: watchdog killed sh /stages/B5TL1-525.x264_r/stage/run.sh after 3600s
+TRAPTEST: stage B5TL1-525.x264_r rc=137
+TRAPTEST: watchdog killed sh /stages/T1-php/stage/run.sh after 3600s
+TRAPTEST: stage T1-php rc=137
+TRAPTEST: stage ZZ-TICK-dump rc=0
+TABLE sha256 ffc8efa6c541f250389214ce2b90833934cf9bd02b953d079f8b43f2c7a3e861 n=724569 lost=0 fw_ok=1 f=1,000,000,000 unit 1/128 fw_fixed 251.0 k_entry 170.0
+CMD t3-php u1 rc=0 run 2615.62 s ticks 261561 cycles 20,434,453,213 outside-kernel 16,916,513,577 program 16,703,383,716 hpm3 2,615,610,011,264 K-entries 800,040 MTI 222,632
+PAIR t3-php: not a u1 p1 p2 u2 stage (['u1'])
+KEY-MATCH program in every window 16,703,383,716 against the image region 25,963,346,074: -9,259,962,358 = -35.6655 % (NO MATCH at 0.1 %)
+END
+ALL image 25963346074
+== post-hoc check (extra-win.py): program instructions in the x264 domain's window and in each cut command's window
+m2: windows 12,806,907,179 + x264 [3294.86, 3662.63] 2,512,277,902 = 15,319,185,081 against the image region 15,262,785,960: +0.37 %
+c2: windows 16,685,156,240 + x264 [3310.68, 3670] 2,488,987,221 + cut p2 [6956.02, 7270] 2,206,885,051 = 21,381,028,512 against 20,146,656,945: +6.1 %
+p2: windows 16,703,383,716 + x264 [3295.33, 3655] 2,488,992,431 + cut p1 [6311.96, 7255] 7,036,231,960 = 26,228,608,107 against 25,963,346,074: +1.0 %
+(each added window also holds the next command's non-image setup, cp and xzcat of its image; c2's holds the CPython image's)

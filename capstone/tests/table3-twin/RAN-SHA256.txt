@@ -1,0 +1,28 @@
+ad4b2323358f063e  t3/make-t3.py
+aace56c94f341197  t3/t3-read.py
+e6c25e8211eaaa61  t3/t3-twin.sh
+f452e46b24451727  t3/init-t3
+a94ebc1270174da9  t3/init-t3-nt
+41bb7c032561f8be  mcdrv/build-mcdrv-trap.sh
+edb3ff877aa18892  build-php.sh
+98c41ae116924e82  ffmpeg/build-ffmpeg-t3.sh
+18c8eaca204fbeb9  pg/build-pg-t3.sh
+0042fd7c68e9db1d  pg/build-pg-t3-run.sh
+f08297b8fd36be24  pg/pg-trap-shims.c
+29cacb5ede43ab82  pg/pg-17.5-trap-route-harness.patch
+502e7573da1e8adb  t3/read-ticklog.py
+f64fc768d3a78d42  t3/imgstages.py
+5cc3d0693169d9e9  extra-win.py (scratch)
+f5d7757b712b343b  image sqlite-unprot.dom
+6fa3aa253a658fcd  image sqlite-prot.dom
+dfe0bbba0cefff9a  image mruby-stock.dom
+7c433003cfa332c5  image mruby-prot.dom
+c348831a148b2db5  image php-nested.dom
+ae37187b047dd86a  image ffmpeg-stock.dom
+2e8f8489210d78ae  image ffmpeg-prot.dom
+fd6b5bd6bd39740a  image postgres-stock.dom
+13e5cc10bde0e2ff  image postgres-prot.dom
+e47ab1975a8e79b2  image cpython/stock/image/cpython.dom
+a269a6b5de6858e9  image cpython/prot/image/cpython.dom
+d3c23c5e747fe3aa  image mcdrv/stock/mcdrv.strip.dom
+94e090174edf1f02  image mcdrv/prot/mcdrv.strip.dom

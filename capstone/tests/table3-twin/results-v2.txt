@@ -1,0 +1,228 @@
+# Table 3 twin boots under init-t3 v2 (own stages only, 14400 s watchdog), 2026-11-30/12-01 +08: result lines only.
+# Readings on the -icount shift=7 twin, N=1 per arm pair, not cost estimates. pa3/pb3 (PHP, unwidened st.norm) are superseded by pa4/pb4.
+== twin-m3 capture f470c86d76beb285 opcount 9d05e84ae0c637fd overlay 16e676d458082e2e
+TRAPTEST: stage B5TL1-525.x264_r skipped (not this overlay's)
+@@SPEC-END 0 run u1 0 rc=0 up0=55.19 up1=491.60
+@@B5-OUT u1 sha256=d6d520559e8569891a7b3ce56adfd2ebce4cf8d2fab34de5cc6ab5148470b87d bytes=304
+@@SPEC-END 1 run p1 0 rc=0 up0=496.87 up1=934.61
+@@B5-OUT p1 sha256=6832fbebea12e7b318b99d75bde89d47786cd06991d39f271ea4c50c8927dd12 bytes=304
+@@SPEC-END 2 run p2 0 rc=0 up0=939.88 up1=1377.62
+@@B5-OUT p2 sha256=6832fbebea12e7b318b99d75bde89d47786cd06991d39f271ea4c50c8927dd12 bytes=304
+@@SPEC-END 3 run u2 0 rc=0 up0=1382.84 up1=1819.25
+@@B5-OUT u2 sha256=d6d520559e8569891a7b3ce56adfd2ebce4cf8d2fab34de5cc6ab5148470b87d bytes=304
+TRAPTEST: stage T1-memcached rc=0
+TRAPTEST: stage ZZ-TICK-dump rc=0
+@@B5-CHECK u1 STREAM cmds=240000 hash=f58456579e83d4d2
+@@B5-CHECK p1 STREAM cmds=240000 hash=f58456579e83d4d2
+@@B5-CHECK p2 STREAM cmds=240000 hash=f58456579e83d4d2
+@@B5-CHECK u2 STREAM cmds=240000 hash=f58456579e83d4d2
+TABLE sha256 3d625c2164a9839821fbd1e357566510e57897fbf9f794e4dc5433ec30d5efc5 n=181284 lost=0 fw_ok=1 f=1,000,000,002 unit 1/128 fw_fixed 251.0 k_entry 170.0
+CMD t3-memcached u1 rc=0 run 436.41 s ticks 43610 cycles 3,409,375,000 outside-kernel 3,225,304,899 program 3,199,567,427 hpm3 436,400,000,000 K-entries 66,405 MTI 42,718
+CMD t3-memcached p1 rc=0 run 437.74 s ticks 43733 cycles 3,419,765,625 outside-kernel 3,229,919,831 program 3,203,882,830 hpm3 437,730,000,000 K-entries 68,117 MTI 42,722
+CMD t3-memcached p2 rc=0 run 437.74 s ticks 43735 cycles 3,419,766,913 outside-kernel 3,229,952,199 program 3,203,885,226 hpm3 437,730,164,864 K-entries 68,186 MTI 42,778
+CMD t3-memcached u2 rc=0 run 436.41 s ticks 43601 cycles 3,409,375,000 outside-kernel 3,225,291,362 program 3,199,570,218 hpm3 436,400,000,000 K-entries 66,372 MTI 42,688
+PAIR t3-memcached run time: stock 436.41 protected 437.74 change +0.305 % (repeat spread stock 0.000 %, protected 0.000 %)
+PAIR t3-memcached cycles outside the kernel: stock 3,225,298,130.50 protected 3,229,936,015.00 change +0.144 % (repeat spread stock 0.000 %, protected 0.001 %)
+PAIR t3-memcached program instructions: stock 3,199,568,822.50 protected 3,203,884,028.00 change +0.135 % (repeat spread stock 0.000 %, protected 0.000 %)
+KEY-MATCH program in every window 12,806,905,701 against the image region 12,795,543,268: +11,362,433 = +0.0888 % (MATCH at 0.1 %)
+END
+== twin-s3 capture 9442fed94fc1bf31 opcount d8b88117c4855e69 overlay 8bddd9b8170e30b2
+TRAPTEST: stage B5TL1-525.x264_r skipped (not this overlay's)
+@@SPEC-END 0 run u1 0 rc=0 up0=73.03 up1=104.45
+@@B5-OUT u1 sha256=251fd382ece08eb21898f88368e87dc36acece1819216b307e856ffc2459d370 bytes=4342
+@@SPEC-END 1 run p1 0 rc=0 up0=126.00 up1=157.61
+@@B5-OUT p1 sha256=6052a9a86b70a9ddeb7490aff0483ed40e9cde22df296617fb9c4ea6f528083c bytes=4342
+@@SPEC-END 2 run p2 0 rc=0 up0=179.36 up1=210.97
+@@B5-OUT p2 sha256=2341bb597a6bec4d64d93573f9a48c037a0dcc351922c64def8876da6db55229 bytes=4342
+@@SPEC-END 3 run u2 0 rc=0 up0=232.50 up1=263.91
+@@B5-OUT u2 sha256=dc1b6b90f04daf62de1d39dc50fb9901e0cf3b68ada52dc7cadfb7b3fe6a00c7 bytes=4342
+TRAPTEST: stage T1-sqlite rc=0
+@@SPEC-END 0 run u1 0 rc=0 up0=295.94 up1=889.28
+@@B5-OUT u1 sha256=cfd73bb1de97514b2adacbda3a377e5172aecbe48819f654071d1996359ca634 bytes=781
+@@SPEC-END 1 run p1 0 rc=0 up0=918.12 up1=1521.69
+@@B5-OUT p1 sha256=cfd73bb1de97514b2adacbda3a377e5172aecbe48819f654071d1996359ca634 bytes=781
+@@SPEC-END 2 run p2 0 rc=0 up0=1550.31 up1=2153.90
+@@B5-OUT p2 sha256=cfd73bb1de97514b2adacbda3a377e5172aecbe48819f654071d1996359ca634 bytes=781
+@@SPEC-END 3 run u2 0 rc=0 up0=2182.48 up1=2776.04
+@@B5-OUT u2 sha256=cfd73bb1de97514b2adacbda3a377e5172aecbe48819f654071d1996359ca634 bytes=781
+TRAPTEST: stage T2-mruby rc=0
+TRAPTEST: stage ZZ-TICK-dump rc=0
+TABLE sha256 a6f35d21253460d76b31d195ff8a133d7222832d3cfbaae3280c2e0426a4630e n=277059 lost=0 fw_ok=1 f=1,000,000,001 unit 1/128 fw_fixed 251.0 k_entry 170.0
+CMD t3-sqlite u1 rc=0 run 31.42 s ticks 3141 cycles 245,390,625 outside-kernel 187,585,255 program 183,608,078 hpm3 31,410,000,000 K-entries 18,198 MTI 2,441
+CMD t3-sqlite p1 rc=0 run 31.61 s ticks 3160 cycles 246,874,900 outside-kernel 188,913,395 program 184,912,370 hpm3 31,599,987,200 K-entries 18,274 MTI 2,473
+CMD t3-sqlite p2 rc=0 run 31.61 s ticks 3160 cycles 246,874,999 outside-kernel 188,907,296 program 184,917,226 hpm3 31,599,999,872 K-entries 18,251 MTI 2,453
+CMD t3-sqlite u2 rc=0 run 31.41 s ticks 3140 cycles 245,312,648 outside-kernel 187,589,456 program 183,606,836 hpm3 31,400,018,944 K-entries 18,212 MTI 2,451
+CMD t3-mruby u1 rc=0 run 593.34 s ticks 59333 cycles 4,635,390,535 outside-kernel 4,450,788,539 program 4,420,026,691 hpm3 593,329,988,480 K-entries 64,332 MTI 58,940
+CMD t3-mruby p1 rc=0 run 603.57 s ticks 60356 cycles 4,715,312,499 outside-kernel 4,527,027,053 program 4,495,722,253 hpm3 603,559,999,872 K-entries 65,552 MTI 59,936
+CMD t3-mruby p2 rc=0 run 603.59 s ticks 60358 cycles 4,715,468,749 outside-kernel 4,527,026,847 program 4,495,727,397 hpm3 603,579,999,872 K-entries 65,552 MTI 59,918
+CMD t3-mruby u2 rc=0 run 593.56 s ticks 59355 cycles 4,637,109,374 outside-kernel 4,451,441,832 program 4,420,657,994 hpm3 593,549,999,872 K-entries 64,487 MTI 58,925
+PAIR t3-sqlite run time: stock 31.42 protected 31.61 change +0.621 % (repeat spread stock 0.032 %, protected 0.000 %)
+PAIR t3-sqlite cycles outside the kernel: stock 187,587,355.50 protected 188,910,345.50 change +0.705 % (repeat spread stock 0.002 %, protected 0.003 %)
+PAIR t3-sqlite program instructions: stock 183,607,457.00 protected 184,914,798.00 change +0.712 % (repeat spread stock 0.001 %, protected 0.003 %)
+PAIR t3-mruby run time: stock 593.45 protected 603.58 change +1.707 % (repeat spread stock 0.037 %, protected 0.003 %)
+PAIR t3-mruby cycles outside the kernel: stock 4,451,115,185.50 protected 4,527,026,950.00 change +1.705 % (repeat spread stock 0.015 %, protected 0.000 %)
+PAIR t3-mruby program instructions: stock 4,420,342,342.50 protected 4,495,724,825.00 change +1.705 % (repeat spread stock 0.014 %, protected 0.000 %)
+KEY-MATCH program in every window 18,569,178,845 against the image region 18,551,893,340: +17,285,505 = +0.0932 % (MATCH at 0.1 %)
+END
+== twin-c3 capture 7d45b05efff24573 opcount 107721de2bcef05f overlay 492536899720697e
+TRAPTEST: stage B5TL1-525.x264_r skipped (not this overlay's)
+@@SPEC-END 0 run u1 0 rc=0 up0=875.92 up1=2016.97
+@@B5-OUT u1 sha256=d9af245ebf6d290168287b3ba1f6cb09f92fbe2f52bcfab42df706f6355de551 bytes=637
+@@SPEC-END 1 run p1 0 rc=0 up0=2181.58 up1=3341.14
+@@B5-OUT p1 sha256=d9af245ebf6d290168287b3ba1f6cb09f92fbe2f52bcfab42df706f6355de551 bytes=637
+@@SPEC-END 2 run p2 0 rc=0 up0=3505.73 up1=4665.30
+@@B5-OUT p2 sha256=d9af245ebf6d290168287b3ba1f6cb09f92fbe2f52bcfab42df706f6355de551 bytes=637
+@@SPEC-END 3 run u2 0 rc=0 up0=4829.75 up1=5970.79
+@@B5-OUT u2 sha256=d9af245ebf6d290168287b3ba1f6cb09f92fbe2f52bcfab42df706f6355de551 bytes=637
+TRAPTEST: stage T1-cpython rc=0
+TRAPTEST: stage ZZ-TICK-dump rc=0
+@@B5-CHECK u1 CHECK bm_json_dumps 47797d119be33c0d
+@@B5-CHECK u1 CHECK bm_json_loads 96585138ba466c9f
+@@B5-CHECK u1 CHECK bm_pickle 19b3c5b6e00b1945
+@@B5-CHECK u1 CHECK bm_richards 3cbc87c7681f34db
+@@B5-CHECK u1 CHECK bm_deltablue ec0e9274a6805030
+@@B5-CHECK u1 CHECK bm_regex_v8 54b1d3a02e79d912
+@@B5-CHECK u1 CHECK bm_nbody 8b5f3b3a99c91d51
+@@B5-CHECK p1 CHECK bm_json_dumps 47797d119be33c0d
+@@B5-CHECK p1 CHECK bm_json_loads 96585138ba466c9f
+@@B5-CHECK p1 CHECK bm_pickle 19b3c5b6e00b1945
+@@B5-CHECK p1 CHECK bm_richards 3cbc87c7681f34db
+@@B5-CHECK p1 CHECK bm_deltablue ec0e9274a6805030
+@@B5-CHECK p1 CHECK bm_regex_v8 54b1d3a02e79d912
+@@B5-CHECK p1 CHECK bm_nbody 8b5f3b3a99c91d51
+@@B5-CHECK p2 CHECK bm_json_dumps 47797d119be33c0d
+@@B5-CHECK p2 CHECK bm_json_loads 96585138ba466c9f
+@@B5-CHECK p2 CHECK bm_pickle 19b3c5b6e00b1945
+@@B5-CHECK p2 CHECK bm_richards 3cbc87c7681f34db
+@@B5-CHECK p2 CHECK bm_deltablue ec0e9274a6805030
+@@B5-CHECK p2 CHECK bm_regex_v8 54b1d3a02e79d912
+@@B5-CHECK p2 CHECK bm_nbody 8b5f3b3a99c91d51
+@@B5-CHECK u2 CHECK bm_json_dumps 47797d119be33c0d
+@@B5-CHECK u2 CHECK bm_json_loads 96585138ba466c9f
+@@B5-CHECK u2 CHECK bm_pickle 19b3c5b6e00b1945
+@@B5-CHECK u2 CHECK bm_richards 3cbc87c7681f34db
+@@B5-CHECK u2 CHECK bm_deltablue ec0e9274a6805030
+@@B5-CHECK u2 CHECK bm_regex_v8 54b1d3a02e79d912
+@@B5-CHECK u2 CHECK bm_nbody 8b5f3b3a99c91d51
+TABLE sha256 f2527b657839d27cd6128557fa16978ab9fc1b7d7c70b656fa9d4026899a1f41 n=597701 lost=0 fw_ok=1 f=1,000,000,000 unit 1/128 fw_fixed 251.0 k_entry 170.0
+CMD t3-cpython u1 rc=0 run 1141.05 s ticks 114096 cycles 8,914,374,999 outside-kernel 8,340,261,612 program 8,274,120,138 hpm3 1,141,039,999,872 K-entries 169,628 MTI 110,318
+CMD t3-cpython p1 rc=0 run 1159.56 s ticks 115947 cycles 9,058,984,464 outside-kernel 8,477,980,660 program 8,410,881,756 hpm3 1,159,550,011,392 K-entries 171,576 MTI 112,179
+CMD t3-cpython p2 rc=0 run 1159.57 s ticks 115948 cycles 9,059,062,369 outside-kernel 8,477,910,944 program 8,410,889,739 hpm3 1,159,559,983,232 K-entries 171,427 MTI 112,024
+CMD t3-cpython u2 rc=0 run 1141.04 s ticks 114094 cycles 8,914,296,786 outside-kernel 8,340,262,626 program 8,274,138,472 hpm3 1,141,029,988,608 K-entries 169,605 MTI 110,276
+PAIR t3-cpython run time: stock 1,141.05 protected 1,159.57 change +1.623 % (repeat spread stock 0.001 %, protected 0.001 %)
+PAIR t3-cpython cycles outside the kernel: stock 8,340,262,119.00 protected 8,477,945,802.00 change +1.651 % (repeat spread stock 0.000 %, protected 0.001 %)
+PAIR t3-cpython program instructions: stock 8,274,129,305.00 protected 8,410,885,747.50 change +1.653 % (repeat spread stock 0.000 %, protected 0.000 %)
+KEY-MATCH program in every window 33,370,030,105 against the image region 33,321,648,562: +48,381,543 = +0.1452 % (NO MATCH at 0.1 %)
+END
+== twin-f3 capture a3fa6df7fcce30fd opcount 380d1eb8228f63fd overlay 85b8c5b403bfe9c3
+TRAPTEST: stage B5TL1-525.x264_r skipped (not this overlay's)
+@@SPEC-END 0 run u1 0 rc=5 up0=84.57 up1=208.90
+@@B5-OUT u1 sha256=06865ce60d0da2f2a37b46a26afc3b0ae5a81adc41d5164403af1cef315ea4cf bytes=9900
+@@SPEC-END 1 run p1 0 rc=5 up0=238.31 up1=362.59
+@@B5-OUT p1 sha256=06865ce60d0da2f2a37b46a26afc3b0ae5a81adc41d5164403af1cef315ea4cf bytes=9900
+@@SPEC-END 2 run p2 0 rc=5 up0=392.01 up1=516.29
+@@B5-OUT p2 sha256=06865ce60d0da2f2a37b46a26afc3b0ae5a81adc41d5164403af1cef315ea4cf bytes=9900
+@@SPEC-END 3 run u2 0 rc=5 up0=545.92 up1=670.24
+@@B5-OUT u2 sha256=06865ce60d0da2f2a37b46a26afc3b0ae5a81adc41d5164403af1cef315ea4cf bytes=9900
+TRAPTEST: stage T1-ffmpeg rc=0
+TRAPTEST: stage ZZ-TICK-dump rc=0
+TABLE sha256 2b861332f1ddf1a1c36bd8f0b09098bfbb1648a10b1f3a35924ae271c1f6f36a n=66636 lost=0 fw_ok=1 f=1,000,000,004 unit 1/128 fw_fixed 251.0 k_entry 170.0
+CMD t3-ffmpeg u1 rc=5 run 124.33 s ticks 12432 cycles 971,250,000 outside-kernel 900,030,068 program 892,317,869 hpm3 124,320,000,000 K-entries 21,583 MTI 11,917
+CMD t3-ffmpeg p1 rc=5 run 124.28 s ticks 12427 cycles 970,859,376 outside-kernel 899,756,380 program 892,051,578 hpm3 124,270,000,128 K-entries 21,569 MTI 11,903
+CMD t3-ffmpeg p2 rc=5 run 124.28 s ticks 12427 cycles 970,857,673 outside-kernel 899,754,322 program 892,052,752 hpm3 124,269,782,144 K-entries 21,564 MTI 11,894
+CMD t3-ffmpeg u2 rc=5 run 124.32 s ticks 12431 cycles 971,171,874 outside-kernel 900,013,966 program 892,315,790 hpm3 124,309,999,872 K-entries 21,550 MTI 11,893
+PAIR t3-ffmpeg run time: stock 124.33 protected 124.28 change -0.036 % (repeat spread stock 0.008 %, protected 0.000 %)
+PAIR t3-ffmpeg cycles outside the kernel: stock 900,022,017.00 protected 899,755,351.00 change -0.030 % (repeat spread stock 0.002 %, protected 0.000 %)
+PAIR t3-ffmpeg program instructions: stock 892,316,829.50 protected 892,052,165.00 change -0.030 % (repeat spread stock 0.000 %, protected 0.000 %)
+KEY-MATCH program in every window 3,568,737,989 against the image region 3,563,652,432: +5,085,557 = +0.1427 % (NO MATCH at 0.1 %)
+END
+== twin-g4 capture e844060ba95f15fc opcount b1c8402e6e829f50 overlay 4a4550c828e09b68
+TRAPTEST: stage B5TL1-525.x264_r skipped (not this overlay's)
+@@SPEC-END 0 run u1 0 rc=0 up0=295.13 up1=764.00
+@@B5-OUT u1 sha256=7e0a262e3373d86f181da9898e1ca769409da0240c5ac73352d3126f4059d5d3 bytes=1059
+@@SPEC-END 1 run p1 0 rc=0 up0=1017.82 up1=1512.92
+@@B5-OUT p1 sha256=7e0a262e3373d86f181da9898e1ca769409da0240c5ac73352d3126f4059d5d3 bytes=1059
+@@B5-ERRTEXT p1 Q15_PAD chunks=2087043 padded=4399 pad_bytes_total=93280 pad_bytes_max=8160
+@@SPEC-END 2 run p2 0 rc=0 up0=1766.70 up1=2261.52
+@@B5-OUT p2 sha256=7e0a262e3373d86f181da9898e1ca769409da0240c5ac73352d3126f4059d5d3 bytes=1059
+@@B5-ERRTEXT p2 Q15_PAD chunks=2087097 padded=4399 pad_bytes_total=93280 pad_bytes_max=8160
+@@SPEC-END 3 run u2 0 rc=0 up0=2514.78 up1=2983.45
+@@B5-OUT u2 sha256=7e0a262e3373d86f181da9898e1ca769409da0240c5ac73352d3126f4059d5d3 bytes=1059
+TRAPTEST: stage T1-postgres rc=0
+TRAPTEST: stage ZZ-TICK-dump rc=0
+@@B5-CHECK u1 ROWS 2000
+@@B5-CHECK p1 ROWS 2000
+@@B5-CHECK p2 ROWS 2000
+@@B5-CHECK u2 ROWS 2000
+TABLE sha256 473da6965d039aa92feb3ce1ea9bab20a7de54a7fff4dff69d201f5f0cccbf0e n=299129 lost=0 fw_ok=1 f=1,000,000,001 unit 1/128 fw_fixed 251.0 k_entry 170.0
+CMD t3-postgres u1 rc=0 run 468.87 s ticks 46881 cycles 3,662,968,750 outside-kernel 2,792,086,890 program 2,751,735,206 hpm3 468,860,000,000 K-entries 161,878 MTI 36,694
+CMD t3-postgres p1 rc=0 run 495.10 s ticks 49506 cycles 3,867,890,624 outside-kernel 2,899,797,749 program 2,856,472,621 hpm3 495,089,999,872 K-entries 176,598 MTI 37,943
+CMD t3-postgres p2 rc=0 run 494.82 s ticks 49477 cycles 3,865,703,126 outside-kernel 2,898,847,601 program 2,855,556,982 hpm3 494,810,000,128 K-entries 176,435 MTI 37,916
+CMD t3-postgres u2 rc=0 run 468.67 s ticks 46864 cycles 3,661,406,250 outside-kernel 2,792,112,468 program 2,751,783,584 hpm3 468,660,000,000 K-entries 161,850 MTI 36,640
+PAIR t3-postgres run time: stock 468.77 protected 494.96 change +5.587 % (repeat spread stock 0.043 %, protected 0.057 %)
+PAIR t3-postgres cycles outside the kernel: stock 2,792,099,679.00 protected 2,899,322,675.00 change +3.840 % (repeat spread stock 0.001 %, protected 0.033 %)
+PAIR t3-postgres program instructions: stock 2,751,759,395.00 protected 2,856,014,801.50 change +3.789 % (repeat spread stock 0.002 %, protected 0.032 %)
+KEY-MATCH program in every window 11,215,548,393 against the image region 11,201,682,550: +13,865,843 = +0.1238 % (NO MATCH at 0.1 %)
+END
+== twin-pa4 capture 111c8128210ebc14 opcount 7e4e28b9ea27102e overlay d165016f01a402b9
+TRAPTEST: stage B5TL1-525.x264_r skipped (not this overlay's)
+@@SPEC-END 0 run u1 0 rc=0 up0=81.60 up1=2701.00
+@@B5-OUT u1 sha256=8f692e64dada0898d90d07d92f01e87accad537448163ae1c5602408ad712f7a bytes=10544
+@@B5-ERRTEXT u1 ZEND_CAP_MODE 4 exact=0 revoke=0
+@@SPEC-END 1 run p1 0 rc=0 up0=2732.50 up1=5368.05
+@@B5-OUT p1 sha256=8f692e64dada0898d90d07d92f01e87accad537448163ae1c5602408ad712f7a bytes=10544
+@@B5-ERRTEXT p1 ZEND_CAP_MODE 6 exact=0 revoke=1
+TRAPTEST: stage T1-php-a rc=0
+TRAPTEST: stage ZZ-TICK-dump rc=0
+TABLE sha256 f58b230f7c255928c6a70e5b6d09dee51ca073dd6bed0eb2c204a63fd5359e37 n=536332 lost=0 fw_ok=1 f=1,000,000,001 unit 1/128 fw_fixed 251.0 k_entry 170.0
+CMD t3-php-a u1 rc=0 run 2619.40 s ticks 261939 cycles 20,463,984,286 outside-kernel 16,916,435,883 program 16,703,368,617 hpm3 2,619,389,988,608 K-entries 799,889 MTI 222,516
+CMD t3-php-a p1 rc=0 run 2635.55 s ticks 263553 cycles 20,590,156,251 outside-kernel 17,047,963,911 program 16,833,939,874 hpm3 2,635,540,000,128 K-entries 801,818 MTI 224,401
+PAIR t3-php-a: not a u1 p1 p2 u2 stage (['p1', 'u1'])
+KEY-MATCH program in every window 33,537,308,491 against the image region 33,507,253,198: +30,055,293 = +0.0897 % (MATCH at 0.1 %)
+END
+== twin-pb4 capture 72c8380c1b1b1e83 opcount 7192cc4077fd32b1 overlay 640878b8bef02341
+TRAPTEST: stage B5TL1-525.x264_r skipped (not this overlay's)
+@@SPEC-END 0 run p2 0 rc=0 up0=81.58 up1=2717.81
+@@B5-OUT p2 sha256=8f692e64dada0898d90d07d92f01e87accad537448163ae1c5602408ad712f7a bytes=10544
+@@B5-ERRTEXT p2 ZEND_CAP_MODE 6 exact=0 revoke=1
+@@SPEC-END 1 run u2 0 rc=0 up0=2749.29 up1=5365.72
+@@B5-OUT u2 sha256=8f692e64dada0898d90d07d92f01e87accad537448163ae1c5602408ad712f7a bytes=10544
+@@B5-ERRTEXT u2 ZEND_CAP_MODE 4 exact=0 revoke=0
+TRAPTEST: stage T1-php-b rc=0
+TRAPTEST: stage ZZ-TICK-dump rc=0
+TABLE sha256 b0f3fab143184f320e59504b6f9621d86f021d4bcbefb5760189771b2e8dca88 n=536102 lost=0 fw_ok=1 f=1,000,000,001 unit 1/128 fw_fixed 251.0 k_entry 170.0
+CMD t3-php-b p2 rc=0 run 2636.23 s ticks 263622 cycles 20,595,468,749 outside-kernel 17,047,900,633 program 16,833,928,478 hpm3 2,636,219,999,872 K-entries 801,709 MTI 224,283
+CMD t3-php-b u2 rc=0 run 2616.43 s ticks 261641 cycles 20,440,781,337 outside-kernel 16,916,544,467 program 16,703,380,717 hpm3 2,616,420,011,136 K-entries 800,106 MTI 222,691
+PAIR t3-php-b: not a u1 p1 p2 u2 stage (['p2', 'u2'])
+KEY-MATCH program in every window 33,537,309,195 against the image region 33,507,253,174: +30,056,021 = +0.0897 % (MATCH at 0.1 %)
+END
+== sqlite (twin-s3): the 32 STUDY-ORACLE lines are identical in u1 p1 p2 u2 (st.out itself carries timings)
+== references: memcached STREAM f58456579e83d4d2 cmds=240000; cpython the 7 native CHECK digests (nested/cpy/native-ref.txt);
+   ffmpeg st.frames 06865ce60d0da2f2 (stock-10s.framemd5); postgres st.chk 7e0a262e3373d86f (work/nref4-main/out.txt, = ref.txt's 4 CHECK, ROWS 2000);
+   php st.norm 8f692e64dada0898 (native, widened pattern gives the same)
+== PAIR t3-php across pa4 (u1 p1) and pb4 (p2 u2):
+PAIR t3-php run time: stock 2,617.91 protected 2,635.89 change +0.687 % (repeat spread stock 0.113 %, protected 0.026 %)
+PAIR t3-php cycles outside the kernel: stock 16,916,490,175.00 protected 17,047,932,272.00 change +0.777 % (repeat spread stock 0.001 %, protected 0.000 %)
+PAIR t3-php program instructions: stock 16,703,374,667.00 protected 16,833,934,176.00 change +0.782 % (repeat spread stock 0.000 %, protected 0.000 %)
+== twin-f5 (control: init-t3-nt, no 120 s ticker; ovl-ff2's stages) capture dd509c6a32c9927e opcount 819c56bdfab7a801
+TRAPTEST: stage B5TL1-525.x264_r skipped (not this overlay's)
+@@SPEC-END 0 run u1 0 rc=5 up0=84.51 up1=208.62
+@@B5-OUT u1 sha256=06865ce60d0da2f2a37b46a26afc3b0ae5a81adc41d5164403af1cef315ea4cf bytes=9900
+@@SPEC-END 1 run p1 0 rc=5 up0=238.01 up1=362.08
+@@B5-OUT p1 sha256=06865ce60d0da2f2a37b46a26afc3b0ae5a81adc41d5164403af1cef315ea4cf bytes=9900
+@@SPEC-END 2 run p2 0 rc=5 up0=391.45 up1=515.52
+@@B5-OUT p2 sha256=06865ce60d0da2f2a37b46a26afc3b0ae5a81adc41d5164403af1cef315ea4cf bytes=9900
+@@SPEC-END 3 run u2 0 rc=5 up0=544.88 up1=668.99
+@@B5-OUT u2 sha256=06865ce60d0da2f2a37b46a26afc3b0ae5a81adc41d5164403af1cef315ea4cf bytes=9900
+TRAPTEST: stage T1-ffmpeg rc=0
+TRAPTEST: stage ZZ-TICK-dump rc=0
+TABLE sha256 ce506a397aa5866704412dee281c73cada1cd5e8e90b761e20a050926b0e64a6 n=66509 lost=0 fw_ok=1 f=1,000,000,004 unit 1/128 fw_fixed 251.0 k_entry 170.0
+CMD t3-ffmpeg u1 rc=5 run 124.11 s ticks 12410 cycles 969,531,250 outside-kernel 899,359,586 program 891,692,402 hpm3 124,100,000,000 K-entries 21,395 MTI 11,879
+CMD t3-ffmpeg p1 rc=5 run 124.07 s ticks 12406 cycles 969,219,732 outside-kernel 899,101,184 program 891,431,494 hpm3 124,060,125,696 K-entries 21,413 MTI 11,879
+CMD t3-ffmpeg p2 rc=5 run 124.07 s ticks 12406 cycles 969,218,750 outside-kernel 899,101,069 program 891,430,576 hpm3 124,060,000,000 K-entries 21,412 MTI 11,881
+CMD t3-ffmpeg u2 rc=5 run 124.11 s ticks 12410 cycles 969,531,250 outside-kernel 899,368,030 program 891,698,214 hpm3 124,100,000,000 K-entries 21,408 MTI 11,882
+PAIR t3-ffmpeg run time: stock 124.11 protected 124.07 change -0.032 % (repeat spread stock 0.000 %, protected 0.000 %)
+PAIR t3-ffmpeg cycles outside the kernel: stock 899,363,808.00 protected 899,101,126.50 change -0.029 % (repeat spread stock 0.001 %, protected 0.000 %)
+PAIR t3-ffmpeg program instructions: stock 891,695,308.00 protected 891,431,035.00 change -0.030 % (repeat spread stock 0.001 %, protected 0.000 %)
+KEY-MATCH program in every window 3,566,252,686 against the image region 3,563,652,440: +2,600,246 = +0.0730 % (MATCH at 0.1 %)
+END

@@ -1,0 +1,78 @@
+--- a/src/backend/main/main.c
++++ b/src/backend/main/main.c
+@@ -193,8 +193,14 @@
+ 	else if (argc > 1 && strcmp(argv[1], "--describe-config") == 0)
+ 		GucInfoMain();
+ 	else if (argc > 1 && strcmp(argv[1], "--single") == 0)
++		/*
++		 * capstone nested lane, measurement harness only: a native-route
++		 * task cannot read /etc/passwd (it is confined to its directory),
++		 * and a standalone backend runs as the bootstrap superuser whatever
++		 * this name is.  Both arms carry this change.
++		 */
+ 		PostgresSingleUserMain(argc, argv,
+-							   strdup(get_user_name_or_exit(progname)));
++							   strdup(getenv("PGUSER") ? getenv("PGUSER") : "postgres"));
+ 	else
+ 		PostmasterMain(argc, argv);
+ 	/* the functions above should not return */
+@@ -381,7 +387,12 @@
+ check_root(const char *progname)
+ {
+ #ifndef WIN32
+-	if (geteuid() == 0)
++	/*
++	 * capstone nested lane, measurement harness only: the native route's
++	 * domain loader runs an image only for euid 0 (binfmt-dom.h), so the
++	 * single-user backend runs as root.  Both arms carry this change.
++	 */
++	if (geteuid() == 0 && false)
+ 	{
+ 		write_stderr("\"root\" execution of the PostgreSQL server is not permitted.\n"
+ 					 "The server must be started under an unprivileged user ID to prevent\n"
+--- a/src/backend/port/sysv_shmem.c	2025-05-06 04:28:35.000000000 +0800
++++ b/src/backend/port/sysv_shmem.c	2026-11-30 23:38:48.032623227 +0800
+@@ -38,6 +38,20 @@
+ #include "utils/guc_hooks.h"
+ #include "utils/pidfile.h"
+ 
++/* nested lane, trap-route harness (B5b-2, Table 3): the trap route maps only private anonymous memory for a
++ * domain and does not serve System V shared memory, so this file's calls go to the harness object's
++ * single-process versions (pg-trap-shims.c), in both arms. Nothing here is on the query path. */
++#define mmap pgt_mmap
++#define shmget pgt_shmget
++#define shmat pgt_shmat
++#define shmdt pgt_shmdt
++#define shmctl pgt_shmctl
++extern void *pgt_mmap(void *, size_t, int, int, int, off_t);
++extern int pgt_shmget(key_t, size_t, int);
++extern void *pgt_shmat(int, const void *, int);
++extern int pgt_shmdt(const void *);
++extern int pgt_shmctl(int, int, struct shmid_ds *);
++
+ 
+ /*
+  * As of PostgreSQL 9.3, we normally allocate only a very small amount of
+--- a/src/backend/storage/ipc/dsm_impl.c	2025-05-06 04:28:35.000000000 +0800
++++ b/src/backend/storage/ipc/dsm_impl.c	2026-11-30 23:38:48.032623227 +0800
+@@ -69,6 +69,20 @@
+ #include "utils/guc.h"
+ #include "utils/memutils.h"
+ 
++/* nested lane, trap-route harness (B5b-2, Table 3): the trap route maps only private anonymous memory for a
++ * domain and does not serve System V shared memory, so this file's calls go to the harness object's
++ * single-process versions (pg-trap-shims.c), in both arms. Nothing here is on the query path. */
++#define mmap pgt_mmap
++#define shmget pgt_shmget
++#define shmat pgt_shmat
++#define shmdt pgt_shmdt
++#define shmctl pgt_shmctl
++extern void *pgt_mmap(void *, size_t, int, int, int, off_t);
++extern int pgt_shmget(key_t, size_t, int);
++extern void *pgt_shmat(int, const void *, int);
++extern int pgt_shmdt(const void *);
++extern int pgt_shmctl(int, int, struct shmid_ds *);
++
+ #ifdef USE_DSM_POSIX
+ static bool dsm_impl_posix(dsm_op op, dsm_handle handle, Size request_size,
+ 						   void **impl_private, void **mapped_address,

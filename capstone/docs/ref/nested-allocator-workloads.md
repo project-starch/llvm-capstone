@@ -10355,3 +10355,94 @@ natperl's waited 3 s. No fault line, and no test in test.pl fails on it. Unexpla
 
 The third is a kernel change, outside this lane. Whether any of the three enters the campaign is the lead's decision,
 as the `$0` arm's was. N=1, on the twin, and no cost was read.
+
+## Table 3 on the trap-route twin (2026-11-30 / 12-01; instruments and result lines in `tests/table3-twin/`)
+
+**What was run.**
+- Seven of Table 3's eight applications, stock against the protected nested allocator, both Full builds, on B5b-2's
+  trap route.
+- The twin is qemu-crv under `-icount shift=7`, with the tick-log kernel (a copy of fpga-final) and the opcount plugin.
+- Each application is one boot of four commands, u1 p1 p2 u2. PHP is two boots (u1 p1, then p2 u2), because four
+  commands overflow the tick log's 2^20 records.
+- **Two columns:**
+  - run time;
+  - cycles outside the kernel (cycle − Kcycle over the command's window, from the tick log's kernel accounting).
+- **KEY-MATCH**, the instrument's gate: the sum of every window's program instructions against the plugin's count of
+  image-region instructions, graded at 0.1 %.
+- These are twin readings at N=1 per pair. They are **not cost estimates and not board numbers**.
+
+**Retraction (of a prediction made to the runtime lane, not committed elsewhere).** I predicted KEY-MATCH ≤ 0.1 % for
+the first cpython, memcached and PHP boots (twin-c2/m2/p2). They read −17.2 %, −16.1 % and −35.7 %. twin-k1's +14.35 %
+had been put down to init-twin's MemAvailable sampler alone, and that attribution was incomplete.
+
+The tick kernel's built-in initramfs (fpga-final's copy, a third cpio segment) carries `/stages/B5TL1-525.x264_r`. It
+ran first in every one of those boots:
+- 3,240 s of input generation, then about 300 s of the x264 domain until the init's 3,600 s watchdog;
+- the domain counted in the image region;
+- the same watchdog then cut cpython's p2/u2 and PHP's p1/u2.
+
+Adding the x264 window and the cut commands back post hoc gives +0.37 % (m2), +1.0 % (p2) and +6.1 % (c2). Each added
+window also holds the next command's xzcat.
+
+`init-t3` v2 runs only the overlay's stages, with a 14,400 s watchdog. The runtime lane checked the board kits: none
+running or armed carries a stray stage. A board payload must be built with the Table 3 overlay as its initramfs.
+
+**Readings (v2).** Each row's outputs match the native reference in all four commands.
+
+| application | run time, protected vs stock | cycles outside the kernel | KEY-MATCH | output check |
+|---|---|---|---|---|
+| SQLite speedtest1 --size 1 | +0.621 % | **+0.705 %** | +0.093 % (with mruby) | 32 STUDY-ORACLE phases equal in all four |
+| mruby ao_render 16 | +1.707 % | **+1.705 %** | (same boot) | st.out identical, `cfd73bb1` |
+| CPython, the paper's 7 | +1.623 % | **+1.651 %** | +0.145 % | 7 CHECK digests = native |
+| memcached -m 128 | +0.305 % | **+0.144 %** | +0.089 % | STREAM `f5845657`, 240,000 cmds |
+| PHP bench10 (two boots) | +0.687 % | **+0.777 %** | +0.090 % / +0.090 % | st.norm = native `8f692e64` |
+| FFmpeg 300-frame decode | −0.036 % | **−0.030 %** | +0.143 % | 300 frames = stock, `06865ce6` |
+| PostgreSQL w2-main | +5.587 % | **+3.840 %** | +0.124 % | 4 CHECK, ROWS 2000 = native |
+
+Repeat spreads are ≤ 0.04 % on cycles outside the kernel. PHP's stock run time spread is 0.11 %, because its two arms
+are in different boots.
+
+FFmpeg's −0.030 % and PostgreSQL's +3.84 % sit beside the native-route twin's −0.030 % and +4.04 % in-context
+readings. Those are a different route and a different counter, so this is a comparison, not a match.
+
+**KEY-MATCH residual: the 120 s ticker and a per-command constant.**
+- **Size.** All seven boots read +0.07 % to +0.15 %. Per second of window that is about 6-7 k instructions for
+  memcached, PHP, SQLite+mruby and PostgreSQL, and about 10 k for CPython and FFmpeg. PostgreSQL reads NO MATCH at
+  7.2 k/s because its own instruction rate is lower.
+- **Control (twin-f5).** FFmpeg's stages under `init-t3-nt`, the same init without the ticker, read **+0.073 % (MATCH)**
+  against f3's +0.143 %. The prediction was about +0.06 %.
+- **Attribution.**
+  - The ticker (`sleep 120`, `cut`, `echo`) contributes about 0.6 M user instructions per firing.
+  - About 0.65 M per command remains. It is the same in both arms.
+- **Effect on the change.**
+  - FFmpeg's change moved from −0.030 % to −0.029 %.
+  - The image-region count repeated to within 8 instructions.
+- **What it means for the board.** The ticker is on the board's init too. Its share is the same in both arms of a pair,
+  so it shifts a change by about (residual × change), below 0.01 points here.
+- **The gate as pre-registered.** CPython, FFmpeg and PostgreSQL still read NO MATCH at 0.1 %. The f5 control explains
+  the mechanism for FFmpeg; CPython and PostgreSQL are not separately controlled.
+
+**PHP's normalised output.** On the twin the bench's Total exceeds 1,000 s and prints as `2,615.818`. The lane's pattern
+`[0-9]+\.[0-9]{3}` left it in, so the first PHP boots' hashes varied (twin-phpd3 diffed it: Total is the only
+difference). The pattern now allows a thousands separator. It gives the native `8f692e64` from the native output too,
+and pa4/pb4 read `8f692e64` in all four commands.
+
+**Ports to the trap route, new here.** Each arm pair differs as its native-route set does, and scans `ILLEGAL=0`.
+- **FFmpeg** (`build-ffmpeg-t3.sh`): the native recipe on the trap SDK, from image set w4's prepared trees. The worktree's
+  0003 is now dev's renew revision, which the Q-15 repair does not fit.
+  - Protected adds 10 CDERIVE and 3 CREVOKE, as on w4.
+  - Images `ae37187b` / `2e8f8489`.
+- **PostgreSQL** (`build-pg-t3.sh`): image set 10's recipe and settings on the trap SDK.
+  - The first boot (twin-g3) stopped at `could not map anonymous shared memory: Not supported`. The trap kernel maps
+    only `MAP_PRIVATE|MAP_ANONYMOUS` for a domain (fpga-final `arch/riscv/mm/sublet-blocks.c:309-312`). The runtime's
+    `mapping.c` answers the System V calls with ENOSYS.
+  - A harness object (`pg-trap-shims.c`) and a harness patch serve both in-process, in both arms, off the query path:
+    - the shared anonymous mapping becomes private (one process);
+    - System V segments are emulated as the runtime's level0 emulation does them;
+    - `sysv_shmem.c` and `dsm_impl.c` call the shims by `#define`.
+  - Protected adds 82 CDERIVE and 6 CREVOKE, as set 10.
+  - Images `fd6b5bd6` / `13e5cc10`.
+- **perlbench test**, the eighth row: not built for the trap route yet.
+
+**Not read.** Cost on silicon. A board run needs a payload kernel built with the overlay as its initramfs, and a
+pre-registration that lists each payload Image's built-in stages.
