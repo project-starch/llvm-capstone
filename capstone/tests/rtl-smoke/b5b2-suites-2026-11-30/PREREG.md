@@ -75,3 +75,56 @@ CoreMark-derived 1), which on P1 compares +Spatial and Full.
 The compiler lane's K0-only rebuild, its group split and payloads, each fw_payload.bin sha256 and size, the twin
 replay of every payload on the campaign's twin (every check equal, the controls exact), the stubbed dry run of the
 board lane's orchestrator, and preflight's exit line.
+
+## Amendment 1 (runtime lane, 2026-11-30): images, the counter control, the board; before any boot
+
+**Images (the compiler lane's kit, c4/lineb-suites/kit-su1, read at source).** One group holds all 103 programs, so
+there is no split. Each payload starts with SU-ctrprobe, then SU-su1: 440 steps (steps.tsv), K0 only. The kit's tools and result lines are committed at
+origin/compiler/stage2-trap-spec cfdcbedbedae (capstone/tests/b5b2-suites-inputs/); its make-suite-stages.py rebuilds the
+overlay, steps.tsv and images.sha256 byte for byte (the compiler lane's check).
+
+| arm | seal | fw_payload.bin sha256 | bytes |
+|---|---|---|---|
+| CF | b42c8c644 | 7bfbe274db0fd8204fc28a90923be9e6860086c96f1d69dc52120dcb7e9bf7a7 | 23,759,368 |
+| CS | 14f2ef81a | e3669516fcaaf36191a1e967ef0aa24ff9d3271a71950ed8f3ac51250652fdc2 | 23,759,368 |
+
+The equal sizes are buildroot padding; identity is the hash. Both are above C10's 20 MB working budget and below the
+26,000,000 B cap: each boot proceeds by the size rule only, citing the first boot of this kit.
+
+**The counter control is replaced.** "instret(loop) − instret(empty) = 20,000,002 exactly" (S1, The harness) was
+written for P1's core. On Line B the process-context instret also counts what the hart retires inside the bracket
+outside the program (the kernel's tick entry and the M-mode timer path), so an exact difference is not a prediction
+the design makes. The control is now ctrgate.py (c4/lineb-suites, sha16 20c5574e4519b3ca) on each boot's SU-ctrprobe stage:
+- D = d(4M) − d(1M) = 6,000,000 + (k4 − k1); a repeat passes if |D − 6,000,000| ≤ 421 × (T1 + T4), with
+  T = ⌈cycles / 250,000⌉ + 1, the most HZ = 100 ticks a region of that many cycles spans at 25 MHz.
+- PER_TICK = 421 is ticklog v3's CF reading (170 on the kernel entry, 251 on the M-mode MTI path). On CS it is assumed,
+  not measured. Whether the real counters pass is read at each boot's first stage, never predicted.
+- Every run must end in the hpmcounter3 SIGILL (rc 132): a counter scounteren does not enable traps, so a value read
+  from cycle or instret comes from an enabled counter, never a silent 0.
+- The gate fires: on a synthetic capture the compiler lane built at the edge, ctrgate reads PASS one unit inside the
+  tolerance (ctr-synth-pass, D residual +842, exit 0) and FAIL one unit outside it (ctr-synth-fail, +31,997 against
+  31,996, exit 1). Re-run by this lane: exit 0 and exit 1.
+- ctl-loop and ctl-empty still run in every boot; their instret difference is reported, not gated.
+- S1 now reads: every program passes its check on both arms, every boot, and every boot's SU-ctrprobe passes ctrgate.
+
+**Twin replay: SUITE-TWIN PASS** (the compiler lane ran it; this lane re-ran the reader at source, exit 0).
+- Recipe: trapk/camp-twin.sh's exactly. The CF Image on qemu-crv (trap route), the CS Image on qemu-on.sh (spatial
+  only), fw-y, BOOT_MEM=962M, run-trap-q-long.sh, under the global QEMU lock. Boot logs (not committed, raw):
+  trapk/run-suites-CF/boot.log fc3fe93cc3e943f7 and trapk/run-suites-CS/boot.log e7a402666a6a0294.
+- Each twin booted its payload's own Image (found byte-for-byte inside its fw_payload.bin at 0x200000, both arms;
+  checked here), with run-trap-q-long.sh's external initrd: every file it shares with the payload's initramfs is equal
+  (init included); it adds only /regs, a test binary that /init never calls.
+- suite-twin-read.py (cfdcbedbedae; negative-tested by the compiler lane: a clean synthetic pair passes, ten
+  mutations each exit 1, one of them differing only across arms): per arm 440 of 440 steps END rc=0, 2,420 BENCH lines
+  over 103 programs (the schedule's 99 x 4 x 6 + 4 x 11 x 1), every process BENCH-DONE failed=0 with no BENCH-ERROR or
+  VERIFY-FAILED, four ctrprobe ENDs at rc 132; **103 of 103 programs' checks equal CF against CS.**
+- **The twin cannot test ctrgate:** QEMU's instret is not the hart's (D read 2.5M-4.0M against 6M; -icount did not
+  make it linear), so ctrgate FAILs on the twin by construction. The counters are judged only by each board boot's
+  first stage. The twin's ctl-loop (9.46M-11.97M) and ctl-empty (1,040-75,140) instret are readable, not exact.
+
+**The board.** Board 3 holds the attribution session (b5b2-attrib, about 18 h). The order (CF, flash, CS, CS, flash
+back, CF) runs whole on ONE board: board 1 or board 3, whichever is free first, with b42c8c644 resident at the start.
+Board 1 ran b42c8c644 for Phase B (25 boots); its I-18 boots were all rvbase. Which board is named in the board lane's
+dry-run record before the first boot.
+
+**Still owed before the first boot:** the board lane's stubbed dry run of its orchestrator and preflight's exit line.
