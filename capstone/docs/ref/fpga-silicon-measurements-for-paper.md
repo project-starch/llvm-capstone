@@ -8189,3 +8189,33 @@ nothing (ISSUES I-18) and rerun on board 2.
 - **Does not establish:** any row on the paper's footing for gcc (train01) or perlbench (full test); intervals; the
   long Plain rows at N = 3. It is the first reading, and its size is a finding to attribute before any paper number
   moves.
+
+## Revocation cost on Line B's final core: CREVOKE of 100,000 and 450,000 records, 70-71 cycles per node contiguous and 107-108 scattered, about 2.2x and 2.8x P1's; interruptible under a 100 Hz timer at the same cost (b42c8c644, board 3, 2026-11-30; N = 1)
+
+Kit crevcost-bare-2026-11-28 (rtl lane; PREREG land/rtl-crevcost-kit bed655bf6dd5, Amendment 1 ce3991a12b9c; landed on
+dev a0c33d16b2a3), session cc-b3-20261130T0741 (board/meas-pw 40e2fef41d9c): 15 bare images, all read, b42c8c644 read
+back before and after. Graded by rtl from the raw captures (ALL PASS) and re-graded by the runtime lane with the same
+grader from dev: identical output, and its self-test fires on its three negatives (a scattered run with too few walks,
+a timer arm with no trap at the site, an empty session).
+
+| run | image (sha16) | cycles | per node | time at 25 MHz | P1, the paper |
+|---|---|---:|---:|---:|---:|
+| contiguous 100,000 | cde30a06ba7ccff7 | 7,043,527 | 70.4 | 0.282 s | 32 per object, 129 ms |
+| scattered 100,000 | 3c4c04f643e90165 | 10,749,760 | 107.5 | 0.430 s | 39, 154 ms |
+| contiguous 450,000 | 965b14471205b82b | 31,948,492 | 71.0 | 1.278 s | 0.58 s |
+| scattered 450,000 | 66b2009b89507e05 | 48,685,914 | 108.2 | 1.947 s | 0.69 s |
+
+- **Flat in N, as on P1,** at 2.2x (contiguous) and 2.8x (scattered) P1's per-node cost.
+- **Mechanism (rtl, from the RTL):** Line B's CREVOKE scans forward to the run's end, then checks and releases backward in
+  64-record chunks: 4.08 record accesses per node on every run (the grader's `acc`), where P1 walked once.
+- **The layout is measured, not assumed:** scattered reads 3.03 record-TLB walks per node, contiguous 0.008 (HPM 29).
+- **Interruptible:** with a 100 Hz M timer (images 72212dd74e8c5980, 7559c964c3914fea, d688bc1be083885a,
+  4d9f12343308b62e) the four runs restart 17, 29, 77 and 131 times. Each leaves the same table as its uninterrupted
+  twin (the p14 checksums pair), and each costs within 0.1 % of it, in both signs.
+- **Not tested (rtl's hypothesis, carried as one):** the scattered runs take fewer traps than the ticks they span (29 of
+  43, 131 of 195), perhaps because ticks wait out the non-interruptible forward scan.
+- **Fold-ins:** csmint-vm, csmint-vm-nc and csmint-pmp read exactly their vectors on b42c8c644, so CSMINT holds on the
+  final seal; R-80's fixed arm (b5b2-ldcexc2) reads 0x18 0x1. csmint.S's 18 physical-pool arms have no Line B form.
+- **For the paper (the lead's call):** the appendix's 32 and 39 cycles per object, 129 ms, 154 ms, 0.58 s and 0.69 s are
+  P1's. Its latency sentence would also need interruptibility: a 450,000-record CREVOKE restarts about 130 times under
+  the tick and leaves the same result.
