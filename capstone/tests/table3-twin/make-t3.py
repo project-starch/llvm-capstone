@@ -21,7 +21,7 @@ single-user pgbench-derived w2-main, b5b2/pg/build-pg-t3.sh with image set 10's 
 in.tar.xz (cluster fix2, share, w.sql) unpacked per command before its window and the image moved to pg/bin/postgres,
 the same postgres --single command line and w.sql on stdin; st.chk is that stage's CHECK/ROWS extract, and the native
 reference is work/nref4-main/ref.txt: 4 CHECK lines, ROWS 2000)."""
-import hashlib, io, lzma, shutil, subprocess, sys, tarfile
+import hashlib, io, lzma, os, shutil, subprocess, sys, tarfile
 from pathlib import Path
 B5 = Path('<hdd>/capstone/nested/b5b2')
 CPY = B5 / 'cpython'; PYR = Path('<hdd>/capstone/nested/cpy/pyperf-run')
@@ -107,9 +107,23 @@ exit $rc
 
 
 def cpy_tree():
+    # v9 (2026-12-01): T3_CPY_KEEP=<file> keeps only the listed cpy/ paths (and the directories above them), so the
+    # board payload fits its 26,000,000-byte cap (the whole stdlib is 11 MB of xz). Unset, the tree is v8's byte for
+    # byte (ovl-cpy2). The list (cpy-keep.txt): cpymem's import-traced tree, the seven bodies' imports on the host
+    # (-X importtime) and the modules an error report needs.
+    keep, dirs = None, set()
+    if os.environ.get('T3_CPY_KEEP'):
+        keep = set(Path(os.environ['T3_CPY_KEEP']).read_text().split())
+        dirs = {str(Path(k).parent) for k in keep}
+        while True:
+            more = {str(Path(d).parent) for d in dirs} - dirs - {'.'}
+            if not more: break
+            dirs |= more
     raw = io.BytesIO()
     def flt(ti):
         if '__pycache__' in ti.name.split('/') and ti.name.startswith('pr'): return None
+        if keep is not None and ti.name.startswith('cpy/') and ti.name not in keep and not (ti.isdir() and ti.name in dirs):
+            return None
         ti.uid = ti.gid = 0; ti.uname = ti.gname = ''; ti.mtime = 0; return ti
     with tarfile.open(fileobj=raw, mode='w', format=tarfile.USTAR_FORMAT) as t:
         t.add(str(CPY / 'stage-trap' / 'cpy'), arcname='cpy', filter=flt); t.add(str(PYR), arcname='pr', filter=flt)
@@ -140,10 +154,14 @@ for k, app in enumerate(apps):
     elif app == 'ffmpeg':
         h.update(stage(S / f'T{k + 1}-ffmpeg', 't3-ffmpeg', {'ff_u': B5 / 'strip/ffmpeg-stock.dom', 'ff_p': B5 / 'strip/ffmpeg-prot.dom'},
                        {'input.mkv': FFIN}, pair('ff_u', 'ff_p', '', 'st.frames')))
-    elif app == 'cpython':
+    elif app in ('cpython', 'cpython-a', 'cpython-b'):
+        # v9: cpython-a (u1 p1) and cpython-b (p2 u2) split the four commands into two boots, as php-a/php-b do: on the
+        # board, at the ticklog boot's program CPI (5.59), the four would take ~1.05 M ticks against the log's 2^20.
         cw = S.parent / 'cpy7.sh.tmp'; cw.write_text(CPY7)
-        h.update(stage(S / f'T{k + 1}-cpython', 't3-cpython', {'cpy_u': CPY / 'stock/image/cpython.dom', 'cpy_p': CPY / 'prot/image/cpython.dom'},
-                       {'cpy7.sh': cw}, pair('cpy_u', 'cpy_p', '', 'st.out', wrap='cpy7.sh'), setup=cpy_tree()))
+        P = pair('cpy_u', 'cpy_p', '', 'st.out', wrap='cpy7.sh')
+        P = {'cpython': P, 'cpython-a': P[:2], 'cpython-b': P[2:]}[app]
+        h.update(stage(S / f'T{k + 1}-{app}', f't3-{app}', {'cpy_u': CPY / 'stock/image/cpython.dom', 'cpy_p': CPY / 'prot/image/cpython.dom'},
+                       {'cpy7.sh': cw}, P, setup=cpy_tree()))
         cw.unlink()
     else:
         sys.exit(f'unknown app {app}')

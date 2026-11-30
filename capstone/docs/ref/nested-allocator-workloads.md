@@ -10618,3 +10618,135 @@ and pa4/pb4 read `8f692e64` in all four commands.
 
 **Not read.** Cost on silicon. A board run needs a payload kernel built with the overlay as its initramfs, and a
 pre-registration that lists each payload Image's built-in stages.
+
+### Pre-registration: Table 3 on the board, eight boots on the Full seal (written 2026-12-01 05:10 host time (+08), 21:10Z on Nov 30, before any boot)
+
+**Question.** For each of Table 3's seven applications built so far, on silicon's trap route: what is the change from
+stock to the protected nested allocator in run time and in cycles outside the kernel? Is every output the twin's (and
+so native's)? These are readings, N=1 per arm pair; they are not cost estimates. The eighth application, perlbench test, is not
+in this kit: its row waits on the lead's choice between the pselect6 loader and sselect.t, and on ISSUES M-17 (a
+domain's perl starts no child).
+
+**Platform.** Board 2 or 3, whichever runtime grants. The Full seal b42c8c644, read back by name before and after each
+boot. The board lane runs the boots. preflight-board-run.sh's exit line is kept; if it is not run, the boot is reported
+UNGATED.
+
+**The payloads** (`<hdd>/nested/b5b2/t3/board/<name>/`, made by `make-payload-t3.sh`, manifest in
+`tests/table3-twin/board-SHA256.txt`):
+
+| boot | fw_payload.bin sha256 | bytes | stages besides ZZ-TICK-dump | graded against |
+|---|---|---|---|---|
+| ff | `b91308c6da00ae11` | 19,565,064 | T1-ffmpeg | twin-f3 |
+| mc | `6ef6b654ddd9face` | 17,467,912 | T1-memcached | twin-m3 |
+| sm | `9be25e87b9730308` | 19,565,064 | T1-sqlite, T2-mruby | twin-s3 |
+| pg | `b88e04dc3453d118` | 23,759,368 | T1-postgres | twin-g4 |
+| cpya | `2a52a55a75066263` | 23,759,368 | T1-cpython-a (u1 p1) | twin-c4a |
+| cpyb | `3b67ce5b3a2d4c37` | 23,759,368 | T1-cpython-b (p2 u2) | twin-c4b |
+| phpa | `84e11e0488401b53` | 17,467,912 | T1-php-a (u1 p1) | twin-pa4 |
+| phpb | `d742434affdac99e` | 17,467,912 | T1-php-b (p2 u2) | twin-pb4 |
+
+Every payload's overlay files equal its twin boot's, file for file (`overlay-files.sha256` against the twin's
+`overlay.sha256`, eight of eight). Full hashes of fw_payload.bin, Image, overlay and initramfs, and the parsed stage
+lists, are in the manifest.
+
+- **Kernel:** `tickboard`, a copy of the twin's tick-log kernel (`tickfinal`: fpga-final plus the runtime lane's tick
+  log v3), relinked with each initramfs. Each relink is checked three ways:
+  - the `.config` equals fpga-final's apart from `CONFIG_INITRAMFS_SOURCE`;
+  - vmlinux.o's `.text` and `.head.text` are byte-equal to the twin kernel's;
+  - the embedded initramfs equals the one built.
+
+  The control for the code check: fpga-final's own vmlinux.o, which has no tick log, differs.
+- **Initramfs:** fpga-final's base-rootfs.cpio, unchanged, followed by the overlay. There is no third segment: the tick
+  kernel's stray x264 stage is not here. Every overlay's files equal its twin boot's (table above); the two CPython
+  overlays are new, and their twin boots are c4a and c4b (below).
+- **Firmware:** the runtime lane's `ticklog/sbi-tick` (sbi-keep 25b14da6 plus the tick-log firmware patch: the M path
+  of traps from U counted into the kernel's page), built with `FW_CAPSTONE_KEEP_TAGS=y` and the campaign's
+  `FW_FAST_RDTIME=y`. The twin's firmware has no rdtime fast path.
+- **Device tree:** fpga-final's `caplifive-b5b2-wide.dtb` (`sublet.dom_wide_grants=1`), as every Table 3 twin boot
+  passed it.
+- **Built-in stages, listed by parsing each payload's cpio** (`imgstages-all.py` on Image and fw_payload.bin):
+  - segment 1 is the base rootfs (457 entries, no stages);
+  - segment 2 is the overlay, holding `T1-<app>` (sm: `T1-sqlite`, `T2-mruby`) and `ZZ-TICK-dump`, and nothing else.
+
+  No gcc stage is in any payload. runtime's imgstages.py reports `B5TL1-525.x264_r` in every payload. That hit is text
+  in a comment of /init (line 26); imgstages-all.py names the file it comes from. The init also runs only `T<k>-*` and
+  `ZZ-*` stages.
+- **/init:** init-t3 (f452e46b). It is the twin's: a 120 s ticker line, a 14,400 s bound per stage, and no
+  MemAvailable sampler.
+
+**CPython, split and trimmed for the board.**
+- **Split.** At the tick-log boot's program CPI (5.59, mcf), the board runs about 1.75x the twin's -icount time. At
+  that rate, CPython's four commands (5,971 s on twin c3) would take about 1.05 M ticks, against the log's 2^20. So
+  CPython is two boots, as PHP is: cpython-a runs u1 p1 and cpython-b runs p2 u2.
+- **Trimmed.** The whole stdlib tree is 11 MB of xz and put the payload at 34.2 MB, over the 26,000,000-byte cap.
+  `T3_CPY_KEEP=cpy-keep.txt` keeps 206 paths (1.28 MB). The list is the union of three sources:
+  - nested-cpymem's import-traced tree;
+  - the seven bodies' imports on the host (`python3.12 -S -X importtime`, every body rc 0 with its CHECK line);
+  - the modules an error report needs.
+- **Twin qualification:** c4a and c4b, the same overlays on the twin, read against c3:
+
+  - every command's output lines (8 per command) equal c3's;
+  - program instructions are 0.077-0.082 % below c3's in every command, the same in both arms (the trimmed tree
+    has fewer entries to search on import);
+  - joined by the reader across the two boots, the pair reads +1.656 % in cycles outside the kernel, against c3's
+    +1.651 %, and +1.630 % in run time, against +1.623 %;
+  - each boot's table holds about 275,000 of 2^20 records, lost 0; KEY-MATCH +0.145 % in each, as c3 read.
+
+  Result lines are in `tests/table3-twin/results-c4.txt`.
+
+**The reader:** `t3-read-board.py read-ticklog.py CAPTURE:TWINCAPTURE ...`, each board capture paired with the twin
+boot in the table above, with the board's unit (no -icount),
+`--fw-fixed 251 --k-entry 170` (the tick-log boot's values). It is t3-read.py's arithmetic plus four things:
+- it cuts every spliced kernel or tick line out of the whole capture, by read-ticklog.py's own two rules;
+- it requires every stage's declared command count;
+- it grades each output against the twin's same command: SQLite's oracle lines, and every other stage's output sha256
+  and check lines;
+- it marks TRUNCATED any window that ends after the table's last record.
+
+Pairs split across two boots are joined.
+
+Controls, run before this pre-registration, on recorded twin captures (`tests/table3-twin/reader-controls.txt`):
+- **twin-m3:** reproduces results-v2's lines exactly.
+- **The same capture with 90 lines spliced** (tick and kernel fragments inside @@SPEC-END, @@B5-OUT, @@B5-CHECK,
+  @@SPEC-STAGE and table lines): identical output. t3-read.py reads 0 commands from it.
+- **A dropped @@SPEC-END:** exit 2.
+- **A changed output hash:** DIFFERS, exit 1.
+- **An up1 past the table's end:** TRUNCATED, and the pair is not read.
+- **pa4 + pb4:** PHP's pair across two boots, +0.777 % cycles outside the kernel, as recorded.
+
+**Order and budget.** Each boot stands alone, one payload per boot. At the 1.75x board/twin ratio (an upper estimate:
+mcf is memory-bound, and the interpreters should run faster) the boots are:
+
+| boot | program time | plus |
+|---|---|---|
+| ff | ~0.3 h | |
+| mc | ~0.9 h | |
+| sm | ~1.4 h | |
+| pg | ~1.5 h | |
+| cpya, cpyb | ~1.5 h each | |
+| phpa, phpb | ~2.6 h each | |
+
+Each boot also has the upload (about 3-4 min) and the table dump (5-20 min at 57,600 baud). About 14 h in all. Order:
+ff, mc, sm, pg, cpya, cpyb, phpa, phpb. Each stage's bound is 14,400 s, and the 120 s ticker keeps the console from
+going quiet for longer than that.
+
+**Predictions** (from the twin readings and the tick-log boot, before any board run):
+- Every output SAME as the twin's, in every command of every boot. The board's missing RTC, which changed the corpus
+  fixtures' memcached answers, does not reach this driver. Its clock is synthetic: `process_started = 1000`,
+  `current_time = 2`, and one tick per 10,000 commands (nested/mc/driver/mcdrv.c:170-171, 210).
+- Every table: lost=0, fw_ok=1, the clock calibrating to 25,000,000 Hz within 0.1 %.
+- The board/twin run-time ratio of every command is between 0.5 and 1.75.
+- Cycles outside the kernel, protected against stock:
+  - for SQLite, mruby, CPython, PHP and PostgreSQL, the twin's sign (twin: +0.705, +1.705, +1.656 (c4), +0.777,
+    +3.840 %);
+  - for memcached and FFmpeg (twin +0.144 and -0.030 %), within ±1 %.
+
+**How each outcome reads.**
+- **Outputs SAME, table clean:** the pair's two changes are Table 3's Line B board reading for that application, N=1,
+  stated beside the twin's.
+- **An output DIFFERS:** that application has no reading until the difference is explained (a correctness finding goes
+  to the lane doc with the arm and the lines).
+- **TRUNCATED or lost > 0:** run time is read; cycles are not, for the windows past the table's end.
+- **A stage cut at its bound, a fault line, or no return:** no reading for that boot. The fault line goes to runtime.
+- **A sign opposite to the prediction:** a board reading the twin does not reproduce, reported as it reads. It is not
+  rerun to change it.

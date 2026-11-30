@@ -26,3 +26,9 @@ e47ab1975a8e79b2  image cpython/stock/image/cpython.dom
 a269a6b5de6858e9  image cpython/prot/image/cpython.dom
 d3c23c5e747fe3aa  image mcdrv/stock/mcdrv.strip.dom
 94e090174edf1f02  image mcdrv/prot/mcdrv.strip.dom
+1a24b07b19059a41  t3/make-t3.py (v9, the CPython board overlays ovl-cpya, ovl-cpyb)
+e62d28db1c491bf7  t3/make-payload-t3.sh
+11788d5c522bcabc  t3/imgstages-all.py
+670842cab1f6c2f5  t3/t3-read-board.py
+735207c28dafe666  t3/cpy-keep.txt
+f8ca3d51f0f6de0d  splice.py (scratch)

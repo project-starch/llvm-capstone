@@ -1,0 +1,32 @@
+# twin c4a and c4b (2026-12-01 03:58-05:04 +08): the split, trimmed CPython overlays (ovl-cpya, ovl-cpyb) read against c3 (the whole tree, one boot)
+## c4a capture 06aa0c6e3517c568 initramfs 179253997abce008 verdict BOOT: EOF
+TABLE sha256 4954b05a00897e06232149dfea1d91e4f305e4aa8a3897c1f4b206e9416f673b n=275004 lost=0 fw_ok=1 f=1,000,000,001 unit 1/128 fw_fixed 251.0 k_entry 170.0
+CMD t3-cpython-a u1 rc=0 run 1139.79 s ticks 113968 cycles 8,904,531,250 outside-kernel 8,333,427,774 program 8,267,350,686 hpm3 1,139,780,000,000 K-entries 169,428 MTI 110,227
+CMD t3-cpython-a p1 rc=0 run 1158.42 s ticks 115830 cycles 9,050,078,213 outside-kernel 8,471,426,660 program 8,404,419,709 hpm3 1,158,410,011,264 K-entries 171,326 MTI 112,034
+KEY-MATCH program in every window 16,671,770,395 against the image region 16,647,568,036: +24,202,359 = +0.1454 % (NO MATCH at 0.1 %)
+## c4b capture 8bc8ce6f2bc7fbe5 initramfs 0b8fb0b71b444f6c verdict BOOT: EOF
+TABLE sha256 a71a12d2a03a3899032d39140c337fe88bac689fae77ef1285a313a59f96c5e4 n=275017 lost=0 fw_ok=1 f=1,000,000,001 unit 1/128 fw_fixed 251.0 k_entry 170.0
+CMD t3-cpython-b p2 rc=0 run 1158.42 s ticks 115832 cycles 9,050,078,124 outside-kernel 8,471,410,601 program 8,404,387,672 hpm3 1,158,409,999,872 K-entries 171,368 MTI 112,062
+CMD t3-cpython-b u2 rc=0 run 1139.90 s ticks 113977 cycles 8,905,390,713 outside-kernel 8,333,394,059 program 8,267,368,095 hpm3 1,139,890,011,264 K-entries 169,336 MTI 110,125
+KEY-MATCH program in every window 16,671,755,767 against the image region 16,647,563,041: +24,192,726 = +0.1453 % (NO MATCH at 0.1 %)
+## c3 (results-v2), the reference
+CMD t3-cpython u1 rc=0 run 1141.05 s ticks 114096 cycles 8,914,374,999 outside-kernel 8,340,261,612 program 8,274,120,138 hpm3 1,141,039,999,872 K-entries 169,628 MTI 110,318
+CMD t3-cpython p1 rc=0 run 1159.56 s ticks 115947 cycles 9,058,984,464 outside-kernel 8,477,980,660 program 8,410,881,756 hpm3 1,159,550,011,392 K-entries 171,576 MTI 112,179
+CMD t3-cpython p2 rc=0 run 1159.57 s ticks 115948 cycles 9,059,062,369 outside-kernel 8,477,910,944 program 8,410,889,739 hpm3 1,159,559,983,232 K-entries 171,427 MTI 112,024
+CMD t3-cpython u2 rc=0 run 1141.04 s ticks 114094 cycles 8,914,296,786 outside-kernel 8,340,262,626 program 8,274,138,472 hpm3 1,141,029,988,608 K-entries 169,605 MTI 110,276
+PAIR t3-cpython cycles outside the kernel: stock 8,340,262,119.00 protected 8,477,945,802.00 change +1.651 % (repeat spread stock 0.000 %, protected 0.001 %)
+KEY-MATCH program in every window 33,370,030,105 against the image region 33,321,648,562: +48,381,543 = +0.1452 % (NO MATCH at 0.1 %)
+## outputs: every @@B5-OUT / @@B5-CHECK line of each command against c3's same command
+c4a u1: 8 lines, SAME as c3
+c4a p1: 8 lines, SAME as c3
+c4b p2: 8 lines, SAME as c3
+c4b u2: 8 lines, SAME as c3
+## program instructions per command, c4 against c3
+u1: c3 8,274,120,138 c4 8,267,350,686 change -0.082 %
+p1: c3 8,410,881,756 c4 8,404,419,709 change -0.077 %
+p2: c3 8,410,889,739 c4 8,404,387,672 change -0.077 %
+u2: c3 8,274,138,472 c4 8,267,368,095 change -0.082 %
+## the pair joined across c4a + c4b (t3-read-board.py)
+PAIR t3-cpython run time: stock 1,139.84 protected 1,158.42 change +1.630 % (repeat spread stock 0.010 %, protected 0.000 %)
+PAIR t3-cpython cycles outside the kernel: stock 8,333,410,916.50 protected 8,471,418,630.50 change +1.656 % (repeat spread stock 0.000 %, protected 0.000 %)
+PAIR t3-cpython program instructions: stock 8,267,359,390.50 protected 8,404,403,690.50 change +1.658 % (repeat spread stock 0.000 %, protected 0.000 %)
