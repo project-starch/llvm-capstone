@@ -1,3 +1,20 @@
+## 2026-11-30: status of the Line B completion plan
+
+- **Done:** the SPEC test campaign, every phase read and landed (dev a95c81fccb52): Full over +Spatial 1.0086 in
+  geometric mean over eight stages, mcf 1.055; x264's correctness RETRACTED (dev 59f229e2579d). The Plain arm's first
+  rows (board 2): Full over Plain 1.201, +Spatial over Plain 1.191, against the paper's 1.087 and 1.075 on P1
+  (measurements doc, cb218cfd3f87; interim). The stage-2 x264 bracket on N: no worse holds, −0.78 %,
+  indistinguishable from placement (the compiler lane's RESULTS, b9d39d1e2e1c).
+- **Running:** Plain Amendment 3 on board 2 (board 1's long rvbase boots go silent: ISSUES I-18, dev fb2217e5d1a6).
+- **Next on the boards:** the attribution kit on board 3 (b5b2-attrib, runtime/b5b2-linux 23ae13d4bf60: core, kernel
+  and natives split one at a time), then the embedded suites (b5b2-suites, 109370cec879; Amendment 1 from the
+  compiler lane's single-group payloads), then rtl's revocation-cost kit when its PREREG is pushed.
+- **Beside the boards:** nested's perlbench `$0` variant on the twin (test.pl's cause 28; Line B's test.out also
+  fails SPEC's check), Table 3 on the trap route; the compiler's FULL2 (the patched x264 and Plain's full decode).
+- **Lead's decisions owed:** x264 (patch WORD_SIZE, mark invalid, or drop), perlbench's full test (`$0` patch,
+  exclude leaky-magic.t, or makerand only), and what the 1.20 against 1.087 means for the paper once attributed.
+- SPEC train stays last.
+
 ## 2026-11-28: Line B to completion, then SPEC train last
 
 Work from [Line B to completion](../plans/2026-11-28-line-b-completion.md), approved by the lead on 28 Nov. In order:
