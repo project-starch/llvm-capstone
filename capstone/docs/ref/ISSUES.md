@@ -13612,6 +13612,25 @@ fixed on board/console-reconnect 76bfcbb876ea): the power cycle succeeded in eve
 before any other boot. No mechanism is proposed: the debug module, the probe, the cable and OpenOCD's adapter
 timing are all open, and N = 3 over two seals and two boards does not separate them.
 
+### I-18 — board 1 under the Plain seal rvbase 8db8f9cda goes silent in the middle of long runs: /init's 120 s heartbeat stops and the runner ends the boot on 1,200 s of silence; the same images run to the end on board 2 `OPEN — filed 2026-11-30, three of three long boots on board 1; cause unknown (a stop of the board under rvbase and a console loss are both open)`
+
+**What is seen** (session plm3-20261128T0834, Plain Amendment 2, runtime/b5b2-linux 4450e7d1bbe9; read by the runtime
+lane from the captures): the flash to 8db8f9cda and its readback are clean, PLM-g2i (a short boot) reads, and each of
+the three long boots stops printing after a different time: uptime 3,639.87 s (PLM-x264b, inside x264's run),
+7,255.69 s (PLM-g1b, inside mcf) and 33,041.05 s (PLM-x264b, about 400 s before its run would end). Each ended RUN END
+rc=3 "SILENCE 1200 s without a new byte"; the readback after each still names 8db8f9cda.
+
+**What it is not:** the images (the same five payloads ran every boot to the end on board 2, 286 heartbeats in one
+x264b), and board 1 in general (its 9-hour x264b boots on 14f2ef81a and b42c8c644 read cleanly the same week).
+
+**Open:** board 1 had never run rvbase before (P1's Plain rows ran on boards 2 and 3). rvbase's WNS is +0.177 ns
+against the Line B seals' about +0.6, so a marginal path on board 1's part is one candidate; a console path that stops
+under this seal is another. Nothing read after a stop separates them yet (a debug-aperture read of the stopped core
+would). **Until then rvbase does not run on board 1.**
+
+**A grading defect found beside it:** the session's orchestrator reported "four boots read" while the grader read NO
+READING for three of them; the board lane has been asked to fix that gate and negative-test it on these captures.
+
 ## Compiler / toolchain (ours)
 
 ### C-27 — `delin` of a NONLIN gp-derived global base traps on silicon (cause 26) `FIXED 2026-10-18 under -capstone-image-gp (the vp2 virtual SDK's ABI), on dev with the backend fix; the default capability ABI keeps the DELIN by design. Reopened the same day: the FIXED 2026-09-05 claim in ISSUES-ARCHIVE.md was WRONG and cost vp2's Tier 1/2 boot 2`
