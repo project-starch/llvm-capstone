@@ -1,0 +1,15 @@
+# sha256 (first 16) of the scripts as they ran, and of the SDK and toolchain identities
+c5b6a2f458d6d0d7  corpus/lineb-cases.py
+6c2a640a0efde2ff  corpus/read-pgmm.py
+9c8356db9d725d92  corpus/splice-corpus.py
+580e2ecfd5cc3a6e  corpus/build-wmem.sh (its scan loop was fixed to read bin/ after the build, which ran with *.dom and found nothing to scan; the scan then ran by hand with this loop)
+9c4bcab608f3d775  corpus/build-pg-mmgr.sh
+43c89ff5c700195f  corpus/build-hosted.sh
+11c9d0f4b6f2bb16  corpus/twin-plain.sh
+b8f7c5f00991b1c1  corpus/make-corpus-ovl.py
+2b85c190e9008215  corpus/php/vr/sdk/sdk.json (the corpus SDK)
+bf0f67a850dbea2b  wt-trap bug-corpora/tools/run-virtual-cases.py (imported)
+9011d1cf7ef368ec  wt-trap bug-corpora/tools/verdicts.py (imported)
+d0a4acd2b273c78e  wt-trap postgres/mmgr-repros/shared/run-defects.py (imported)
+ed8cc375c2b1  wt-trap HEAD
+749fed2606e3ebca  the twin kernel Image.twin

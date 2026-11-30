@@ -11139,12 +11139,19 @@ Every control of every arm read as its configuration expects.
 **For the paper's cases**, all 26 system cases and all 28 nested cases read CAUGHT on the protected arm. On the malloc
 arm every nested case reads MISSED. The paper states that shape.
 
+The corpus's last vp2 board record of wmem's protected arm (2026-10-19, vp2c treeB) read CAUGHT 22, with case 22
+unattributed. Here all 23 attribute.
+
+The readers are splice-safe, and their controls ran on these captures (`tests/corpus-lineb/reader-controls.txt`):
+681 spliced lines read identically, and a deleted fault line, a missing end line and a broken control each fire.
+
 These are twin readings. They become the board's predictions, and the board boot needs its own pre-registration.
 
 **A finding outside the paper's count: memcached allocator case 05's FIXED run faults on the protected arm.**
 - The fault is cause 24 (a load through an untagged value) in `do_slabs_free`, called from `slabs_free`.
-- The same image's malloc arm prints `VERDICT FIXED` and exits 0. So the Sublet allocator path (patch 0006) loses a
-  tag on this case's free pattern.
+- The same case's malloc-arm image prints `VERDICT FIXED` and exits 0. The protected arm is slabs.c and cache.c with
+  patch 0006 plus `driver-virtual.c` and no ledger, so the reading names that arm. Which part of it loses the tag is
+  not traced.
 - Case 05 is spatial, so it does not enter the paper's 5 + 3. The port's other 8 fixed runs pass. Not attributed further
   yet.
 

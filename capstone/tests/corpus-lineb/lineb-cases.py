@@ -160,6 +160,18 @@ def ovl(a):
     print(f'{out}: {len(a.stages)} stages')
 
 
+# The board console splices kernel lines ("[ t] ...") and init's ticker ("TRAPTEST: tick t") into program lines.
+# read-ticklog.py's own two rules cut every such fragment out of the whole capture, whole or mid-line, before any line
+# is matched (as t3-read-board.py does); on a twin capture they remove only whole kernel lines.
+FOREIGN = (re.compile(r'\[\s*\d+\.\d+\][^\n]*\n?'), re.compile(r'TRAPTEST: tick [0-9.]+\n?'))
+
+
+def clean(t):
+    for p in FOREIGN:
+        t = p.sub('', t)
+    return t
+
+
 def runs_of(t, label):
     out = {}
     for m in re.finditer(r'^@@CASE-BEGIN %s (\S+)$' % re.escape(label), t, re.M):
@@ -179,7 +191,7 @@ def runs_of(t, label):
 
 
 def read(a):
-    t = open(a.log, errors='replace').read().replace('\r', '')
+    t = clean(open(a.log, errors='replace').read().replace('\r', ''))
     allrows, bad = [], 0
     for sd in a.stages:
         pj = json.loads((sd / 'plan.json').read_text())

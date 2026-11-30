@@ -1,0 +1,15 @@
+# The corpus readers' controls (nested lane, 2026-12-01), on recorded twin captures; lineb-cases.py and read-pgmm.py with clean()
+## A. splice-corpus.py (seed 7) into every matched line; the reading must equal the unspliced one
+twin-lb1: spliced 681 lines; exit 0; reading IDENTICAL
+twin-lb2: spliced 256 lines; exit 0; reading IDENTICAL
+twin-pgmm1 (read-pgmm.py): spliced 88 lines; exit 0; reading IDENTICAL
+without clean(), @@CASE-END lines matchable in the spliced lb1: 0 of 139
+## B. twin-lb1 with wmem-pools case 03's buggy-run fault line deleted: the row must leave CAUGHT
+wmem-pools 03_6eab9f83ab_cola_info_column                       NO-READING:inconclusive  signal 11 with no domain fault line
+TALLY wmem-pools CAUGHT=22 NO-READING=1 of 23
+## C. twin-lb1 with one @@CASE-END deleted: exit 2
+ERROR wireshark-plain: 1 steps without an end line, first 04_07ffcf90426b_extcap_one_help_string_stored_in_many_owners-buggy
+exit 2
+## D. twin-lb1 with wmem-pools control uaf-chunk's fault line deleted: every row of the stage NO-READING
+wmem-pools control uaf-chunk        none      (expected fault)
+TALLY wmem-pools NO-READING=23 of 23

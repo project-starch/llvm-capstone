@@ -22,6 +22,16 @@ LLVM = Path('<hdd>/capstone/llvm-c9/bin')
 ARMS = {'malloc': 'virtual-malloc', 'pools': 'virtual-pg-pools'}
 
 
+FOREIGN = (re.compile(r'\[\s*\d+\.\d+\][^\n]*\n?'), re.compile(r'TRAPTEST: tick [0-9.]+\n?'))  # read-ticklog.py's rules
+
+
+def clean(t):
+    """cut every console splice (a kernel line, init's ticker) out of the whole capture, whole or mid-line"""
+    for p in FOREIGN:
+        t = p.sub('', t)
+    return t
+
+
 def runs(t, label):
     out = {}
     for m in re.finditer(r'^@@CASE-BEGIN %s (\S+)$' % re.escape(label), t, re.M):
@@ -44,7 +54,7 @@ def main():
         i = a.index('--json'); js = Path(a[i + 1]); del a[i:i + 2]
     if len(a) != 1:
         sys.exit(__doc__)
-    t = open(a[0], errors='replace').read().replace('\r', '')
+    t = clean(open(a[0], errors='replace').read().replace('\r', ''))
     corpus = json.loads((CORPUS / 'corpus.json').read_text())
     allrows = []
     for arm, armname in ARMS.items():
