@@ -7,9 +7,8 @@ the stage's @@SPEC-END lines, and the hashes are the v2 grader's result.json, co
 reads `1 differ`. x264's `log.dec` carries the decoder's timing (PREREG, "Twin reference") and is reported, never
 counted as a difference. Board-lane step logs and uarts are not committed; each row cites its uart's sha256 prefix.
 
-**Interim, 2026-11-28.** Phases A, C and C2 and board 2's long rows are complete. Phase B is still running on
-board 1 (CS g1b and x264b, two of six read) and board 3 (CF x264b, g1b, x264b; one of four read). The Phase B
-section and P3/P4 on the long stages are filled in when those rows land.
+**Final, 2026-11-30.** Every phase is read: A (board 1), B (board 1 CS ×6 alternating g1b and x264b, board 3 CF ×4),
+C and C2 (board 2), and board 2's long rows. The first version of this file (cf82e5bc09b5, 28 Nov) was interim.
 
 ## P1: every stage PASS, hashes equal to the twin, no cause-25 fault at an LDC
 
@@ -19,8 +18,8 @@ x264 writes a malformed H.264 stream (x264's WORD_SIZE = sizeof(void*) = 16 on c
 The reconstructed frames, rc 0 and the encoder's decisions hold; the encoded stream does not. What follows from it
 for the x264 rows is the lead's decision.
 
-Holds on every row read so far: 42 boots of the campaign's images (board 1: 21, board 2: 20, board 3: 1; counted by
-script over the session directories): v2 and v1 PASS, every hash equal to
+Holds on every row: 49 boots of the campaign's images (board 1: 25, board 2: 20, board 3: 4; counted by script over
+the session directories; a failed start's directory is not a boot): v2 and v1 PASS, every hash equal to
 its twin reference (CFP: equal between its boots and to CF's twin), no `cause=` substring in any capture, and mcf
 completes on every g1b boot. C2's three g3v2 boots read the decoded files Amendment 3 names (.s 58111208509dd871,
 .err 0c86179b08efc831, .out e3b0c44298fc1c14), as do C2's three CF-g3 boots.
@@ -60,9 +59,30 @@ CS = 14f2ef81a, CF = b42c8c644. Times in seconds, three runs per seal, mean and 
 |---|---|---|---|---|---|---|
 | 1 (step 3) | 1,015.96 | 727.45 | 4,692.99 | 6,368.63 | | |
 | 2 | 1,015.37 | 727.40 | 4,694.02 | 6,367.95 | 2,056.43 | 32,816.41 |
-| 3 (Phase B, first) | 1,015.56 | 727.44 | 4,695.80 | 6,366.06 | pending | pending |
+| 3 (Phase B, 02 / 03) | 1,015.56 | 727.44 | 4,695.80 | 6,366.06 | 2,056.62 | 32,838.90 |
+| 3 (Phase B, 04 / 05) | 1,015.78 | 727.44 | 4,694.66 | 6,367.81 | 2,056.88 | 32,802.60 |
 
-Spread over the three boards: lbm 0.058 %, nab 0.007 %, xz 0.060 %, mcf 0.040 %.
+Spread over the three boards: lbm 0.058 %, nab 0.007 %, xz 0.060 %, mcf 0.040 %; x264 run 0.11 % (boards 2-3).
+uarts: board 3 02 077a32af, 03 c8370d78, 04 30ac0fd8, 05 532112ce.
+
+## Phase B: +Spatial on board 1 (14f2ef81a), three runs each
+
+| stage | runs | mean (range) | CF mean, boards 2-3 (range) | Full / +Spatial |
+|---|---|---|---|---|
+| lbm | 1,014.74, 1,014.66, 1,014.76 | 1,014.72 (0.10) | 1,015.57 (0.41) | 1.0008 |
+| nab | 723.93, 723.88, 723.89 | 723.90 (0.05) | 727.43 (0.04) | 1.0049 |
+| xz | 4,690.35, 4,691.05, 4,689.13 | 4,690.18 (1.92) | 4,694.83 (1.78) | 1.0010 |
+| mcf | 6,033.17, 6,034.72, 6,037.87 | 6,035.25 (4.70) | 6,367.27 (1.89) | 1.0550 |
+| x264 run | 32,732.00, 32,709.89, 32,738.09 | 32,726.66 (28.20) | 32,819.30 (36.30) | 1.0028 |
+
+- uarts: g1b d2bf5f0a, ed4d527d, cc7d2178; x264b 039a722d (an h-rt rerun after I-17's timeout), 341fd823, 5e7892f5.
+- Against board 1's own CF-g1b (step 3), the same-board ratios are lbm 1.0012, nab 1.0049, xz 1.0006, mcf 1.0552.
+- x264's ratio is cross-board (no CF x264b on board 1), and both arms write the same malformed stream (see P1), so it
+  compares the same work.
+- **Full over +Spatial, the 8-stage geometric mean: 1.0086** (imagick 1.0015, gcc 1.0103, perlbench 0.9935, lbm
+  1.0008, nab 1.0049, xz 1.0010, mcf 1.0550, x264 1.0028). The paper's P1 figure is about 1.0 % (mcf 5.1 %, perlbench
+  1.8 %, gcc 1.1 %, the other five at most 0.3 %). Here nab's 0.49 % exceeds that bound, and perlbench (makerand only,
+  not the paper's input) reads below 1.
 
 ## P2: CF no slower than its qualification row on the same seal
 
@@ -80,13 +100,14 @@ The final kernel only removes work, as P2 says; these are not CF effects.
 - **Holds** on imagick and gcc.
 - **perlbench: neither shown nor refuted.** CS's mean is 1.81 s above CF's, inside the larger of the two ranges
   (2.42 s). The pre-registered hpm row is triggered only by a difference beyond that range, so it does not run.
-- Long stages: pending Phase B. The first CS-g1b (board 1, uart d2bf5f0a) reads lbm 1,014.74, nab 723.93, xz
-  4,690.35, mcf 6,033.17: below board 1's CF on every stage, mcf by 335.5 s (5.3 %). N = 1 per seal so far.
+- **Holds on the four g1b stages** on board 1: +Spatial's mean is below board 1's Full row on each (lbm −1.24 s,
+  nab −3.55, xz −2.81, mcf −333.38). Full is N = 1 on board 1; its boards 2-3 mean agrees within 0.06 %.
+- x264: +Spatial 0.28 % below Full, cross-board only.
 
 ## P4: board 1's CF within 0.2 % of boards 2 and 3
 
-Holds on every stage read: gcc −0.06 %, perlbench +0.11 % (board 1 against board 2), and the four g1b stages within
-0.06 % over all three boards. imagick has no reading (Amendment 1).
+**Holds** on every stage: gcc −0.06 %, perlbench +0.11 % (board 1 against board 2), the four g1b stages within 0.06 %
+over all three boards, x264 within 0.11 % (boards 2 and 3). imagick has no reading (Amendment 1).
 
 **The qualification perl gap** (293.96 s on 14f2ef81a against 282.94 s on b42c8c644): with P3 and P4 as read, board
 1's CS and CF lie within each other's noise and board 1's CF equals board 2's, so the gap is **not reproduced** on one
@@ -106,7 +127,8 @@ board at N = 3: 1.81 s of the 11.02 s.
    has not fired on a board since: uploads ran 5-29 s.
 3. **Board 2, placement PL3, 02:08Z, and 4. board 1, CS-x264b, 2026-11-27 07:25 local:** the JTAG load timed out in
    GDB ("Timed out after 120s waiting for busy to go low", abstractcs 0x8001102) after a good power cycle and upload,
-   with no console byte. Both reran once under the fixed order and read. N = 2 on two boards, not attributed.
+   with no console byte. Both reran once under the fixed order and read. With a 24 Nov instance on d0afdb40f this is
+   ISSUES I-17 (dev 2fe83451f41b), not attributed.
 - **The dry-run board leak:** a dry run of run-one-f exported the real FPGA_BOARD to its fake runner, so board-busy
   read the real board as busy during dry boots. There was no console contact; real idle waits were 0-10 s. Fixed in
   run-one-g.
