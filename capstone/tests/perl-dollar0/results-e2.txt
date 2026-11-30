@@ -1,0 +1,33 @@
+# twin-e2 (trap-route twin, 2026-11-30 21:29-21:59 +08), env1 read against 9792e882c0bf: result lines only
+capture sha256 99ae3d1cb200cb8b  initramfs 09cc19675aaf9808
+C AS PREDICTED: okTRAPTEST: control smoke.dom rc=7
+S B5TLP-500.perlbench_r MISS: QSTEP rc=0; read rc=1
+B5B2-SPECCHAIN C=ok B5TLP-500.perlbench_r=MISS done=yes
+READ 500.perlbench_r test capstone-lifetimes: 2/2 commands ended, rc!=0: 0, hashes 560, in-band 4, specdiff 1/2 PASS
+run0: rc 0 53.88 s instret None cycles None entries None peak_pages None nodes None collections None (bench line NOT fresh)
+run1: rc 0 1749.9 s instret None cycles None entries None peak_pages None nodes None collections None (bench line NOT fresh)
+PROBE native PATH=undef time=1796045357
+PROBE native select(u,u,u,3) n=0 errno=25 time-diff=3 uptime-diff=3.00
+PROBE native select($e,u,u,3) n=0 errno=25 time-diff=3 uptime-diff=3.00
+PROBE native sleep(3) ret=3 time-diff=3 uptime-diff=3.01
+PROBE native /bin/sleep 3 rc=0 time-diff=3 uptime-diff=3.03
+PROBE native END
+PROBE domain PATH=undef time=1796045370
+PROBE domain select(u,u,u,3) n=-1 errno=38 time-diff=0 uptime-diff=0.01
+PROBE domain select($e,u,u,3) n=-1 errno=38 time-diff=0 uptime-diff=0.00
+PROBE domain sleep(3) ret=3 time-diff=3 uptime-diff=3.01
+PROBE domain /bin/sleep 3 rc=0 time-diff=0 uptime-diff=0.01
+PROBE domain END
+fault lines (sublet: fault) in the capture: 0
+B5TLP test.out 4069b871274db36d 15562 B; makerand.out 539d02dc10fabf70
+  B5TLP test.out against SPEC: 0187:  t/op/sselect ................................ ok
+  B5TLP test.out against SPEC:        t/op/sselect ................................ FAILED at test 14
+  B5TLP test.out against SPEC:                                                      ^
+  B5TLP test.out against SPEC: 0318:  All tests successful.
+  B5TLP test.out against SPEC:        	op/sselect.t
+  B5TLP test.out against SPEC:         ^
+  B5TLP test.err: op/sselect.t	not ok 13 - select(u,u,u,$sleep):  at least 3 seconds have passed
+  B5TLP test.err: op/sselect.t|	# Failed test 13 - select(u,u,u,$sleep):  at least 3 seconds have passed at op/sselect.t line 71
+  B5TLP test.err: op/sselect.t	not ok 14 - select($e,u,u,$sleep): at least 3 seconds have passed
+  B5TLP test.err: op/sselect.t|	# Failed test 14 - select($e,u,u,$sleep): at least 3 seconds have passed at op/sselect.t line 80
+  B5TLP test.err: Failed 1 test out of 317, 99.68% okay.

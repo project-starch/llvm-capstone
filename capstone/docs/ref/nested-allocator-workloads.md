@@ -10319,3 +10319,39 @@ The control smoke passed (rc 7). Every stage ended rc 0. The grader read the thr
 - Every wait waits: the failure needs the harness's context, so the next step is sselect.t alone in the stage.
 
 **Not read:** cost. N=1, on the twin.
+
+### Result: env1 (twin-e2, 2026-11-30 21:29-21:59 +08; result lines in `tests/perl-dollar0/results-e2.txt`)
+
+**Every prediction held.**
+1. Both probes print `PATH=undef`.
+2. pnat's four waits read time-diff 3 and uptime-diff 3.00 to 3.03.
+3. **B5TLP:**
+   - the capture has no `sublet: fault` line;
+   - opsubs.t, perf/taint.t and leaky-magic.t pass (test.err lists none of them);
+   - pdom's two selects return at once and `op/sselect.t` fails its tests 13 and 14 (`diff=0`);
+   - test.out (`4069b871`, 15,562 B) differs from SPEC's in the sselect lines alone (its line 187 and the summary).
+
+   The grader still reads MISS (specdiff 1/2), as it must while sselect fails.
+
+**What the probes say about sselect.** In the domain, `select` returns -1 with errno 38 (ENOSYS) in 0 s. The same
+script in natperl waits 3 s with n=0. The domain's `sleep(3)` waits. So sselect's failure is the route's pselect6
+path, not the twin and not the harness.
+
+The kernel has one place that answers pselect6 with ENOSYS in a domain: the compat-style loader. Its line
+`case __NR_pselect6: return a->arg[5] ? -ENOSYS : 0;` admits pselect6 only without a sigset pack, and its header
+says "the sigset pack get[s] ENOSYS until [its] loader exist[s]". That is fpga-final's
+`arch/riscv/kernel/sublet/loader.c:29-30`.
+
+musl's `select` always passes a pack, `{0, _NSIG/8}`, even with no mask. This comes from musl's source, not from
+this stripped image, so the mechanism is the one consistent reading, not a traced one.
+
+**A reading no prediction covered.** In the domain, `system('/bin/sleep', 3)` returned `$?` = 0 in 0 s, while
+natperl's waited 3 s. No fault line, and no test in test.pl fails on it. Unexplained, and not followed here.
+
+**For the perlbench test.pl footing.** A test.out equal to SPEC's on Line B needs three things:
+- the `$0` edit (cause 28, leaky-magic.t);
+- PATH in run.sh's environment (opsubs.t 22, perf/taint.t 1);
+- a pselect6 sigset-pack loader in the kernel, or sselect.t accepted as the one known difference.
+
+The third is a kernel change, outside this lane. Whether any of the three enters the campaign is the lead's decision,
+as the `$0` arm's was. N=1, on the twin, and no cost was read.

@@ -22,6 +22,8 @@ These are the instruments behind three sections of `capstone/docs/ref/nested-all
 - `RAN-SHA256.txt` gives the hashes of the files as they ran, including both stages' run.sh.
 - `results-d0a.txt` holds the first boot's result lines: the grades, the faults, the failing tests and the test.out
   diff. It is not the capture.
+- `results-e2.txt` holds the result lines of env1's boot (twin-env.sh, `twin-e2`): the probes' PROBE lines, the B5TLP
+  grade, the fault count, and the test.out difference from SPEC's.
 
 The edited perl.c and SPEC's test tree are not committed, because they are licensed SPEC source. Paths read `<hdd>/`
 for the lab disk.
