@@ -10750,3 +10750,35 @@ going quiet for longer than that.
 - **A stage cut at its bound, a fault line, or no return:** no reading for that boot. The fault line goes to runtime.
 - **A sign opposite to the prediction:** a board reading the twin does not reproduce, reported as it reads. It is not
   rerun to change it.
+
+#### Amendment 1 to the Table 3 board pre-registration: the control and the end of a boot (written 2026-12-01 05:13 host time (+08), 21:13Z on Nov 30, before any boot; asked by the runtime lane)
+
+Nothing in the payloads changes. This states what the pre-registration left implicit.
+
+**The known-good control.** Every payload's `/init` (init-t3, `f452e46b`) runs `smoke.dom` before any stage and prints
+`TRAPTEST: control smoke.dom rc=<n>`.
+- The image is `8a464c1155fb014c` in all eight payloads. It is the campaign's own control, the file in overlay
+  `SP-B5TL1-g3`. The campaign's smoke control read `C=ok` on b42c8c644 in the "Full + ports" boots; those boots'
+  smoke hash is not re-checked here.
+- The expected line is `TRAPTEST: control smoke.dom rc=7`. smoke prints `ok` without a newline, so the line reads
+  `okTRAPTEST: ...`; match it anywhere in the line. Every Table 3 twin boot printed it (m3, c4a checked).
+- **Any other rc, or no control line, makes the boot VOID: no reading from any of its commands.** That is not a Table 3
+  result.
+
+**Inside a stage**, each pair's stock command runs first (u1, or p2 then u2 in a `-b` boot).
+- A stock command with rc ≠ 0, or with an output that DIFFERS from the twin's, voids that application's reading in
+  that boot. The protected arm is then not read against it.
+- A protected command failing while stock passes is a finding, reported with its lines, as the pre-registration says.
+
+**Where a boot ends.** The capture is complete only when it holds, in order:
+1. `@@TICKLOG-BEGIN`;
+2. `@@TICKLOG-END`;
+3. `@@QSTEP-END ZZ-TICK-dump rc=0`;
+4. `TRAPTEST: done`.
+
+`TRAPTEST: done` is init-t3's last line before `busybox poweroff -f`. A capture that stops before it is incomplete:
+- if `@@TICKLOG-END` is missing, the table is unread, and run times are read from the `@@SPEC-END` lines alone;
+- if a stage's `@@QSTEP-END` is missing, that stage has no reading.
+
+The board's gate should wait for `TRAPTEST: done`, or the 14,400 s stage bound, whichever comes first, and then
+release the board.
