@@ -1,0 +1,60 @@
+# twin-d0a (trap-route twin, 2026-11-30 14:53-20:47 +08), read against e362ec64d0d1: result lines only
+capture sha256 ae99d784cdec1bbd  initramfs e55878282ae4fe67
+C AS PREDICTED: okTRAPTEST: control smoke.dom rc=7
+S B5TL1-500.perlbench_r MISS: QSTEP rc=0; read rc=1
+S B5TLD-500.perlbench_r MISS: QSTEP rc=0; read rc=1
+S B5TLF-500.perlbench_r MISS: QSTEP rc=0; read rc=1
+B5B2-SPECCHAIN C=ok B5TL1-500.perlbench_r=MISS B5TLD-500.perlbench_r=MISS B5TLF-500.perlbench_r=MISS done=yes
+READ 500.perlbench_r test capstone-lifetimes: 2/2 commands ended, rc!=0: 0, hashes 560, in-band 4, specdiff 1/2 PASS
+run0: rc 0 51.16 s instret None cycles None entries None peak_pages None nodes None collections None (bench line NOT fresh)
+run1: rc 0 1707.3 s instret None cycles None entries None peak_pages None nodes None collections None (bench line NOT fresh)
+READ 500.perlbench_r test capstone-lifetimes: 2/2 commands ended, rc!=0: 0, hashes 560, in-band 4, specdiff 1/2 PASS
+run0: rc 0 52.19 s instret None cycles None entries None peak_pages None nodes None collections None (bench line NOT fresh)
+run1: rc 0 1810.33 s instret None cycles None entries None peak_pages None nodes None collections None (bench line NOT fresh)
+READ 500.perlbench_r test capstone-lifetimes: 2/2 commands ended, rc!=0: 0, hashes 560, in-band 4, specdiff 1/2 PASS
+run0: rc 0 57.71 s instret None cycles None entries None peak_pages None nodes None collections None (bench line NOT fresh)
+run1: rc 0 2286.06 s instret None cycles None entries None peak_pages None nodes None collections None (bench line NOT fresh)
+  (one fault, printed twice: on the console in B5TL1's span and in init's dmesg dump after it)
+      2 sublet: fault cause=28 pc=0x3ff7c01498 address=0x3ff7bfff78
+B5TL1 test.out 9d69bc61ad526a1e 15659 B; makerand.out 539d02dc10fabf70
+  B5TL1 test.err: comp/opsubs.t	not ok 22 - qx('unqualified') doesn't work
+  B5TL1 test.err: comp/opsubs.t|	# Got ''
+  B5TL1 test.err: comp/opsubs.t|	# Expected (?^:^Insecure)
+  B5TL1 test.err: op/sselect.t	not ok 13 - select(u,u,u,$sleep):  at least 3 seconds have passed
+  B5TL1 test.err: op/sselect.t|	# diff=0 under=1
+  B5TL1 test.err: op/sselect.t	not ok 14 - select($e,u,u,$sleep): at least 3 seconds have passed
+  B5TL1 test.err: op/sselect.t|	# diff=0 under=1
+  B5TL1 test.err: Use of uninitialized value in substr at perf/taint.t line 36.
+  B5TL1 test.err: perf/taint.t	not ok 1 - performance issue only when tainted
+  B5TL1 test.err: Failed 4 tests out of 316, 98.73% okay.
+B5TLD test.out 75a76404c390437c 15620 B; makerand.out 539d02dc10fabf70
+  B5TLD test.err: comp/opsubs.t	not ok 22 - qx('unqualified') doesn't work
+  B5TLD test.err: comp/opsubs.t|	# Got ''
+  B5TLD test.err: comp/opsubs.t|	# Expected (?^:^Insecure)
+  B5TLD test.err: op/sselect.t	not ok 13 - select(u,u,u,$sleep):  at least 3 seconds have passed
+  B5TLD test.err: op/sselect.t|	# diff=0 under=1
+  B5TLD test.err: op/sselect.t	not ok 14 - select($e,u,u,$sleep): at least 3 seconds have passed
+  B5TLD test.err: op/sselect.t|	# diff=0 under=1
+  B5TLD test.err: Use of uninitialized value in substr at perf/taint.t line 36.
+  B5TLD test.err: perf/taint.t	not ok 1 - performance issue only when tainted
+  B5TLD test.err: Failed 3 tests out of 317, 99.05% okay.
+B5TLF test.out 75a76404c390437c 15620 B; makerand.out 539d02dc10fabf70
+  B5TLF test.err: comp/opsubs.t	not ok 22 - qx('unqualified') doesn't work
+  B5TLF test.err: comp/opsubs.t|	# Got ''
+  B5TLF test.err: comp/opsubs.t|	# Expected (?^:^Insecure)
+  B5TLF test.err: op/sselect.t	not ok 13 - select(u,u,u,$sleep):  at least 3 seconds have passed
+  B5TLF test.err: op/sselect.t|	# diff=0 under=1
+  B5TLF test.err: op/sselect.t	not ok 14 - select($e,u,u,$sleep): at least 3 seconds have passed
+  B5TLF test.err: op/sselect.t|	# diff=0 under=1
+  B5TLF test.err: Use of uninitialized value in substr at perf/taint.t line 36.
+  B5TLF test.err: perf/taint.t	not ok 1 - performance issue only when tainted
+  B5TLF test.err: Failed 3 tests out of 317, 99.05% okay.
+SPEC reference test.out b41ee90a9ea04241 15555 B
+diff control vs B5TLD test.out:
+  130c130
+  < t/op/leaky-magic ............................ FAILED--no leader found
+  ---
+  > t/op/leaky-magic ............................ ok
+  319d318
+  < 	op/leaky-magic.t
+cmp B5TLD vs B5TLF test.out: identical

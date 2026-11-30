@@ -1,0 +1,9 @@
+compiler clang version 22.0.0git (https://github.com/project-starch/llvm-capstone.git 29027126f39b8b19c43e27017c12ccbf7300b36d)
+ecd6d8c49efb4cf13717d45ebe164298ec08422b5fd46a294f1997ec7406581b  <hdd>/capstone/llvm-c9/bin/clang
+6efe2f77052132446a401bfff3ec6a9d5b2d55dbffc0075dbff87bc53b80430d  <hdd>/capstone/perf/cclever/arms/B5TL1/sdk/capstone-cc
+335b499ce80e95825de7372f84b72064ca7293963f1cc7737dfe04f76b7ef6fe  <hdd>/capstone/nested/b5b2/ports/oneop-shim.h
+a502b2a6881ec94668fac19c67cdb03448dceafbc447bc5e00d499cd43ddd639  <hdd>/capstone/nested/b5b2/ports/inc/capstone/capability.h
+a00a47fc11b4b897b8efcbf134c83bcd53711a16957fe91514fa804ca1833c73  <hdd>/capstone/nested/b5b2/ports/inc/capstone/capability-slot.h
+4b7a28054d7c47b1c71a670552034e3ad79146d8b068d43f1b095c25db8e6580  <hdd>/capstone/nested/b5b2/ports/dollar0/dollar0.py
+4ce92612b4d8f9cc69e3b1748ff6a77d09cfdd42e63d2a04a68f385f25bd7e9d  <hdd>/capstone/nested/b5b2/ports/exes/perl-stock.full
+07738b7723e5f239ec6a5b8448d1d2bd83b5f643e4ee7bb4724c93aeba629d60  <hdd>/capstone/nested/b5b2/ports/exes/perl-full.full

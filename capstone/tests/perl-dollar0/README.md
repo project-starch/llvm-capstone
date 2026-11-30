@@ -1,0 +1,27 @@
+# perlbench test.pl on Line B: the $0 compatibility arm and the environment probe (nested lane, 2026-11-30)
+
+These are the instruments behind three sections of `capstone/docs/ref/nested-allocator-workloads.md`:
+- "Pre-registration: the $0 compatibility arm, perlbench test on the trap-route twin";
+- its Result;
+- "Pre-registration: env1, PATH exported and a select probe".
+
+**These scripts are experiment arms, not port scripts.** The arm enters a campaign only on the project lead's word.
+- `dollar0.py` edits a perlbench 5.22 tree's `perl.c`. Under `PERL_CAPSTONE_DOLLAR0_ARGV0_ONLY`, PL_origalen (the
+  area a write to `$0` may overwrite) becomes argv[0]'s own string instead of the contiguous argv[] + environ[] block.
+  Without the define the source is the tree's own.
+- `build-dollar0.sh` builds three arms the way the port's `build-ports.sh` builds perl-stock and perl-full:
+  - perl-d00 is the replay control, byte-identical to perl-stock and to B5TL1's image;
+  - perl-d0 adds the edit;
+  - perl-fulld0 is the perl-full port plus the edit.
+
+  `inputs.txt` lists the compiler and the hashed inputs.
+- `twin-d0.sh` runs the first boot: B5TL1's perlbench test stage three times, with each image.
+- `twin-env.sh` runs the second boot:
+  - `probe.pl`, run by `probes.list` under natperl and under B5TL1's image, with /init's environment;
+  - one stage, the perl-d0 stage with `PATH` exported in its run.sh.
+- `RAN-SHA256.txt` gives the hashes of the files as they ran, including both stages' run.sh.
+- `results-d0a.txt` holds the first boot's result lines: the grades, the faults, the failing tests and the test.out
+  diff. It is not the capture.
+
+The edited perl.c and SPEC's test tree are not committed, because they are licensed SPEC source. Paths read `<hdd>/`
+for the lab disk.

@@ -10204,8 +10204,11 @@ LSHOFFL natives and their padding relink PL3 (`c4/spec8/S4-LSHOFFL/boot.log:868-
 - **PL3** (`c6bb9f2e`): ra `0x3ff7c35406` is 0x45406, after `jal memset` at 0x45402 in `Perl_magic_set`, with
   `li a1,0x20` at 0x453fe.
 - The bounds (`3ff7bfff60`, `3ff7bfff78`) are 24 bytes: `/tmp/nt/sr/.perl-native` and its NUL.
-- **test.out differs from SPEC's reference when the child faults.** LSHOFFL's twin boot wrote test.out `9d69bc61…`,
-  against SPEC's `b41ee90a…` (15,555 B). So on Line B, perlbench's test.pl fails SPEC's check as things stand.
+- **test.out differs from SPEC's reference.** LSHOFFL's twin boot wrote test.out `9d69bc61…`, against SPEC's
+  `b41ee90a…` (15,555 B). So on Line B, perlbench's test.pl fails SPEC's check as things stand.
+  - **Corrected 2026-11-30.** This bullet first read "differs … when the child faults", which tied the mismatch to the
+    fault. It was not checked: the test.out was not diffed. The $0 arm's result below diffs it. The fault fails one
+    test of four. The other three fail with the edit too.
 - **On P1 it did not fault.** This lane's P1 boot of 2026-11-22 read both arms' test.out byte-equal to SPEC's, and no
   fault line. The board console shows only KERN_EMERG during rungs, so the missing line is weak evidence; the equal
   test.out is the strong one. Line B catches a write that P1 let pass. Why P1 did, presumably a wider argv[0]
@@ -10247,3 +10250,72 @@ test.out against SPEC's reference.
 
 **What is read.** Whether the $0 edit alone makes test.pl's output SPEC's on Line B, with and without the port. That
 is evidence for the lead's choice, not a campaign row. N=1, on the twin.
+
+### Result: the $0 edit removes the fault and fixes leaky-magic.t, but test.out is still not SPEC's. Three other tests fail in every arm, the control included (trap-route twin, 2026-11-30 14:53-20:47 host time, read against e362ec64d0d1)
+
+**The boot.** `ports/dollar0/twin-d0a`: initramfs `e5587828…`, capture `ae99d784…` (1,908 `.perl-native` entries).
+The control smoke passed (rc 7). Every stage ended rc 0. The grader read the three stages as MISS, each with
+`specdiff 1/2 PASS`: makerand.out is SPEC's (`539d02dc…`) and test.out is not.
+
+| stage | image | cause-28 lines | test.out | makerand s | test.pl s |
+|---|---|---|---|---|---|
+| B5TL1 (control) | `f3c8c80d` | 1 | `9d69bc61…` (15,659 B) | 51.2 | 1,707.3 |
+| B5TLD | perl-d0 `3c0461c8` | 0 | `75a76404…` (15,620 B) | 52.2 | 1,810.3 |
+| B5TLF | perl-fulld0 `0f82bc8e` | 0 | `75a76404…` (15,620 B) | 57.7 | 2,286.1 |
+
+- **Prediction 1 (control): met.** One fault, `cause=28 pc=0x3ff7c01498 … ra=0x3ff7c34ff6`, that is vaddr 0x11498
+  (memset's third `sd`) and ra 0x44ff6 (after `jal memset` in Perl_magic_set). test.out is `9d69bc61…`, the same file
+  as LSHOFFL's twin boot.
+- **Prediction 2: not met.** There is no fault line, and makerand.out is SPEC's. But test.out is not SPEC's in either arm.
+- **What the edit changes.** B5TLD's test.out differs from the control's only in `t/op/leaky-magic … ok` (control:
+  `FAILED--no leader found`), and in the summary list. B5TLF's test.out is byte-identical to B5TLD's.
+- **What fails in all three arms** (the arms' test.err):
+  - `comp/opsubs.t` test 22, `qx('unqualified') doesn't work`: got `''`, expected `/^Insecure/`.
+  - `perf/taint.t` test 1, `performance issue only when tainted`, after `Use of uninitialized value in substr at
+    perf/taint.t line 36`. That line is `substr($ENV{PATH}, 0, 0)`.
+  - `op/sselect.t` tests 13 and 14, `at least 3 seconds have passed`: both read `diff=0`.
+- **A reading of the first two, to be tested below.** Both need `$ENV{PATH}` set. Under `-T`, a set PATH is tainted,
+  so `qx` dies "Insecure" and the substr is tainted. An unset PATH taints nothing.
+  - Line B's `/init` is a shell script. The kernel starts it with HOME and TERM only, and no `export PATH` appears in
+    init-twin or in the board's stage run.sh.
+  - P1's boots ran buildroot's busybox init, which exports a PATH to its children. P1's test.out was SPEC's.
+  - So these two are expected to be the harness's environment, not the protection, and not the route.
+- **sselect is unexplained.** Under `-T` nothing taints a sleep. Two 3 s `select` calls returned with `time()`
+  unchanged. Three causes are possible: the domain's select (musl, pselect6 with a capability to its timespec), the
+  route's syscall path, or the twin's clock. This capture does not separate them.
+- **For the lead's perlbench decision.** The `$0` edit alone does not make test.pl's output SPEC's on Line B. With
+  it, test.out differs from SPEC's by three tests. Neither the edit nor the protection touches any of the three.
+
+### Pre-registration: env1, PATH exported and a select probe (written 2026-11-30 20:53 host time (+08), 12:53Z, before the run)
+
+**The boot.** `ports/dollar0/twin-env.sh` runs one twin boot, the same as twin-d0a's apart from its overlay
+(dry run `twin-dry1` built it).
+1. **Probes**, from init-twin's probe loop before the stage, in /init's own environment (no PATH). Each runs
+   `env1/probe.pl` (`c688f530`). The script prints `$ENV{PATH}`. It then times four 3 s waits with `time()` and
+   `/proc/uptime`:
+   - `select(u,u,u,3)`;
+   - `select($e,u,u,3)`;
+   - `sleep 3`;
+   - `system('/bin/sleep', 3)`.
+
+   The probe runs twice:
+   - `pnat`: the stage's natperl `5737866a`, an ordinary process;
+   - `pdom`: B5TL1's image `f3c8c80d`, a Line B domain.
+2. **One stage, B5TLP-500.perlbench_r.** This is B5TLD's stage (perl-d0, the $0 edit) with one line added to run.sh:
+   `export PATH=/sbin:/usr/sbin:/bin:/usr/bin`, busybox init's default. Graded as before.
+
+**Predictions.**
+1. Both probes print `PATH=undef`.
+2. pnat's four waits read time-diff ≥ 2 and uptime-diff ≥ 2.9.
+3. **B5TLP:**
+   - no cause-28 line;
+   - opsubs.t, perf/taint.t and leaky-magic.t pass;
+   - `op/sselect.t` passes if and only if pdom's two selects wait (uptime-diff ≥ 2.9);
+   - test.out is SPEC's if and only if sselect passes, and otherwise differs from SPEC's in sselect alone.
+
+**What each outcome means for sselect.**
+- pdom's selects return at once while its `sleep` and `/bin/sleep` wait: the domain's select or the route's pselect6 path.
+- pnat's select returns at once too: the twin or the kernel, not the domain.
+- Every wait waits: the failure needs the harness's context, so the next step is sselect.t alone in the stage.
+
+**Not read:** cost. N=1, on the twin.
