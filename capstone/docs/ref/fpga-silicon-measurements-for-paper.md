@@ -8160,7 +8160,9 @@ docs/plans/2026-11-26-hw-cost-lineb.md (dev 26801c60085d), by the paper's per-mo
 Plain arm: kit b5b2-plain-campaign-2026-11-28 (runtime/b5b2-linux, PREREG 932491ce4360, Amendments 1-3). Plain-matched
 natives (B5TL1's pair by the lead's train rule), the Plain kernel (Linux 6.1, NO_HZ_IDLE at HZ=100, no Capstone series),
 stock OpenSBI with FW_FAST_RDTIME, the campaign's own overlays with only the natives replaced. Board 2, every boot read
-and graded at source; every hash equal to the Plain twin replay's. Full and +Spatial are the campaign's means (previous
+and graded at source; every hash equal to the Plain twin replay's (x264's log.dec, timing, excluded). The Plain
+grader reads x264 MISS because its X264_REF is the malformed Capstone stream; Plain's stream
+(eddbb331) equals the Plain twin's; a full decode of it is still owed (the compiler's FULL1). Full and +Spatial are the campaign's means (previous
 entries). **N is 3 for the short stages, 2 for g1b's four and 1 for x264**; board 1's three long boots on rvbase read
 nothing (ISSUES I-18) and rerun on board 2.
 
@@ -8181,7 +8183,7 @@ nothing (ISSUES I-18) and rerun on board 2.
 - **Where the difference from P1 sits, by row:** Line B's Plain is faster than P1's Plain (lbm −4.4 %, mcf −4.8 %, nab
   −4.7 %, xz −5.7 %, x264 −5.1 %, imagick −8.3 %; P1 Plain ran the bring-up kernel with ticks and stock firmware), and
   Line B's Full is slower than P1's Full on mcf (+7.1 %), x264 (+7.0 %), nab (+4.8 %) and lbm (+2.7 %), faster on xz
-  (−5.3 %) and imagick (−1.7 %). Not attributed: the core (Sublet format, the walker, the trap route), the trap-route
+  (−5.3 %) and imagick (−1.6 %). Not attributed: the core (Sublet format, the walker, the trap route), the trap-route
   kernel, and the Plain arm's own changes are all candidates.
 - **+Spatial's cost here is a separate seal's** (14f2ef81a, the spatial-only core), not P1's software arm.
 - **Does not establish:** any row on the paper's footing for gcc (train01) or perlbench (full test); intervals; the
