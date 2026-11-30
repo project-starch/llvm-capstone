@@ -109,6 +109,10 @@ Each of these has cost real board time when skipped.
    then its session died on its first line (`local W=... F=$W/...` under `set -u`), and nothing had shown it until the
    board was waiting. The same night, a chain's dry run passed with its board-free wait stubbed. That wait matched the
    chain's own parent and had no bound, so it would never have returned.
+   **One branch is a boot that goes SILENT mid-stage after a clean control:** replay a capture cut inside a stage, and
+   check the session logs it NO READING and does not end DONE. On 2026-11-30 a session logged "four boots read" and DONE
+   when its grader had read three of the four as NO READING: its read check covered the control and the readback, never
+   the run's end or the grade's done=yes.
 
 9. **Check the run against the board it goes to, not against its rehearsal.** A stubbed dry run replaces every board
    call and a QEMU gate runs another kernel, so neither sees what differs on the real board. Before arming, run
