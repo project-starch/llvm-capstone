@@ -10190,3 +10190,60 @@ The X, Y and X / mean of the two UNALIGNED rows are printed by the tool, and the
 - The binding test is the rtl lane's re-placement, which does not use this gate.
 
 **Limits.** N=1. The post-hoc checks were chosen after the data were seen.
+
+## perlbench test.pl on Line B: the leaky-magic.t child's cause 28, and a $0 compatibility arm (2026-11-30)
+
+**The fault is the 2026-11-25 note's, on B5TL1's image too.** The runtime lane found it on the twin in boots of the
+LSHOFFL natives and their padding relink PL3 (`c4/spec8/S4-LSHOFFL/boot.log:868-869`, `c4/spec8/PLT3/boot.log:482-483`).
+- **LSHOFFL** (`perlbench_r.full` `4ce92612`, the same file as B5TL1's). Its code maps at base `0x3ff7bf0000`, the
+  ELF's first segment at vaddr 0x10000 loaded at `entry=0x3ff7c00000`.
+  - pc `0x3ff7c01498` is vaddr 0x11498, `sd a4,0x10(a3)`, the third store of memset's 32-byte loop. B5T's 0x11480 is
+    the same store; B5TL1's memset has an stc block before the loop.
+  - ra `0x3ff7c34ff6` is vaddr 0x44ff6, right after `jal memset` at 0x44ff2 in `Perl_magic_set` (0x44342), with
+    `li a1,0x20` before it. That is mg.c's `case '0'` padding.
+- **PL3** (`c6bb9f2e`): ra `0x3ff7c35406` is 0x45406, after `jal memset` at 0x45402 in `Perl_magic_set`, with
+  `li a1,0x20` at 0x453fe.
+- The bounds (`3ff7bfff60`, `3ff7bfff78`) are 24 bytes: `/tmp/nt/sr/.perl-native` and its NUL.
+- **test.out differs from SPEC's reference when the child faults.** LSHOFFL's twin boot wrote test.out `9d69bc61…`,
+  against SPEC's `b41ee90a…` (15,555 B). So on Line B, perlbench's test.pl fails SPEC's check as things stand.
+- **On P1 it did not fault.** This lane's P1 boot of 2026-11-22 read both arms' test.out byte-equal to SPEC's, and no
+  fault line. The board console shows only KERN_EMERG during rungs, so the missing line is weak evidence; the equal
+  test.out is the strong one. Line B catches a write that P1 let pass. Why P1 did, presumably a wider argv[0]
+  capability on the native route, is not checked.
+- Which footing the paper's perlbench row stands on is the project lead's question.
+
+### Pre-registration: the $0 compatibility arm, perlbench test on the trap-route twin (written 2026-11-30 14:52 host time (+08), 06:52Z, before the run)
+
+**The arm** (an experiment, never a port script; in the campaign only on the lead's word).
+- `ports/dollar0/dollar0.py` (`4b7a2805`). Under `PERL_CAPSTONE_DOLLAR0_ARGV0_ONLY`, perl_parse sets PL_origalen, the
+  area a write to $0 may overwrite, to argv[0]'s own string, strlen + 1, instead of the contiguous argv[] + environ[]
+  block. Without the define the source is the tree's own.
+- `build-dollar0.sh` (`a3629992`) builds it as `build-ports.sh` builds perl-stock and perl-full. Every image reads
+  ILLEGAL=0.
+
+| arm | tree | image strip / full |
+|---|---|---|
+| perl-d00 | B5TL1 + the edit, no define | `f3c8c80d` / `4ce92612`: **byte-identical to perl-stock and B5TL1** |
+| perl-d0 | B5TL1 + the edit + define | `3c0461c8` / `a0cf7ba2` |
+| perl-fulld0 | perl-full + the edit + its defines + define | `0f82bc8e` / `9eff393e` |
+
+**The run.** `ports/dollar0/twin-d0.sh` (`68412b38`) runs one twin boot, as `renew/twin-renew.sh` does: qemu-crv,
+Image.twin `749fed26`, init-twin with a 3,600 s bound per stage. Its three stages are the board stage
+`B5TL1/500.perlbench_r` (makerand.pl, then test.pl) with the image replaced:
+- B5TL1, the control (`f3c8c80d`);
+- B5TLD, perl-d0;
+- B5TLF, perl-fulld0.
+
+`grade-spec-chain-v2.py` grades them with `SPEC_STAGE_ROOT=ports/dollar0/root`, by specdiff of makerand.out and
+test.out against SPEC's reference.
+- **Positive control of the reader, before this pre-registration.** `run-stage.py read` on LSHOFFL's perlbench block
+  against this root reads `specdiff 1/2 PASS`, with test.out FAIL, and exits 1.
+
+**Predictions.**
+1. **Control (B5TL1).** One `.perl-native` child faults with cause 28 at memset's store (vaddr 0x11498), with ra in
+   Perl_magic_set. test.out is not SPEC's, so the stage is not PASS. makerand.out is SPEC's.
+2. **B5TLD and B5TLF.** No cause-28 line in their spans, and both makerand.out and test.out are SPEC's (PASS).
+3. **Recorded, not predicted:** each command's time, and any other fault line.
+
+**What is read.** Whether the $0 edit alone makes test.pl's output SPEC's on Line B, with and without the port. That
+is evidence for the lead's choice, not a campaign row. N=1, on the twin.
