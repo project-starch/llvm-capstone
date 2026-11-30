@@ -138,3 +138,18 @@ per arm. Of boards 1 and 3, the one the stage-2 x264 bracket does not take goes 
   sha256, the Plain grader, P1-P3.
 - **Reading:** Plain's g1b (N = 3) and x264b (N = 3) come from two boards. The cross-board offset on the same CF image
   is within 0.06 % (b5b2-campaign RESULTS); it is reported beside each mean and not corrected.
+
+## Amendment 3 (2026-11-30, after Amendment 2's session, before any boot it adds): board 1's long boots read nothing; they rerun on board 2
+
+**What happened (read at source by the runtime lane).** Amendment 2's session ran on board 1 (plm3-20261128T0834):
+PLM-g2i read (imagick 9.73 s, the control and the board's Tier 1 on rvbase). The three long boots read **NO READING**:
+each ended by the runner's silence limit (RUN END rc=3, "SILENCE 1200 s without a new byte") after /init's 120 s
+heartbeat simply stopped, at uptime 3,639.87 s (x264b, inside x264's run), 7,255.69 s (g1b, inside mcf; lbm, nab and
+xz read 959.89, 628.37 and 4,414.05 s) and 33,041.05 s (x264b, about 400 s before its run would end). The same five
+images ran to the end on board 2. Board 1 had never run rvbase before (P1's Plain rows ran on boards 2 and 3), and its
+long boots on 14f2ef81a and b42c8c644 read cleanly. Cause not established: a stop of board 1 under rvbase (its WNS is
++0.177 ns against Line B's about +0.6) and a console loss are both open (ISSUES I-18).
+- The partial g1b on board 1 is **not used**: the PREREG reads a stage only from its own complete boot.
+- **Added session, on board 2** (rvbase proven there by Amendment 1's session): FLASH-RVB, PLM-g2i (control), PLM-x264b,
+  PLM-g1b, PLM-x264b, the flash back to b42c8c644. Images, grader, C10 rule, bounds and predictions unchanged.
+- rvbase does not go on board 1 again until I-18 is understood.
