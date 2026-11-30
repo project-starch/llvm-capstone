@@ -10356,6 +10356,50 @@ natperl's waited 3 s. No fault line, and no test in test.pl fails on it. Unexpla
 The third is a kernel change, outside this lane. Whether any of the three enters the campaign is the lead's decision,
 as the `$0` arm's was. N=1, on the twin, and no cost was read.
 
+### Pre-registration: env1 on the pselect6 sigset-pack loader, a kernel-only pair (written 2026-12-01 03:51 +08, before either boot)
+
+**Question.** env1 (twin-e2) left one difference from SPEC's test.out, `op/sselect.t`, whose selects get ENOSYS in a
+domain. The runtime lane wrote the kernel loader that line names (runtime/b5b2-linux 1d4ecda3f49f,
+`b5b2-linux-2026-11-25/pselect-loader/`) and checked it on the twin with a directed pair. With it, does perlbench's
+test.pl give SPEC's test.out on the trap route? This gives the lead evidence; the choice (the loader, or sselect.t
+accepted as the one known difference) stays the lead's.
+
+**The pair.** Two twin boots by `twin-psel.sh NAME KERNEL`, identical except the kernel:
+- **e3f, the control:** trapk/fpga-final's Image, `d149f4eb54f60d5b`;
+- **e3p:** runtime's trapk/fpga-psel Image, `b0d4ff87f236d2ed`: fpga-final plus the loader (loader.c, uaccess.c,
+  fs/select.c, sublet-uaccess.h).
+- Both Images carry the same built-in initramfs (`03a582b1132d8af3` decompressed), which holds a `B5TL1-502.gcc_r`
+  stage. So `/init` is init-twin plus one line that skips every stage not named `B5TLP-*`
+  (`init-twin-onlyp`); the gcc stage never runs.
+- Everything else is env1's, as twin-e2 ran it: the probes pnat and pdom running probe.pl, the B5TLP stage (the `$0`
+  edit, PATH exported), the keep-tags firmware, 962 MB, `sublet.dom_wide_grants=1`, boot-plugin.py, and
+  grade-spec-chain-v2.py. The overlay's file hashes equal twin-e2's apart from `/init` (stubbed dry run for both
+  arms).
+- twin-e2 booted `rectrace-lb/Image.twin` (749fed26), which is not fpga-final. So e3f, not e2, is e3p's baseline.
+
+**Predictions.**
+- **e3f:** as e2.
+  - pdom's two selects read `n=-1 errno=38` in 0 s.
+  - `op/sselect.t` fails tests 13 and 14.
+  - test.out is e2's (`4069b871`, 15,562 B), differing from SPEC's in the sselect lines alone.
+  - Grader MISS, specdiff 1/2.
+- **e3p:**
+  - pdom's selects read native's: `n=0`, 3 s.
+  - `op/sselect.t` passes; it installs no signal handler, so the trap route's "caught signals are not supported" limit
+    does not apply.
+  - test.out equals SPEC's; specdiff 2/2.
+  - The grader's verdict for B5TLP is HIT.
+- **Both:** pdom's `/bin/sleep 3` keeps e2's unexplained 0 s, since sleep does not use select; no `sublet: fault`
+  line.
+
+**How each outcome reads.**
+- **e3p as predicted, e3f as predicted:** with the `$0` edit, PATH and the loader, Line B's perlbench test.pl gives
+  SPEC's output on the twin. N=1, twin only; no cost is read.
+- **e3p's test.out differs from SPEC's elsewhere:** a further cause, reported with its lines.
+- **e3f's test.out differs from e2's:** Image.twin and fpga-final differ in more than this. Reported; e3p is still
+  read against e3f.
+- **Either boot ends without the stage's end line, or with a fault:** no reading for that arm.
+
 ## Table 3 on the trap-route twin (2026-11-30 / 12-01; instruments and result lines in `tests/table3-twin/`)
 
 **What was run.**

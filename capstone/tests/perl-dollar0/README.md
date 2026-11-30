@@ -19,6 +19,8 @@ These are the instruments behind three sections of `capstone/docs/ref/nested-all
 - `twin-env.sh` runs the second boot:
   - `probe.pl`, run by `probes.list` under natperl and under B5TL1's image, with /init's environment;
   - one stage, the perl-d0 stage with `PATH` exported in its run.sh.
+- `twin-psel.sh NAME KERNEL` runs env1 again on a chosen kernel, the pselect6 loader pair (e3f on fpga-final, e3p on
+  the loader's kernel), with `init-twin-onlyp`: init-twin plus one line that runs only `B5TLP-*` stages.
 - `RAN-SHA256.txt` gives the hashes of the files as they ran, including both stages' run.sh.
 - `results-d0a.txt` holds the first boot's result lines: the grades, the faults, the failing tests and the test.out
   diff. It is not the capture.
