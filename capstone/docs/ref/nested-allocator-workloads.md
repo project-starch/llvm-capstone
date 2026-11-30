@@ -10436,6 +10436,59 @@ Two choices remain the lead's:
 The loader's own limit is unchanged: a process that installs a caught signal handler is killed on the trap route.
 sselect.t installs none.
 
+### Pre-registration: does a domain's child run, and does its status come back? env2 on the trap-route twin (written 2026-12-01 05:04 +08, before either boot)
+
+**Question.** In env1 (e2, e3f, e3p), the domain's `system('/bin/sleep', 3)` returned `$?` = 0 after 0.01-0.02 s,
+while natperl's waited 3 s. Either the child never runs and the parent reads 0, or the child runs and the parent's
+wait returns without its status. Either way, every test.pl case that reads `system()`, a backtick or `$?` is suspect
+on the protected arm, even with test.out equal to SPEC's. The runtime lane asked for this probe before any perlbench
+full-test number is used.
+
+**The probe.** `probe2.pl WHO`, run by `probes.list` under natperl (pnat) and under B5TL1's perl image (pdom), the
+same two images as env1. In order:
+1. `system("/bin/sh -c 'echo X > /tmp/m-WHO'")`, then the file at once.
+2. A backtick of `echo Y`, with its `$?`.
+3. `system('/bin/false')` and `system('/bin/sh', '-c', 'exit 7')`: their `$?`.
+4. `system("/bin/sh -c 'sleep 2; echo Z > /tmp/z-WHO'")`. It reads `$?` and the elapsed uptime, then the file at once,
+   then again after the parent's own `sleep 4`.
+5. `system('/nonexistent-probe')`: the negative control. A program that cannot start.
+6. A pipe open of `/bin/echo P`: what it reads and its `$?`.
+7. `fork`: the child writes `/tmp/f-WHO` and exits 9. The parent runs `waitpid`, sleeps 1 s, then reads `$?` and the
+   file. This is last, because a fork from a domain is the least-known path.
+
+On the host's perl the probe reads `status` 0, 256, 1792, 0 (sleep2, up-diff 2.00, the file present at once), -1 with
+errno 2, `[P]`, and 2304 for fork, with every file present. That is the positive control of the reading.
+
+**The boots.** `twin-child.sh NAME KERNEL`. It is twin-psel.sh's boot (`init-twin-onlyp`, smoke control, keep-tags
+firmware, 962 MB, wide grants) with the probes only and no stage. The overlay's other files equal e3f's.
+- **ch-f:** fpga-final, the control kernel of e3f;
+- **ch-p:** fpga-psel, e3p's kernel.
+
+The loader touches pselect6 alone, so the two should read alike. Both run because each boot takes minutes.
+
+**How each reading is classified, per domain line:**
+- **A, the child runs, its status is lost.**
+  - `/bin/false` and `exit 7` read 0, not 256 and 1792.
+  - sleep2 returns in under 1 s, with the file ABSENT at once and present after 4 s.
+  - The backtick and the pipe read `[Y]` and `[P]` (their data come through the pipe, not the wait).
+- **B, the child never runs.**
+  - Every file stays ABSENT, including after 4 s.
+  - The backtick and the pipe read empty.
+- **C, the child runs and is waited.**
+  - The statuses equal native's.
+  - sleep2 takes about 2 s and its file is present at once. env1's `/bin/sleep` result is then specific to that program.
+
+**Prediction.** pnat reads as the host. For pdom, A. This is a lean, not a derivation: env1's `rc=0` rules out only a
+failed exec (perl's `$?` would be -1), and A and B both fit it. fork in pdom may return undef; that is read as it
+comes. No `sublet: fault` line.
+
+**What follows.**
+- **A or B:** an ISSUES entry of its own, for the trap route's `wait4` / spawn path, before any perlbench test.pl
+  number on the protected arm is used.
+- **C:** env1's `/bin/sleep` reading is narrowed to that program.
+
+N=1 per kernel, twin only.
+
 ## Table 3 on the trap-route twin (2026-11-30 / 12-01; instruments and result lines in `tests/table3-twin/`)
 
 **What was run.**

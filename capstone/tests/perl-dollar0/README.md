@@ -29,6 +29,9 @@ These are the instruments behind three sections of `capstone/docs/ref/nested-all
 - `results-e3.txt` holds the result lines of the loader pair (twin-psel.sh, `twin-e3f` and `twin-e3p`), made by
   `results-e3.py`: results-e2.txt's lines plus the unified diff of test.out against SPEC's and every sselect line.
   Run on twin-e2, the script reproduces every line of results-e2.txt (the control).
+- `twin-child.sh NAME KERNEL` runs `env2/probe2.pl` under natperl and B5TL1's perl image, with no stage. Each child
+  started by `system()`, a backtick, a pipe open or `fork` leaves a file, so the boot tells a child that never ran
+  from a status that never came back (boots ch-f on fpga-final and ch-p on fpga-psel).
 
 The edited perl.c and SPEC's test tree are not committed, because they are licensed SPEC source. Paths read `<hdd>/`
 for the lab disk.
