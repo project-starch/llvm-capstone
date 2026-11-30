@@ -10730,6 +10730,30 @@ script's context, so its kernel time is in the script's own CPU.
 M-17 stays as filed: a domain's perl cannot start a child. The perlbench test.pl row cites it, together with this
 measurement.
 
+#### Amendment 4 to env4 (written 2026-12-01 05:46 +08, after the result, before nat4e): wall time and forks per script (asked by the runtime lane)
+
+The result above reads CPU, and cutime counts only reaped children's CPU. A child that sleeps or waits adds wall time
+on a native arm and no CPU, and the perlbench row compares wall time. nat4d's process count, 1,239, cannot settle
+this: the harness's own forks per script are not known.
+
+**T3Times v4.** Each script also logs two things:
+- **forks:** the `/proc/stat` "processes" counter at its exit minus at its load. Scripts run one at a time, so this
+  counts its own process tree's forks, plus init's 120 s ticker if that fires inside the window;
+- **wall:** `/proc/uptime` at exit minus at load.
+
+The self-test now needs a fork count above 0 as well. On the host, a script running `system("sleep 1")` logged a
+wall of 1.01 s with 0 descendants' CPU. That is the case the CPU reading cannot see.
+
+**Readings (nat4e).** The scripts whose window saw a fork: their number, their forks, and their wall and own CPU.
+
+**Predictions.**
+- Most scripts read forks 0. A ticker fork lands in roughly one window per 120 s of test.pl, which is about 4 over
+  the run.
+- The forking scripts' wall exceeds their own CPU by under 5 s in total.
+
+If a script shows forks beyond the ticker and a wall/CPU gap, its children's wall time is sized there, script by
+script.
+
 ## Table 3 on the trap-route twin (2026-11-30 / 12-01; instruments and result lines in `tests/table3-twin/`)
 
 **What was run.**

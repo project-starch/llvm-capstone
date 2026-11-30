@@ -23,10 +23,12 @@ for l in raw.splitlines():
         print(l)
 rows = []
 for l in tl.decode(errors='replace').splitlines():
-    f = l.split(None, 8)
+    f = l.split()
     if len(f) >= 8 and f[0] == 'T3T':
+        v4 = len(f) >= 11 and f[8].lstrip('-').isdigit() and f[9].isdigit()   # v4 adds forks and wall (cs)
         rows.append(dict(d=int(f[1]), pid=int(f[2]), ppid=int(f[3]), u=float(f[4]) / 100, s=float(f[5]) / 100,
-                         cu=float(f[6]) / 100, cs=float(f[7]) / 100, name=f[8] if len(f) > 8 else ''))
+                         cu=float(f[6]) / 100, cs=float(f[7]) / 100, forks=int(f[8]) if v4 else None,
+                         wall=int(f[9]) / 100 if v4 else None, name=l.split(None, 10 if v4 else 8)[-1]))
 d1 = [r for r in rows if r['d'] == 1]
 pids1 = {r['pid'] for r in d1}
 forked = [r for r in d1 if r['ppid'] in pids1]          # a script's fork() copy: same depth, parent a script
@@ -42,6 +44,14 @@ print(f'scripts own CPU {own:.2f} s; their waited-for descendants {kids:.2f} s; 
 top = sorted(scripts, key=lambda r: -(r['cu'] + r['cs']))[:12]
 for r in top:
     print(f'  descendants {r["cu"] + r["cs"]:7.2f} s own {r["u"] + r["s"]:7.2f} s  {r["name"]}')
+if scripts and scripts[0]['forks'] is not None:
+    fk = [r for r in scripts if r['forks'] > 0]
+    wall = sum(r['wall'] for r in scripts)
+    print(f'v4: scripts wall {wall:.2f} s; scripts whose window saw a fork: {len(fk)}, forks {sum(r["forks"] for r in fk)}, '
+          f'their wall {sum(r["wall"] for r in fk):.2f} s, their own CPU {sum(r["u"] + r["s"] for r in fk):.2f} s')
+    for r in sorted(fk, key=lambda r: -r['wall'])[:20]:
+        print(f'  forks {r["forks"]:3d} wall {r["wall"]:7.2f} s own {r["u"] + r["s"]:7.2f} s descendants '
+              f'{r["cu"] + r["cs"]:5.2f} s  {r["name"]}')
 d2 = [r for r in rows if r['d'] >= 2]
 print(f'perls started below the scripts (depth >= 2): {len(d2)}, own CPU {sum(r["u"] + r["s"] for r in d2):.2f} s')
 to = block('test.out')
