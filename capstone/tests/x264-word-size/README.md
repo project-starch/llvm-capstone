@@ -57,7 +57,8 @@ bits, then a flush.
 - Bits shift out of `cur_bits` before they are stored.
 
 **The candidate fix:** osdep-word-size.patch, `#define WORD_SIZE sizeof(intptr_t)`. It makes the Capstone writer equal to
-Plain's in this test. It is not applied anywhere.
+Plain's in this test. With it, the full 156-frame stream is byte-identical to Plain's and decodes exactly (FULL-STREAM.md).
+It is not applied to any campaign image.
 
 ## What this does not show
 
@@ -66,7 +67,7 @@ Plain's in this test. It is not applied anywhere.
 - **The time effect.** Capstone's x264 runs a different bit-writer branch from Plain's. The encoder's decisions and
   reconstructed frames are equal, so the analysis and motion search, which are most of the run, are the same work. The
   bit writer's share of x264's time is not measured.
-- **Other programs.** Whether any other SPEC program uses sizeof(void*) as its word size is not audited.
+- **Other programs:** audited in CENSUS.md. x264 is the only wrong output found.
 
 ## Decisions
 
