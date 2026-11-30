@@ -68,3 +68,25 @@ an amendment before any boot. This is also the train item 6 memory check for gcc
   train01.c). This kit measures train01 only, as the paper did.
 - The board and arm order are blocks, not ABBA: three flashes instead of five, accepted because Line B's same-board
   repeat spread is 0.06 % or less on long stages; the boards' offset is about 0.06 % on CF.
+
+## Amendment 1 (runtime lane, 2026-12-01): the twin replay read; before any boot
+
+**Result: G1 holds on the twin.** Each arm's stage reaches QSTEP-END rc=0 with `control … rc=7`, graded PASS
+(`specdiff 1/1 PASS`); the .s equals SPEC's train01 reference byte for byte (c786c07f51d56232…) on all three; all five
+output hashes are equal across CF, CS and PLM.
+
+| arm | twin | boot log (not committed) | grade | twin time (not a prediction of the board's) |
+|---|---|---|---|---|
+| CF | qemu-crv, fw-y, 962M | trapk/run-gtr-CF/boot.log | B5TL1-502.gcc_r=PASS | 221.15 s |
+| CS | qemu-on.sh, fw-y, 962M | trapk/run-gtr-CS/boot.log | B5TL1-502.gcc_r=PASS | 191.97 s |
+| PLM | twin-plain.py, fw-n, 962M | gtr/twin/PLM-gtr/boot.log | PLM-502.gcc_r=PASS | 69.05 s |
+
+- **Correction to "The stage and the overlays":** the .s is NOT carried by its hash alone. The campaign init exports
+  `SPEC_INBAND_MAX=67108864` (init:8), so the 992,757 B .s ships in-band and specdiff runs on it, as for every other
+  output. The board's UART carries it gzip'ed and base64'ed (about 100 KB).
+- **Positive controls:** a copy of CF's log with one instruction in the in-band .s changed (`mov` → `mox`) grades
+  `specdiff 0/1 PASS`, MISS, exit 1. A copy with only the .s hash line changed still grades PASS: the grader validates
+  the in-band file and does not cross-check it against its hash line. The cross-arm hash compare above uses the hash
+  lines; the specdiff uses the files.
+- The memory check (train item 6) for gcc: the run completes at 962M on all three twins.
+- Nothing else changes. The board lane arms the session on board 3 after the attribution session's .done.
