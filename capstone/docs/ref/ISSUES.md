@@ -13650,6 +13650,13 @@ x264b), and board 1 in general (its 9-hour x264b boots on 14f2ef81a and b42c8c64
   board 1 under rvbase against the same image under b42c8c644. The runner should also timestamp the socket's
   disconnect and poll the console host's health every 30 s. rvbase has no Capstone LED aperture mux.
 - **Until then rvbase does not run on board 1.**
+- **New instance, no boot and no rvbase (2026-11-30, board lane; read at source by the runtime lane):** the suites
+  session (b5b2-suites Amendment 1, b5b2linux/su-b1-20261130T1327*) stopped at its first step, a flash to b42c8c644 on
+  board 1 at 13:27Z. Board 1's console host did not answer: power-state and NV-readback queries failed, and the lease
+  request timed out (ConnectTimeoutError on the host's API port), both for the flash and for the flash-back after the
+  stop (13:28Z). Nothing was uploaded or programmed; board 1's last readback is 14f2ef81a (2026-11-29). With no boot
+  and no rvbase, this instance is the console host's alone, which favours the console path for the three stops above
+  without excluding a board-side cause there. The board lane probes the host read-only every 30 min.
 
 **A grading defect found beside it:** the session's orchestrator reported "four boots read" while the grader read NO
 READING for three of them; the board lane has been asked to fix that gate and negative-test it on these captures.
