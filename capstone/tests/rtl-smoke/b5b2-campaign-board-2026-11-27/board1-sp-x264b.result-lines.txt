@@ -1,5 +1,9 @@
+# RETRACTION (2026-11-28, dev 59f229e2579d; campaign 7aa0ea1c229c): every "x264_r=PASS" / "7/7 data outputs EQUAL" below on a
+# Capstone arm is reproducibility, not correctness. X264_REF's BuckBunny_New.264 key is the malformed stream every Capstone
+# x264 writes (WORD_SIZE = sizeof(void*) = 16 on capstone64). The reconstructed frames remain a correct-output check.
+
 # board 1, 14f2ef81a: SP-B5TL1-x264b (spectest Amendment 13)
-# cut at 2026-11-27T20:46:14Z; session spb1e-20261126T0550
+# cut at 2026-11-30T07:12:19Z; session spb1e-20261126T0550
 
 ## orchestrator log
 2026-11-26T05:50:59Z armed

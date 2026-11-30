@@ -1,5 +1,5 @@
 # board 2, b42c8c644: b5b2-campaign Phase C (v1 port) and CF-g1b
-# cut at 2026-11-27T20:46:14Z; session camp2cb1-b2-20261126T1809
+# cut at 2026-11-30T07:12:19Z; session camp2cb1-b2-20261126T1809
 
 ## orchestrator log
 2026-11-26T18:09:35Z armed dry=0 board 2 plan <path>/b5b2linux/camp-b2-cb1.plan; waits for <path>/b5b2linux/cfp2-b2-20261126T1531.done

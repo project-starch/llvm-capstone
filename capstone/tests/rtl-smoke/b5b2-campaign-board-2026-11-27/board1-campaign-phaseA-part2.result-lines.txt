@@ -1,5 +1,5 @@
 # board 1: Phase A resumed (the flash retry read back; CF-g2i failed start on a dead socket, the rerun busy race)
-# cut at 2026-11-27T20:46:14Z; session camp6r1-b1-20261126T2055
+# cut at 2026-11-30T07:12:19Z; session camp6r1-b1-20261126T2055
 
 ## orchestrator log
 2026-11-26T20:55:53Z armed dry=0 board 1 plan <path>/b5b2linux/camp-b1-r1.plan; waits for <path>/b5b2linux/camp2-b1-20261126T1544.done

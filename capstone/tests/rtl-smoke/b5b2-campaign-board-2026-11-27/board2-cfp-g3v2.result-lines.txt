@@ -1,5 +1,5 @@
 # board 2, b42c8c644: the nested lane's CFP-B5TL1-g3v2 / g3v2ff pair
-# cut at 2026-11-27T20:46:14Z; session cfp2-b2-20261126T1531
+# cut at 2026-11-30T07:12:19Z; session cfp2-b2-20261126T1531
 
 ## orchestrator log
 2026-11-26T15:31:10Z armed dry=0; waits for <path>/b5b2linux/zcb2-b2-20261126T1531.done
