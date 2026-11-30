@@ -1,0 +1,55 @@
+# ch3 (trap-route twin, fpga-final, 2026-12-01 05:17-05:18 +08), env3 read against afe5553d91a8: result lines only
+## capture e002d333143a7f2d initramfs 63efada30c3da090 kernel d149f4eb54f60d5b
+okTRAPTEST: control smoke.dom rc=7
+CHILD native sh-write ret=0 status=0 up-diff=0.03 file-now=[X]
+CHILD native backtick out=[Y] status=0
+CHILD native /bin/false status=256
+CHILD native sh-exit-7 status=1792
+CHILD native sh-sleep2-write status=0 up-diff=2.03 file-now=[Z] file-after-4s=[Z]
+CHILD native nonexistent status=-1 errno=2
+CHILD native pipe-open [P] status=0
+CHILD native fork pid=positive waitpid=the-pid status=2304 file=[F]
+CHILD native END
+CHILD domain sh-write ret=-1 status=0 up-diff=0.01 file-now=ABSENT
+CHILD domain backtick out=[] status=-1
+CHILD domain /bin/false status=-1
+CHILD domain sh-exit-7 status=-1
+CHILD domain sh-sleep2-write status=-1 up-diff=0.01 file-now=ABSENT file-after-4s=ABSENT
+CHILD domain nonexistent status=-1 errno=38
+CHILD domain pipe-open no-open
+CHILD domain fork pid=undef waitpid=-2 status=-1 file=ABSENT
+CHILD domain END
+CHILD domain-sh sh-write ret=-1 status=0 up-diff=0.01 file-now=ABSENT
+CHILD domain-sh backtick out=[] status=-1
+CHILD domain-sh /bin/false status=-1
+CHILD domain-sh sh-exit-7 status=-1
+CHILD domain-sh sh-sleep2-write status=-1 up-diff=0.00 file-now=ABSENT file-after-4s=ABSENT
+CHILD domain-sh nonexistent status=-1 errno=38
+CHILD domain-sh pipe-open no-open
+CHILD domain-sh fork pid=undef waitpid=-2 status=-1 file=ABSENT
+CHILD domain-sh END
+CHILD domain-sh-env sh-write ret=-1 status=0 up-diff=0.01 file-now=ABSENT
+CHILD domain-sh-env backtick out=[] status=-1
+CHILD domain-sh-env /bin/false status=-1
+CHILD domain-sh-env sh-exit-7 status=-1
+CHILD domain-sh-env sh-sleep2-write status=-1 up-diff=0.00 file-now=ABSENT file-after-4s=ABSENT
+CHILD domain-sh-env nonexistent status=-1 errno=38
+CHILD domain-sh-env pipe-open no-open
+CHILD domain-sh-env fork pid=undef waitpid=-2 status=-1 file=ABSENT
+CHILD domain-sh-env END
+CHILD domain-stage sh-write ret=-1 status=0 up-diff=0.01 file-now=ABSENT
+CHILD domain-stage backtick out=[] status=-1
+CHILD domain-stage /bin/false status=-1
+CHILD domain-stage sh-exit-7 status=-1
+CHILD domain-stage sh-sleep2-write status=-1 up-diff=0.00 file-now=ABSENT file-after-4s=ABSENT
+CHILD domain-stage nonexistent status=-1 errno=38
+CHILD domain-stage pipe-open no-open
+CHILD domain-stage fork pid=undef waitpid=-2 status=-1 file=ABSENT
+CHILD domain-stage END
+@@PROBE-STAGE rc=0
+@@QSTEP-END B5TLP-probe rc=0
+fault lines (sublet: fault) in the capture: 0
+## e2/e3f/e3p: domain entries of test.pl's scripts (console lines, dump lines, distinct pids)
+e2 317 317 317
+e3f 317 317 317
+e3p 317 317 317

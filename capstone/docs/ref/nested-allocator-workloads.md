@@ -10489,7 +10489,7 @@ comes. No `sublet: fault` line.
 
 N=1 per kernel, twin only.
 
-### Result: env2 (SCOPE CORRECTED below, the same day). B, not the predicted A. A domain's child never starts: fork answers ENOSYS. env1's `rc=0` was a stale `$?`, not a status (trap-route twin, 2026-12-01 05:05-05:06 +08, read against 8dbab3a8e222; result lines in `tests/perl-dollar0/results-ch.txt`; ISSUES M-17)
+### Result: env2 (a same-day scope correction below was withdrawn by env3; this reading stands). B, not the predicted A. A domain's child never starts: fork answers ENOSYS. env1's `rc=0` was a stale `$?`, not a status (trap-route twin, 2026-12-01 05:05-05:06 +08, read against 8dbab3a8e222; result lines in `tests/perl-dollar0/results-ch.txt`; ISSUES M-17)
 
 **pnat, on both kernels, reads as the host.**
 - status 0, 256, 1792;
@@ -10528,7 +10528,7 @@ test.out depends on a child running, or each such test passes on -1 as well. Tha
 a check of every test, and it is why M-17 is filed before any perlbench test.pl number on the protected arm is used.
 The fix is the perl port's: a `posix_spawn`-based `system()`/`popen`. That is a port change and the lead's call.
 
-### Correction to env2's Result: its reading holds for one launch context, and its test.pl consequence is withdrawn (written 2026-12-01 05:16 +08)
+### Correction to env2's Result (written 2026-12-01 05:16 +08), WITHDRAWN by env3's Result below: it read test.pl's 317 domain entries as children of a domain perl; the harness that starts them is native perl
 
 env2's Result said that a Line B domain's perl starts no child, and that every test.pl case that starts a process
 gets -1 on the protected arm. **Both are withdrawn.**
@@ -10579,6 +10579,49 @@ firmware, 962 MB, wide grants), with env3's probes and one stage. probe2.pl is u
   again before anything else.
 
 N=1, twin only.
+
+### Result: env3. Every domain context gets ENOSYS from fork, the stage included. So the 05:16 correction above is WITHDRAWN, and env2's reading stands (trap-route twin, fpga-final, 2026-12-01 05:17-05:18 +08, read against afe5553d91a8; result lines in `tests/perl-dollar0/results-ch3.txt`)
+
+**pnat reads as the host. pdom, psh, pshe and the stage arm all read alike:**
+- `system()` returns -1 at once;
+- the backtick gives `[]` with `$?` -1;
+- the pipe open fails and `fork` returns undef;
+- no file appears, at once or after 4 s;
+- the negative control gives errno 38.
+
+Smoke rc=7, and no fault line.
+
+**The prediction for the stage arm fails.** So does the lean for psh and pshe. The outcome is the registered fourth
+branch, "the stage arm fails as well: read the captures again". Read again:
+- B5TLP's run.sh runs test.pl under natperl, a native process:
+  `"$S/natperl" -I. -I./lib -e '$^X="../sw/perl"; do "./test.pl"'`. So t/TEST's `open(..., "$cmd |")` forks
+  natively.
+- Each script runs through `../sw/perl` as a domain leaf.
+- The 634 `.perl-native` lines are 317 distinct pids. Each pid's line is printed twice, once on the console and once
+  in init's dmesg dump. That is one domain per script.
+- No domain started a domain child of its own.
+
+The 05:16 correction misread those entries as children of a domain perl. It is withdrawn, and so is the claim it
+withdrew ("Both are withdrawn" there). Every probe2 reading on Line B, in every launch context, says that a perl
+domain starts no child.
+
+**For the perlbench test.pl footing, restated.**
+- test.pl's harness is native, so all 317 scripts run on the protected arm.
+- Inside a script, any child start gets -1 or an empty result in the domain.
+- 80 of the 274 `t/*/*.t` files contain `runperl`, `fresh_perl`, `system`, a backtick, `fork` or a pipe open. That is
+  a static count of source text, not of executed paths.
+- test.out equals SPEC's on the loader kernel (e3p), so none of those failures changes an ok line.
+- The work differs from a fork-capable arm's by whatever those children take. That share is the next measurement.
+
+ISSUES M-17 is restored to its first reading, with the trail. The runtime lane has relayed the correction to the lead.
+
+**What went wrong, twice.**
+- The first error was generalizing from one launch context; the second probe was right to ask about context.
+- The second error was reading 317 domain entries as a domain perl's children without reading which process ran
+  test.pl. run.sh:35 says it in one line.
+
+The capture already held the answer both times. What would have caught it: before naming a process's children, read
+the line that starts the parent.
 
 ## Table 3 on the trap-route twin (2026-11-30 / 12-01; instruments and result lines in `tests/table3-twin/`)
 

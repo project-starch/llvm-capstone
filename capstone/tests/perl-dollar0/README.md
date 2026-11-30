@@ -36,6 +36,7 @@ These are the instruments behind three sections of `capstone/docs/ref/nested-all
 - `twin-child3.sh NAME KERNEL` runs env3: probe2.pl under natperl, and under pdom's image in four launch contexts. The
   contexts are init's direct call, a shell parent (`env3/psh.dom`), a shell parent with the stage's exports
   (`env3/pshe.dom`) and a stage run.sh (`env3/stage/B5TLP-probe`).
+- `results-ch3.txt` holds env3's result lines, and the count of test.pl's script domains in e2, e3f and e3p.
 
 The edited perl.c and SPEC's test tree are not committed, because they are licensed SPEC source. Paths read `<hdd>/`
 for the lab disk.
