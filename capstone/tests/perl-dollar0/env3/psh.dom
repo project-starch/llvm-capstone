@@ -1,0 +1,3 @@
+#!/bin/sh
+# env3 psh: pdom's image under a shell parent (not exec'd), init's environment unchanged
+cp /probes/pdom.dom /tmp/run/x.dom && /tmp/run/x.dom "$@"

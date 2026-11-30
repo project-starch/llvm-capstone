@@ -1,0 +1,5 @@
+#!/bin/sh
+# env3 pshe: pdom's image under a shell parent, with the stage run.sh's two exports
+export CAPSTONE_VM_STATS=1
+export PATH=/sbin:/usr/sbin:/bin:/usr/bin
+cp /probes/pdom.dom /tmp/run/x.dom && /tmp/run/x.dom "$@"

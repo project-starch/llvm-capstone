@@ -1,0 +1,4 @@
+pnat /probe2.pl native
+pdom /probe2.pl domain
+psh /probe2.pl domain-sh
+pshe /probe2.pl domain-sh-env

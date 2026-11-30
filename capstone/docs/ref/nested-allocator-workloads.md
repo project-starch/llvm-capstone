@@ -10489,7 +10489,7 @@ comes. No `sublet: fault` line.
 
 N=1 per kernel, twin only.
 
-### Result: env2. B, not the predicted A. A domain's child never starts: fork answers ENOSYS. env1's `rc=0` was a stale `$?`, not a status (trap-route twin, 2026-12-01 05:05-05:06 +08, read against 8dbab3a8e222; result lines in `tests/perl-dollar0/results-ch.txt`; ISSUES M-17)
+### Result: env2 (SCOPE CORRECTED below, the same day). B, not the predicted A. A domain's child never starts: fork answers ENOSYS. env1's `rc=0` was a stale `$?`, not a status (trap-route twin, 2026-12-01 05:05-05:06 +08, read against 8dbab3a8e222; result lines in `tests/perl-dollar0/results-ch.txt`; ISSUES M-17)
 
 **pnat, on both kernels, reads as the host.**
 - status 0, 256, 1792;
@@ -10527,6 +10527,58 @@ empty capture where native runs the child. test.out still equals SPEC's on the l
 test.out depends on a child running, or each such test passes on -1 as well. That is a statement about test.out, not
 a check of every test, and it is why M-17 is filed before any perlbench test.pl number on the protected arm is used.
 The fix is the perl port's: a `posix_spawn`-based `system()`/`popen`. That is a port change and the lead's call.
+
+### Correction to env2's Result: its reading holds for one launch context, and its test.pl consequence is withdrawn (written 2026-12-01 05:16 +08)
+
+env2's Result said that a Line B domain's perl starts no child, and that every test.pl case that starts a process
+gets -1 on the protected arm. **Both are withdrawn.**
+- t/TEST runs each of test.pl's 317 scripts as a child through `open(..., "$cmd |")` (t/TEST:688). SPEC's `my_popen`
+  forks (util.c:2512).
+- The twin's dmesg lists those children entering their domains: 634 `.perl-native[N] enters` lines in each of e2,
+  e3f and e3p, and 317 per arm in twin-d0a.
+- twin-d0a's B5TL1 arm ran the stock image `f3c8c80d`, the very file env2 probed as pdom.
+
+So the image forks inside a stage's run.sh, and gets ENOSYS when `/init` starts it directly. env2's lines are
+readings of that second context only. The mechanism paragraph stands for it: fork returns ENOSYS, and `pp_system`
+leaves `$?` stale. So does env1's corrected `rc=0`, since env1's pdom was launched the same way. ISSUES M-17's heading
+is corrected to match. The runtime lane relayed the withdrawn inference ("test.pl compares unequal work") and has
+withdrawn it.
+
+What would have caught it: the e2/e3 captures were already read for this prediction, and they held 634 child entries.
+A claim about every test.pl case needed one look at the harness that runs them, before it was written.
+
+### Pre-registration: env3, which launch context a domain's fork depends on (written 2026-12-01 05:16 +08, before the boot)
+
+**Question.** pdom's image (`f3c8c80d`) gets ENOSYS from fork when init starts it directly (env2), and forks when
+perl runs from a stage's run.sh (twin-d0a). Which difference matters?
+
+**The boot.** `twin-child3.sh ch3 fpga-final`. It is twin-child.sh's boot (`init-twin-onlyp`, smoke control, keep-tags
+firmware, 962 MB, wide grants), with env3's probes and one stage. probe2.pl is unchanged.
+1. **pnat:** natperl, as env2.
+2. **pdom:** the image started by init directly: `bounded 900 ./pdom.dom`, so it is setsid's exec, stdin /dev/null,
+   init's environment. This repeats env2.
+3. **psh:** the same image, started by a `#!/bin/sh` script that init starts the same way. The shell stays as its
+   parent; the environment is unchanged.
+4. **pshe:** as psh, plus the stage run.sh's two exports (`CAPSTONE_VM_STATS=1`, PATH).
+5. **The stage `B5TLP-probe`:** a run.sh that, like B5TLP's, exports the two, mounts the tmpfs work directory and runs
+   the image from it. init runs it as `bounded 14400 sh run.sh`, with the console as stdin.
+
+**Predictions.**
+- pnat reads as in env2.
+- pdom reads as in env2 (ENOSYS, no child).
+- The stage arm forks: statuses 256 / 1792 / 2304 and every file present, as native.
+- psh and pshe: a lean, not a derivation. Both fork, because a shell parent is the one difference between pdom and
+  every context that has forked.
+
+**How it reads.**
+- **psh forks:** the parent matters. A domain started as the direct exec of setsid gets ENOSYS from fork.
+- **psh fails and pshe forks:** the environment matters.
+- **Both fail and the stage forks:** stdin, the work directory, or the stage bound's shell matters. The next probe
+  narrows that.
+- **The stage arm fails as well:** the twin-d0a / e3 children were started some other way. Read their capture
+  again before anything else.
+
+N=1, twin only.
 
 ## Table 3 on the trap-route twin (2026-11-30 / 12-01; instruments and result lines in `tests/table3-twin/`)
 

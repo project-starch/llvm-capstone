@@ -11318,7 +11318,20 @@ return on P1. Next steps:
   tell the bitstreams apart; more boots on each would give the rate;
 - then, if a boot stops, a capture reduced to the frame where it stops, for a folder under `tests/fpga-repros/`.
 
-### M-17 — in a trap-route domain, perl's `system()`, backticks, pipe opens and `fork` start no child: fork answers ENOSYS, and `system()` leaves `$?` stale `CHARACTERISED 2026-12-01 (nested lane): measured on the twin on two kernels, mechanism from source; the domain's ENOSYS is by design, the perl port's use of fork is the open part; unfixed`
+### M-17 — a Line B perl domain started directly by `/init` gets ENOSYS from fork, so `system()`, backticks and pipe opens start no child and `system()` leaves `$?` stale; the same image forks inside a stage's run.sh `SCOPE RETRACTED 2026-12-01, the day it was filed: the first heading said every trap-route domain's perl starts no child, which the perlbench test.pl boots refute (their harness started 317 children per arm). Context under test (env3); unfixed`
+
+**Correction (2026-12-01, same day).** The heading as filed was "in a trap-route domain, perl's `system()`, backticks,
+pipe opens and `fork` start no child". That is withdrawn.
+- t/TEST runs each of test.pl's 317 scripts as a child through `open(..., "$cmd |")` (t/TEST:688; SPEC's `my_popen`
+  forks, util.c:2512).
+- The twin's dmesg lists the children's domain entries: 634 `.perl-native[N] enters` lines in each of e2, e3f and
+  e3p, and 317 per arm in twin-d0a.
+- twin-d0a's arms include the stock image `f3c8c80d`, which is byte-identical to the image env2 probed.
+
+So that image forks when perl runs from a stage's run.sh, and gets ENOSYS when `/init` starts it directly as env2's
+probe did. The table below holds for that context only. The "Consequence" paragraph's claim about test.pl is withdrawn:
+the harness's children ran. Which difference between the two contexts matters is env3's question (lane doc).
+
 
 **Reading.** env2's probe2.pl, under natperl and under B5TL1's perl image, on the trap-route twin. Boots ch-f
 (fpga-final) and ch-p (fpga-psel). Result lines are in `tests/perl-dollar0/results-ch.txt`.
@@ -11341,16 +11354,12 @@ return on P1. Next steps:
   (`500.perlbench_r/src/pp_sys.c:4290-4304`). So code that reads `$?` after `system()` sees the previous value.
   env1's `rc=0` was that value (lane doc, "Result: env2").
 
-**Consequence.** On Line B's protected perl arm, any test or workload that starts a process gets -1 or an empty
-capture where native runs the child, and a `$?` read after `system()` can look like success. perlbench test.pl's
-test.out equals SPEC's on the loader kernel all the same (lane doc, the pselect6 loader pair). So no line of test.out
-depends on a child running, but a perlbench test.pl number on the protected arm must cite this entry. Whether the refrate
-and train workloads start a process is not checked here.
+**Consequence (as filed, WITHDRAWN 2026-12-01).** "On Line B's protected perl arm, any test or workload that starts
+a process gets -1 or an empty capture." That holds only for the context above. The perlbench test.pl stage's children
+ran.
 
-**What would close it.**
-- A perl port whose `system()`, backticks and pipe opens use `posix_spawn`, measured with probe2.pl's native/domain
-  pair; or
-- the lead's ruling that test.pl on Line B is read with this limit stated.
+**What would close it.** env3 names which property of the context the domain's fork depends on. Then this entry
+either moves to the route (a fork refused for some launch contexts) or closes as a probe artefact.
 
 Siblings: none in the registry. The design note above is the source of the ENOSYS.
 

@@ -33,6 +33,9 @@ These are the instruments behind three sections of `capstone/docs/ref/nested-all
   started by `system()`, a backtick, a pipe open or `fork` leaves a file, so the boot tells a child that never ran
   from a status that never came back (boots ch-f on fpga-final and ch-p on fpga-psel).
 - `results-ch.txt` holds the result lines of ch-f and ch-p: every CHILD line, the smoke control and the fault count.
+- `twin-child3.sh NAME KERNEL` runs env3: probe2.pl under natperl, and under pdom's image in four launch contexts. The
+  contexts are init's direct call, a shell parent (`env3/psh.dom`), a shell parent with the stage's exports
+  (`env3/pshe.dom`) and a stage run.sh (`env3/stage/B5TLP-probe`).
 
 The edited perl.c and SPEC's test tree are not committed, because they are licensed SPEC source. Paths read `<hdd>/`
 for the lab disk.
