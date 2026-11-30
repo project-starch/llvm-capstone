@@ -134,3 +134,11 @@ that must read a miss. The board lane's grader is welcome as a second reading.
 - B positions must fall in their bands.
 - P pairs must be equal.
 - R positions are reported, with the cost table per node: (p2 - for a timer arm, p9) / n.
+
+## Amendment 1 (2026-11-30, before any boot): the board
+
+The session runs on **board 3**, with b42c8c644 resident and no flash. Board 2 is busy with the Plain arm on rvbase.
+- The resident name is read back before and after, as above.
+- This file named no board, and my hand-off message had said board 2.
+- Nothing else changes: the images, their hashes, the boot order, the predictions, the bands and the void rules stand
+  as written.
