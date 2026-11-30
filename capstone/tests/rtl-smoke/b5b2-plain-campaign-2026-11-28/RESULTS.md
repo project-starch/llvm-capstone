@@ -73,4 +73,6 @@ within 0.03 %.
 
 - The paper's P1 figures are 1.087 (Full) and 1.075 (+Spatial). The per-row comparison and what it does not establish
   are in the measurements doc (dev cb218cfd3f87, 17b59c70e280).
-- Plain's ranges are at most 0.03 % of the mean on every stage.
+- Plain's range as a share of its mean (script): gcc 0.30 %, imagick 0.10 %, perlbench 0.13 %, lbm 0.01 %, nab
+  0.03 %, xz 0.01 %, mcf 0.03 %. (The first version of this line said "at most 0.03 % on every stage", which held
+  only for the four long stages.)
