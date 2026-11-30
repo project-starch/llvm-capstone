@@ -10787,6 +10787,38 @@ its fork column unusable for runtime's question.
 - no script starts more than 2 children;
 - those scripts' wall minus own CPU totals under 5 s.
 
+### Result: nat4f. No measurable wall time either. Over the 317 scripts' windows the whole system forked 4 times, in 3 scripts, whose wall exceeds their own CPU by 0.62 s in all (trap-route twin, fpga-final, 2026-12-01 05:57-06:06 +08, read against ee8bb8f299cf, Amendment 5; result lines in `tests/perl-dollar0/results-env4f.txt`)
+
+**Instrument checks.**
+- The self-test passed (rc 3; the script's child logged CPU and one fork).
+- All 317 scripts were logged. No negative fork count and no negative ppid: v4's five -1 rows read correctly now.
+- test.out equals SPEC's (`b41ee90a`).
+
+**The readings.**
+- The test.pl run's process count is 326: 317 scripts and 9 others.
+- 3 scripts saw a fork inside their window, 4 forks in all:
+
+  | script | forks | wall | own CPU | wall minus own |
+  |---|---|---|---|---|
+  | re/pat_psycho.t | 1 | 107.30 s | 107.28 s | 0.02 s |
+  | re/regexp_trielist.t | 1 | 9.63 s | 9.05 s | 0.58 s |
+  | comp/colon.t | 2 | 0.04 s | 0.04 s | 0.00 s |
+
+- The init's ticker fired three times in the run (122.88, 242.94 and 362.97 s), with two forks a tick. So these 4 forks may be the ticker's. At most they are the scripts' own children.
+- Descendants' CPU is 0 in every script, as in nat4d.
+
+**Predictions (Amendment 5).**
+- 4 forks fall in script windows, within the 6 predicted from the ticker.
+- No script started more than 2 children.
+- The forking scripts' wall minus own CPU totals 0.62 s, under the predicted 5 s.
+
+**What it settles.** On a native, fork-capable arm, the children test.pl's scripts start add at most 0.62 s of wall time
+to a 430.60 s script total, under 0.15 %. That holds even if every fork in a window were a script's child, and if
+each such script's whole wall-minus-CPU gap were the child's. It is twin time. A board ratio scales it, not its share.
+So M-17 does not bias the perlbench test.pl time comparison, in CPU (nat4d) or in wall time (here).
+
+nat4e's readings stay as recorded and are not used: Amendment 5 names their two defects.
+
 ## Table 3 on the trap-route twin (2026-11-30 / 12-01; instruments and result lines in `tests/table3-twin/`)
 
 **What was run.**

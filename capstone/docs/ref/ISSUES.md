@@ -11360,8 +11360,10 @@ backtick, a pipe open, `fork`) gets -1 or an empty capture, while a native perl 
 on the loader kernel (e3p), so no ok line depends on such a child. The work differs, though: a time comparison
 between the domain arm and a native or fork-capable arm compares unequal work by however much the native children
 take. **Measured (env4, nat4d):** 317 native scripts' descendants accrued 0 ticks of CPU, against the scripts' own
-424.10 s. That is under 0.75 % even at a full tick per script, so the skipped children do not bias a time comparison
-measurably (lane doc, "Result: env4").
+424.10 s. That is under 0.75 % even at a full tick per script. **Wall time (nat4f):** over the 317 scripts' windows the
+system forked 4 times, possibly the init's ticker, in 3 scripts whose wall minus own CPU totals 0.62 s of 430.60 s.
+So the skipped children do not bias a time comparison measurably in CPU or in wall time (lane doc, "Result: env4",
+"Result: nat4f").
 
 **What would close it.**
 - A perl port whose `system()`, backticks and pipe opens use `posix_spawn`, measured with probe2.pl's native/domain

@@ -1,0 +1,18 @@
+# nat4f (trap-route twin, fpga-final, 2026-12-01 05:57-06:06 +08), env4 v5 read against ee8bb8f299cf: result lines only (results-env4.py)
+## capture 21c9f2472194746f initramfs 68ea30d596145dad
+TRAPTEST: tick 122.88
+TRAPTEST: tick 242.94
+TRAPTEST: tick 362.97
+@@T3-SELFTEST rc=3 lines: T3T 1 49 35 100 1 184 2 1 283 -e|
+@@T3-SELFTEST PASS
+@@SPEC-END 0 run native-times 0 rc=0 up0=6.54 up1=450.67 processes=326
+@@T3-TESTOUT b41ee90a9ea04241 15555 B; lines 318; not-ok 1
+@@QSTEP-END B5TLP-native rc=0
+lines 317; depth counts {1: 317}; scripts 317 (distinct names 317); fork copies at depth 1 0
+scripts own CPU 397.22 s; their waited-for descendants 0.00 s; share of descendants 0.00 %
+v4: scripts wall 430.60 s; scripts whose window saw a fork: 3, forks 4, their wall 116.97 s, their own CPU 116.37 s
+  forks   1 wall  107.30 s own  107.28 s descendants  0.00 s  re/pat_psycho.t
+  forks   1 wall    9.63 s own    9.05 s descendants  0.00 s  re/regexp_trielist.t
+  forks   2 wall    0.04 s own    0.04 s descendants  0.00 s  comp/colon.t
+perls started below the scripts (depth >= 2): 0, own CPU 0.00 s
+test.out b41ee90a9ea04241 15555 B; EQUALS SPEC's
