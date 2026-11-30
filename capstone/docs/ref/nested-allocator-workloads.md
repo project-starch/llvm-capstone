@@ -10688,6 +10688,14 @@ nothing. SPEC's perl does not read PERL5OPT: `#if !defined(SPEC) /* SPEC CPU - D
 
 A host run with the module on the command line logged the script alone, with its child's 6 ticks as descendants.
 
+#### Amendment 3 to env4 (written 2026-12-01 05:35 +08, after nat4c, before nat4d): SPEC's perl has no getppid either
+
+nat4c's self-test stopped the stage: "The getppid function is unimplemented", in T3Times' END. That made the END die,
+so the self-test script returned 22, not 3. T3Times v3 takes the ppid from `/proc/self/stat` (field 4) and uses only
+open, printf and split, which test.pl's scripts use themselves. On the host, its ppid equals getppid's, and a script
+with a child logs its child's ticks as descendants. Nothing else changes. The self-test gate has now caught two
+instrument defects before any reading.
+
 ## Table 3 on the trap-route twin (2026-11-30 / 12-01; instruments and result lines in `tests/table3-twin/`)
 
 **What was run.**
