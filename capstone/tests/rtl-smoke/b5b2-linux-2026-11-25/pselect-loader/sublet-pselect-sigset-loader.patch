@@ -1,0 +1,99 @@
+--- a/arch/riscv/include/asm/sublet-uaccess.h
++++ b/arch/riscv/include/asm/sublet-uaccess.h
+@@ -139,6 +139,17 @@
+ struct user_msghdr;
+ int sublet_copy_msghdr_from_user(struct user_msghdr *msg, const void __user *umsg);
+ 
++/* pselect6's sixth argument in the protected layout: musl passes syscall_arg_t[2] = {mask,
++ * _NSIG/8}, and syscall_arg_t is capability-width on capstone64, so the mask pointer is a
++ * 16-byte reference at +0x00 and the size an untagged 16-byte value at +0x10 whose low 8 bytes
++ * hold it. sublet_copy_sigset_argpack_from_user loads the mask with sublet_load_user_pointer, so
++ * it becomes a handle of the call (or NULL), and reads the size's low 8 bytes. 0, -EFAULT or
++ * -E2BIG. */
++#define SUBLET_SIGSET_ARGPACK_P		0x00
++#define SUBLET_SIGSET_ARGPACK_SIZE	0x10
++int sublet_copy_sigset_argpack_from_user(unsigned long *p, unsigned long *size,
++					 const void __user *upack);
++
+ struct pt_regs;
+ /* Bind the arguments of system call nr of the current protected task and call it: the result,
+  * -ENOSYS for a call outside the allow-list, -EFAULT for a forged integer in a pointer
+--- a/arch/riscv/kernel/sublet/uaccess.c
++++ b/arch/riscv/kernel/sublet/uaccess.c
+@@ -207,6 +207,21 @@
+ 	return 0;
+ }
+ 
++int sublet_copy_sigset_argpack_from_user(unsigned long *p, unsigned long *size,
++					 const void __user *upack)
++{
++	unsigned long at = (__force unsigned long)upack;
++	int err;
++
++	err = sublet_load_user_pointer(at + SUBLET_SIGSET_ARGPACK_P, p);
++	if (err)
++		return err;
++	if (copy_from_user(size, (const void __user *)(at + SUBLET_SIGSET_ARGPACK_SIZE),
++			   sizeof(*size)))
++		return -EFAULT;
++	return 0;
++}
++
+ /* untagged_addr for RISC-V: the address of a protected task's handle, every other value
+  * unchanged. A handle with a guard bit set stays as it is, so the range checks refuse it. */
+ unsigned long sublet_untagged_addr(unsigned long addr)
+--- a/arch/riscv/kernel/sublet/loader.c
++++ b/arch/riscv/kernel/sublet/loader.c
+@@ -6,8 +6,9 @@
+  * sublet_load_user_pointer (arch/riscv/kernel/sublet/uaccess.c). Each embedded reference goes
+  * into the call's list with its tag and becomes its own handle. This function only admits
+  * the calls whose use sites load: the iovec calls and execve, sendmsg and recvmsg (net/socket.c
+- * reads their msghdr through sublet_copy_msghdr_from_user), and pselect6 without a sigset
+- * pack. sendmmsg, recvmmsg and the sigset pack get ENOSYS until their loaders exist.
++ * reads their msghdr through sublet_copy_msghdr_from_user), and pselect6 (fs/select.c reads
++ * its sigset pack through sublet_copy_sigset_argpack_from_user). sendmmsg and recvmmsg get
++ * ENOSYS until their loaders exist.
+  */
+ #include <linux/errno.h>
+ #include <asm/unistd.h>
+@@ -27,7 +28,7 @@
+ 	case __NR_recvmsg:
+ 		return 0;
+ 	case __NR_pselect6:
+-		return a->arg[5] ? -ENOSYS : 0;
++		return 0;
+ 	default:
+ 		return -ENOSYS;
+ 	}
+--- a/fs/select.c
++++ b/fs/select.c
+@@ -37,6 +37,9 @@
+ #include <linux/vmalloc.h>
+ 
+ #include <linux/uaccess.h>
++#ifdef CONFIG_RISCV_CAPSTONE_TRAP
++#include <asm/sublet-uaccess.h>
++#endif
+ 
+ 
+ /*
+@@ -782,6 +785,19 @@
+ 				     struct sigset_argpack __user *from)
+ {
+ 	// the path is hot enough for overhead of copy_from_user() to matter
++#ifdef CONFIG_RISCV_CAPSTONE_TRAP
++	/* A protected (Sublet) task passes the pack in its own layout (asm/sublet-uaccess.h). */
++	if (from && test_thread_flag(TIF_CAPSTONE)) {
++		unsigned long p, size;
++		int err = sublet_copy_sigset_argpack_from_user(&p, &size, from);
++
++		if (err)
++			return err;
++		to->p = (sigset_t __user *)p;
++		to->size = size;
++		return 0;
++	}
++#endif
+ 	if (from) {
+ 		if (!user_read_access_begin(from, sizeof(*from)))
+ 			return -EFAULT;
