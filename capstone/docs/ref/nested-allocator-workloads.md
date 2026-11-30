@@ -10655,6 +10655,25 @@ scripts start? That is the work the two arms do not share. The runtime lane aske
 **What it is not.** These are CPU seconds on the twin, not board time and not the domain's cost. A child's share on
 a native arm says how much work the domain arm skips, not what that work would cost in a domain.
 
+#### Amendment 1 to env4 (written 2026-12-01 05:33 +08, after the first boot, before the second): the first boot measured nothing
+
+The first boot (nat4, 05:24-05:32) logged no line. SPEC's perl does not implement `times()`, so T3Times' END died
+with "times not implemented". The module's host test ran the host's perl, not natperl, so it could not have caught
+this. The boot did read two things, which stand as readings:
+- test.out equals SPEC's (`b41ee90a`);
+- the process count is 1,170 around test.pl. The domain arm starts 317 script domains, plus harness forks not counted
+  there.
+
+The harness exited 255, because the added `times()` call in its `-e` died the same way.
+
+**v2:**
+- T3Times reads `/proc/self/stat` (utime, stime, cutime, cstime, in ticks of 100 per second);
+- the harness's `-e` is B5TLP's again;
+- run.sh first runs a self-test through natperl itself: a script that starts a perl child. Unless the script returns
+  3 and exactly one depth-1 and one depth-2 line are logged, it prints `@@T3-SELFTEST FAIL` and stops.
+
+The readings and predictions are unchanged. The boot is nat4b.
+
 ## Table 3 on the trap-route twin (2026-11-30 / 12-01; instruments and result lines in `tests/table3-twin/`)
 
 **What was run.**
