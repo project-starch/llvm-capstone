@@ -8154,3 +8154,36 @@ docs/plans/2026-11-26-hw-cost-lineb.md (dev 26801c60085d), by the paper's per-mo
 - Supersedes Table 4's P1 ratios (3.44x core LUT) for Line B. The spatial-only bound the paper estimated is now a
   measurement. The switcher row is gone (no instance on Line B) and the CSR file is no longer a mixed cost.
 - There is no record-cache column on Line B (previous entry).
+
+## Line B against Plain, first readings: Full +20 % and +Spatial +19 % in geometric mean on test inputs, against the paper's +8.7 % and +7.5 % on P1 (rvbase 8db8f9cda against b42c8c644 and 14f2ef81a, 2026-11-28/30; INTERIM)
+
+Plain arm: kit b5b2-plain-campaign-2026-11-28 (runtime/b5b2-linux, PREREG 932491ce4360, Amendments 1-3). Plain-matched
+natives (B5TL1's pair by the lead's train rule), the Plain kernel (Linux 6.1, NO_HZ_IDLE at HZ=100, no Capstone series),
+stock OpenSBI with FW_FAST_RDTIME, the campaign's own overlays with only the natives replaced. Board 2, every boot read
+and graded at source; every hash equal to the Plain twin replay's. Full and +Spatial are the campaign's means (previous
+entries). **N is 3 for the short stages, 2 for g1b's four and 1 for x264**; board 1's three long boots on rvbase read
+nothing (ISSUES I-18) and rerun on board 2.
+
+| stage (test input) | Plain s | Full / Plain | +Spatial / Plain | paper P1 Full / Plain |
+|---|---|---|---|---|
+| gcc (t1.c; the paper: train01) | 3.333 | 1.664 | 1.647 | 1.201 (train01) |
+| imagick | 9.723 | 1.153 | 1.152 | 1.076 |
+| perlbench (makerand; the paper: + test.pl) | 230.43 | 1.205 | 1.213 | 1.210 (full test) |
+| lbm | 960.03 | 1.058 | 1.057 | 0.985 |
+| nab | 628.34 | 1.158 | 1.152 | 1.053 |
+| xz | 4,415.17 | 1.063 | 1.062 | 1.058 |
+| mcf | 4,641.29 | 1.372 | 1.300 | 1.219 |
+| x264 (run) | 31,371.50 | 1.046 | 1.043 | 0.928 |
+| **geometric mean** | | **1.201** | **1.191** | 1.087 |
+
+- **On the paper's footing for the seven stages other than gcc:** Full 1.146, +Spatial 1.137. Without x264 too (its
+  Capstone encode is malformed, previous entries): 1.164 and 1.153.
+- **Where the difference from P1 sits, by row:** Line B's Plain is faster than P1's Plain (lbm −4.4 %, mcf −4.8 %, nab
+  −4.7 %, xz −5.7 %, x264 −5.1 %, imagick −8.3 %; P1 Plain ran the bring-up kernel with ticks and stock firmware), and
+  Line B's Full is slower than P1's Full on mcf (+7.1 %), x264 (+7.0 %), nab (+4.8 %) and lbm (+2.7 %), faster on xz
+  (−5.3 %) and imagick (−1.7 %). Not attributed: the core (Sublet format, the walker, the trap route), the trap-route
+  kernel, and the Plain arm's own changes are all candidates.
+- **+Spatial's cost here is a separate seal's** (14f2ef81a, the spatial-only core), not P1's software arm.
+- **Does not establish:** any row on the paper's footing for gcc (train01) or perlbench (full test); intervals; the
+  long Plain rows at N = 3. It is the first reading, and its size is a finding to attribute before any paper number
+  moves.
