@@ -10623,6 +10623,38 @@ ISSUES M-17 is restored to its first reading, with the trail. The runtime lane h
 The capture already held the answer both times. What would have caught it: before naming a process's children, read
 the line that starts the parent.
 
+### Pre-registration: env4, how much of a native test.pl run is spent in the children the scripts start (written 2026-12-01 05:24 +08, before the boot)
+
+**Question.** On Line B's protected arm, and on P1's Full arm, test.pl's scripts are domains that cannot fork (M-17;
+P1's Full stage has the same `sw/perl` → `.perl-native` shape). On a native arm, such as P1's Plain stage, where the
+scripts are `plain-rv64` Linux processes, they can. What share of a native run's script CPU is in the children the
+scripts start? That is the work the two arms do not share. The runtime lane asked for it.
+
+**The boot.** `twin-env4.sh nat4 fpga-final`: twin-child.sh's boot, with no probes and one stage, `B5TLP-native`:
+- B5TLP's inputs and natperl harness;
+- `sw/perl` execs natperl, not the domain, so every script is a native process;
+- `PERL5OPT=-MT3Times` on the scripts only. Every perl a script starts inherits it, and at exit logs its depth, pid,
+  ppid, its own CPU and its waited-for descendants' CPU (`times`). It restores `$?` and `$!`. A host test kept a
+  script's exit 4 and a child's `$?` of 768, and logged the child at depth 2;
+- `/proc/stat`'s process count, read before and after test.pl.
+
+**Readings.**
+- Over the depth-1 lines (the scripts): Σ own CPU, Σ descendants' CPU, and the share
+  descendants / (own + descendants).
+- The number of scripts logged. Scripts run under `-T` (3 files) ignore PERL5OPT and are not logged.
+- The process count against the 317 a domain run starts.
+- The depth-2 lines, the perls the scripts start.
+
+**Predictions.**
+- test.out equals SPEC's (`b41ee90a`). natperl selects natively, and the module prints nothing to the scripts'
+  output. If it differs, the differing scripts are named and the share is still read.
+- At least 300 scripts logged.
+- The process count is above 317.
+- The share is a measurement. As a lean, under 10 %.
+
+**What it is not.** These are CPU seconds on the twin, not board time and not the domain's cost. A child's share on
+a native arm says how much work the domain arm skips, not what that work would cost in a domain.
+
 ## Table 3 on the trap-route twin (2026-11-30 / 12-01; instruments and result lines in `tests/table3-twin/`)
 
 **What was run.**
