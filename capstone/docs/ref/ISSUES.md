@@ -5133,6 +5133,16 @@ on 5.008, because a tool change moves cycles.
 scoreboard's 2, and 30 more files); **0 fired** in the 92 tests that produce logs (the three random generators never
 do); no other `%Error`. The probe control fires under the same build and is matched by the same counter.
 
+**On Line B's final core (b42c8c644), 2026-11-28.** The same instrument cherry-picked onto b42c8c644 (capstone-ariane
+sim-assert-b42 d25d74fbf, b42c8c644 + e5f9af9a8) and run on the same 95-test sweep list (S12_MEM_DELAY 12, rtl dirty=no,
+with `+verilator+error+limit+100000`, so a fire does not end a test):
+- **the probe control fires:** `%Error: cva6.sv:3119: Assertion failed ... SIM_ASSERT_PROBE fired`, on its own build;
+- **101 distinct assertion sites compiled in** the sweep's model, read from its generated code (decoder 14, config_pkg
+  11, pmp_entry 10, csr_regfile 6, alu 6, ariane_pkg 5, and the rest). The split is P1's. The probe string is absent
+  from that model, as it should be;
+- **0 fired:** no `Assertion failed` and no `%Error` line in any of the 92 tests that produce logs.
+The caveat below holds for b42c8c644 too.
+
 **Caveats.** Whether Verilator 5.038 compiles the assertions inside `translate_off` regions was not established
 separately; the 101 sites are what the built model contains, read from its generated code. A zero on P1's 95 tests is
 a statement about those tests' coverage, not about the RTL in general.
