@@ -11302,6 +11302,88 @@ every row.
 
 **For a rerun or a later board kit:** a warm-up command before u1, discarded, removes this term from the stock arm.
 
+#### Amendment 4 to the Table 3 board pre-registration: SQLite and PostgreSQL rerun with a discarded warm-up before u1, a tenth boot (written 2026-12-02 00:27 host time (+08), 16:27Z on Dec 1, before the boot; asked by the runtime lane)
+
+**Why.** The attribution above found a first-run kernel cost in the stock u1 of both database rows:
+- SQLite: 2.33 s in u1's first 3 s;
+- PostgreSQL: 1.06 s.
+
+SQLite's run time was unread because of it, and PostgreSQL's moved from +9.52 % against u2 alone to +9.298 %. This
+boot reruns both rows with one discarded run of u1's command first. The nine boots' readings are unchanged; this one
+stands beside them.
+
+**What changes: one option of the overlay generator.** make-t3.py v11 adds `T3_WARMUP=1`.
+- In every stage, one run of the stage's first command goes before u1:
+  - u1's stock image, argv, prep and stdin;
+  - its own fresh `/tmp/nt/sr`.
+- Its markers are renamed so that no reader counts it. It prints no `@@SPEC-BEGIN`/`@@SPEC-END`, no `@@B5-*` line and
+  no `@@SPEC-ARM-*` line. It prints `@@T3-WARMUP-END w0 rc=<n> up0=<s> up1=<s>`, and `@@T3W-*` for its output.
+- Each stage still declares `commands=4` and runs u1 p1 p2 u2 after the warm-up, so t3-read-board.py v2 reads the boot
+  unchanged.
+- Control: without the option, v11's overlay for `sqlite,postgres` equals v10's byte for byte (`diff -r`).
+
+**The overlay** `ovl-wq1` is `make-t3.py ovl-wq1 sqlite,postgres init-t3 smoke.dom` with `T3_WARMUP=1`. Against the
+board's sm and pg overlays:
+- every image (`sq_u`, `sq_p`, `pg_u`, `pg_p`), every input (`in.tar.xz`, `NO-INPUTS`), `/init` (init-t3 `f452e46b`),
+  `smoke.dom` (`8a464c11`), `probes.list` and the ZZ-TICK-dump stage are equal file for file;
+- each `run.sh` equals the board's with the warm-up block inserted after the stage header, and nothing else.
+
+The without-option build's `run.sh` hashes equal the board's: `d8836e01` for SQLite, `623a093c` for PostgreSQL.
+
+**The payload** `wq1` (`make-payload-t3.sh`, manifest in `board-SHA256.txt`, `== wq1`):
+- fw_payload.bin `0101a4e99ceb0ecf`, 25,856,520 bytes, 143,480 under the cap;
+- vmlinux.o's `.text` and `.head.text` equal tickfinal's, and the `.config` is unchanged;
+- segment 2 holds exactly `T1-sqlite`, `T2-postgres` and `ZZ-TICK-dump`;
+- the overlay files equal twin-wq1's.
+
+The tick table at the board's rate is about 380,000 records, against 2^20.
+
+**The twin check** (twin-wq1, 2026-12-01 23:58 to 12-02 00:26 +08, lock request to done; capture `8468a685`;
+`tests/table3-twin/results-wq1.txt`):
+- Both warm-ups ran (rc 0), then u1 p1 p2 u2 in each stage. Every stage ended rc 0, and `TRAPTEST: done`.
+- Every graded output equals the earlier twins':
+  - SQLite's 32 ORACLE lines, against twin-s3;
+  - PostgreSQL's 18 CHECK and OUT lines, against twin-g4;
+  - each warm-up's lines against u1's.
+
+  SQLite's `@@B5-OUT` hash differs per command on every capture (st.out carries timings), which is why the reader
+  grades SQLite by its ORACLE lines.
+- t3-read-board.py v2 reads twin-wq1 against itself with exit 0. Cycles outside the kernel: SQLite +0.525 % (s3
+  +0.705), PostgreSQL +3.856 % (g4 +3.840). Run time +0.270 % and +5.707 %. Program instructions +0.542 % and +3.804 %.
+
+**The instrument.** kernel-profile.py v2 reads a warm-up as arm `w0`, first in its stage. It equals v1 on the sm
+capture. Control: an `@@T3-WARMUP-END` line spliced into sm's SQLite stage with u1's window reads as u1's numbers.
+
+**Graded against:** twin-wq1, by the pre-registration's reader and options (`t3-read-board.py` v2
+`read-ticklog.py --fw-fixed 251 --k-entry 170`), plus kernel-profile.py v2.
+
+**Predictions:**
+- **The boot.** Every output SAME as the twin's, rc as the twin's. The table is clean (lost 0, fw_ok 1, the clock
+  within 0.1 % of 25 MHz). The control is smoke rc 7. Each warm-up has rc 0 and graded lines equal to its stage's
+  u1's.
+- **The term moves to the warm-up.** For each of SQLite and PostgreSQL, u1's kernel seconds in its first 3 s lie within
+  0.30 s of u2's. The nine boots read u1 against u2 at +2.33 s and +1.06 s.
+- **SQLite's run time becomes readable.** Its stock run-time repeat spread is under 2 % (7.879 % before). Its change
+  is positive. The attribution predicts about +2.7 %: u2 alone against p1 and p2.
+- **Cycles outside the kernel keep the nine boots' signs:** SQLite +2.795 %, PostgreSQL +8.483 %, each within ±1 point
+  of those values.
+- **PostgreSQL's run-time change** lies between +9.0 % and +10.0 %. The attribution predicts about +9.5 % (u2 alone).
+
+**Readings, not predicted.**
+- Whether PostgreSQL's warm-up, its boot's second stage, shows the first-run excess. That separates "first command of
+  the boot" from "first run of the application", which the nine boots cannot do.
+- The warm-ups' own kernel seconds.
+
+**How each outcome reads.**
+- **As predicted:** SQLite's and PostgreSQL's run-time changes are read from this boot, N=1, beside the nine boots'
+  cycles readings.
+- **u1 still carries the excess:** the warm-up did not remove it. The term is then not a first-run cost of the
+  command, and the run-time columns stay unread.
+- The pre-registration's outcome rules and Amendment 1's control and end-of-boot rules apply unchanged.
+
+**Budget.** About 1.2 h: SQLite's five commands of about 33 s, PostgreSQL's five of about 725 s, the upload and a table
+of about 380,000 records.
+
 ## perlbench's full test on Line B: CF, CS and Plain with the pselect6 loader (2026-12-01; instruments in `tests/perl-fulltest/`)
 
 ### Pre-registration: the perl full test on the board, CF, CS and Plain (written 2026-12-01 17:11 host time (+08), 09:11Z, before any boot)

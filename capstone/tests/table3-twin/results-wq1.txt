@@ -1,0 +1,59 @@
+# twin-wq1 (Amendment 4): ovl-wq1 on the trap-route twin, t3-twin.sh; lock 2026-12-01 23:58:57 +08 to 2026-12-02 00:26:30 +08
+## markers
+okTRAPTEST: control smoke.dom rc=7
+@@SPEC-STAGE t3-sqlite arms=u1,p1,p2,u2 commands=4 validations=0
+@@T3-WARMUP-END w0 rc=0 up0=78.77 up1=110.18
+@@T3W-OUT w0 sha256=837c7032b601f91930d18000c09e5020f4daa8de53675f566d9a50ca12fe2ba5 bytes=4342
+@@SPEC-END 0 run u1 0 rc=0 up0=131.71 up1=163.12
+@@B5-OUT u1 sha256=9547dcd1970412dccd4da9f1c03137b9c6f6e63d059098652c96c58678cbce64 bytes=4342
+@@SPEC-END 1 run p1 0 rc=0 up0=184.87 up1=216.47
+@@B5-OUT p1 sha256=1e903e7d5a1e01ddb65d6d7ca0ed4055dcdaff0af41b577dfbc5ca3f5b24b2b5 bytes=4342
+@@SPEC-END 2 run p2 0 rc=0 up0=238.00 up1=269.60
+@@B5-OUT p2 sha256=cbee688c0724300cad4efdf08eed0023f09e8ef6c716259239cbb35c4d0c3057 bytes=4342
+@@SPEC-END 3 run u2 0 rc=0 up0=291.13 up1=322.75
+@@B5-OUT u2 sha256=a3125e085b72f6bef2b792cfba4247a061dbde22758bde5bfd121329d873e9b6 bytes=4342
+@@QSTEP-END T1-sqlite rc=0
+TRAPTEST: stage T1-sqlite rc=0
+@@SPEC-STAGE t3-postgres arms=u1,p1,p2,u2 commands=4 validations=0
+@@T3-WARMUP-END w0 rc=0 up0=565.41 up1=1034.17
+@@T3W-OUT w0 sha256=7e0a262e3373d86f181da9898e1ca769409da0240c5ac73352d3126f4059d5d3 bytes=1059
+@@SPEC-END 0 run u1 0 rc=0 up0=1287.44 up1=1755.99
+@@B5-OUT u1 sha256=7e0a262e3373d86f181da9898e1ca769409da0240c5ac73352d3126f4059d5d3 bytes=1059
+@@SPEC-END 1 run p1 0 rc=0 up0=2009.81 up1=2505.01
+@@B5-OUT p1 sha256=7e0a262e3373d86f181da9898e1ca769409da0240c5ac73352d3126f4059d5d3 bytes=1059
+@@SPEC-END 2 run p2 0 rc=0 up0=2758.78 up1=3254.08
+@@B5-OUT p2 sha256=7e0a262e3373d86f181da9898e1ca769409da0240c5ac73352d3126f4059d5d3 bytes=1059
+@@SPEC-END 3 run u2 0 rc=0 up0=3507.33 up1=3975.80
+@@B5-OUT u2 sha256=7e0a262e3373d86f181da9898e1ca769409da0240c5ac73352d3126f4059d5d3 bytes=1059
+@@QSTEP-END T2-postgres rc=0
+TRAPTEST: stage T2-postgres rc=0
+@@TICKLOG-END
+@@QSTEP-END ZZ-TICK-dump rc=0
+TRAPTEST: stage ZZ-TICK-dump rc=0
+TRAPTEST: done
+## t3-read-board.py read-ticklog.py --icount-shift 7 --fw-fixed 251 --k-entry 170 twin-wq1:twin-wq1 (rc 0)
+CAPTURE twin-wq1/boot.log TABLE sha256 fc57d2ae8882427d75d59e48d1ab95b420c91ff3c958def4c512bf797276861a n=398330 lost=0 fw_ok=1 f=1,000,000,001 last-interrupt 3992.96 s
+OUTPUT t3-sqlite u1 SAME as the twin (32 graded lines)
+CMD t3-sqlite u1 rc=0 run 31.41 s (board/twin 1.000) ticks 3140 cycles 245,310,767 outside-kernel 187,593,443 program 183,605,156
+OUTPUT t3-sqlite p1 SAME as the twin (32 graded lines)
+CMD t3-sqlite p1 rc=0 run 31.60 s (board/twin 1.000) ticks 3159 cycles 246,796,789 outside-kernel 188,898,777 program 184,914,150
+OUTPUT t3-sqlite p2 SAME as the twin (32 graded lines)
+CMD t3-sqlite p2 rc=0 run 31.60 s (board/twin 1.000) ticks 3159 cycles 246,796,875 outside-kernel 188,907,877 program 184,916,415
+OUTPUT t3-sqlite u2 SAME as the twin (32 graded lines)
+CMD t3-sqlite u2 rc=0 run 31.62 s (board/twin 1.000) ticks 3161 cycles 246,953,125 outside-kernel 188,241,632 program 184,231,461
+OUTPUT t3-postgres u1 SAME as the twin (18 graded lines)
+CMD t3-postgres u1 rc=0 run 468.55 s (board/twin 1.000) ticks 46849 cycles 3,660,468,750 outside-kernel 2,791,948,342 program 2,751,598,282
+OUTPUT t3-postgres p1 SAME as the twin (18 graded lines)
+CMD t3-postgres p1 rc=0 run 495.20 s (board/twin 1.000) ticks 49515 cycles 3,868,671,875 outside-kernel 2,899,069,376 program 2,855,789,778
+OUTPUT t3-postgres p2 SAME as the twin (18 graded lines)
+CMD t3-postgres p2 rc=0 run 495.30 s (board/twin 1.000) ticks 49525 cycles 3,869,453,125 outside-kernel 2,899,222,732 program 2,855,847,485
+OUTPUT t3-postgres u2 SAME as the twin (18 graded lines)
+CMD t3-postgres u2 rc=0 run 468.47 s (board/twin 1.000) ticks 46841 cycles 3,659,843,750 outside-kernel 2,791,083,378 program 2,750,705,258
+PAIR t3-sqlite run time: stock 31.52 protected 31.60 change +0.270 % (repeat spread stock 0.666 %, protected 0.000 %)
+PAIR t3-sqlite cycles outside the kernel: stock 187,917,537.50 protected 188,903,327.00 change +0.525 % (repeat spread stock 0.345 %, protected 0.005 %)
+PAIR t3-sqlite program instructions: stock 183,918,308.50 protected 184,915,282.50 change +0.542 % (repeat spread stock 0.341 %, protected 0.001 %)
+PAIR t3-postgres run time: stock 468.51 protected 495.25 change +5.707 % (repeat spread stock 0.017 %, protected 0.020 %)
+PAIR t3-postgres cycles outside the kernel: stock 2,791,515,860.00 protected 2,899,146,054.00 change +3.856 % (repeat spread stock 0.031 %, protected 0.005 %)
+PAIR t3-postgres program instructions: stock 2,751,151,770.00 protected 2,855,818,631.50 change +3.804 % (repeat spread stock 0.032 %, protected 0.002 %)
+END ok
+## graded output lines (ORACLE for sqlite, CHECK and OUT for postgres) against twin-s3 / twin-g4, w0 against u1: all 10 EQUAL (32 and 18 lines)

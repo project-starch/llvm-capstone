@@ -22,7 +22,9 @@ in.tar.xz (cluster fix2, share, w.sql) unpacked per command before its window an
 the same postgres --single command line and w.sql on stdin; st.chk is that stage's CHECK/ROWS extract, and the native
 reference is work/nref4-main/ref.txt: 4 CHECK lines, ROWS 2000); perl (v10, 2026-12-01: the
 Full + ports pair, b5b2/ports/exes perl-stock against perl-full, on SPEC's test makerand.pl with runcpu's own command
-line `-I. -I./lib makerand.pl`; st.out is makerand.out, whose SPEC reference is data/test/output/makerand.out)."""
+line `-I. -I./lib makerand.pl`; st.out is makerand.out, whose SPEC reference is data/test/output/makerand.out).
+v11 (2026-12-01): T3_WARMUP=1 adds, in every stage, one discarded run of u1's command before u1 (@@T3-WARMUP-* lines,
+which no reader counts); without it the output is v10's, byte for byte."""
 import hashlib, io, lzma, os, shutil, subprocess, sys, tarfile
 from pathlib import Path
 B5 = Path('<hdd>/capstone/nested/b5b2')
@@ -87,6 +89,18 @@ def stage(d, title, images, files, cmds, setup=None):
     if setup:
         (st / 'tree.tar.xz').write_bytes(setup)
         L += ['cd / && rm -rf /tmp/ap && mkdir -p /tmp/ap && xzcat "$S/tree.tar.xz" | tar -x -C /tmp/ap || exit 1']
+    if os.environ.get('T3_WARMUP') == '1':
+        # v11 (2026-12-01): one discarded run of the stage's first command (u1, the stock image, its argv, prep and
+        # stdin) before u1, in its own fresh /tmp/nt/sr. Its markers are renamed so that no reader counts it: no
+        # @@SPEC-BEGIN/@@SPEC-END, no @@B5-* or @@SPEC-ARM-* line; it prints @@T3-WARMUP-END with rc, up0 and up1.
+        W = '\n'.join(cmd(0, 'w0', *cmds[0][1:]))
+        for a, b in (('@@SPEC-BEGIN 0 run w0 0', '@@T3-WARMUP-BEGIN w0'), ('@@SPEC-END 0 run w0 0', '@@T3-WARMUP-END w0'),
+                     ('@@SPEC-ARM-BEGIN w0', '@@T3-WARMUP-ARM w0'), ('@@SPEC-ARM-END w0', '@@T3-WARMUP-ARM-END w0'),
+                     ('@@B5-', '@@T3W-')):
+            assert a in W, a
+            W = W.replace(a, b)
+        assert '@@SPEC-' not in W and '@@B5-' not in W
+        L += W.split('\n')
     for i, c in enumerate(cmds):
         L += cmd(i, *c)
     L += ['cd / && rm -rf /tmp/nt/sr' + (' /tmp/ap' if setup else ''), f'echo "@@SPEC-DONE {title}"', '']

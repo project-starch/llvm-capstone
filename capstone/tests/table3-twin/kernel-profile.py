@@ -2,7 +2,8 @@
 """kernel-profile.py CAPTURE STAGE-REGEX (nested lane, 2026-12-01): per command of a Table 3 board capture, the kernel's
 share from the tick table (record fields 3 = kernel cycles, 6 = kernel entries from U, 9 = other traps), over the same
 window t3-read-board.py uses, plus kernel seconds per 1-s bin (100 ticks) from the command's start. Asked by the
-runtime lane: where SQLite's stock u1 spends its extra kernel time. T3DIR names the readers' directory."""
+runtime lane: where SQLite's stock u1 spends its extra kernel time. T3DIR names the readers' directory.
+v2: a make-t3.py v11 warm-up (@@T3-WARMUP-END) is read as arm w0, first in its stage."""
 import os, re, sys
 T=os.environ.get('T3DIR', os.path.dirname(os.path.abspath(__file__)))  # holds read-ticklog.py and t3-read-board.py
 import types
@@ -18,6 +19,13 @@ f=(hd['cf']-hd['c0'])/((hd['tf']-hd['t0'])/1e9)
 times=[hd['t0']/1e9]; c=0
 for r in recs: c+=r[0]; times.append(hd['t0']/1e9+c/f)
 S=ns['stages'](log)
+# v2: make-t3.py v11's discarded warm-up (@@T3-WARMUP-END), printed as arm w0 ahead of its stage's commands
+cur=None
+for ln in log.split('\n'):
+    m=re.search(r'@@SPEC-STAGE (\S+) ',ln)
+    if m: cur=m.group(1); continue
+    m=re.search(r'@@T3-WARMUP-END (\S+) rc=(\d+) up0=([0-9.]+) up1=([0-9.]+)',ln)
+    if m and cur in S: S[cur]['cmds'][m.group(1)]=(-1,int(m.group(2)),float(m.group(3)),float(m.group(4)))
 for st,d in S.items():
     if not re.search(stage_re,st): continue
     for arm,(i,rc,u0,u1) in sorted(d['cmds'].items(), key=lambda x:x[1][0]):

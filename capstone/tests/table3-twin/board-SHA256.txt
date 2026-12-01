@@ -143,3 +143,20 @@ pl/fw_payload.bin blob 1 segment 2: 16 entries, /init ['f452e46b2445'], stages [
   imgstages.py pattern B5TL1-525.x264_r inside the CONTENT of init
 pl/Image gzip cpio blobs 1 stages ['B5TL1-525.x264_r']
 pl/fw_payload.bin gzip cpio blobs 1 stages ['B5TL1-525.x264_r']
+
+== wq1 (overlay ovl-wq1, make-t3.py v11 T3_WARMUP=1; Amendment 4)
+0101a4e99ceb0ecf5a09509718f4e20e0842228f630be4ac2eadff0e110ec54b  fw_payload.bin
+d58c7b8385151bcc1622c118ec0d1e452e27637f010ec23ed4c2f3ca27936ac2  Image
+0afb8dcd9a3ca9d35d4155dbb04af836f662ee04d32f5909531e089e7b82afac  overlay.cpio
+c5f57b6b2db5420e046b6a70ff6279f95b0709d4e1391c2dadd36fdfec97ac27  initramfs.cpio
+fw_payload.bin bytes 25856520
+vmlinux.o .text 3316816 bytes, equal to tickfinal's
+vmlinux.o .head.text 8192 bytes, equal to tickfinal's
+wq1/Image blob 1 segment 1: 457 entries, /init ['b2b964a5b67f'], stages []
+wq1/Image blob 1 segment 2: 24 entries, /init ['f452e46b2445'], stages ['T1-sqlite', 'T2-postgres', 'ZZ-TICK-dump']
+  imgstages.py pattern B5TL1-525.x264_r inside the CONTENT of init
+wq1/fw_payload.bin blob 1 segment 1: 457 entries, /init ['b2b964a5b67f'], stages []
+wq1/fw_payload.bin blob 1 segment 2: 24 entries, /init ['f452e46b2445'], stages ['T1-sqlite', 'T2-postgres', 'ZZ-TICK-dump']
+  imgstages.py pattern B5TL1-525.x264_r inside the CONTENT of init
+wq1/Image gzip cpio blobs 1 stages ['B5TL1-525.x264_r']
+wq1/fw_payload.bin gzip cpio blobs 1 stages ['B5TL1-525.x264_r']
