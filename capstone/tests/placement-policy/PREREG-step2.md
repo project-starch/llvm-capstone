@@ -165,3 +165,95 @@ fast-path-refs=2. The script also built an x264 X-POLn image from each arm, whic
 
 Gate 2's twin boots started at 2026-12-01 17:29Z (c4/spec8/pol-after.sh, qemu 457477d73dde1a2d). The kit goes to the
 board lane only after they read.
+
+## Amendment 2 (2026-12-01 20:49Z, after gate 2's twin boots and before any board boot): gate 2 FAILS on gcc
+
+The kit does not go to the board as built. By the rule above, gcc's failure fails the whole kit, and the kit is fixed
+and re-gated (Amendment 3).
+
+### The twin boots
+
+c4/spec8/POLT0..POLT5, run by c4/spec8/pol-after.sh from 17:29Z (qemu 457477d73dde1a2d):
+- every boot: rc 0, 4/4 stages ended, none cut;
+- each boot's only sublet fault is the known `.perl-native` cause=28 at address 0x3ff7bfff78. It comes in perlbench's
+  test.pl command, outside the makerand window. Its pc is 0x3ff7c023d0 in all six boots, and its ra moves with the
+  layout.
+
+### The reading
+
+From polgate2.py (this folder), against POL0. The ±0.001 % band is, in instructions: nab 71,778, gcc 218, imagick 951,
+perlbench 31,231.
+
+| arm | nab | gcc | imagick | perlbench | outputs |
+|---|---:|---:|---:|---:|---|
+| POL0 | 7,177,879,402 | 21,824,918 | 95,133,566 | 3,123,175,626 | equal to S4-LSHOFFL's |
+| POL1 | -28 | **+3,915 (+0.018 %)** | -395 | +196 | equal |
+| POL2 | -311 | **-228 (-0.00104 %)** | -455 | -484 | equal |
+| POL3 | +4 | +4 | +87 | 0 | equal |
+| POL4 | 0 | 0 | 0 | 0 | equal |
+| POL5 | 0 | 0 | +90 | 0 | equal |
+| verdict | PASS | **FAIL** | PASS | PASS | |
+
+POL2 misses the gcc band by 10 instructions. The band is not widened.
+
+### Predictions graded
+
+- **Outputs equal to S4-LSHOFFL's: HOLDS,** on every stage of every arm.
+- **Exact counts for POL1 and POL2: REFUTED, on every stage.** On nab, imagick and perlbench the band holds anyway; on
+  gcc it does not.
+- **POL3-POL5 within the band: HOLDS.** They are exact on perlbench and on POL4 throughout.
+
+### Facts beside it, not attributed
+
+- **gcc's sections** (llvm-readelf -S, cpugcc_r.full):
+  - In POL3-POL5, .data and .bss start at POL0's addresses with POL0's sizes. Their .rodata starts later by the pad.
+  - In POL1 and POL2, .data and .bss also start at POL0's addresses, 0x96b000 and 0xa37040 (POL0) / 0xa37050, but
+    their sizes differ (.data 0xcc050 against 0xcc040; .bss 0x20fa70 and 0x20fa40 against 0x20fa80). .rodata is
+    0x103400 and 0x103420 against 0x103430.
+  - So the permutation reorders the objects' data, and the pads do not.
+- **A candidate from the runtime lane, not tested:** gcc's work depends on data addresses (pointer-keyed hash tables,
+  orderings on pointer values). The text policy does not reach those addresses.
+- **nab's POL1 and POL2 deltas, -28 and -311,** are the numbers stage2-placement-b42 read for unpoliced PL1 and PL2.
+  Those were against S4-LSHOFFL, and they are recorded as read.
+- **Unpoliced, PL1 read +3,841,211 on perlbench** (stage2-placement-b42 Amendment 3). Policied, POL1 reads +196.
+
+### The cost (no band)
+
+POL0 against S4-LSHOFFL, in instructions:
+
+| stage | S4-LSHOFFL | POL0 | change |
+|---|---:|---:|---:|
+| nab | 7,154,811,027 | 7,177,879,402 | +23,068,375 (+0.32 %) |
+| gcc | 21,710,898 | 21,824,918 | +114,020 (+0.53 %) |
+| imagick | 94,485,851 | 95,133,566 | +647,715 (+0.69 %) |
+| perlbench | 3,094,620,533 | 3,123,175,626 | +28,555,093 (+0.92 %) |
+
+Prediction 3, that instructions rise on every stage: HOLDS.
+
+## Amendment 3 (2026-12-01 21:00Z, before the re-gate reads and before any board boot): the fix and the re-gate
+
+Agreed with the runtime lane. **gcc becomes one binary in all six images: POL0's policied cpugcc_r** (strip.dom
+3f7b0635eb000090).
+- **Why gcc:** it had no pass rule, and the runtime lane's request named perlbench and nab.
+- **What it costs the reading:**
+  - gcc's Q is now a spread over six boots of one binary, so it reads boot noise and is reported as such.
+  - The cost reading for gcc (POL0 against LSHOFFL) is unchanged.
+- **Unchanged:**
+  - POL1 and POL2 stay in the session, because the permutation arms are the test.
+  - nab, imagick and perlbench keep each arm's own natives.
+  - The pass rule, the board procedure, the reading and the predictions.
+
+**The arms:** perf/cclever/arms/POLG1..POLG5 are POL1..POL5's exes with cpugcc_r.full and cpugcc_r.strip.dom copied
+from POL0. A cmp of every file shows that each POLGn differs from POLn only in those two files, and from POL0 only in the
+nab, imagick and perlbench files. The images are S-POLG1..S-POLG5, built by c4/spec8/board/make-board.sh POLGn. S-POL0
+is unchanged.
+
+**The re-gate:**
+- **The boots:** five gcc-only twin boots, c4/spec8/POLGT1..POLGT5, built by make.sh with STAGES=502.gcc_r and run by
+  c4/spec8/polg-after.sh, as pol-after.sh ran POLT0..POLT5. Each boot's native is 3f7b0635eb000090 (images.sha).
+- **The reader:** polgate2.py with POLGATE_STAGES=502.gcc_r, against POL0 (POLT0) and S4-LSHOFFL's outputs.
+  - Its controls, run before the re-gate boots read: POLT1 makes it FAIL (+3,915); POLT4 and POLT5 make it PASS.
+- **The rule:** gcc's count within ±0.001 % of POLT0's 21,824,918, with outputs equal, on all five. The nab, imagick
+  and perlbench natives are the ones that passed gate 2, so those stages are not re-booted.
+- **Prediction:** all five read exactly 21,824,918.
+- **Before the first board boot,** the payload hashes and overlay-check lines go into a further amendment.
