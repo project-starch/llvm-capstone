@@ -218,7 +218,7 @@ patches cited by the first 16 hex digits of their sha256. The paper is the submi
 | Paper (ebc1700a) | Claim | On the one-operand revisions | Evidence |
 |---|---|---|---|
 | 1, macros/results.tex :452-461 (\portAllocatorLinesMin/Max, \portAllocatorFilesMax) | the lifetime patch of each of eight allocators adds 51 to 349 lines, in one to six source files | **differs:** the counts describe the two-operand patches at dev ea9e89bea; on the one-operand revisions the raw counts run 27-391 (Fig. 10's tree) or 10-377 (dev). One to six files **holds** | the table below |
-| 7, Other applications; Fig. 10 (figures/application-reuse.tex) | with the lifetime patch, each allocator reuses memory with the same distribution of reuse distances | **holds by construction on Line B**; not measured on silicon | the reading below |
+| 7, Other applications; Fig. 10 (figures/application-reuse.tex) | with the lifetime patch, each allocator reuses memory with the same distribution of reuse distances | **unproven**: the core cannot fail the patches' own lifetime instructions on these workloads, but mallocng's lifetimes, the twin's exact-bounds mode and memcached's cache path are not covered; not measured on silicon | the reading below |
 
 **The patch sizes.**
 - The macro comment says the counts were taken at dev ea9e89bea (9 Nov), "excluding measurement code and ablation
@@ -259,33 +259,46 @@ patches cited by the first 16 hex digits of their sha256. The paper is the submi
 
 **The reuse distances on Line B.**
 - Fig. 10 was measured on the one-operand revisions above, on the twin (p13 run-5/run-6: qemu-1b c55fcdd2…, kernel
-  0133b9e21cd, trap route), not on b42c8c644. Reuse distance is an address property at the allocator, so Line B can
-  only change it where a lifetime instruction's RESULT steers which address the allocator hands out next.
-- The patches consume results in exactly one way: a failure, the untagged 0 of CDERIVE or CRENEW.
-  - FFmpeg (buffer.c and refstruct.c) and memcached's cache (do_cache_free): a failed CRENEW frees the object to
-    the system allocator instead of returning it to the pool, which changes reuse.
-  - memcached, CPython, mruby, Perl: a failed CDERIVE fails the request or raises the interpreter's out-of-memory,
-    with the free list unchanged; PostgreSQL reports out of memory; Wireshark ends through g_error; SQLite takes a zero
-    renew as failed.
-  - Every successful result is used only as the reference handed out; no patch branches on its value.
-- On b42c8c644 those failures need an exhausted table:
-  - CDERIVE and CRENEW-out-of-place fail (untagged 0) only under the allocation decision's FAIL, when fewer slots are
-    free than the reserve AND the table cannot grow (capstone_sublet_life.sv :314-325: can_grow = PAGED && !NOGROW &&
-    cap < 2^31); with room to grow they take cause 30 and the kernel grows the table, invisibly to the program.
-  - CRENEW renews in place unless the next generation reaches 2^32 - 1 (:487-488), so it allocates nothing on these
-    workloads.
-  - The kernel grows a context's table up to node_max_pages, default 0 = "the format's limit of 2^31 slots"
-    (sublet-table.c :51-58, :110; e94037ad98b917db), and sets NOGROW only when a growth falls short (:85-120).
-- The largest Fig. 10 workload issues 4.83 M allocations in all (PostgreSQL), under 2^31 even with no slot ever
-  recycled. So on Line B no lifetime instruction in these runs can return a failure, and each protected arm takes the
-  same allocator path as on the twin, provided the twin took no failure branch either.
-- The figure's own data is consistent with no failure on the twin: stock and protected have identical issue AND reuse
-  counts for FFmpeg (14,922 / 11,851) and memcached (60,352 / 47,276), the two programs whose renew failure changes
-  reuse, and for Perl and Wireshark.
-  The small differences in PostgreSQL (+1,213 issues), PHP (+7), CPython (−210 reuses) and mruby (+11 reuses) are in
-  the published figure already; they come from the protected patches' own control flow (for PostgreSQL, 09ae0b73668d's
-  realloc as issue-copy-free), which does not depend on a lifetime result.
-- Limits: this is an argument from source, not a measurement on b42c8c644. The twin's own CRENEW and CDERIVE semantics
-  (qemu-1b) were not read here; "no failure on the twin" rests on the figure's counts, which rule it out directly only
-  for the four programs with identical counts. The five applications' silicon runs on 904cd9c6b (ba26257f256a) checked
-  answers, not reuse distances.
+  0133b9e21cd, trap route), not on b42c8c644. Reuse distance is an address property at the allocator, so Line B moves
+  it only where a lifetime instruction's result differs between the twin and the core in a way the allocator sees.
+- **What holds, from the core's source.**
+  - The ports' own patches read a successful result's value in a few places (CPython 0014's block_requested reads
+    end − base, :143-147; mruby and Perl read the base; PostgreSQL returns child + (start − base)). Each of those is a
+    function of the request alone: the child's bounds are the requested ones and its cursor is the requested start
+    (capstone_dyn_unit.anvil, CDERIVE_S).
+  - Their branches are on failure, the untagged 0 of CDERIVE or CRENEW. FFmpeg (buffer.c, refstruct.c) and memcached's
+    cache (do_cache_free) free a failed renew's object to the system allocator instead of the pool, which changes
+    reuse; the others fail the request, raise the interpreter's out-of-memory, or end through g_error.
+  - On b42c8c644 an untagged 0 comes only from the allocation decision's FAIL (capstone_sublet_life.sv :314-325;
+    :494, :596): fewer free slots than the reserve and a table that cannot grow (can_grow = PAGED && !NOGROW &&
+    cap < 2^31; slots up to SLOTS_HW = 2^31, :119; the header comment's 2^25 at :12-13 is stale). The kernel grows a
+    context's table to node_max_pages, default 0 = 2^31 slots (sublet-table.c :51-58, :110, a working copy whose
+    sha256 e94037ad98b917db matches the campaign kernel's file). The largest Fig. 10 workload makes 4.83 M allocations.
+  - CRENEW renews in place unless the next generation reaches 2^32 − 1 (:487-488); in place it has no allocation
+    decision, cannot fail, and returns its operand with only the record id changed. The other exits (depth limit
+    cause 30, a corrupt table cause 29) fault rather than return 0 and are not reached here.
+  - So the patches' own lifetime instructions cannot take a failure branch on b42c8c644 in these workloads.
+- **What is not shown (why the verdict is UNPROVEN, not HOLDS).**
+  - **The census is incomplete.** PHP's panel gets its lifetimes from mallocng (zend-cap-mode.c heap_issue/heap_end,
+    :149 and :198, through mallocng's heap_sublet), not from its 40-line patch, and FFmpeg's pool entries are
+    lifetimes mallocng created. mallocng's own sublet sites, and the kernel's block placement, were not read.
+  - **Inexact children.** b42c8c644 refuses a CDERIVE it cannot bound exactly with cause 29, always. The twin's
+    representability checks depend on its x-capstone-exact-bounds option, default off (capstone-qemu 9289114e06
+    cpu.c :2021; e.g. op_helper.c :788-795, where an unrepresentable cursor on a move gives a scalar only with the
+    option off). Which mode Fig. 10's runs used is in their configuration on p13 only. The ports round their own requests unconditionally (memcached slabs.c,
+    PostgreSQL 0003 :746/:754, Wireshark :176/:204/:439; CPython, mruby and Perl children are under 4 KiB, where the
+    format is exact), but mallocng and the kernel's placement (which branches on copyable_exact_bounds,
+    sublet-table.c :44) are not covered.
+  - **The figure's own data does not show "no failure on the twin" for memcached.** Its panel's boundary is the slab
+    allocator, while the renew whose failure changes reuse is in cache.c, so the identical slab totals (60,352 /
+    47,276) say nothing about that path; and its curve moves at 4 of 23 edges (edge 1: 71.2056 stock, 71.2918
+    protected). CPython's moves at 22 of 23 (by 1e-4 pp at edge 1). Only FFmpeg, Perl and Wireshark are identical at
+    every edge. Each arm is one repetition, and memcached's slab mover is timing-dependent, so determinism, which
+    "by construction" assumes, is not shown either.
+  - The five applications' silicon runs on 904cd9c6b (ba26257f256a) checked answers, not reuse distances.
+- **What would settle it:** the run-5/run-6 QEMU `-cpu` string (exact-bounds mode) from p13; a read of mallocng's
+  sublet sites; a second twin repetition of memcached (its noise floor). A reuse run on silicon is not needed if those
+  three come back clean.
+- **Withdrawn before landing:** the first cut of this section (lane commit 2313c47fb632) said HOLDS by construction,
+  and read memcached's identical totals as evidence that its renew never failed. The claim-auditor found both the
+  boundary mismatch and the moved edges.
