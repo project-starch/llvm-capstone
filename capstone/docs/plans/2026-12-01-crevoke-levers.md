@@ -146,3 +146,33 @@ L4's channel), the full build under synth-guard, a crevcost board session (bare,
   - l2b, PWTLBN 64, K48: s10k walks 1.9-2.3 (the forward scan's miss stays); cycles per node 4-10 % below kc64's s10k.
   - l2c, PWTLBN 64, K48, SL_FWD1 (L3 with L2): s10k walks 0.9-1.2, accesses 2.05-2.15; c10k accesses 2.05-2.15; ids
     as Addendum 1's L3 rule.
+
+## Addendum 3 (2026-12-01, before any Sstc run): Sstc and the time CSR, both cores
+
+*Asked by the lead through runtime: Sstc in Full (b42c8c644) and Plain (rvbase 8db8f9cda), batched into the experimental
+Full bitstream with the levers that pay, and a separate Plain build. An experiment for after the campaign; no seal
+changes without the lead's word after numbers. Software (DTS isa string, OpenSBI STCE/TM, dropping the rdtime and
+set_timer emulation) is runtime's.*
+
+- **What exists:** upstream CVA6 master's csr_regfile.sv has no stimecmp, no menvcfg.STCE and no S-timer source (read
+  2026-12-01). Ours: riscv_pkg.sv :124 "stce; not implemented". Neither core implements the time CSR (no CSR_TIME
+  read case), so every rdtime traps to M ("fast rdtime 119 cycles per op", the Line B final-campaign plan :18), and the
+  core never sees mtime, only the CLINT's compare (csr_regfile :50, :2337).
+- **The build (Full):** capstone-ariane sstc-full f5015e3f0 (on 9c8cff3c2 = b42c8c644 + crevcost tests): the CLINT's
+  mtime registered into the core; the time CSR read; stimecmp 0x14D (M always, S only with STCE and TM); menvcfg.STCE;
+  with STCE set, STIP = registered (mtime >= stimecmp), M's writes ineffective. Plain gets the same change on
+  8db8f9cda in a separate branch.
+- **Directed test sstc.S**, self-checking (TESTNUM in gp; a miss writes tohost = 2*TESTNUM + 1):
+  - on f5015e3f0: SUCCESS (tohost 1), all eight checks;
+  - the control, the same ELF on b42c8c644's RTL (lev2-wt, no defines): FAIL at check 1 (STCE does not read back),
+    tohost 3. If it passes there, the test proves nothing.
+- **Gates:** the lint gate (counters at baseline except an explained UNUSEDSIGNAL move); claim-auditor over the diff;
+  the 95-test sweep against the b42c8c644 sweep (values identical, no test uses stimecmp, time or menvcfg.STCE);
+  a synthesis-only gate first, because the CSR read and privilege cone is on the standing UNOPTFLAT list (the new terms
+  are flop-sourced: stce_q, mcounteren_q, priv_lvl_o, mtime_q).
+- **Predicted gain** (before any build): per 100 Hz tick the M-timer interrupt round trip (81 + 251 = 332 M-mode
+  instructions, b5b2-ticklog RESULTS :36), the kernel's sbi_set_timer ecall into M and the tick's rdtime traps (about
+  119 cycles each) go away: about 1,000-2,500 cycles per tick, 4-10 % of the ~25.7k cycles per tick outside the
+  program, and 0.4-1.0 % of mcf's total cycles (250k cycles per tick at 25 MHz). Programs that read the clock often
+  (vDSO clock_gettime) gain more, from the time CSR alone. The tick log has M-path instructions, not cycles, and does
+  not separate set_timer or count rdtime, so this stays a band.
