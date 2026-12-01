@@ -8326,3 +8326,23 @@ The rest is not attributed.
 ## Code placement band on Line B: relinking alone moves perlbench 4.1 % and nab 0.3 % (b42c8c644, board 2, 2026-11-27)
 
 N = 1 per arm. Compiler lane, tests/stage2-placement-b42 RESULTS (dev 8a229f971b0b). The LSHOFFL image's own objects were relinked five ways with no object recompiled: two object-order shuffles (PL1, PL2) and three pad shifts (PL3-PL5). Each relink's twin instruction count equals LSHOFFL's within ±0.001 % per stage (PL1 passes the rule only on nab, and PL2 only on nab and perlbench; an arm is not read on a stage it fails. PL2 resizes 894 of perlbench's functions through linker relaxation, so its perlbench reading may carry code effects as well as placement.). Placement alone moves: **perlbench 11.38 s (4.08 % of 279.16 s)**, boot-to-boot 1.58 s; over the pure pad arms only, 3.47 s (1.24 %). **nab 2.21 s (0.30 %)**, boot-to-boot 0.45 s. **imagick 0.05 s (0.44 %)**, one 0.01 s tick. **gcc test 0.00 s.** **Not measured: lbm, mcf, xz, x264** (not relinked): there the size is unknown, not zero. LSRH's board failure (perlbench +3.55 s, nab +2.24 s) and the ZCB pair's (+1.15 s, +1.00 s) lie within this band. Use (the lead, 2026-12-01): every Line B row whose arms differ in code layout carries this band beside it as an uncertainty where it was measured; one placement policy for all arms is prepared (compiler/stage2-trap-spec d285d0c4b085) and applies at the next full re-run, not to campaign images. Mechanism not established: the I$ (32 KiB, 8-way, 16 B lines) and the PC-indexed branch predictors are candidates.
+
+## gcc on train01, the paper's gcc footing: Full/Plain 1.393, +Spatial/Plain 1.363 on Line B (board 3, 2026-12-01; N = 3 per arm)
+
+Kit b5b2-gcctrain-2026-12-01 (runtime/b5b2-linux: PREREG 903690978afb, Amendments 1-2 8a399a760631 and af3e7d8d2575,
+RESULTS 1284d93e7bd1). Session gtr-b3-20261201T0344: 9 of 9 boots READ, with each flash read back. Every .s equals
+SPEC's train01 reference (c786c07f51d56232).
+
+| arm | mean run, s (range) | over Plain | paper P1, as measured | paper P1, ticks removed |
+|---|---|---|---|---|
+| Plain (rvbase) | 1,382.87 (0.23) | 1 | 1 (1,474.53 s) | |
+| +Spatial (14f2ef81a) | 1,884.17 (1.20) | **1.3625** | 1.1885 | |
+| Full (b42c8c644) | 1,926.82 (2.28) | **1.3934** | 1.2015 | 1.3146 |
+
+- **Full over +Spatial is 1.0226** (P1: 1.0109). The PREREG's G3 (±2 %) MISSES, and the miss is resolved: each arm's
+  spread is under 0.12 %.
+- **The paper's footing over eight stages.** gcc on train01 with the seven test-input stages of the Line B vs Plain
+  entry (perlbench makerand only, the full test pending) gives a geomean of about **1.174 for Full** and **1.163 for
+  +Spatial**. The paper reads 1.087 and 1.075 as measured, and 1.1815 and 1.1695 with ticks removed.
+- **Not attributed:** why gcc's ratio is above P1's tick-free estimate. The tick shares on Line B are unmeasured
+  (b5b2-tickshare).
