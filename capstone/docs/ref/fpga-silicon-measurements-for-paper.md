@@ -8346,3 +8346,25 @@ SPEC's train01 reference (c786c07f51d56232).
   +Spatial**. The paper reads 1.087 and 1.075 as measured, and 1.1815 and 1.1695 with ticks removed.
 - **Not attributed:** why gcc's ratio is above P1's tick-free estimate. The tick shares on Line B are unmeasured
   (b5b2-tickshare).
+
+## Embedded suites on Line B: the temporal machinery costs +0.89 % on BEEBS, +6.44 % through malloc, nothing on code without lifetimes (board 1, 2026-12-01)
+
+Kit b5b2-suites-2026-11-30 (runtime/b5b2-linux: PREREG 109370cec879, Amendment 1 7b1501f8a201, Amendment 2
+98c219197f3b, RESULTS 34127f59a53f). The same 103 B5TL1 images (K0) run on Full (b42c8c644) and +Spatial
+(14f2ef81a). The session was su-b1-20261201T0817: CF, CS, CS, CF on board 1, flashes read back, 4 of 4 boots READ.
+The counter gate ctrgate2 passed on every boot (highest excess rate 0.0199, bound 0.025). 101 of 101 programs read.
+
+| subset | Full / +Spatial − 1 (geomean) | 95 % interval |
+|---|---|---|
+| BEEBS (93) | +0.89 % | [+0.77, +0.99] |
+| upstream (80) | +0.02 % | [−0.07, +0.13] |
+| through malloc (13) | +6.44 % | [+5.72, +6.65] |
+| RV8 (7) | +0.03 % | [−0.05, +0.12] |
+| CoreMark-derived (1) | −0.00 % | [−0.07, +0.07] |
+
+- **Where the through-malloc cost sits.** It is the list and tree programs: sglib-hashtable +19.8 %, listsort +17.6 %,
+  listinsertsort +16.3 %, dllist +15.0 %, rbtree +7.9 %. The ctl-*-libc programs cost +3.7 to +4.0 %, and the other
+  five −0.7 to +0.2 %.
+- **Comparison with P1.** P1 read +4.65 % [+4.40, +4.90] through malloc, with software arms on one core, so it is a
+  reference only.
+- **Not here:** any number against Plain (not an arm of this kit), and the mechanism of the list and tree costs.
