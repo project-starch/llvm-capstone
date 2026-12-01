@@ -133,3 +133,16 @@ L4's channel), the full build under synth-guard, a crevcost board session (bare,
   - timer arms: at-site traps equal to the ticks the CREVOKE spans within 1 (no non-interruptible scan);
   - the scan phase (scanphase.py): no write-free stretch longer than one chunk's check, so its "scan" reading is under
     K x 30 cycles.
+
+## Addendum 2 (2026-12-01, before the L2 runs): the L2 build and its arms
+
+- **The build:** capstone-ariane crevoke-levers-l2 ae87ebca1 (= 2a2e2f246 plus ex_stage.sv's SL_SIM_PWTLBN, the record
+  TLB's entries, round-robin pointer sized to it). Token-identical with the define off under CAPSTONE_SUBLET_FMT and
+  CAPSTONE_ITFC_EN; the define-on output differs. (A first identity check without CAPSTONE_ITFC_EN compared a file with
+  the TLB block preprocessed away, and its define-on control did not fire; it was discarded.)
+- **Arms and predictions (per node, n = N + 1):**
+  - l2a, PWTLBN 64, K64 (today's two passes): s10k walks 2.9-3.1 (65 pages a chunk: the cliff); c10k unchanged within
+    2 % of kc64 in cycles.
+  - l2b, PWTLBN 64, K48: s10k walks 1.9-2.3 (the forward scan's miss stays); cycles per node 4-10 % below kc64's s10k.
+  - l2c, PWTLBN 64, K48, SL_FWD1 (L3 with L2): s10k walks 0.9-1.2, accesses 2.05-2.15; c10k accesses 2.05-2.15; ids
+    as Addendum 1's L3 rule.
