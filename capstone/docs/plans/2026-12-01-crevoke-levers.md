@@ -308,3 +308,105 @@ shorter, restarts per tick 0.93-0.95). L1 is a sim null. L2 waits on its control
 built yet. The D-cache has one read miss slot (wt_dcache_missunit) and 16-byte lines (one record each), so a
 prefetch of slot s + 1 can overlap only the unit's own work on slot s. It is built and measured next, not ruled out
 on paper.
+
+## Addendum 7 (2026-12-01 ~07:40Z): the L2 control, the chain, L4's bound, Sstc's lint by name; the L3 audit, its fix, and the fix's arms (written before those arms run)
+
+**Readings since Addendum 6:**
+- **The L2 control** (l2ctl: PwTlbN 32, K64, s10k, ae87ebca1).
+  - Walks 1.951 per node, cycles 202.4 per node (-2.1 % against K64's 206.8). Accesses, ids and checksum equal K64's.
+  - The VOID condition (0 walks) did not fire: the counter counts with SL_SIM_PWTLBN on, so PwTlbN 64's zeros at 10k
+    are residency, and the L2 readings stand.
+  - The predicted band (2.9-3.1 walks) MISSED, and the cycle band (within 2 %) missed by 0.1 point.
+  - A reading after the fact, not a prediction: the forward scan cycles 40 tags through 32 round-robin entries and
+    misses every record; the backward check then visits the just-filled entries in reverse and hits about half.
+- **Chain against fan** (kcch, b42c8c644 + the chain edit, K64):
+
+| arm | cycles/n | walks/n | acc/n | L1D/n | scan |
+|---|---|---|---|---|---|
+| c10k-ch | 168.5 (+4.5 %) | 0.007 | 4.079 | 1.846 (+8.2 %) | 564,676 (+14 %) |
+| s10k-ch | 215.4 (+4.2 %) | 3.030 | 4.079 | 2.819 (+6.3 %) | 634,097 (+15 %) |
+
+  - As predicted: accesses equal and scattered walks within 2 %.
+  - MISS: L1D (within 2 %) and cycles (within 3 %). On Line B in sim a chain costs about 4 % more than a fan, most of
+    it in the scan. No mechanism for the L1D rise is claimed.
+  - The chain's ids (0x80000007/8/9, 0x80000100/200/300) and checksums equal L3's fan readings. A chain's list runs
+    in the reverse order of a fan's, so releasing from the end leaves the order L3 gives a fan.
+- **L4, bounded and not built.**
+  - In l3k64 c10k, consecutive forward-check reads come every 57 cycles on a miss (7,722 pairs) and every 6 on a hit
+    (1,569): PW-LOOK lines inside the CREVOKE window.
+  - The D-cache keeps one read miss in flight (wt_dcache_missunit mshr_q) and the record channel is
+    single-outstanding (ex_stage :2238). So a prefetch of the next line can start only after the current read
+    returns, and overlaps only the unit's own work before its next request.
+  - Bound: at most the 6-cycle hit period per miss, times 0.852 misses per node, so at most 5.1 cycles per node
+    (4.6 % of 111.8) contiguous, and 0 scattered.
+  - The base PREREG's L4 band (10-30 %, misses down 0.5-1.0 per node) assumed misses could overlap. It is withdrawn
+    here, before any L4 build. A real gain needs a second outstanding read in the D-cache and the channel: a cache
+    change, not a lever.
+- **Sstc lint by name.**
+  - A base run on the same footing (lev2-wt, no defines = b42c8c644's tokens) reads UNDRIVEN 24 and UNUSEDSIGNAL 831.
+  - The Sstc tree equals it by name in UNDRIVEN, UNUSEDSIGNAL (810 distinct names, identical sets), LATCH, MULTIDRIVEN
+    and UNOPTFLAT.
+  - Addendum 6's "UNDRIVEN 24 against 25" is the reference file standing one above b42c8c644's actual count. Sstc
+    adds no lint name.
+- **Sstc wiring outside the lint's top** (cva6): mtime is declared before use in ariane_xilinx.sv (Full :268, :791,
+  :849; Plain :255, :771, :812) and in both testharnesses; the CLINT drives mtime_o = mtime_q on the core clock.
+
+**The L3 audit (claim-auditor over 2a2e2f246, read-only, 2026-12-01):**
+- **Supported.**
+  - Define-off is token-identical to b42c8c644 (4,273 tokens, with a one-token mutation control).
+  - There is no stop between the release writes and the splice.
+  - Empty runs, runs of exactly K members, and generation handling are correct on well-formed tables.
+  - No latch, multi-driver or new comb path. Requests still leave from flops, and nothing touches a loop-list cone.
+  - Status codes are unchanged. The saved-position logic is dead under the define, and nothing else reads it.
+- **Failure A: confirmed here at source** (capstone_sublet_life.sv S_KF_R :771, S_KFS_NW :816, S_KF_DEC :828).
+  - The record after a full chunk was taken as the splice target unread.
+  - The operand was linked to it, it was written with prev = the operand, and the next chunk's prev check on it
+    compared against that write.
+  - One corrupt next pointer in a chunk's last member then went undetected. Into a member of the same chunk: status
+    0, a freed record linked live. Into a live record of another list: status 0, a prev left dangling there. To the
+    operand: a self-loop written. Out of range: 29 after the chunk's release.
+  - The old path and the reference return 29 with no write in all four.
+  - All 156 boundaries of a 10k arm pass on a well-formed table, which is why no reading so far could show it.
+- **Failure B, for the semantics owner** (runtime; not mine to rule).
+  - L3 releases a chunk's prefix, so at a PARTIAL stop a live record can sit under a released ancestor: o -> B at
+    depth d + 2 after A (d + 1) was released.
+  - That is a state no sequence of complete operations produces. The reference releases a suffix so that it never
+    does (capstone-qemu da49602d76, above retire()).
+  - Consequences between a stop and its restart:
+    - CDERIVE(o) then CREVOKE of the new child revokes B, which is not that child's descendant;
+    - a CDERIVE from the run's first member answers 25 where the reference succeeds.
+  - Addendum 1's ruling covered the free-list order and ids, not this.
+- **Corrections to this file.**
+  - The L3 section's line "A check failure in a later chunk finds earlier chunks released, as today" is wrong for L3. The
+    old path's forward scan finds a not-live record, a cycle, `cur == id` and the visit bound before its first
+    write, and only back-link failures per chunk. L3 finds all of them per chunk.
+  - The header's "every check of an operation precedes its first write" (:34) no longer holds for CREVOKE under the
+    define.
+  - Under L3 a stop record whose prev does not name the last member answers 29, where the reference repairs it.
+- **Synthesis risk named by the audit, for the gate:** the chunk buffer fb_slot_q/fb_gen_q is 64 x 63 bits, unreset in
+  an async-reset process, written by variable index and read through a 64:1 mux on rix_q. That goes to the
+  synthesis-only gate with this module's per-hierarchy utilization before any full build.
+
+**The fix and its arms (capstone-ariane crevoke-levers-fix):**
+- 5788730f5 (tests only, on 2a2e2f246): b5b2-crevcost -DCC_CORRUPT=k, contiguous, CC_N 200. The list is o (7), then
+  207 ... 8. M overwrites one next pointer just before the site:
+  - x1: the 64th member (slot 144) -> 150, a member of the same chunk;
+  - x2: 144 -> o (7);
+  - x3: 144 -> 5000, never allocated;
+  - x4 (the control): the 11th member (197) -> 200, inside the chunk.
+  The default images are byte-identical to the test's previous text.
+- 54eb2c202: the chunk-full test moves into S_KF_W after the member checks, so the boundary record is checked like a
+  member (reachable, live, prev = the last member, not the operand), and ends the run if it is not deeper. One more
+  read per full chunk.
+- **Predictions (positions as the 11-28 crevcost PREREG):**
+  - **xbase** (5788730f5, no define = the old path), x1-x4: p1 0x1d, p10-p12 0x800000d0 0x800000d1 0x800000d2 (the
+    never-used slots after 207; the CREVOKE wrote nothing), p13 0x0 (o is still live), p15 0x1.
+  - **xunfix** (5788730f5 + SL_FWD1): x4 equals xbase at p1 and p10-p15. x1 p1 = 0x0. x2 and x3 p1 = 0x1d with p14
+    different from xbase's (a chunk was released first).
+  - **xfix** (54eb2c202 + SL_FWD1): x1-x4 each equal xbase at p1 and p10-p15, checksum included.
+  - **l3fix** (54eb2c202 + SL_FWD1, K64; c1k s1k c10k s10k c10k-t s10k-t):
+    - ids and checksums equal l3k64's;
+    - record accesses +1 per full chunk: 10k 20,481 + 156 = 20,637 (+-2), 1k 2,058 + 15 = 2,073 (+-2);
+    - cycles within 1 % of l3k64's;
+    - each timer arm's checksum equals its twin's.
+  - Lint on 54eb2c202 with and without SL_FWD1: no new name outside capstone_sublet_life.
