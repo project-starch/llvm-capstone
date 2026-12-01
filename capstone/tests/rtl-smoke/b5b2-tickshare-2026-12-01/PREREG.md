@@ -9,8 +9,10 @@ them while a Sublet program ran. Its appendix measures Plain's share with a 250 
 Sublet's at 0.4-0.5 % from a probe (macros/results.tex:235-262).
 
 Line B is different on both sides:
-- The trap-route kernel does **not** defer ticks. The tick log counted 664,521 ticks in 6,647.43 s of mcf on
-  b42c8c644 (b5b2-ticklog RESULTS b341d69fcca6).
+- The trap-route kernel is not known to defer ticks. The tick log counted 664,521 ticks in 6,647.43 s of mcf on
+  b42c8c644 (b5b2-ticklog RESULTS b341d69fcca6), but on the qualification kernel trapk/fpga-v1 (HZ_PERIODIC,
+  TRAP_TEST on, no FW_FAST_RDTIME), not the campaign's fpga-final. (Corrected 2026-12-01 before any boot, after an
+  independent audit. This kit's own CF reading, at r > 1, is what shows whether the campaign kernel takes ticks.)
 - Both Line B kernels are NO_HZ_IDLE at HZ=100, with FW_FAST_RDTIME firmware.
 
 So neither arm's share is known on Line B, and the Full-vs-Plain comparison rests on the assumption that they are
@@ -68,8 +70,9 @@ paper's formula; it assumes the tick cost is proportional to the rate. Then:
   100 Hz).
 - **T2.** s_PLM lies in [3 %, 11 %] per stage. The upper end is P1 Plain's stock-firmware share; FW_FAST_RDTIME should
   make it smaller.
-- **T3.** s_CF lies in [3 %, 12 %] per stage. On mcf it is at most the 10.26 % of the tick-log window spent outside
-  the program, which also includes page faults.
+- **T3.** s_CF lies in [3 %, 12 %] per stage. The tick log's 10.26 % of its mcf window outside the program is
+  not a bound here: it includes page faults and syscalls, and it was measured on the qualification kernel and
+  firmware, not this kit's.
 - **T4, no band.** |s_CF − s_PLM| on each stage, reported with its sign.
 
 What each outcome would mean, written now:

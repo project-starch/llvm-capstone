@@ -76,9 +76,10 @@ Of the registered outcomes, the third one happened.
   from lbm 1.036 to mcf 1.329.
   - This step holds the capability code, its runtime and the Sublet loader, and on perlbench the different hash
     function (PREREG).
-  - It also holds any per-tick or per-fault cost that a protected task pays beyond a plain one. Both kernels take
-    100 Hz ticks: the tick log counted 664,521 ticks in 6,647.43 s of protected mcf. That share is measured by
-    b5b2-tickshare (175509343fb8), not here.
+  - It also holds any per-tick or per-fault cost that a protected task pays beyond a plain one. Both campaign
+    kernels are NO_HZ_IDLE at HZ=100. A protected task's tick count is measured only on the qualification kernel
+    trapk/fpga-v1: the tick log counted 664,521 ticks in 6,647.43 s of mcf. Neither arm's tick cost is measured on the
+    campaign kernels; b5b2-tickshare (175509343fb8) measures it, not this kit.
 
 ## Does not establish
 
