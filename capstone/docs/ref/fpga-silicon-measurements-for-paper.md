@@ -8210,6 +8210,9 @@ nothing (ISSUES I-18) and rerun on board 2.
   (−5.3 %) and imagick (−1.6 %). Not attributed: the core (Sublet format, the walker, the trap route), the trap-route
   kernel, and the Plain arm's own changes are all candidates. **Partly attributed 2026-12-01, next entries:** the Line B split (b5b2-attrib) and the P1 tick asymmetry; the rest is open.
 - **+Spatial's cost here is a separate seal's** (14f2ef81a, the spatial-only core), not P1's software arm.
+- **Final N (2026-12-01, kit RESULTS 5faf2c9c36b8).** plm4 on board 2 brought x264 and g1b's four stages to N = 3 (x264
+  31,375.59 s, range 8.80). No ratio moved by more than 0.0005: Full 1.146 and +Spatial 1.137 over the seven stages
+  without gcc. The INTERIM in this heading refers to N, which is now final; the attribution is in the entries below.
 - **Does not establish:** any row on the paper's footing for gcc (train01) or perlbench (full test); intervals; the
   long Plain rows at N = 3. It is the first reading, and its size is a finding to attribute before any paper number
   moves.
