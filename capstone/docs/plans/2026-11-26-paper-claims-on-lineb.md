@@ -208,3 +208,84 @@ It is not touched here; the wording is the lead's.*
 - So "a dedicated mode with user-space privileges" reads, on Line B, as "user mode with the process's lifetime table
   installed". Unprotected programs run in the same U mode with srevroot = 0. Whether to keep the word "mode" is the
   lead's call.
+
+## Two more claims of item 2.8: the patch sizes and the reuse distances on the one-operand revisions (2026-12-01)
+
+*RTL lane. Both are claims about the application ports rather than the core, settled at source: patch files are read
+with `git show <rev>:<path>`, added lines counted by script (every `+` line inside a hunk, `+++` headers excluded),
+patches cited by the first 16 hex digits of their sha256. The paper is the submitted ebc1700a and is not touched.*
+
+| Paper (ebc1700a) | Claim | On the one-operand revisions | Evidence |
+|---|---|---|---|
+| 1, macros/results.tex :452-461 (\portAllocatorLinesMin/Max, \portAllocatorFilesMax) | the lifetime patch of each of eight allocators adds 51 to 349 lines, in one to six source files | **differs:** the counts describe the two-operand patches at dev ea9e89bea; on the one-operand revisions the raw counts run 27-391 (Fig. 10's tree) or 10-377 (dev). One to six files **holds** | the table below |
+| 7, Other applications; Fig. 10 (figures/application-reuse.tex) | with the lifetime patch, each allocator reuses memory with the same distribution of reuse distances | **holds by construction on Line B**; not measured on silicon | the reading below |
+
+**The patch sizes.**
+- The macro comment says the counts were taken at dev ea9e89bea (9 Nov), "excluding measurement code and ablation
+  controls". Its derivation (allocator-patch-sizes-2026-11-09/…) is in neither the paper repository nor llvm-capstone
+  (paper commit 16da0477 adds only the macro), and the nested lane knows of no copy. So the exclusion rule is not
+  reproduced here.
+- At ea9e89bea the raw counts reproduce five of the eight exactly: FFmpeg 0003 51, CPython 0014 86, mruby 0008 111,
+  memcached 0006 113, PostgreSQL 0003 150. The other three exceed the paper's figure: SQLite memsys5-block 143
+  (paper 97), Perl 0001 134 (129), Wireshark wmem 0001 381 (349). That is the exclusion's effect, by an amount the
+  sources do not let me rebuild.
+- Those patches are the two-operand revisions (`capstone_cap_revoke_child(parent, child)`). Two conversions to the
+  one-operand release `capstone_cap_release(child)` exist:
+  - **Fig. 10's tree**, native-kernel-new-qemu 5060011844e: ae51452e2def (10 Nov), then 09ae0b73668d (14 Nov, "handle
+    a failed CDERIVE and keep realloc failure-atomic"). These are the revisions Fig. 10's protected arms built (each
+    `experiments/study/reuse-hooks/<program>/build*.sh` applies the port's patch, then its observer hooks), and the
+    ones the five applications ran with on 904cd9c6b (nested-allocator-workloads.md, "Fig. 10's one-operand revisions").
+  - **dev**: 51453c425543 (11 Nov; its message lists its own before/after counts), d23e661768f4 and 2794dc0fec22.
+
+| allocator (patch) | ea9e89bea (paper) | 5060011844e, Fig. 10 | origin/dev 30469c90c4cc |
+|---|---:|---:|---:|
+| FFmpeg pools (buffer-pool 0003) | 51, 3 files (51) | 27, 3 files (df95e5a6105d5ea2) | 10, 3 files (92803845f626df3b) |
+| CPython pymalloc (app 0014) | 86, 2 (86) | 103, 2 (fc63552d6c4d9eaf) | 80, 2 (ff1438e007c029c4) |
+| SQLite memsys5 block port | 143, 1 (97) | 163, 1 (e028c8825ebd9f7e) | 132, 1 (508f9f53b0de3378) |
+| SQLite memsys5 (Fig. 10's SQLite revision) | 115, 1 | 179, 1 (8fa2d094e4edc6a3) | 110, 1 (f96ee0329a08ba84) |
+| mruby GC slots (0008) | 111, 1 (111) | 111, 1 (4a1314e3ab82f318) | 107, 1 (31c512ae806ba11b) |
+| memcached slabs (app 0006) | 113, 4 (113) | 173, 4 (21d4aa200190f184) | 86, 4 (e9e12f62828d98e0) |
+| Perl SV heads (sublet 0001; dev adds 0002, +46 in sv.c) | 134, 6 (129) | 130, 6 (83501a59ae08d54a) | 129, 6 (822a151fc30256e5); with 0002 175, 6 |
+| PostgreSQL memory contexts (0003) | 150, 6 (150) | 314, 6 (65580ed310d4af7b) | 158, 6 (29b94c5a026e4fc4) |
+| Wireshark wmem (0001) | 381, 3 (349) | 391, 3 (ca4ba97e22407f4a) | 377, 3 (bec33460c5eda855) |
+
+- Read as the paper's sentence, "51 to 349 added lines": on Fig. 10's revisions the raw range is 27 (FFmpeg) to 391
+  (Wireshark), and PostgreSQL doubles to 314 with 09ae0b73668d's failure handling, which is lifetime code, not
+  measurement code. On dev it is 10 to 377. With the ea9e-era exclusions applied by difference (SQLite −46, Perl −5,
+  Wireshark −32) the upper end would be about 359 (Fig. 10) or 345 (dev); that is an estimate, not a recount.
+- "At most six files" holds at every revision (PostgreSQL and Perl, 6).
+- PHP's zend-alloc layer (Fig. 10's eighth panel) is not among the paper's eight counted allocators: 40 lines, 1 file,
+  unchanged across the three revisions (a3659dc0d9ed4ec4). SQLite is counted but not plotted in Fig. 10.
+
+**The reuse distances on Line B.**
+- Fig. 10 was measured on the one-operand revisions above, on the twin (p13 run-5/run-6: qemu-1b c55fcdd2…, kernel
+  0133b9e21cd, trap route), not on b42c8c644. Reuse distance is an address property at the allocator, so Line B can
+  only change it where a lifetime instruction's RESULT steers which address the allocator hands out next.
+- The patches consume results in exactly one way: a failure, the untagged 0 of CDERIVE or CRENEW.
+  - FFmpeg (buffer.c and refstruct.c) and memcached's cache (do_cache_free): a failed CRENEW frees the object to
+    the system allocator instead of returning it to the pool, which changes reuse.
+  - memcached, CPython, mruby, Perl: a failed CDERIVE fails the request or raises the interpreter's out-of-memory,
+    with the free list unchanged; PostgreSQL reports out of memory; Wireshark ends through g_error; SQLite takes a zero
+    renew as failed.
+  - Every successful result is used only as the reference handed out; no patch branches on its value.
+- On b42c8c644 those failures need an exhausted table:
+  - CDERIVE and CRENEW-out-of-place fail (untagged 0) only under the allocation decision's FAIL, when fewer slots are
+    free than the reserve AND the table cannot grow (capstone_sublet_life.sv :314-325: can_grow = PAGED && !NOGROW &&
+    cap < 2^31); with room to grow they take cause 30 and the kernel grows the table, invisibly to the program.
+  - CRENEW renews in place unless the next generation reaches 2^32 - 1 (:487-488), so it allocates nothing on these
+    workloads.
+  - The kernel grows a context's table up to node_max_pages, default 0 = "the format's limit of 2^31 slots"
+    (sublet-table.c :51-58, :110; e94037ad98b917db), and sets NOGROW only when a growth falls short (:85-120).
+- The largest Fig. 10 workload issues 4.83 M allocations in all (PostgreSQL), under 2^31 even with no slot ever
+  recycled. So on Line B no lifetime instruction in these runs can return a failure, and each protected arm takes the
+  same allocator path as on the twin, provided the twin took no failure branch either.
+- The figure's own data is consistent with no failure on the twin: stock and protected have identical issue AND reuse
+  counts for FFmpeg (14,922 / 11,851) and memcached (60,352 / 47,276), the two programs whose renew failure changes
+  reuse, and for Perl and Wireshark.
+  The small differences in PostgreSQL (+1,213 issues), PHP (+7), CPython (−210 reuses) and mruby (+11 reuses) are in
+  the published figure already; they come from the protected patches' own control flow (for PostgreSQL, 09ae0b73668d's
+  realloc as issue-copy-free), which does not depend on a lifetime result.
+- Limits: this is an argument from source, not a measurement on b42c8c644. The twin's own CRENEW and CDERIVE semantics
+  (qemu-1b) were not read here; "no failure on the twin" rests on the figure's counts, which rule it out directly only
+  for the four programs with identical counts. The five applications' silicon runs on 904cd9c6b (ba26257f256a) checked
+  answers, not reuse distances.
