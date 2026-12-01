@@ -849,3 +849,118 @@ runs.
   3. csr_regfile FF +120..+200 and LUT +50..+400; i_cva6 within +- 2,500 LUT of 46,968.
 - Full build, on a pass: WNS inside +11.231 +- 3.74 = [+7.49, +14.97]. The band is the same width as Line B's null band.
   Placed LUT is within +- 3,000 of the base's; routed with 0 errors.
+
+## Addendum 9, part 8 (2026-12-01 ~14:00Z): lane L's last arm, the Plain regression, the experiment's synthesis gate
+
+**Lane L, cand-s64** (lev5-wt abf7b87cb plus the 100k testlist dirt; +SL_FWD1 +SL_SIM_KCHUNK=16 +SL_SIM_PWTLBN=64;
+s100k), graded against part 4 as written:
+- 124.8 cycles/n, walks 101,188 (1.012/n), accesses 225,009, L1D 0.990/n; ids 0x80000100 0x80000200 0x80000300;
+  checksum 0x1c53590c08cecfb6.
+- Against cand-s: cycles −0.3 % (key +-2 %, PASS); checksum equal (PASS); ids and accesses equal.
+- **MISS** of part 4's "walks within +-5 %": 2.081 -> 1.012 (−51 %). Part 5 announced this miss before lane L read, and
+  its restated "near 1.0 n" holds.
+- Reading: at K16, 64 entries hold the chunk's 17 tags, so L2 removes the walks fix A added. K15 with 16 entries
+  already reads 1.07 n at 10k, so L2 adds nothing to the experiment bitstream, which does not carry it.
+- cand-c and cand-s (run from 09:48Z, first recorded here), against part 4: p1/p13/p15, ids, accesses (225,009 in 225,100 +- 1,100),
+  cycles (c 120.2, s 125.2 per node) and c walks (0.004 n) as predicted. **MISS:** s walks 2.081 n against [0.95, 1.10]
+  (announced by part 5), and 0.18 n above part 5's unbanded "near 1.9 n". Against base100: 0.685 contiguous, 0.548
+  scattered.
+
+**Plain, c2733742c against 8db8f9cda** (lanes P/P2):
+- rv64mi-p-* and rv64si-p-* (16 tests): verdicts, cycles and RVFI traces identical in 16/16. The trace comparator fires
+  on a one-character perturbation of one trace line.
+- **MISS** of part 7's "predicted to pass on both trees": rv64mi-p-access and rv64mi-p-breakpoint fail at test 1
+  (tohost 2) on both trees. That is the stock harness, not Sstc; the other 14 pass on both.
+- claim-auditor: context SUPPORTED. The STCE override of mip_d is the last assignment (csr_regfile.sv:1828), and
+  ariane_xilinx's mtime wiring is at :255/:771/:812. Both were spot-checked here.
+  - Synthesis: plausible but unproven.
+  - New caveats: STIP lags a stimecmp write by about 3 cycles; STIP stays pending when STCE is cleared; RV32 and RVH
+    configurations are not handled (neither is a board configuration).
+- Handed to synth with the base 8db8f9cda gate beside it (leffe has no rvbase record); both gates started 13:31Z.
+- **Plain gate on leffe** (synth; c2733742c beside its control 8db8f9cda, synthesis finished 14:09Z):
+  - Key 1, memory: mapping peak 3,631.9 MB against 3,622.1 (+0.27 %, inside 10 %). Largest single Vivado process
+    8.57 GB on BOTH trees, so the change does not cause it, but it sits within 0.43 GB of the 9 GB alarm, noted for the
+    next Plain build. Guard peaks 22.43 / 22.51 GB. PASS.
+  - Key 2, loops: "Found timing loop" 0 against 0, Synth 8-326 0 against 0, no member stem; LUTLP-1 0 and check_timing
+    0 loops on both gate dcps. Control: the S-10b dcp, same script and session, reads LUTLP-1 1 and 31 loops. PASS.
+  - Key 3: csr_regfile_i LUT 4,119 -> 4,306 (+187, band +50..+400) and FF 2,176 -> 2,306 (+130, band +120..+200);
+    i_cva6 47,284 -> 47,395 (+111, inside +- 2,500 of the base gate's own row, the reference named at hand-off). PASS.
+  - Unchanged: retiming (95/159/1179/272 on both trees), IRO 7,066 -> 7,065, cache_subsystem 7,619 on both. Within the
+    floor: TOP +111 LUT / +119 FF, ex_stage −245, issue +171, lsu −9.
+  - The full build was launched at 14:10Z, graded by part 7's Plain keys: WNS in [+7.49, +14.97], placed LUT within
+    +- 3,000 of the base's, 0 routing errors.
+- **Plain full build c2733742c (leffe, exit 0, bitstream at 15:37Z, 1h27m). EXPERIMENT, not a seal.**
+  - `.bit` 11,443,722 B, sha256 da682bcdd34e0ae4cf27d0b0d2d073885ea5c34fe321312a1d1ccf45971a157f. Tarball
+    synth-c2733742c24a-exit0.tar.gz, sha256 d1671f530ccf2da19ccb5eaf41aaed3754582ef6228b7764b5be49b972ab58d5; its inner
+    `.bit` hashes the same; PROVENANCE HEAD c2733742c24a. The rvbase tree has no collector script: the first collect exited
+    127 having written nothing, and synth re-ran it with the Capstone tree's collector copied into the worktree (it reads
+    the run and git only).
+  - WNS: clk_out1 intra-clock +13.252 ns, TNS 0 (base +11.231, +2.02). Inside [+7.49, +14.97]. PASS. The design-wide
+    worst is +0.177 on mem_refclk (the MIG clock, not the core's); clk_pll_i -> clk_out1 +4.192; 0 failing endpoints.
+  - Placed LUT 72,131 against the base's 71,991 (+140; the base figure is the routed report, the seal directory has no
+    placed one), FF 42,825 against 42,706 (+119). PASS.
+  - Routing: 109,122 nets, 0 with routing errors. PASS. Congestion: placer max level 2; the router reported no
+    effective-congestion block; Route 35-447 0.
+  - Loops: found_loop 0, Synth 8-326 0, routed check_timing 0, routed LUTLP-1 0.
+  - Synthesis: TM peak 3,625.5 MB, retiming 95/159/1179/272 (identical to both gates), guard peak 22.41 GB, largest
+    process 8.57 GB (as on both gates).
+  - Verdict: PASS on all three keys.
+  - **Sealed as a NAMED experiment seal** (runtime, the semantics owner, 2026-12-01 ~15:45Z: the lead's word for the
+    levers and Sstc is "try it, but measure it, every time", and the bitstream for a pre-registered measurement session
+    is delegated; what still needs the lead is a change of a CAMPAIGN seal, and this is none). The registry's default and
+    fallbacks do not change, and it runs only where a pre-registration names it.
+    - `caplifive_rvbase-matched-ic32k-dtlb64-sstc_c2733742c.bit` in the board's bitstream directory, mode 444. It was
+      copied from the synthesis host and its sha256 recomputed here: da682bcdd34e0ae4…a157f, equal to the host's own
+      hash and to the tarball's inner `.bit`.
+    - The tarball (hash checked) and SEAL.txt are in `/mnt/hdd/<user>/synth/pls-c2733742c-full-out`. This is a manual
+      seal, as 8db8f9cda's was: the riscv-base tree has no collector.
+
+**Full, eb0eed044: synthesis-only gate on leffe** (synth; started 12:10Z under synth-guard 40 GB with a 9 GB
+single-process alarm). The base gate ran on apollo (b42c8c644, 2026-11-25), so the host is a stated variable:
+- Key 1, memory: technology-mapping peak 5,250.9 MB against 4,968.2 (+282.7, band +- 505); largest single Vivado
+  process 4.68 GB; guard peak 22.0 GB. PASS.
+- Key 2, loops: "Found timing loop" 0, Synth 8-326 0, check_timing 0, LUTLP-1 0. Control: the S-10b dcp under the same
+  script reads LUTLP-1 1 and 31 loops. PASS.
+- Key 3, core LUT: 126,949 against 125,279 (+1,670), at most 128,779. PASS.
+- Reported rows, against the base gate's post-synth utilization report (read here):
+
+| row | base LUT / FF | gate LUT / FF | delta | band |
+|---|---|---|---|---|
+| rev_node (capstone_sublet_life) | 5,756 / 1,910 | 5,027 / 2,869 | −729 / +959 | LUT +300..+1,500 **MISS (below)**; FF +950..+1,250 in |
+| csr_regfile_i | 4,491 / 2,767 | 4,611 / 2,896 | +120 / +129 | both in |
+| TOP | 152,278 | 153,958 | +1,680 | |
+| ex_stage_i | 46,644 | 50,699 | +4,055 | |
+| issue_stage_i (IRO) | 52,529 (35,569) | 50,327 (31,987) | −2,202 (−3,582) | |
+| ex + issue | 99,173 | 101,026 | +1,853 | +- 2,500 by stem |
+| dyn_unit (own) | 2,754 (838) | 6,694 (567) | +3,940 (−271) | outside +- 2,500 |
+| dyn_unit/_spawn_0 (capstone_load_syncer) | 1,825 / 265 | 6,044 / 265 | +4,219 / 0 | |
+| lsu_i | 25,470 | 26,206 | +736 | |
+| i_cache_subsystem | 19,211 | 19,260 | +49 | |
+
+  - dyn_unit and the load syncer are not in the diff, whose 8 files are sublet_life, csr_regfile, cva6, riscv_pkg,
+    clint, ariane_xilinx, ariane and the testbench. The growth is LUT only, with the syncer's flops unchanged, while IRO
+    shrank by 3,582 in the same gate. By the rule written before the gate, this is re-homing.
+  - **The sublet_life LUT miss is re-homing, not pruning.** It was read from a stem census, which counts every primitive
+    cell under rev_node by name stem. The base is b42c8c644's full-build post-synth dcp on apollo, whose rev_node row
+    equals the gate report's base row. The gate is eb0eed044's gate dcp, run by synth with the same scripts.
+    - First candidate, REFUTED: pruning of the saved-position path. Under SL_FWD1 a CREVOKE goes to S_KF_R and never to
+      S_KV_TR, and use_sv requires OP_KILL. But the sv_* flops are present on both sides (gate: sv_t_q 31, sv_stop_q 31,
+      sv_tgen_q 32, sv_v_q 1, sv_key_q 45; base the same).
+    - Base 9,295 cells (6,909 LUT cells, 1,910 FF); gate 9,679 (6,203 LUT cells, 2,869 FF). The FF totals equal the
+      utilization rows. The method's control: fb_slot_q reads 0 on the base and 465 = 15 x 31 on the gate.
+    - In the base, 2,091 LUT cells under rev_node are named for the SCOREBOARD's mem_q: sbe.cap_result 1,908, sbe.ex 167,
+      valid 10, result 6. sublet_life has no mem_q (scoreboard.sv:111). The gate has 1. That is foreign logic that
+      synthesis had homed into rev_node on the base and homes elsewhere on the gate.
+    - Without mem_q, rev_node's LUT cells grow 4,818 -> 6,202 (+1,384). The new L3 stems are all present: fb_gen_q
+      (480 FF), fb_slot_q (465 FF), nx_q, rix_q, pexp_q, rend_q, inplace_q and fi_q.
+    - The state register changed encoding, from FSM_onehot_st_q (65 FF, 1,482 LUT cells) to FSM_sequential_st_q (28 FF,
+      1,311). The enum widened from 6 to 7 bits with L3's 7 states. That is FF −37, which is why FF +959 sits at the
+      bottom of its band.
+    - No other stem lost more than 154 LUT cells (rsp_pend_q, a naming stem). Nothing of sublet_life's own logic is
+      missing by name.
+    - Units: LUT cells, not the report's LUTs (a LUT6_2 pair counts once there), so the +1,384 is not on the band's
+      scale.
+    - The board session keeps the functional gates (#3-#11 of the kit's PREREG) regardless: they check by function what
+      a census only checks by name.
+- Gate verdict: PASS on all three keys. The full build was launched at 13:34Z on leffe under its guards, and is graded
+  against part 7's full-build keys.

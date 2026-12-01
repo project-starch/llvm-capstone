@@ -42,6 +42,10 @@ recovery onto it has to establish one before anything relies on it.
   Line B plan's 28 Nov audit, decision 3);
 - 8db8f9cda, rvbase (`caplifive_rvbase-matched-ic32k-dtlb64_8db8f9cda.bit`), the Plain arm. A manual seal: its
   finish.verdict reads COLLECT-FAILED, because the riscv-base tree has no collector; SEAL.txt carries the seal line.
+- c2733742c, rvbase + Sstc and the time CSR (`caplifive_rvbase-matched-ic32k-dtlb64-sstc_c2733742c.bit`, sha256
+  da682bcdd34e0ae4cf27d0b0d2d073885ea5c34fe321312a1d1ccf45971a157f). This is an EXPERIMENT for the runtime lane's Sstc
+  measurement kit, and it is not the Plain arm: the campaign's Plain rows stay on 8db8f9cda. It is a manual seal
+  (SEAL.txt), sealed 2026-12-01. The record is in `docs/plans/2026-12-01-crevoke-levers.md`, Addendum 9 part 8.
 
 **Scope.**
 - Every pre-registered chain keeps the bitstream it names.
