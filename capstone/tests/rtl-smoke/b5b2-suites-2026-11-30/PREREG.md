@@ -128,3 +128,60 @@ Board 1 ran b42c8c644 for Phase B (25 boots); its I-18 boots were all rvbase. Wh
 dry-run record before the first boot.
 
 **Still owed before the first boot:** the board lane's stubbed dry run of its orchestrator and preflight's exit line.
+
+## Amendment 2 (runtime lane, 2026-12-01): the counter gate is replaced after its first board boot failed; the whole session re-runs
+
+**What happened.** Session su-b3-20261201T0344 (board 3, b42c8c644 resident, no flash) STOPPED after boot 01 SU-CF,
+as this PREREG's rule requires: "CTRGATE FAIL on CF ... nothing more runs". Boot 01 read itself:
+- RUN END rc=0 and `TRAPTEST: done`;
+- grade "done=yes reader=PASS ctrgate=FAIL";
+- uart sha16 158da378526da130.
+
+All 8 repeats failed ctrgate. Their D residuals were +70,934 to +89,050, against a tolerance of 18,945, and the excess
+grew in proportion to the bracket. Fits by the board lane and the compiler lane agree: E = 6,166 + 0.01267 × cycles,
+about 3,170 instructions per 100 Hz tick.
+
+**Cause: this lane's constant.** PER_TICK = 421 is ticklog v3's kernel-entry (170) plus M-mode MTI-path (251) count.
+It has two faults:
+- it was measured on the qualification kernel trapk/fpga-v1;
+- it excludes the tick handler's body, which the U-mode instret counter also counts.
+
+The counters behaved linearly; the model was wrong. (Same class as the tick-log retraction of the same day, dev
+43140db4af9b: a figure carried from another configuration.)
+
+**The new gate: ctrgate2.py** (dev f4c22200e3b7, capstone/tests/b5b2-suites-inputs; sha16 23f414eea97a0aac), the
+compiler lane's.
+
+Per complete bracket:
+- 2n < instret < cycles;
+- the excess rate E/cycles ≤ 0.025.
+
+Per run:
+- two repeats with complete 1M, 2M and 4M rows;
+- the run ends in the hpmcounter3 SIGILL, with no NO TRAP line.
+
+How 0.025 was chosen:
+- It is calibrated on boot 01 alone. That boot's highest bracket reads 0.01819, so the bound sits 37 % above it.
+- It sits below 0.0436, the lowest rate that an instret counter aliased to cycle would read on these brackets.
+
+Boot 01 is voided below, so the constant never comes from a boot it gates. Resolution: an error in one bracket is
+caught once it pushes that bracket past 0.025. On boot 01's rows that takes about 15-26 k on 1M and about 200 k on 8M;
+an undercount is caught at instret ≤ 2n.
+
+**Controls, re-run by this lane at source** (make-ctrgate2-controls.py from boot 01's uart; exit status read directly):
+- **PASS (exit 0):** real, linear, edge-under (0.0249), and boot 01's raw uart.
+- **FAIL (exit 1):** edge-over (0.02501), corrupt1 (one bracket +100,000), zero-instret, zero-cycles, alias
+  (instret = cycles), undercount, notrap, missing2m, empty.
+
+The first read of these exits printed 0 for all twelve. The shell's `$?` had been taken after a command substitution.
+The re-read takes the status straight after each run.
+
+**Assumed, not measured:** CS's rate. As in this PREREG, a ctrgate FAIL on a CS boot is recorded and the session goes
+on; a FAIL on a CF boot stops it.
+
+**The session re-runs whole:** CF, flash CS, CS, CS, flash back, CF.
+- Boot 01 of su-b3-20261201T0344 does not count. The gate was written after its data were seen.
+- Payloads, order, the read gate and the size rule are unchanged. The size proof on b42c8c644 is K0 (25,856,520 B,
+  board 2, 2026-11-27). This kit's payload ran its first boot on board 3 as boot 01 above.
+- The orchestrator pins ctrgate2.py by sha16 23f414eea97a0aac in place of ctrgate.py. The board lane arms it after a
+  stubbed dry run, on the first board free with b42c8c644: board 3 after gcc train, or board 1 if it returns first.
