@@ -8201,10 +8201,10 @@ nothing (ISSUES I-18) and rerun on board 2.
 - **On the paper's footing for the seven stages other than gcc:** Full 1.146, +Spatial 1.137. Without x264 too (its
   Capstone encode is malformed, previous entries): 1.164 and 1.153.
 - **Where the difference from P1 sits, by row:** Line B's Plain is faster than P1's Plain (lbm −4.4 %, mcf −4.8 %, nab
-  −4.7 %, xz −5.7 %, x264 −5.1 %, imagick −8.3 %; P1 Plain ran the bring-up kernel with ticks and stock firmware), and
+  −4.7 %, xz −5.7 %, x264 −5.1 %, imagick −8.3 %; P1 Plain ran with live 100 Hz ticks and stock OpenSBI v1.3; corrected 2026-12-01: its kernel was K2N, Linux 6.4.14 NO_HZ_IDLE HZ=100, not a bring-up kernel), and
   Line B's Full is slower than P1's Full on mcf (+7.1 %), x264 (+7.0 %), nab (+4.8 %) and lbm (+2.7 %), faster on xz
   (−5.3 %) and imagick (−1.6 %). Not attributed: the core (Sublet format, the walker, the trap route), the trap-route
-  kernel, and the Plain arm's own changes are all candidates.
+  kernel, and the Plain arm's own changes are all candidates. **Partly attributed 2026-12-01:** the Line B split, b5b2-attrib (next entry).
 - **+Spatial's cost here is a separate seal's** (14f2ef81a, the spatial-only core), not P1's software arm.
 - **Does not establish:** any row on the paper's footing for gcc (train01) or perlbench (full test); intervals; the
   long Plain rows at N = 3. It is the first reading, and its size is a finding to attribute before any paper number
@@ -8239,3 +8239,33 @@ a timer arm with no trap at the site, an empty session).
 - **For the paper (the lead's call):** the appendix's 32 and 39 cycles per object, 129 ms, 154 ms, 0.58 s and 0.69 s are
   P1's. Its latency sentence would also need interruptibility: a 450,000-record CREVOKE restarts about 130 times under
   the tick and leaves the same result.
+
+## Where Line B's Full-over-Plain cost sits: the Capstone builds, on one core, kernel and firmware (b5b2-attrib, board 3, 2026-11-30/12-01)
+
+Kit b5b2-attrib-2026-11-30 (runtime/b5b2-linux: PREREG 23ae13d4bf60, Amendment 1 99b8206cbfda, RESULTS 5b9c366781a1).
+Board 3, b42c8c644 read back before and after, no flash. 25 of 25 boots READ, and every one of 59 stage readings has
+output hashes EQUAL to the Plain twin replay's, with a positive control that fires.
+
+The configurations:
+- (1) Plain: the Plain campaign's rvbase boots.
+- (2) A2: the Plain kernel and Plain natives on b42c8c644 with the keep-tags firmware.
+- (3) A3: (2) with the final trap-route kernel.
+- (4) CF: the campaign's Full.
+
+Each cell gives the mean in seconds, then (range, N).
+
+| stage | (1) | (2) | (3) | (4) | 2/1 core | 3/2 kernel | 4/3 Capstone build | 4/1 |
+|---|---|---|---|---|---|---|---|---|
+| imagick | 9.72 (0.01, 4) | 9.82 (0.01, 3) | 9.89 (0.02, 3) | 11.21 | 1.010 | 1.006 | 1.134 | 1.153 |
+| perlbench (makerand) | 230.43 (0.29, 3) | 233.63 (0.61, 3) | 231.92 (1.56, 3) | 277.61 | 1.014 | 0.993 | 1.197 | 1.205 |
+| lbm | 960.09 (0.23, 3) | 973.82 (0.20, 2) | 979.98 (0.01, 2) | 1,015.57 | 1.014 | 1.006 | 1.036 | 1.058 |
+| nab | 628.35 (0.16, 3) | 633.75 (0.02, 2) | 634.77 (0.01, 2) | 727.43 | 1.009 | 1.002 | 1.146 | 1.158 |
+| xz | 4,415.44 (0.98, 3) | 4,464.29 (1.35, 2) | 4,517.86 (2.03, 2) | 4,694.83 | 1.011 | 1.012 | 1.039 | 1.063 |
+| mcf | 4,641.52 (1.40, 3) | 4,774.14 (1.30, 2) | 4,790.23 (3.79, 2) | 6,367.27 | 1.029 | 1.003 | 1.329 | 1.372 |
+| **geomean, the six** | | | | | **1.0144** | **1.0037** | **1.1428** | **1.1635** |
+
+- gcc test is a record only, under the lead's rule: 1.013 / 1.017 / 1.616 / 1.664.
+- The product equals CF/Plain by construction, so it is not an independent check.
+- (1) ran on board 2, the rest on board 3. The campaign measured the offset at about 0.06 %.
+- **Does not establish** any per-tick or per-fault cost of a protected task. That sits inside (4)/(3); b5b2-tickshare
+  (175509343fb8) measures it.
