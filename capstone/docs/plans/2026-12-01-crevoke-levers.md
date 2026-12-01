@@ -964,3 +964,18 @@ single-process alarm). The base gate ran on apollo (b42c8c644, 2026-11-25), so t
       a census only checks by name.
 - Gate verdict: PASS on all three keys. The full build was launched at 13:34Z on leffe under its guards, and is graded
   against part 7's full-build keys.
+- **Full build eb0eed044 (leffe, exit 0, bitstream at 16:36Z, 3h02m): PASS on every key.** The kit's README build
+  record has the table.
+  - Placed LUT 151,814 against 151,803 +- 3,000; FF 69,851 against 69,806 +- 2,000.
+  - Routing: 0 errors; congestion at most level 3; loops 0 on all four counters.
+  - WNS clk_out1 +2.261 ns, inside [-3.135, +4.345].
+  - **Sealed as a NAMED experiment** on the same ruling as Plain's: `caplifive_…-r80-r77-crevx-sstc_eb0eed044.bit`,
+    sha256 3e1a57b06efd52cd…07ba, recomputed here.
+  - The registry's default and fallbacks do not change.
+- **The 100k image sims on eb0eed044** (exkit3, clean, time_out 90M), the kit images byte-compared:
+  - c100k: 120.3 cycles/n, walks 0.004 n, accesses 2.267 n, ids 0x80000007/8/9, checksum 0xc88f880d32cb97b5;
+  - s100k: 125.2 cycles/n, walks 1.128 n, accesses 2.267 n, ids 0x80000100/200/300, checksum 0x1c53590c08cecfb6
+    (= cand-s64's);
+  - against base100: 0.686 contiguous and 0.548 scattered, the in-tree K16 ratios.
+  - These fill the kit PREREG's 100k checksums and its p3 and p4 bands. The cost per node is an expected value only:
+    whether sim's ratio transfers to silicon is the reading.

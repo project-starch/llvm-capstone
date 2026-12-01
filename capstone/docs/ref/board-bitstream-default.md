@@ -46,6 +46,11 @@ recovery onto it has to establish one before anything relies on it.
   da682bcdd34e0ae4cf27d0b0d2d073885ea5c34fe321312a1d1ccf45971a157f). This is an EXPERIMENT for the runtime lane's Sstc
   measurement kit, and it is not the Plain arm: the campaign's Plain rows stay on 8db8f9cda. It is a manual seal
   (SEAL.txt), sealed 2026-12-01. The record is in `docs/plans/2026-12-01-crevoke-levers.md`, Addendum 9 part 8.
+- eb0eed044, crevoke-sstc-exp (`caplifive_…-r80-r77-crevx-sstc_eb0eed044.bit`, sha256
+  3e1a57b06efd52cda16fbd28f0e26caa57d0faddf515c17519eae3c0ac5b07ba). This is b42c8c644 plus a one-pass CREVOKE (L3,
+  K15) plus Sstc: an EXPERIMENT for the 5 Dec bare crevcost and Sstc session only. Its CREVOKE divergences are
+  accepted for this bitstream alone, and it is not a campaign seal. Kit and build record:
+  `tests/rtl-smoke/crevoke-sstc-exp-2026-12-01/`; seal 2026-12-01.
 
 **Scope.**
 - Every pre-registered chain keeps the bitstream it names.
