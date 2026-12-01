@@ -121,6 +121,24 @@ a case that must fail it. Both readers, x264w-read.py and x264w-plm.py, are in t
 4. **Full against +Spatial on x264w** is read as the campaign read it (cross-board unless one board runs both). No
    value is predicted.
 
+## Amendment 1 (2026-12-01 17:20Z, before any x264w run reading)
+
+When this was written, CS run 1's partial capture already held its gen line. This lane had not read its value, and
+nothing below changes how gen is read. No run line existed on any board.
+
+The board lane slotted the rows (its relay, 2026-12-01):
+- CS run 1: board 3, reflashed to 14f2ef81a, started 12:11Z (xwCS1-b3-20261201T1211-01-CS-x264w-r1);
+- CF run 1: board 3, 2 Dec;
+- CS run 2: board 1, 2 Dec;
+- CF run 2: board 2, 2 Dec.
+
+The design named board 1 for CS. CS run 1 on board 3 is therefore read as follows:
+- **Prediction 3** (run |Δ| ≤ 1.0 % against CS x264b, 32,726.66 s, all from board 1) is a **cross-board** reading for
+  CS run 1, marked as such. CS run 2 on board 1 is the same-board comparison.
+- **Prediction 2** keeps its band. The campaign's CF x264b gen readings agree across boards 2 and 3 within 0.45 s
+  (2,056.43-2,056.88 s), inside the ±1.0 s band, so the band does not depend on which board of a seal runs.
+- Predictions 1 and 4, the grader and the pass rule are unchanged.
+
 ## What this does not show
 
 - Anything about x264's protection; its time effect beyond these rows.
