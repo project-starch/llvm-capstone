@@ -86,3 +86,25 @@ What each outcome would mean, written now:
 - How the cost splits inside a tick (M path, kernel, cache refill).
 - Any stage other than perlbench (makerand), lbm, nab, xz and mcf.
 - The paper's P1 numbers.
+
+## Amendment 1 (runtime lane, 2026-12-01): the twin replay read; the session; before any boot
+
+**Result: both HZ=250 kernels boot and run perlbench (g4mk) with every output hash equal to the HZ=100 twins'.**
+
+- **CF250-g4mk.** qemu-crv by camp-twin.sh's recipe (run-trap-q-long.sh, fw-y, 962M), boot log trapk/run-ts-CF250-g4mk.
+  grade-spec-chain-v2.py with the campaign's g4mk stage root (b5b2linux/g4mkroot): PASS, specdiff 1/1, 557 hashes,
+  0 differing from the Plain twin's. No OOM or kill line.
+- **PLM250-g4mk.** twin-plain.py, boot log tickshare/twin/PLM-g4mk. grade-spec-chain-v2-plain.py with the Plain stage
+  root: PASS, specdiff 1/1, 557 hashes, 0 differing from the HZ=100 Plain twin's. No OOM or kill line. The run took
+  26.6 s of guest uptime, against 29.4 s for the HZ=100 Plain twin of the same group: plain code runs fast on the twin.
+- **Two slips of this lane, neither a reading.**
+  - The first PLM run exited at once because twin-ts.sh did not export CAPSTONE_HDD. It was re-run with it set.
+  - The first CF grade read MISS because the wrong stage root was used (board-stages instead of g4mkroot). It was
+    re-graded with the campaign's own root. The MISS was the instrument; with the right root it reads PASS.
+
+**The session.** Unchanged in content, and placed to save flashes:
+- **PLM250** (g4mk ×2, g1b ×1) runs on board 2 directly after the perl full test's Plain session, while rvbase is
+  still resident.
+- **CF250** (g4mk ×2, g1b ×1) runs on the first board with b42c8c644 that frees after the registered kits.
+
+The read gate and graders are as in this PREREG. The board lane arms both after a stubbed dry run.
