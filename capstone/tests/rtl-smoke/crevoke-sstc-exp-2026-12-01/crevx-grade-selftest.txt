@@ -1,0 +1,37 @@
+GOOD rc 0
+FUNCTIONAL GATES: all read (window arms VOID by p3 are listed below and do not count as misses)
+PASS  pre-flash sstc-board on b42c8c644 (functional gate): 0xbad 0x9
+EXACT sublet-life (control)
+PASS  sstc-board (functional gate): time - mtime = 2 (sim 2)
+PASS  crevx1 (functional gate): cycles 4049 (sim 4049) walks 1 (sim 1) l1d 1 (sim 1)
+PASS  crevx2 (functional gate): cycles 4049 (sim 4049) walks 1 (sim 1) l1d 1 (sim 1)
+PASS  crevx3 (functional gate): cycles 4210 (sim 4210) walks 2 (sim 2) l1d 2 (sim 2)
+PASS  crevx4 (functional gate): cycles 284 (sim 284) walks 1 (sim 1) l1d 1 (sim 1)
+PASS  crevwin-w0 (functional gate): stop-dependent positions = sim
+PASS  crevwin-w7 (functional gate): stop-dependent positions = sim
+PASS  crevcost-c1k: cycles 66378 per-node 66.3 walks 0 (0.000/n) acc 2277 (2.275/n) l1d 2
+PASS  crevcost-s1k: cycles 116751 per-node 116.6 walks 1059 (1.058/n) acc 2277 (2.275/n) l1d 840
+PASS  crevcost-c100k: cycles 12032602 per-node 120.3 walks 399 (0.004/n) acc 226677 (2.267/n) l1d 98836 | b42c8c644 70.4 -> ratio 1.709 (sim 0.686)
+PASS  crevcost-s100k: cycles 12523666 per-node 125.2 walks 112795 (1.128/n) acc 226677 (2.267/n) l1d 99041 | b42c8c644 107.5 -> ratio 1.165 (sim 0.548)
+PASS  crevcost-s100k-t: cycles 12723666 per-node 126.9 walks 112795 (1.128/n) acc 229677 (2.297/n) l1d 99041 | b42c8c644 107.5 -> ratio 1.181 (sim 0.548) replays 20 traps 25 at-site 25 handler 30000
+PASS  crevcost-s450k: cycles 26000000 per-node 57.8 walks 517501 (1.150/n) acc 1020152 (2.267/n) l1d 2000000 | b42c8c644 108.2 -> ratio 0.534 (sim 0.548)
+PAIR  p14 crevcost-s100k-t == crevcost-s100k (0x1c53590c08cecfb6 / 0x1c53590c08cecfb6)
+CREVX-GRADE: ALL PASS over 14 images
+
+GOOD without the pre-flash capture rc 0 | FUNCTIONAL GATES: all read (window arms VOID by p3 are listed below and do not count as misses) | CREVX-GRADE: ALL PASS over 14 images
+pre-passes rc 2 | FUNCTIONAL GATES MISS (1): every crevcost cost reading is VOID; runtime's chained session is SKIPPED; report to the runtime lane first | MISS  pre-flash sstc-board on b42c8c644 (functional gate): 0x600d 0xd want 0xbad 0x9: the Sstc test does not discriminate / CREVX-GRADE: 1 failing over 14 images
+ctl-miss rc 2 | BOOT VOID: the control (#1 sublet-life) did not read its vector; nothing in this boot is graded | MISS  sublet-life (control) [(4, '0x18', '0x19')] / CREVX-GRADE: 1 failing over 14 images
+sstc-bad rc 2 | FUNCTIONAL GATES MISS (1): every crevcost cost reading is VOID; runtime's chained session is SKIPPED; report to the runtime lane first | MISS  sstc-board (functional gate): time - mtime = 2 (sim 2) MISSES ['p1 0xbad want 0x600d (check p2 = 13 failed)'] / CREVX-GRADE: 1 failing over 14 images
+x1-checksum rc 2 | FUNCTIONAL GATES MISS (1): every crevcost cost reading is VOID; runtime's chained session is SKIPPED; report to the runtime lane first | MISS  crevx1 (functional gate): cycles 4049 (sim 4049) walks 1 (sim 1) l1d 1 (sim 1) MISSES ['p14 0x535c9b2521cadb6 want 0x535c9b2521cadb5'] / CREVX-GRADE: 1 failing over 14 images
+x4-ids rc 2 | FUNCTIONAL GATES MISS (1): every crevcost cost reading is VOID; runtime's chained session is SKIPPED; report to the runtime lane first | MISS  crevx4 (functional gate): cycles 284 (sim 284) walks 1 (sim 1) l1d 1 (sim 1) MISSES ['p10 0x800000d0 want 0xd0'] / CREVX-GRADE: 1 failing over 14 images
+w0-liveO rc 2 | FUNCTIONAL GATES MISS (1): every crevcost cost reading is VOID; runtime's chained session is SKIPPED; report to the runtime lane first | MISS  crevwin-w0 (functional gate): stop-dependent positions = sim MISSES ['p12 0x0 want 0x19'] / CREVX-GRADE: 1 failing over 14 images
+w7-p16-live rc 2 | FUNCTIONAL GATES MISS (1): every crevcost cost reading is VOID; runtime's chained session is SKIPPED; report to the runtime lane first | MISS  crevwin-w7 (functional gate): stop-dependent, differ from sim (a different stop, not a miss): p16 0x0 (sim 0x19) MISSES ['p16 0x0 want 0x18 or 0x19'] / CREVX-GRADE: 1 failing over 14 images
+w0-two-windows rc 2 | FUNCTIONAL GATES: all read (window arms VOID by p3 are listed below and do not count as misses) | VOID  crevwin-w0 (functional gate): p3 0x2: not one window, arm VOID / CREVX-GRADE: 1 failing over 14 images
+w7-other-stop rc 0 | FUNCTIONAL GATES: all read (window arms VOID by p3 are listed below and do not count as misses) | CREVX-GRADE: ALL PASS over 14 images
+s100-oldpath-walks rc 2 | FUNCTIONAL GATES: all read (window arms VOID by p3 are listed below and do not count as misses) | MISS  crevcost-s100k: cycles 12523666 per-node 125.2 walks 300003 (3.000/n) acc 226677 (2.267/n) l1d 99041 | b42c8c644 107.5 -> ratio 1.165 (sim 0.548) MISSES ['p3 0x493e3 scattered walks outside [0.95 n, 1.40 n]'] / CREVX-GRADE: 1 failing over 14 images
+s100-oldpath-ids rc 2 | FUNCTIONAL GATES: all read (window arms VOID by p3 are listed below and do not count as misses) | MISS  crevcost-s100k: cycles 12523666 per-node 125.2 walks 112795 (1.128/n) acc 226677 (2.267/n) l1d 99041 | b42c8c644 107.5 -> ratio 1.165 (sim 0.548) MISSES ['p12 0x800127ff id != 0x80000300'] / CREVX-GRADE: 1 failing over 14 images
+c100-checksum rc 2 | FUNCTIONAL GATES: all read (window arms VOID by p3 are listed below and do not count as misses) | MISS  crevcost-c100k: cycles 12032602 per-node 120.3 walks 399 (0.004/n) acc 226677 (2.267/n) l1d 98836 | b42c8c644 70.4 -> ratio 1.709 (sim 0.686) MISSES ['p14 0x1 checksum != 0xc88f880d32cb97b5'] / CREVX-GRADE: 1 failing over 14 images
+pair rc 2 | FUNCTIONAL GATES: all read (window arms VOID by p3 are listed below and do not count as misses) | MISS  p14 crevcost-s100k-t != crevcost-s100k (0x2 / 0x1c53590c08cecfb6) / CREVX-GRADE: 1 failing over 14 images
+timer-void rc 2 | FUNCTIONAL GATES: all read (window arms VOID by p3 are listed below and do not count as misses) | VOID  crevcost-s100k-t: cycles 12723666 per-node 126.9 walks 112795 (1.128/n) acc 229677 (2.297/n) l1d 99041 | b42c8c644 107.5 -> ratio 1.181 (sim 0.548) replays 20 traps 25 at-site 0 handler 30000 MISSES ['p5 0x14 replays not in [1, p8]'] / CREVX-GRADE: 1 failing over 14 images
+sr-short rc 2 | FUNCTIONAL GATES MISS (1): every crevcost cost reading is VOID; runtime's chained session is SKIPPED; report to the runtime lane first | VOID IMAGE crevx2: SR 14 want 15 / CREVX-GRADE: 1 failing over 14 images
+empty rc 1 NO DATA: no image could be read in /tmp/cxg-87dzld23/empty

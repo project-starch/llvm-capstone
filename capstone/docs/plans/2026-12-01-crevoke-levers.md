@@ -979,3 +979,22 @@ single-process alarm). The base gate ran on apollo (b42c8c644, 2026-11-25), so t
   - against base100: 0.686 contiguous and 0.548 scattered, the in-tree K16 ratios.
   - These fill the kit PREREG's 100k checksums and its p3 and p4 bands. The cost per node is an expected value only:
     whether sim's ratio transfers to silicon is the reading.
+- **The functional-gate images on eb0eed044** (exkit4, clean): crevx1-4 and crevwin-w0/1/2/4/7 equal the in-tree gates.
+  - x1-x3: ids 0x80000094 and their checksums; x4 = xbase.
+  - The window arms: every position, including the stop-dependent ones and p21 7 7 7 8 9.
+  - The kit's PREREG takes them as its E vectors. Cycles, walks and L1D are recorded only: a walk count of 1-2
+    depends on the record-TLB contents an earlier image leaves.
+- **The moved-stop control:**
+  - First cut (CW_TICK 48/160): VOID. The stop stayed at the first chunk boundary, because the test's linear re-arm
+    lands there for any delay shorter than a chunk.
+  - Second cut (CW_TICK 300/700/1400): the stop moved. B was released at the window's entry and a_1 was live, so at
+    least two chunks were released.
+  - Every property position equals the default's, so the window property holds at a second stop position. That is one
+    moved position, not a sweep.
+- **The kit's grader**, crevx-grade.py, with a self-test:
+  - the sims' vectors pass;
+  - 14 perturbations each MISS or VOID with the right verdict line;
+  - a different stop position passes;
+  - an empty session reads NO DATA.
+- sstc-board and the optional pre-flash run on b42c8c644 are functional gates too (runtime's (d)).
+- Runtime's b5b2-sstc-full is chained after the session on the same seal and is skipped on any functional-gate miss.
