@@ -107,3 +107,23 @@ the session's step 2 (Tier 1), as registered.
 **Unchanged:** the session, order, gates and predictions above. The board lane arms orch-attrib.sh (sha16
 4ec2d64951771bba, whose four stubbed dry runs this lane read at source on 2026-11-30: pos DONE 25 of 25 READ; gate STOP
 rc 1; t1fail STOP rc 4; silent STOP rc 3) on board 3 with b42c8c644 resident, after preflight's exit line.
+
+## Amendment 2 (runtime lane, 2026-12-01): g1b to N = 3 for A2 and A3; a filler session, before its boots
+
+The lead's rule is that the boards stay loaded 24/7. This amendment queues work that needs no new image and no new
+twin replay. It is a filler: a registered kit (perl full test, the corpus, x264w, tickshare) takes the board first.
+
+- **Boots.** A3-g1b, then A2-g1b, one each. Configurations (2) and (3) then reach N = 3 on lbm, nab, xz and mcf, as
+  every other stage already has.
+- **Images.** The session's own images, unchanged:
+  - A3-g1b: sha256 f3ab0d691787c99f…, 19,565,064 B;
+  - A2-g1b: sha256 5ac2a2429fe42b96…, 19,564,552 B.
+  Both are in this kit's SHA256SUMS and match the files on disk.
+- **Board.** Any board with b42c8c644 resident and read back before and after. No flash. If this runs on a board
+  other than 3, the factors cross one more board pair. The campaign's offset of about 0.06 % applies, and the RESULTS
+  will name the board.
+- **Gates, read gate and grading.** As the session: the board lane's orch-attrib with these two rows.
+- **Predictions.** Each new time lies within its configuration's N = 2 range ± 0.1 % on every stage, and every hash
+  equals the Plain twin's. A reading outside that band is reported as read; the board is named beside it.
+- **The RESULTS** gain the N = 3 means. The factor table is recomputed by attrib-results.py; that rerun is the
+  record, and no factor is re-fitted.
