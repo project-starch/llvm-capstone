@@ -772,3 +772,80 @@ regression is identical, and it does not touch the CREVOKE path.
   - accesses at 10k = 22,677 (k15fix);
   - s10k walks within 2 % of 1.074/n;
   - cycles within 1 % of k15fix at 10k.
+
+## Addendum 9, part 7 (2026-12-01 ~12:20Z): eb0eed044's gates graded; the synthesis keys for Full and Plain before either gate runs
+
+**eb0eed044's gates** (comb-wt, no defines, rtl dirty=no), against part 6's predictions:
+- **Lint**: errors 0, LATCH 44, MULTIDRIVEN 3, UNOPTFLAT 39, BLKSEQ 2, UNDRIVEN 24, UNUSEDSIGNAL 831, SELRANGE 100.
+  Every count and every name equals b42c8c644's and 2571e9cf5's. As predicted.
+- **Window arms**, w0, w1, w2, w4 and w7: all 105 positions and every wsnap word equal 891afd594's wl3. As predicted.
+- **Corrupt-pointer arms at K15**:
+  - x1-x3: p1 0x1d, p13 0x0, p15 1. As predicted.
+  - The ids read 0x80000094 (at K16, 0xa0), which is 208 - 60: 60 records were released before the detection, as
+    predicted.
+  - The checksums (0x535c9b2521cadb5, ...cac97, ...c8b89) differ from xbase's and from K16's.
+  - x4: equals xbase at p1 and p10-p15, checksum 0x915a34c62d5ffeac included.
+- **sstc**: SUCCESS after 17,695 cycles. As predicted.
+- **Regression, 57 tests**, against lane H's Sstc run:
+  - 52 identical in exceptions, readings, retired counts and RVFI traces. As predicted.
+  - The same 5 differ: crevint, -mt, -sh and crevsv-kill, -none. Their exceptions and retired counts are equal.
+  - Against 2571e9cf5 (K16), the ids are equal in all five.
+  - **MISS:** the table checksum is equal in only three of the five.
+    - crevint-sh reads 0x13365444c5c1d4a9 (K16 0x1336544435c1d4a9).
+    - crevsv-kill reads 0xf34f2c26741c75a6 (K16 0xf34f2dc8f40475a6).
+  - Both are arms whose S handler writes the table between the stop and the restart:
+    - CI_SHANDLER derives a record from o;
+    - CS_KILL revokes a sibling of o.
+  - The test's own pre-registration says this checksum depends on where the stop fell. b5b2-crevint.S's header
+    records the CI_SHANDLER checksum as "recorded (they depend on the chunk the interrupt stopped after)". At K15 a
+    stop falls at a different member than at K16.
+  - The three arms whose handler changes no table word (crevint, -mt, crevsv-none) have equal checksums.
+  - The miss is in my key, not in the RTL. Part 6 should have excluded the two handler-write arms.
+  - The cycle readings move by +44 to +62 cycles (0.3-0.5 %).
+- **crevcost**, against k15fix and 2571e9cf5:
+  - ids and checksums equal K16's in all six arms; the timer twins' checksums are equal.
+  - Accesses at 10k: 22,677. As predicted.
+  - s10k walks: 1.074/n, against 1.074 +- 2 %. At K16 they were 1.872/n.
+  - Cycles at 10k: 112.9 and 116.7 per node, which equal k15fix's. As predicted.
+- **Verdict**: eb0eed044 passes every sim gate. The one miss is a key of mine that ignored the test's stated dependence.
+  It goes to synthesis.
+
+**Synthesis keys, Full: crevoke-sstc-exp eb0eed044 on b42c8c644.** These are written before the gate runs.
+- Scope: a synthesis-only gate first (synth_design on the ariane_xilinx top, 40 GB guard), then the Full flow only on a
+  pass.
+- Defines: none; the file sets its own.
+- Graded keys:
+  1. Memory: the technology-mapping peak is within +- 505 MB of the base's 4,968.2 MB, and no single Vivado process
+     goes above 9 GB.
+  2. Loops: "Found timing loop" 0, Synth 8-326 0, check_timing 0 and LUTLP-1 0. Each check is run on a toy that must
+     fire.
+  3. Core LUT is at most 128,779: the base's 125,279, plus 1,000 for this change, plus the 2,500 floor.
+- Reported, with the band written now:
+  - capstone_sublet_life (base 5,756 LUT / 1,910 FF): FF +950..+1,250 and LUT +300..+1,500. The FF band is 15 x 63
+    buffer bits plus index and state flops; the LUT band is a 15:1 read mux and the compare.
+  - csr_regfile_i (base 4,491 LUT / 2,767 FF): FF +120..+200 and LUT +50..+400.
+  - Every other module stays within +- 2,500. A larger move in a module the diff does not touch is re-homing, and is
+    read by stem.
+- Failure branch: if key 1 or 2 fails, record the partition and the loop members by stem, and run no full build.
+- Full build, on a pass:
+  - placed LUT 150,303 + 1,500 +- 3,000, and placed FF 68,506 + 1,300 +- 2,000;
+  - routed with 0 errors, congestion at most level 5, loops 0;
+  - WNS on clk_out1 inside b42c8c644's null band [-3.135, +4.345].
+  - On a routing failure: record placed area and congestion windows, and no WNS.
+- The result is an EXPERIMENT bitstream, not a seal; the lead's ask (b).
+
+**Synthesis keys, Plain: sstc-plain c2733742c on rvbase 8db8f9cda, built alone.** These are written before the gate
+runs.
+- Diff against 8db8f9cda: 7 files, +49/-2. Lint (lane G) equals the base in every count and name: errors 0, LATCH 41,
+  UNOPTFLAT 33, UNDRIVEN 26, UNUSEDSIGNAL 269.
+- The hand-off waits on a CSR regression, run on c2733742c and on 8db8f9cda:
+  - the rv64mi-p-* and rv64si-p-* riscv-tests;
+  - predicted to pass on both trees, with identical RVFI traces, except where a test reads time, stimecmp, menvcfg or
+    mip.STIP, and every such difference attributed by instruction.
+- Graded keys:
+  1. Memory: no single Vivado process above 9 GB. The technology-mapping peak is within 10 % of the base's, if synth
+     has the base's on record. Otherwise the base 8db8f9cda gate runs first, as the control.
+  2. Loops: "Found timing loop" headers equal the base's; no new member stem; Synth 8-326 equal to the base's.
+  3. csr_regfile FF +120..+200 and LUT +50..+400; i_cva6 within +- 2,500 LUT of 46,968.
+- Full build, on a pass: WNS inside +11.231 +- 3.74 = [+7.49, +14.97]. The band is the same width as Line B's null band.
+  Placed LUT is within +- 3,000 of the base's; routed with 0 errors.
