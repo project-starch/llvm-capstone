@@ -192,3 +192,21 @@ set_timer emulation) is runtime's.*
   Anvil regeneration, the one step that must not overlap (CLAUDE.md), runs under a shared lock file
   (/mnt/hdd/<user>/capstone/locks/anvil.lock, run-arm-l.sh). The two lanes that start while kc-run.sh's unlocked runner
   is active wait for its last regeneration (kc32's) to finish first.
+
+## Addendum 5 (2026-12-01, before any Sstc run): the claim-auditor's read, and checks 10-13
+
+- **Audit of the Sstc diff** (claim-auditor, read-only, no run): the time CSR and Sstc SUPPORTED as RTL for this
+  configuration (RVH = 0; the STIP override is the last mip_d assignment; delivery and wfi read mip_q; TM gating covers
+  0xC01 for S and U; every new term flop-sourced, the compare registered). "No behaviour change unless software sets
+  STCE" REFUTED for our firmware: OpenSBI's own M-mode probe finds stimecmp and sets STCE at hart init, and the time
+  probe moves its clock to the CSR (runtime confirmed the same in the firmware the board boots: sbi_timer.c :140-146,
+  :151 MIE.MTIP harmless with mtimecmp = -1). Synthesis-only gate first: stce_q and mcounteren_q[1] are new inputs to
+  read/update_access_exception, beside the UNOPTFLAT-listed cone. Recorded, not fixed: a stimecmp write reaches mip_q
+  about 3 cycles after commit, so an sret inside that window could take one spurious S timer interrupt.
+- **Checks 10-13 added** (sstc-full 383e1c620, sstc-plain c2733742c, the test byte-identical): 10 U rdtime illegal with
+  scounteren.TM = 0 and legal with both TM set; 11 U stimecmp illegal; 12 wfi wakes on the compare with SIE clear and
+  sip.STIP reads 1; 13 the time CSR within [mtime - 2, mtime + 64) of the CLINT's mtime read over MMIO.
+- **Predictions:** SUCCESS (tohost 1) on 383e1c620 and c2733742c. The controls (b42c8c644's RTL; 8db8f9cda's) still fail
+  first at check 9, tohost 19. The sim RTC ticks mtime every 4 cycles (ariane_tb.cpp :372-374 toggles rtc_i every
+  other step), so check 4's 64 ticks take about 256 cycles, far inside its spin bound. Pass evidence is the tohost
+  value, not the SUCCESS line (the testharness also prints SUCCESS at the cycle limit).
