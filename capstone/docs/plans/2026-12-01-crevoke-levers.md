@@ -176,3 +176,19 @@ set_timer emulation) is runtime's.*
   program, and 0.4-1.0 % of mcf's total cycles (250k cycles per tick at 25 MHz). Programs that read the clock often
   (vDSO clock_gettime) gain more, from the time CSR alone. The tick log has M-path instructions, not cycles, and does
   not separate set_timer or count rdtime, so this stays a band.
+
+## Addendum 4 (2026-12-01, before any Sstc run): check 9, OpenSBI's probe, and the control's new reading
+
+- Runtime's requirement: OpenSBI sets menvcfg.STCE only after its own M-mode probes succeed (sbi_hart.c :669-672
+  mcountinhibit then menvcfg readable = priv 1.12; :695-701 stimecmp; :147-157 STCE) and with 1.12 writes menvcfg's
+  CBZE/CBCFE/PBMTE (:108). A trap or a non-WARL readback there would leave Sstc off and read as "no gain".
+- sstc.S gains check 9, run first in M: mcountinhibit, menvcfg and stimecmp read with no trap; menvcfg written all-ones
+  reads back exactly 0x8000000000000001 (STCE | FIOM). By source both trees read mcountinhibit (PerfCounterEn = 1 in
+  both configs) and menvcfg. Builds: sstc-full 260fcbe2b, sstc-plain 82e942f88 (the test byte-identical).
+- **Predictions:** on 260fcbe2b and 82e942f88, SUCCESS (tohost 1). The control on b42c8c644's RTL now fails FIRST at
+  check 9 (its M-mode stimecmp read is an illegal instruction), tohost = 2 x 9 + 1 = 19, replacing Addendum 3's
+  "check 1, tohost 3".
+- **Parallel runs (the lead's request for three containers):** each lane runs in its own worktree and model build; the
+  Anvil regeneration, the one step that must not overlap (CLAUDE.md), runs under a shared lock file
+  (/mnt/hdd/<user>/capstone/locks/anvil.lock, run-arm-l.sh). The two lanes that start while kc-run.sh's unlocked runner
+  is active wait for its last regeneration (kc32's) to finish first.
