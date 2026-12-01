@@ -107,3 +107,29 @@ fewer traps than ticks on scattered runs (silicon 29 of 43, 131 of 195).
 A lever that pays in sim goes into ONE experimental bitstream with the others that pay: lint numbers with the hash,
 claim-auditor over the diff, a synthesis-only gate under synth-guard if it adds a wide comb function (L2's compare,
 L4's channel), the full build under synth-guard, a crevcost board session (bare, short) on it, slotted by runtime.
+
+## Addendum 1 (2026-12-01, before the L3 runs): the L3 build, the ruling, and its arms
+
+- **The semantics owner's ruling (runtime, 2026-12-01):** build and measure L3 as an experiment with the list-order
+  release. Its arms compare cost and the table's validity and checksum invariants only, never id sequences against the
+  reference; the order change is a known divergence, recorded here and in any bitstream README; no seal and no twin
+  change without a separate ruling after the numbers.
+- **The build:** capstone-ariane branch crevoke-levers (worktree lev-wt, from 9c8cff3c2), core/capstone_sublet_life.sv
+  under `ifdef SL_FWD1`: a forward check of up to KCHUNK records into a {slot, generation} buffer, their release from
+  the buffer (one write each, no re-read), the splice operand -> next and next -> operand, then the end, PARTIAL, or the
+  next chunk. Without the define the file preprocesses token-identical to b42c8c644's (verilator -E -P, compared
+  token by token); lint (-Wall, unused off) is clean with and without the define, at K 64, 16 and 15.
+- **Arms:** SL_FWD1 at K64: c1k, s1k, c10k, s10k, c10k-t, s10k-t; SL_FWD1 at K16 and K15: c10k, s10k.
+- **Predictions, refining L3 above (accesses now 2 per node: the check read and the release write):**
+  - accesses per node 2.0 + about 3/K (the operand write and next's read and write per chunk): K64 2.03-2.10, K16 2.15-2.25;
+  - contiguous L1D misses per node at 10k: 0.85-1.15 (sim baseline 1.706);
+  - scattered walks per node: K64 1.9-2.1 (the release write misses above the cliff); K16 and K15 0.9-1.2 (the
+    check reads 16 or 15 pages and the release revisits exactly those, inside the 16 entries);
+  - ids (a validity check of this build's own order, not a comparison with the reference): the fan's list is o, then
+    the children newest first, released in list order with o last, so the free list reads o, the first child, the
+    second: contiguous 0x80000007 0x80000008 0x80000009 at every N; scattered 10k (P = 40) 0x80000100 0x80000200
+    0x80000300, and 1k (P = 32) the same;
+  - dead-o 0x19, cause 0, one M trap; each timer arm's checksum equals its twin's (the L3 twin, not K64's);
+  - timer arms: at-site traps equal to the ticks the CREVOKE spans within 1 (no non-interruptible scan);
+  - the scan phase (scanphase.py): no write-free stretch longer than one chunk's check, so its "scan" reading is under
+    K x 30 cycles.
