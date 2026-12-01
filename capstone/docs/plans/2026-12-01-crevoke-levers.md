@@ -672,3 +672,56 @@ regression is identical, and it does not touch the CREVOKE path.
   - consecutive scattered members sit on different tags, and 391 tags cycle through any table up to 64;
   - each member's tag is compulsory once per pass;
   - the release pass revisits only the chunk's 16 tags, which are resident in 16 entries already.
+
+## Addendum 9, part 5 (2026-12-01 ~10:45Z): the enabled hash's gates graded; fix A costs K16 its walk halving; K15 re-tested; the 100k walk keys re-stated before lane L reads
+
+**2571e9cf5's gates** (comb-wt, no defines), against part 3's predictions:
+- **Lint**: every count equals the b42c8c644 base and lint-fix-on (LATCH 44, MULTIDRIVEN 3, UNOPTFLAT 39, BLKSEQ 2,
+  UNDRIVEN 24, UNUSEDSIGNAL 831, SELRANGE 100, errors 0). Names are identical to the base in every class. As predicted.
+- **Window arms**: all 105 positions and every wsnap word equal 891afd594's wl3. As predicted.
+- **Corrupt-pointer arms at K16**, as predicted:
+  - x1-x3: p1 0x1d, p13 0x0, p15 1. Checksums 0x1b3de118e7b27fac, ...27e8e and ...25990 differ from xbase's.
+    Detection came at member 64, the last of the 4th chunk, after 48 records were released.
+  - x4: equals xbase at p1 and p10-p15 (checksum 0x915a34c62d5ffeac).
+- **sstc**: SUCCESS after 17,695 cycles, the same count as on 383e1c620.
+- **Regression, 57 tests** against lane H's Sstc run:
+  - 52 identical in exceptions, readings, retired counts and RVFI traces, which covers all 34 tests without CREVOKE, as
+    predicted.
+  - 5 differ: b5b2-crevint, -mt, -sh and b5b2-crevsv-kill, -none. Exceptions and retired counts are equal. Each one's
+    differing readings are exactly three kinds:
+    - one cycle count, 7-14 % lower;
+    - the ids derived after the CREVOKE: 0x800000cf/ce (release from the end) against 0x80000008/09 (list order);
+    - the table checksum.
+  - All are explained by release order and timing. crevsv's saved-position oracle cannot fire under L3 (the auditor:
+    sv_v_q is never set for KILL), so those two are not passes of it.
+- **crevcost**:
+  - ids and checksums equal l3fix's in all six arms, and the timer twins' checksums are equal.
+  - Accesses at 10k: 22,509, against 22,510 +- 2 predicted.
+  - Cycles at 10k: 112.8 and 116.6 per node, against l3k16's 112.9 and 116.0 (within 1 %). As predicted.
+  - One reading not registered: **scattered walks 1.872/n at 10k and 1.548/n at 1k**, against l3k16's 1.011/n.
+    - Mechanism: fix A reads the record after a full chunk, so a chunk touches K + 1 = 17 tags on scattered layouts. 17
+      tags cycling through the 16-entry round-robin record TLB thrash: the release pass re-misses the tags the boundary
+      read evicted.
+    - Addendum 8 chose K16 in part because it halved scattered walks. With fix A that is mostly gone (K64 with fix A:
+      2.018/n).
+    - Sim cycles barely move (a walk costs about 4 cycles in sim). The silicon cost depends on the unmeasured walk
+      cost (about 12 cycles inferred).
+- Instrument: the harness's output spliced a print's commit line in the middle (c1k). The readers now take a print's
+  pc from its commit or writeback line, whichever survived. They reproduce every earlier vector byte for byte (l3fix,
+  base100, the window runs).
+
+**Lane L's walk keys re-stated** (written after this reading and before lane L's results):
+- Part 4's "s walks in [0.95 n, 1.10 n]" and "L2 null (walks within +-5 %)" assumed 16 tags per chunk. With fix A, s100k
+  at K16 is expected near 1.9 n.
+- 64 entries hold 17 tags, so cand-s64 is expected near 1.0 n: L2 pays in walks on top of L3 at K16.
+- Part 4's keys stay as written and are graded as written. This states the expected miss.
+
+**K15 with fix A** (lev6-wt, crevoke-win 891afd594 = 54eb2c202 + tests, +SL_FWD1 +SL_SIM_KCHUNK=15; c10k, s10k):
+- 16 tags per chunk fit 16 entries.
+- Prediction:
+  - s walks in [0.95 n, 1.15 n]; c walks at most 0.01 n;
+  - accesses 2 + 4/K per node: K64 2.063 and K16 2.251 measured, so K15 = 22,669 +- 3 at n = 10,001;
+  - ids equal K16's; checksums equal K16's;
+  - cycles within 1 % of K16 with fix A (112.8 c, 116.6 s).
+- If it reads so, K15 (a 15-entry chunk buffer) replaces K16 for the bitstream. The decision is recorded with the
+  reading.
