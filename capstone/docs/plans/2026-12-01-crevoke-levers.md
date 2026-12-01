@@ -210,3 +210,101 @@ set_timer emulation) is runtime's.*
   first at check 9, tohost 19. The sim RTC ticks mtime every 4 cycles (ariane_tb.cpp :372-374 toggles rtc_i every
   other step), so check 4's 64 ticks take about 256 cycles, far inside its spin bound. Pass evidence is the tohost
   value, not the SUCCESS line (the testharness also prints SUCCESS at the cycle limit).
+
+## Addendum 6 (2026-12-01 ~07:00Z): readings of L1 K15/K8, L3 K64, L2 and Sstc; one withdrawn clause; the L2 control (written before the control runs)
+
+Readings are per node (n = 10,001), from the RVFI logs by the vector extractor and the scan-phase reader (the
+extractor reproduces the c1k checksum 0x2d9d2bfa18d767f6). Every run's PROVENANCE names its commit; "dirty" runs
+differ from the commit only under verif/ (the chain arm's testlist, the Sstc test copied for the control).
+
+**Withdrawn (Addendum 3):** "4-10 % of the ~25.7k cycles per tick outside the program". The 25.7k figure came from
+the qualification kernel (HZ_PERIODIC, TRAP_TEST, no fast rdtime) and included page faults and syscalls (runtime,
+dev 43140db4af9b). The prediction itself stands: 1,000-2,500 cycles per tick, 0.4-1.0 % of total at 250k cycles per
+tick; it was bounded from the M-mode paths, not from that figure.
+
+**L1, K15 and K8** (s2pre-wt, b42c8c644 + SL_SIM_KCHUNK):
+
+| arm | cycles/n | walks/n | acc/n | L1D/n | scan | vs K64 cycles |
+|---|---|---|---|---|---|---|
+| K64 c10k | 161.3 | 0.005 | 4.079 | 1.706 | 494,980 | |
+| K15 c10k | 162.9 | 0.005 | 4.334 | 1.706 | 494,686 | +1.0 % |
+| K8 c10k | 165.1 | 0.005 | 4.625 | 1.706 | 494,644 | +2.4 % |
+| K64 s10k | 206.8 | 3.027 | 4.079 | 2.653 | 551,060 | |
+| K15 s10k | 205.5 | 2.130 | 4.334 | 2.494 | 547,916 | -0.6 % |
+| K8 s10k | 200.8 | 2.060 | 4.625 | 2.283 | 547,460 | -2.9 % |
+
+- Walks 1.9-2.3 (K15 2.130, K8 2.060): as predicted. Accesses 4.33 and 4.6 +-0.05 (4.334, 4.625): as predicted.
+  Contiguous within +6 % at K8 (+2.4 %): as predicted. Scan unchanged within 1 % (-0.06 % c, -0.6 % s): as predicted.
+  Ids and checksums equal K64's.
+- **MISS: scattered cycles 5-10 % below K64.** Read -0.6 % (K15) and -2.9 % (K8). One walk per node fewer buys about
+  2-6 sim cycles once the added accesses are paid. In sim a record-TLB walk is cheap (see L2 below: about 4 cycles
+  each with the table in the L1D), so L1 is a NULL in sim. Silicon's walk cost may differ; nothing here measures it.
+
+**L3, one pass, K64** (lev-wt crevoke-levers 2a2e2f246, SL_FWD1, clean):
+
+| arm | cycles/n | walks/n | acc/n | L1D/n | ids p10-p12 | checksum |
+|---|---|---|---|---|---|---|
+| c1k | 64.2 | 0 | 2.056 | 0.001 | 0x80000007 0x80000008 0x80000009 | 0xb77fa93c5df4673f |
+| s1k | 116.6 | 1.980 | 2.056 | 0.838 | 0x80000100 0x80000200 0x80000300 | 0x2dba475a39a09af7 |
+| c10k | 111.8 | 0.003 | 2.048 | 0.852 | as c1k | 0xbe8bd2c373d8299b |
+| s10k | 116.6 | 2.002 | 2.048 | 0.838 | as s1k | 0x68da1637f72e5348 |
+| c10k-t | 112.4 | 0.006 | 2.053 | 0.853 | as c1k | = c10k |
+| s10k-t | 117.3 | 2.009 | 2.053 | 0.838 | as s1k | = s10k |
+
+- As predicted: accesses 2.03-2.10 (2.048-2.056); contiguous L1D 0.85-1.15 (0.852, at the edge); scattered walks
+  1.9-2.1 (1.980, 2.002); the ids by Addendum 1's rule at 1k and 10k; cause 0, dead-o 0x19, one M trap everywhere;
+  each timer arm's checksum equals its twin's; scattered cycles 45-65 % of K64's (116.6 / 206.8 = 56 %).
+- **MISS: contiguous cycles 45-60 % of K64's.** Read 69 % (111.8 / 161.3).
+- **MISS: scan under K x 30 = 1,920 cycles.** c10k 802, s10k 3,638 (the first chunk's 64 scattered check reads miss
+  the record TLB and the prediction left that out). K64's scan was 494,980 and 551,060: the non-interruptible window
+  shrinks 150-600x.
+- **MISS by letter, the timer key:** "at-site traps equal to the ticks the CREVOKE spans within 1". The site took 42
+  and 52 traps over 14.05 and 14.66 ticks (TICK 20,000 mtime ticks; the sim mtime advances every 4 cycles, so 80,000
+  cycles a tick). Each tick takes about 3 traps at the site: the re-fetched CREVOKE traps again until the handler's
+  mtimecmp store reaches MTIP, which the 11-28 crevcost PREREG itself describes (p8 at least p5). The key should
+  have been on p5, the restarts. Read as a supplementary measure, not a grade: restarts per tick spanned L3
+  13 / 14.05 and 14 / 14.66 (0.93, 0.95), K64 (s2pre-wt cc3, 2026-11-28) 14 / 20.3 and 18 / 26.0 (0.69, 0.69). K64's
+  0.69 matches silicon's 29 of 43 (0.67).
+
+**L2, PwTlbN 64** (lev2-wt crevoke-levers-l2 ae87ebca1, clean):
+
+| arm | cycles/n | walks/n | acc/n | L1D/n | predicted walks/n |
+|---|---|---|---|---|---|
+| l2a c10k (K64) | 161.1 | 0 | 4.079 | 1.701 | (cycles within 2 % of K64: 161.1 vs 161.3, as predicted) |
+| l2a s10k (K64) | 193.8 | 0 | 4.079 | 2.629 | 2.9-3.1: MISS |
+| l2b s10k (K48) | 194.3 | 0 | 4.105 | 2.618 | 1.9-2.3: MISS (cycles -6.0 %, in the 4-10 % band) |
+| l2c c10k (K48, SL_FWD1) | 111.5 | 0 | 2.063 | 0.846 | acc 2.05-2.15: as predicted |
+| l2c s10k (K48, SL_FWD1) | 110.7 | 0 | 2.063 | 0.828 | 0.9-1.2: MISS; acc as predicted |
+
+- l2a and l2b's ids and checksums equal K64's; l2c's equal L3 K64's, and its ids follow Addendum 1's rule.
+- **Why every walk prediction missed: my model was wrong, and I have not yet shown the instrument works.** The record
+  TLB's tag is slot[30:8] (ex_stage.sv :2248), so one entry covers 256 records. At 10k the whole table spans about 40
+  tags in both layouts (10,001 / 256; the scattered P is 40), which is fewer than 64. The build phase before the site
+  can leave all of them resident, and then the site takes no walk at any K. The "65 pages a chunk" cliff counted
+  records per chunk and never capped them by the table's distinct tags. So a 10k run cannot test PwTlbN 64. At 100k
+  (P = 391) it can.
+- What 10k does measure, conditional on the control below: walks gone at no other change. s10k K64 drops 206.8 ->
+  193.8 (-13.0 per node for 3.03 walks per node, about 4.3 cycles a walk); on L3 (l2c against l3k64) s10k drops 116.6
+  -> 110.7 (2.0 walks per node).
+- **The control, before it runs:** l2ctl = PwTlbN 32, K64, s10k on ae87ebca1. 40 tags cycled through a 32-entry
+  round-robin TLB miss every visit. Predicted walks 2.9-3.1 per node, cycles within 2 % of K64's 206.8, ids and
+  checksum equal K64's.
+  - If it reads 0 walks, the counter or the define does not work with SL_SIM_PWTLBN, and every L2 reading above is
+    VOID.
+  - If it reads about 3, the zeros are residency, as explained.
+
+**Sstc** (Addendum 5's keys):
+- sstc-full 383e1c620, clean: `*** SUCCESS *** (tohost = 0) after 17695 cycles`. The harness prints tohost >> 1
+  (ariane_tb.cpp :387-397), so tohost was 1. All 13 checks passed, far inside the 3,000,000-cycle limit. As predicted.
+- The control (the same test on ae87ebca1 with no defines = b42c8c644's RTL): `*** FAILED *** (tohost = 9) after 1317
+  cycles` = tohost 19, check 9 first. As predicted. The test fires.
+- Lint (rtl-lint-gate.sh on 383e1c620): PASS. Every counter equals b42c8c644's reference (rtl-lint.REF.txt: LATCH 44,
+  MULTIDRIVEN 3, UNOPTFLAT 39 with the 39 loop names identical, UNUSEDSIGNAL 831, ...) except UNDRIVEN 24 against 25.
+  The name that left is read from a base run on the same footing, queued with the control.
+- Plain (c2733742c and its control on 8db8f9cda): queued after the L3 lane.
+
+**Standing, for the combined candidate:** L3 pays in sim (contiguous -31 %, scattered -44 % at 10k, the scan 150-600x
+shorter, restarts per tick 0.93-0.95). L1 is a sim null. L2 waits on its control and on a 100k reading. L4 is not
+built yet. The D-cache has one read miss slot (wt_dcache_missunit) and 16-byte lines (one record each), so a
+prefetch of slot s + 1 can overlap only the unit's own work on slot s. It is built and measured next, not ruled out
+on paper.
