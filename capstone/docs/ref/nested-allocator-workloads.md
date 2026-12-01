@@ -11156,6 +11156,108 @@ Budget: four commands of about 280 s, plus the upload and a table of about 190,0
 
 The pre-registration's outcome rules and Amendment 1's control and end-of-boot rules apply unchanged.
 
+## perlbench's full test on Line B: CF, CS and Plain with the pselect6 loader (2026-12-01; instruments in `tests/perl-fulltest/`)
+
+### Pre-registration: the perl full test on the board, CF, CS and Plain (written 2026-12-01 17:11 host time (+08), 09:11Z, before any boot)
+
+**Question.** For SPEC's perlbench test on the paper's footing (makerand.pl and test.pl, the input the paper's perlbench
+row uses), how long does each command take on silicon in each arm, and is each output SPEC's?
+- CF: the Full seal b42c8c644, B5TL1's image `f3c8c80d`, on the CF loader kernel.
+- CS: the +Spatial seal 14f2ef81a, the same image, on the CS loader kernel.
+- Plain: rvbase 8db8f9cda, the Plain-matched image `b91c1c2f`.
+
+These are readings, N=1 per arm. They are not cost estimates; Phase 3's three runs per arm come under their own
+pre-registration.
+
+**Decisions this rests on.** The lead delegated them, through the runtime lane. Each is stated so the reading can be
+judged against it.
+1. **The pselect6 sigset-pack loader** (runtime 1d4ecda3f49f) is in the CF and CS kernels. The runtime lane's
+   independent audit found no defect.
+   - **Why.** Without it, a protected program's select returns ENOSYS at once (e3f). op/sselect.t then skips its
+     timed waits and fails tests 13 and 14. The Capstone arms would do LESS work than native: natively,
+     op/sselect.t takes **6.28 s of wall time against 0.17 s of CPU** (nat4f, its T3T line). With the loader the
+     waits happen and test.out equals SPEC's (e3p). So the loader makes the work equal.
+   - **What it touches.** Only pselect6 and select with a sigset pack; ppoll, epoll and compat are untouched. Each
+     protected call allocates 64 KiB of handle state for the call alone (uaccess.c:130-134). On the trap route an
+     interrupted call returns EINTR rather than restarting; op/sselect.t installs no handler.
+   - **How many calls.** test.pl's scripts make 63 select() calls, each one pselect6, natively. The count
+     comes from env5's selcount plugin (natperl's `select` entry and its two pselect6 ecalls, by address and
+     encoding). Its control boot read exactly 50 for a 50-call program. Perl_pp_sselect ran 66 times, so 3 of
+     Perl's select ops returned before reaching select(). So the loader's work is bounded by 63
+     handle set-ups in a run of about 13,000 s. The audit bounds the added sleeps at about 9 s, which native pays as
+     well.
+2. **No edit to the source.** The $0 change to perl.c (perl-d0) is not used. leaky-magic.t's child keeps its cause-28
+   fault on the Sublet arms (B5TL1's test.out on d0a). The test and workload sources are never edited.
+3. **PATH is exported** in run.sh on every arm: one line, `export PATH=/sbin:/usr/sbin:/bin:/usr/bin`, busybox init's
+   default. SPEC's runcpu runs with a PATH, so this is the environment and not the test. It changes which tests pass
+   (comp/opsubs.t test 22 and perf/taint.t test 1 need it, env1), identically on every arm.
+
+**The stage.** It is the campaign's perlbench full-test stage (`c4/b5b2spec/board-stages/B5TL1/500.perlbench_r`). It
+runs makerand.pl, then test.pl under the native harness natperl, with each script a domain leaf through `../sw/perl`.
+Only the PATH line is added, and its 556 input files are the campaign stage's. Plain's stage is the same with the
+Plain-matched image (make-plain-overlays.py's rules: stage renamed PLM-, plain-smoke as the control). The bound is
+21,600 s (`/stages.bound`); P1 Full ran the full test in 13,075 s.
+
+**The payloads** (`<hdd>/nested/b5b2/fulltest/`, made by `make-payload-ft.sh` and runtime's `make-payload-plain.sh`):
+
+| arm | fw_payload.bin | bytes | kernel | vmlinux.o .text |
+|---|---|---|---|---|
+| CF | `d21ba0b53db1224a` | 21,662,216 | kcf: live fpga-final + the loader patch | `c63b0244`, equal to runtime's fpga-psel (the e3p kernel) |
+| CS | `c690e2a849dadc30` | 21,662,216 | kcs: live fpga-final-spatial + the loader patch | `5473e873` |
+| Plain | `1714dba039b721bd` | 21,661,704 | runtime's Plain kernel (trapk/plain), keep-tags n | — |
+
+- Firmware: CF and CS are sbi-keep with KEEP_TAGS=y and FAST_RDTIME=y, with caplifive-b5b2.dtb, as build-campaign.sh
+  builds the campaign kits. Plain is FAST_RDTIME=y with caplifive-plain.dtb.
+- The kernels' `.config`s equal the runtime trees' apart from INITRAMFS_SOURCE.
+- Each payload is under the 26,000,000-byte cap.
+
+**The directed check before the stage (CF and CS).** /init runs runtime's psel.native, then psel.dom (`eec377a9`),
+after the control and before the stage, printing `@@PSEL native|protected` lines and each rc. The expected reading:
+- the protected lines equal native's;
+- `before-unmask fails=0`;
+- both rc 138 (killed by SIGUSR1, as designed).
+
+If they differ, the stage still runs and is read, and the loader's reading on silicon is reported as it reads. This
+is the loader's first run on silicon.
+
+**Twin readings, the predictions' basis** (`tests/perl-fulltest/results-twin.txt`):
+| arm | twin | psel | makerand.out | test.out | fault lines | makerand s | test.pl s |
+|---|---|---|---|---|---|---|---|
+| CF | twin-ft1cf, 15:07:47 | protected = native, fails=0, rc 138 / 138 | = SPEC (`539d02dc`) | `d9e88cdc`: differs at lines 130 and 318 only (op/leaky-magic.t FAILED) | 1 pid, cause 28 at 0x3ff7c01498, `.perl-native` | 49.98 | 1,602.37 |
+| CS | twin-ft1cs, 16:01:17 | as CF | = SPEC | `d9e88cdc`, as CF | as CF | 49.55 | 1,230.86 |
+| Plain | twin-ft1plm, 17:09:47 | (none) | = SPEC | = SPEC (`b41ee90a`) | none | 20.41 | 507.00 |
+
+- The twins ran without -icount, so their seconds follow the host's load: CF's and CS's test.pl differ by 30 % on
+  one kernel family. They are not cost readings and not the basis of a time prediction.
+- Plain's grader reads PASS (specdiff 2/2). CF's and CS's read MISS (specdiff 1/2), which is the leaky-magic.t line.
+
+**Predictions.**
+- control rc 7 (CF, CS) / plain-smoke rc 7 (Plain).
+- CF and CS: the psel reading as above; makerand.out equal to SPEC's; test.out differing from SPEC's in exactly the
+  twin's lines (leaky-magic.t, with one cause-28 fault from a `.perl-native` child), and in no other.
+- Plain: makerand.out and test.out equal to SPEC's, as on the twin.
+- Times, from silicon rather than from these twins: makerand between 200 and 400 s in every arm (the Full + ports
+  boots read 276.9-280.4 s for makerand); the whole stage, makerand plus test.pl, between 0.5 and 1.5 times P1's arm
+  (CF and CS against P1 Full's 13,074.67 s, Plain against P1 Plain's 10,806 s).
+- Each command ends inside its 21,600 s bound.
+
+**How each outcome reads.**
+- Outputs as predicted: the three arms' seconds are Line B's board reading of the perl full test, N=1, stated beside
+  P1's (Plain 10,806 s, Full 13,074.67 s).
+- A test.out line differing beyond the twin's: no reading of that arm until it is explained. A new fault line goes to
+  the runtime lane with its pid, comm and pc.
+- psel differing from native's: reported to the runtime lane; the stage's reading is kept and marked "loader reading
+  differs".
+- A watchdog kill or no `TRAPTEST: done`: no reading for that boot.
+
+**Reader.** `results-ft.py BOOTLOG GRADEDIR STAGE` plus the campaign's grader (grade-spec-chain-v2.py; the Plain
+copy for Plain). Its controls ran on recorded captures:
+- e3p reads test.out EQUALS SPEC's, with no fault;
+- e3f reads the two sselect lines;
+- d0a reads its cause-28 fault (pid 737, `.perl-native`).
+
+**Budget.** About 4 h per arm (about 13,000-14,000 s plus upload), one boot each.
+
 ## The security corpus on Line B (2026-12-01; instruments and result lines in `tests/corpus-lineb/`)
 
 The paper's security corpus is 159 cases in 9 applications (`\qeSecurityCases`). Per application, nested-allocator

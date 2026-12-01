@@ -1,0 +1,101 @@
+# perl full test on the trap-route twin, result lines only (nested lane, 2026-12-01). results-ft.py on each capture; Plain graded by the Plain copy of grade-spec-chain-v2.
+## twin-ft1cf (CF): lock asked 12:03:05, done 15:07:47 +08; capture sha256/16 324faa9397e5a43e
+okTRAPTEST: control smoke.dom rc=7
+@@PSEL native PSEL select 1 errno=0 isset=1
+@@PSEL native PSEL pselect-timeout 0 errno=0 mask-kept=1
+@@PSEL native PSEL pselect-masked 0 errno=0
+@@PSEL native PSEL before-unmask fails=0
+@@PSEL native User defined signal 1
+@@PSEL native rc=138
+@@PSEL protected PSEL select 1 errno=0 isset=1
+@@PSEL protected PSEL pselect-timeout 0 errno=0 mask-kept=1
+@@PSEL protected PSEL pselect-masked 0 errno=0
+@@PSEL protected PSEL before-unmask fails=0
+@@PSEL protected User defined signal 1
+@@PSEL protected rc=138
+TRAPTEST: stage B5TL1-500.perlbench_r bound 21600s
+@@SPEC-END 0 run capstone-lifetimes 0 rc=0 up0=4.12 up1=54.10 sys=0,0,0 nbench=0  ::
+@@SPEC-END 1 run capstone-lifetimes 1 rc=0 up0=54.45 up1=1656.82 sys=0,0,0 nbench=0  ::
+TRAPTEST: stage B5TL1-500.perlbench_r rc=0
+TRAPTEST: done
+grade: C AS PREDICTED: okTRAPTEST: control smoke.dom rc=7
+grade: S B5TL1-500.perlbench_r MISS: QSTEP rc=0; read rc=1
+grade: READ 500.perlbench_r test capstone-lifetimes: 2/2 commands ended, rc!=0: 0, hashes 560, in-band 4, specdiff 1/2 PASS
+grade: run0: rc 0 49.98 s instret None cycles None entries None peak_pages None nodes None collections None (bench line NOT fresh)
+grade: run1: rc 0 1602.37 s instret None cycles None entries None peak_pages None nodes None collections None (bench line NOT fresh)
+sublet: fault lines 2, distinct pids 1
+  fault pid 241 cause=28 pc 0x3ff7c01498 comm .perl-native
+makerand.out 539d02dc10fabf70 43841 B; SPEC 539d02dc10fabf70 43841 B; EQUALS SPEC's
+test.out d9e88cdc9c12ac02 15572 B; SPEC b41ee90a9ea04241 15555 B; DIFFERS from SPEC's
+  diff: --- SPEC
+  diff: +++ B5TL1
+  diff: @@ -130 +130 @@
+  diff: -t/op/leaky-magic ............................ ok
+  diff: +t/op/leaky-magic ............................ FAILED--no leader found
+  diff: @@ -318 +318 @@
+  diff: -All tests successful.
+  diff: +	op/leaky-magic.t
+## twin-ft1cs (CS): lock asked 15:07:50, done 16:01:17 +08; capture sha256/16 1c39270428ea07d5
+okTRAPTEST: control smoke.dom rc=7
+@@PSEL native PSEL select 1 errno=0 isset=1
+@@PSEL native PSEL pselect-timeout 0 errno=0 mask-kept=1
+@@PSEL native PSEL pselect-masked 0 errno=0
+@@PSEL native PSEL before-unmask fails=0
+@@PSEL native User defined signal 1
+@@PSEL native rc=138
+@@PSEL protected PSEL select 1 errno=0 isset=1
+@@PSEL protected PSEL pselect-timeout 0 errno=0 mask-kept=1
+@@PSEL protected PSEL pselect-masked 0 errno=0
+@@PSEL protected PSEL before-unmask fails=0
+@@PSEL protected User defined signal 1
+@@PSEL protected rc=138
+TRAPTEST: stage B5TL1-500.perlbench_r bound 21600s
+@@SPEC-END 0 run capstone-lifetimes 0 rc=0 up0=4.04 up1=53.59 sys=0,0,0 nbench=0  ::
+@@SPEC-END 1 run capstone-lifetimes 1 rc=0 up0=53.90 up1=1284.76 sys=0,0,0 nbench=0  ::
+TRAPTEST: stage B5TL1-500.perlbench_r rc=0
+TRAPTEST: done
+grade: C AS PREDICTED: okTRAPTEST: control smoke.dom rc=7
+grade: S B5TL1-500.perlbench_r MISS: QSTEP rc=0; read rc=1
+grade: READ 500.perlbench_r test capstone-lifetimes: 2/2 commands ended, rc!=0: 0, hashes 560, in-band 4, specdiff 1/2 PASS
+grade: run0: rc 0 49.55 s instret None cycles None entries None peak_pages None nodes None collections None (bench line NOT fresh)
+grade: run1: rc 0 1230.86 s instret None cycles None entries None peak_pages None nodes None collections None (bench line NOT fresh)
+sublet: fault lines 2, distinct pids 1
+  fault pid 241 cause=28 pc 0x3ff7c01498 comm .perl-native
+makerand.out 539d02dc10fabf70 43841 B; SPEC 539d02dc10fabf70 43841 B; EQUALS SPEC's
+test.out d9e88cdc9c12ac02 15572 B; SPEC b41ee90a9ea04241 15555 B; DIFFERS from SPEC's
+  diff: --- SPEC
+  diff: +++ B5TL1
+  diff: @@ -130 +130 @@
+  diff: -t/op/leaky-magic ............................ ok
+  diff: +t/op/leaky-magic ............................ FAILED--no leader found
+  diff: @@ -318 +318 @@
+  diff: -All tests successful.
+  diff: +	op/leaky-magic.t
+## twin-ft1plm (Plain): lock asked 16:01:18, done 17:09:47 +08; capture sha256/16 01afdaa481be5f2c
+TRAPTEST: control plain-smoke rc=7
+TRAPTEST: stage PLM-500.perlbench_r bound 21600s
+@@SPEC-END 0 run capstone-lifetimes 0 rc=0 up0=3.02 up1=23.43 sys=0,0,0 nbench=0  ::
+@@SPEC-END 1 run capstone-lifetimes 1 rc=0 up0=23.78 up1=530.78 sys=0,0,0 nbench=0  ::
+TRAPTEST: stage PLM-500.perlbench_r rc=0
+TRAPTEST: done
+grade: C AS PREDICTED: ok
+grade: S PLM-500.perlbench_r PASS: QSTEP rc=0; read rc=0
+grade: READ 500.perlbench_r test capstone-lifetimes: 2/2 commands ended, rc!=0: 0, hashes 560, in-band 4, specdiff 2/2 PASS
+grade: run0: rc 0 20.41 s instret None cycles None entries None peak_pages None nodes None collections None (bench line NOT fresh)
+grade: run1: rc 0 507.0 s instret None cycles None entries None peak_pages None nodes None collections None (bench line NOT fresh)
+sublet: fault lines 0, distinct pids 0
+makerand.out 539d02dc10fabf70 43841 B; SPEC 539d02dc10fabf70 43841 B; EQUALS SPEC's
+test.out b41ee90a9ea04241 15555 B; SPEC b41ee90a9ea04241 15555 B; EQUALS SPEC's
+## selcount: test.pl's select() calls, native (twin-sel0 control, twin-sel1 test.pl; lock 14:38:49-15:39:42)
+PC 0x1d9634 enc fb010113 executed 50 translated 1
+PC 0x1d96e0 enc 00000073 executed 50 translated 1
+PC 0x1d9758 enc 00000073 executed 0 translated 0
+PC 0xad758 enc f3010113 executed 50 translated 1
+END
+PC 0x1d9634 enc fb010113 executed 63 translated 1
+PC 0x1d96e0 enc 00000073 executed 63 translated 1
+PC 0x1d9758 enc 00000073 executed 0 translated 0
+PC 0xad758 enc f3010113 executed 66 translated 1
+END
+@@SPEC-END 0 run native-times 0 rc=0 up0=3.42 up1=445.45 processes=326
+@@T3-TESTOUT b41ee90a9ea04241 15555 B; lines 318; not-ok 1

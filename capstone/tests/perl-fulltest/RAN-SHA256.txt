@@ -1,0 +1,24 @@
+# sha256/16 of what ran (nested lane, 2026-12-01 17:11:16 +08). Paths: <hdd> is the lab disk.
+22aab0716b5c25ec  script make-ft-overlays.py
+dc80a864f5da5fa6  script build-loader-kernels.sh
+6edd0a02376205e6  script make-payload-ft.sh
+c1e4be2bc6dd0363  script twin-ft.sh
+5929ea8260d4eff0  script twin-sel.sh
+f56047dac0156a0c  script results-ft.py
+96fc86429327e9ff  selcount.c
+f65dbf93d04b5455  selcount.so (built from selcount.c)
+aced2d3da6f015e7  patch sublet-pselect-sigset-loader.patch (runtime 1d4ecda3f49f)
+d21ba0b53db1224a  payload kcf fw_payload.bin (21662216 B)
+743df74020843af0  payload kcf Image
+c690e2a849dadc30  payload kcs fw_payload.bin (21662216 B)
+7b7f0acc4a622143  payload kcs Image
+1714dba039b721bd  payload plm fw_payload.bin (21661704 B)
+96338f8b4cd3489e  payload plm Image
+f6feacf79f8d836d  overlay cf /init
+eec377a9943a6e3f  psel.dom
+c0158dcfbd08180d  psel.native
+8a464c1155fb014c  smoke.dom
+ccfccd95cc1fc085  cf stages.bound
+66ef1acd5bae2876  overlay plm /init
+e919a8ac30e976a6  cf stage ./B5TL1-500.perlbench_r/stage/run.sh
+e919a8ac30e976a6  plm stage ./PLM-500.perlbench_r/stage/run.sh
