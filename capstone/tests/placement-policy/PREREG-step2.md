@@ -257,3 +257,70 @@ is unchanged.
   and perlbench natives are the ones that passed gate 2, so those stages are not re-booted.
 - **Prediction:** all five read exactly 21,824,918.
 - **Before the first board boot,** the payload hashes and overlay-check lines go into a further amendment.
+
+## Amendment 4 (2026-12-01 20:55Z, after the re-gate and before any board boot): the re-gate PASSES; the board kit
+
+**Disclosure on timing:**
+- Amendment 3 was committed at 20:49:51Z.
+- The gcc-only boots took about 30 s each and ran from 20:47:23Z, so POLGT1-POLGT4 had ended before that commit and
+  POLGT5 at 20:50:00Z.
+- None of them was read before the commit. Amendment 3's rule, reader and controls are as committed (aa8b87cf9f0b).
+
+### The re-gate
+
+c4/spec8/POLGT1..POLGT5, run by polg-after.sh:
+- every boot: rc 0, 1/1 stage ended, none cut, no sublet fault;
+- each boot's native is 3f7b0635eb000090.
+
+polgate2.py with POLGATE_STAGES=502.gcc_r, against POLT0 and S4-LSHOFFL's outputs:
+
+| boot | gcc instructions | against POLT0 | outputs |
+|---|---:|---:|---|
+| POLT0 | 21,824,918 | 0 | equal |
+| POLGT1 | 21,824,918 | 0 | equal |
+| POLGT2 | 21,824,918 | 0 | equal |
+| POLGT3 | 21,824,918 | 0 | equal |
+| POLGT4 | 21,824,918 | 0 | equal |
+| POLGT5 | 21,824,922 | +4 | equal |
+
+**Gate 2 PASSES**:
+- gcc on the POLG arms;
+- nab, imagick and perlbench on POL1-POL5's natives (Amendment 2), which the POLG images carry unchanged.
+
+**The prediction (all five exactly 21,824,918) is REFUTED for POLGT5** by 4 instructions, on a binary identical to
+POLT0's. POLT3 read the same +4 on gcc in Amendment 2. So one binary's twin count varies by 4 instructions between boots,
+and this is recorded rather than attributed.
+
+### The board images
+
+Built by c4/spec8/board/make-board.sh POLGn. Each S overlay check reads 574 files equal to source, 4 natives equal to
+the arm, 0 mismatches. Each payload is 25,856,520 B, keep=y, fast-path-refs=2.
+
+The natives in each overlay (sha256 first 16, read from the overlay):
+
+| image | cpugcc_r | nab_r | perlbench_r | imagick_r |
+|---|---|---|---|---|
+| S-POL0 | 3f7b0635eb000090 | caa6aa7d58226c31 | d970f10ee875d76c | e40288f372393526 |
+| S-POLG1 | 3f7b0635eb000090 | 266836982cbd70ba | 66c8b173a091c9b7 | c692fb397cff0264 |
+| S-POLG2 | 3f7b0635eb000090 | 580aeb1000fd592b | 670506d78e387bf6 | 3ed01e7915f06ac8 |
+| S-POLG3 | 3f7b0635eb000090 | 5c0e6c7eeeb288fe | 757c5be1b5c34ecc | 5c69296eb63886bf |
+| S-POLG4 | 3f7b0635eb000090 | 9d83eda46b0fe743 | bc8684efe9e86ba5 | 50cf20934c81f17b |
+| S-POLG5 | 3f7b0635eb000090 | 183e7955c4f664ea | 56d63b3aa401a9aa | b5cbb1b51239263b |
+
+**The session's boot list, in order, on one b42c8c644 board with no reflash:**
+
+| boot | image | fw_payload.bin sha256 |
+|---|---|---|
+| 1 LSHOFFL | S-LSHOFFL | 21d18193b86359a88047d30036c0ef01407fa4c0805b2e794d2a7f781040c2cb |
+| 2 POL0 | S-POL0 | 7df701c0390448a6e63f494a7401893a314dfd75ac3e1cae8f3c8586e273afa6 |
+| 3 POL1 | S-POLG1 | 890ed175af860abe5587cc47515075c7677fa93f3fa4bae74fa3ddf0e36741d9 |
+| 4 POL2 | S-POLG2 | f945c441d22df25740b7cc2ba20b716ff95b0f315f39a0f1fa2962ca87be6b11 |
+| 5 POL3 | S-POLG3 | 691c7e3a8f27eba056a2530fb721c057595e6e8d786633b98e9d50b85f29dceb |
+| 6 POL4 | S-POLG4 | 555a0842c3b45c4db3f4cc73ed560f722b13248112e13ad8b207af03dccae32e |
+| 7 POL5 | S-POLG5 | c0b6108189292149c13958885ded2b5dfa892a79f665fb3130024abe53ebd576 |
+| 8 LSHOFFL2 | S-LSHOFFL | 21d18193b86359a88047d30036c0ef01407fa4c0805b2e794d2a7f781040c2cb |
+
+- Amendment 1's S-POL1..S-POL5 payloads are superseded and do not boot.
+- Q_s is taken over boots 2-7, and B_s and the drift window come from boots 1 and 8.
+- **gcc's Q reads six boots of one binary,** so it is reported as boot noise beside gcc's B_s (Amendment 3).
+- The pass rule (perlbench Q ≤ 5.69 s, nab Q ≤ 1.10 s), the procedure and the reading are unchanged.
