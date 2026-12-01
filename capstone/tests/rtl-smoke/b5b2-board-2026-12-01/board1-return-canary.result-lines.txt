@@ -1,5 +1,5 @@
 # board 1's return after ISSUES I-18: pw-state until the console host answers, flash b42c8c644 with readback, one K0 canary boot (S-LSHOFFL-K, 25,856,520 B)
-# cut at 2026-12-01T15:22:51Z; session b1c-b1-20261201T0422
+# cut at 2026-12-01T15:51:53Z; session b1c-b1-20261201T0422
 
 ## every boot's binding grade line (its .grade.txt, last line)
 CANARY: B5B2-SPECCHAIN C=ok B5TL1-502.gcc_r=PASS B5TL1-538.imagick_r=PASS B5TL1-500.perlbench_r=PASS B5TL1-544.nab_r=PASS done=yes

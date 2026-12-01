@@ -1,5 +1,5 @@
 # board 2, b42c8c644, no flash: the nested lane's Table 3 (PREREG ad79305f6fdb, Amendments 359a38933eee and 76e3c468ae23), eight boots ff mc sm pg cpya cpyb phpa phpb
-# cut at 2026-12-01T15:22:51Z; session t3-b2-20261130T2142
+# cut at 2026-12-01T15:51:53Z; session t3-b2-20261130T2142
 # NOTE: boots 05/06 (cpya/cpyb) and 07/08 (phpa/phpb) are split pairs. Each half alone reads reader=1 ("PAIR ...: incomplete",
 # END bad), as registered; the pair is read by the joined reader run on the second half's grade (joined=0 = END ok).
 

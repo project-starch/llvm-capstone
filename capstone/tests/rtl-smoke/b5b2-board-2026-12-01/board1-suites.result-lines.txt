@@ -1,5 +1,5 @@
 # board 1, b42c8c644: the runtime lane's b5b2-suites-2026-11-30 re-run under Amendment 2 98c219197f3b (ctrgate2), four boots
-# cut at 2026-12-01T15:22:51Z; session su-b1-20261201T0817
+# cut at 2026-12-01T15:51:53Z; session su-b1-20261201T0817
 
 ## every boot's binding grade line (its .grade.txt, last line)
 01-SU-CF: B5B2-SUITE done=yes reader=PASS ctrgate=PASS

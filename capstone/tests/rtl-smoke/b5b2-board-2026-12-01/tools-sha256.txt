@@ -1,4 +1,4 @@
-# the board lane's b5b2linux tools these sessions ran, sha256 at 2026-12-01T15:22:51Z (the scripts stay local; their behaviour is in each
+# the board lane's b5b2linux tools these sessions ran, sha256 at 2026-12-01T15:51:53Z (the scripts stay local; their behaviour is in each
 # session's header and the commit message)
 cd07dda5636bb4dbdca2ab35a78f2e3b0ca4e43e37a8687e49ca7a6c78e4635a  orch-t3.sh
 2a44fc5dce7b538b3a6cc30d9f3207e8b3919105a7fd0de3d4e195dba683c519  orch-t3pl.sh

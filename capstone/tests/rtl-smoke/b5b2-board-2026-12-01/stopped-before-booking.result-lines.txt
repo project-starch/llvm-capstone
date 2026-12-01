@@ -1,5 +1,5 @@
 # board 3, the suites re-run's first arm: WITHDRAWN while waiting, when board 1's canary read and the runtime lane moved the session to board 1
-# cut at 2026-12-01T15:22:51Z; session su-b3-20261201T0605
+# cut at 2026-12-01T15:51:53Z; session su-b3-20261201T0605
 
 ## every boot's binding grade line (its .grade.txt, last line)
 (no graded boot)
@@ -11,7 +11,7 @@
 ## .done
 STOP
 # board 3, campaign A4's first arm: stopped by the board lane while waiting, before any booking: its plan file sat at the path the script copies the plan to; re-armed from a separate source plan
-# cut at 2026-12-01T15:22:51Z; session campA4-b3-20261201T0842
+# cut at 2026-12-01T15:51:53Z; session campA4-b3-20261201T0842
 
 ## every boot's binding grade line (its .grade.txt, last line)
 (no graded boot)
@@ -23,7 +23,7 @@ STOP
 (no .done: the session is still running)
 
 # withdrawn while waiting, before any booking (queue order changed)
-# cut at 2026-12-01T15:22:51Z; session attrA2-b1-20261201T0838
+# cut at 2026-12-01T15:51:53Z; session attrA2-b1-20261201T0838
 
 ## every boot's binding grade line (its .grade.txt, last line)
 (no graded boot)
@@ -37,7 +37,7 @@ STOP
 ## .done
 STOP
 # withdrawn while waiting, before any booking (queue order changed)
-# cut at 2026-12-01T15:22:51Z; session attrA2-b1-20261201T0919
+# cut at 2026-12-01T15:51:53Z; session attrA2-b1-20261201T0919
 
 ## every boot's binding grade line (its .grade.txt, last line)
 (no graded boot)
@@ -52,7 +52,7 @@ STOP
 (no .done: the session is still running)
 
 # withdrawn while waiting, before any booking (queue order changed)
-# cut at 2026-12-01T15:22:51Z; session attrA2-b1-20261201T1055
+# cut at 2026-12-01T15:51:53Z; session attrA2-b1-20261201T1055
 
 ## every boot's binding grade line (its .grade.txt, last line)
 (no graded boot)
@@ -66,7 +66,7 @@ STOP
 ## .done
 STOP
 # withdrawn while waiting, before any booking (queue order changed)
-# cut at 2026-12-01T15:22:51Z; session campA4-b3-20261201T0843
+# cut at 2026-12-01T15:51:53Z; session campA4-b3-20261201T0843
 
 ## every boot's binding grade line (its .grade.txt, last line)
 (no graded boot)
@@ -79,7 +79,7 @@ STOP
 (no .done: the session is still running)
 
 # withdrawn while waiting, before any booking (queue order changed)
-# cut at 2026-12-01T15:22:51Z; session campA4-b3-20261201T0919
+# cut at 2026-12-01T15:51:53Z; session campA4-b3-20261201T0919
 
 ## every boot's binding grade line (its .grade.txt, last line)
 (no graded boot)
@@ -92,7 +92,7 @@ STOP
 (no .done: the session is still running)
 
 # withdrawn while waiting, before any booking (queue order changed)
-# cut at 2026-12-01T15:22:51Z; session ftCF2-b1-20261201T0923
+# cut at 2026-12-01T15:51:53Z; session ftCF2-b1-20261201T0923
 
 ## every boot's binding grade line (its .grade.txt, last line)
 (no graded boot)
@@ -105,7 +105,7 @@ STOP
 (no .done: the session is still running)
 
 # withdrawn while waiting, before any booking (queue order changed)
-# cut at 2026-12-01T15:22:51Z; session ftCF2-b1-20261201T0924
+# cut at 2026-12-01T15:51:53Z; session ftCF2-b1-20261201T0924
 
 ## every boot's binding grade line (its .grade.txt, last line)
 (no graded boot)
@@ -118,7 +118,7 @@ STOP
 (no .done: the session is still running)
 
 # withdrawn while waiting, before any booking (queue order changed)
-# cut at 2026-12-01T15:22:51Z; session ftCF2-b1-20261201T1055
+# cut at 2026-12-01T15:51:53Z; session ftCF2-b1-20261201T1055
 
 ## every boot's binding grade line (its .grade.txt, last line)
 (no graded boot)
@@ -130,7 +130,7 @@ STOP
 ## .done
 STOP
 # withdrawn while waiting, before any booking (queue order changed)
-# cut at 2026-12-01T15:22:51Z; session ftCS2-b3-20261201T0923
+# cut at 2026-12-01T15:51:53Z; session ftCS2-b3-20261201T0923
 
 ## every boot's binding grade line (its .grade.txt, last line)
 (no graded boot)
@@ -143,7 +143,7 @@ STOP
 (no .done: the session is still running)
 
 # withdrawn while waiting, before any booking (queue order changed)
-# cut at 2026-12-01T15:22:51Z; session ftCS2-b3-20261201T0924
+# cut at 2026-12-01T15:51:53Z; session ftCS2-b3-20261201T0924
 
 ## every boot's binding grade line (its .grade.txt, last line)
 (no graded boot)
@@ -156,7 +156,7 @@ STOP
 (no .done: the session is still running)
 
 # withdrawn while waiting, before any booking (queue order changed)
-# cut at 2026-12-01T15:22:51Z; session ftPLM-b2-20261201T0919
+# cut at 2026-12-01T15:51:53Z; session ftPLM-b2-20261201T0919
 
 ## every boot's binding grade line (its .grade.txt, last line)
 (no graded boot)
@@ -168,7 +168,7 @@ STOP
 ## .done
 STOP
 # withdrawn while waiting, before any booking (queue order changed)
-# cut at 2026-12-01T15:22:51Z; session ftPLM2-b2-20261201T0923
+# cut at 2026-12-01T15:51:53Z; session ftPLM2-b2-20261201T0923
 
 ## every boot's binding grade line (its .grade.txt, last line)
 (no graded boot)
@@ -181,7 +181,7 @@ STOP
 (no .done: the session is still running)
 
 # withdrawn while waiting, before any booking (queue order changed)
-# cut at 2026-12-01T15:22:51Z; session ftPLM2-b2-20261201T0924
+# cut at 2026-12-01T15:51:53Z; session ftPLM2-b2-20261201T0924
 
 ## every boot's binding grade line (its .grade.txt, last line)
 (no graded boot)
@@ -194,7 +194,7 @@ STOP
 (no .done: the session is still running)
 
 # withdrawn while waiting, before any booking (queue order changed)
-# cut at 2026-12-01T15:22:51Z; session xwCF2-b2-20261201T1211
+# cut at 2026-12-01T15:51:53Z; session xwCF2-b2-20261201T1211
 
 ## every boot's binding grade line (its .grade.txt, last line)
 (no graded boot)
@@ -207,7 +207,7 @@ STOP
 (no .done: the session is still running)
 
 # withdrawn while waiting, before any booking (queue order changed)
-# cut at 2026-12-01T15:22:51Z; session xwCS2-b1-20261201T1211
+# cut at 2026-12-01T15:51:53Z; session xwCS2-b1-20261201T1211
 
 ## every boot's binding grade line (its .grade.txt, last line)
 (no graded boot)

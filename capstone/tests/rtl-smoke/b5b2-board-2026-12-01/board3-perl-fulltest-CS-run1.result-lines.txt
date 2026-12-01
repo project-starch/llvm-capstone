@@ -1,5 +1,5 @@
 # board 3: the nested lane's perl full test (PREREG a9aacad2b606), CS run 1 on 14f2ef81a, FLASH-BACK b42c8c644
-# cut at 2026-12-01T15:22:51Z; session ftCS-b3-20261201T0919
+# cut at 2026-12-01T15:51:53Z; session ftCS-b3-20261201T0919
 # NOTE: B5TL1-500.perlbench_r=MISS is the registered prediction for CF and CS: test.out differs from SPEC's at lines 130 and 318
 # only (op/leaky-magic.t, one cause-28 fault from a .perl-native child), the twin's d9e88cdc. Every prediction held.
 
