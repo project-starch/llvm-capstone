@@ -1,0 +1,125 @@
+# board 3: the runtime lane's b5b2-suites-2026-11-30 (Amendment 1 7b1501f8a201), its third arm: 01 SU-CF on b42c8c644, then STOP on ctrgate
+# cut at 2026-12-01T05:50:38Z; session su-b3-20261201T0344
+# NOTE (the runtime lane's ruling, 2026-12-01): boot 01 is a NO READING under the registered rule. Its capture and the suite
+# reader read (done=yes, reader=PASS), but ctrgate FAILED on CF, which stops the session. Every repeat trapped as required; every
+# residual (+70,934..+89,050) exceeds its tolerance (18,945): the excess grows with the bracket at about 3,170 instret per 250,000-
+# cycle tick, against PER_TICK = 421 (ticklog v3: kernel entry + M-mode MTI path, not the tick handler's body). The constant is
+# wrong for this counter, not the counters; Amendment 2 (runtime and compiler) replaces the gate and the four boots re-run.
+# The preflight line's "first boot of this size on b42c8c644" is superseded: K0 (25,856,520 B, board 2, 2026-11-27) is the
+# size proof on this seal; this is the first boot of this kit's payload on board 3.
+
+## every boot's binding grade line (its .grade.txt, last line)
+01-SU-CF: B5B2-SUITE done=yes reader=PASS ctrgate=FAIL
+
+## orchestrator log
+2026-12-01T03:44:05Z armed dry=0 board 3; waits for <path>/b5b2linux/attrib-b3-20261130T1343.done
+2026-12-01T05:04:05Z the previous session ended: 'DONE rc=0 at 2026-12-01T05:03:53Z | last: 2026-12-01T05:03:53Z ATTRIB SESSION END: board 3, all 25 boots READ on b42c8c644, no flash'
+2026-12-01T05:04:06Z gates PASS: Amendment 1 7b1501f8a201 (payload table and the one-board order) on origin/runtime/b5b2-linux; CF 7bfbe274db0fd820 and CS e3669516fcaaf361 (23759368 B) on disk and in their SHA256SUMS; reader b48aa7823ab842b4, ctrgate 20c5574e4519b3ca = cfdcbedbedae's; steps.tsv 4e2cbeae51fb1d86; grade-suite 4203e2cfbdbc2f1d; seals b42c8c644 and 14f2ef81a resolve; preflight 6daffca3824c
+2026-12-01T05:04:08Z FLASH-START: rc=0: power state before the flash: PWR state 'off' api None READBACK resident = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoc RESULT b42c8c644 RESIDENT on board 3 (caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfi 
+2026-12-01T05:04:08Z FLASH-START: b42c8c644 RESIDENT (readback name lifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16k-merge-f2-hpmtag-lrscfix-tagoverlap6c-pagedtbl-r76-r75d-b5b2n-crev4b-wap-flu-r80-r77_b42c8c644.bit)
+2026-12-01T05:04:08Z 01 SU-CF: PREFLIGHT exit 1 BLOCKED at 05:04:08Z by C10's 20 MB working budget only: C10 BLOCK at 23759368 B (23.76 MB), proceeded by the PREREG's C10 (the size rule only); first boot of this size on b42c8c644, the size proof
+2026-12-01T05:04:08Z IDLE: board free after 0 s
+2026-12-01T05:47:18Z 01 SU-CF: 17 RUN END rc=0 [lx 13:47:16] end: TRAPTEST: done seen; 668959 chars 18 READBACK after = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16k-merge-f2-hpmtag-lrscfix-tagoverlap6c-pagedtbl-r76-r 18 GRADE rc=1 B5B2-SUITE done=yes reader=PASS ctrgate=FAIL 
+2026-12-01T05:47:18Z 01 SU-CF: grade: Run /init present suite-twin-read.py rc=0 ctrgate.py rc=1 B5B2-SUITE done=yes reader=PASS ctrgate=FAIL 
+2026-12-01T05:47:18Z 01 SU-CF: ctrgate: ctrprobe2.dom 1: D = 6,088,525  residual +88,525  ticks <= 10+35  tolerance 18,945  FAIL
+2026-12-01T05:47:18Z 01 SU-CF: ctrgate: ctrprobe2.dom 1: D = 6,073,014  residual +73,014  ticks <= 10+35  tolerance 18,945  FAIL
+2026-12-01T05:47:18Z 01 SU-CF: ctrgate: ctrprobe2.dom 1: hpmcounter3 trapped (SIGILL); binary FAIL
+2026-12-01T05:47:18Z 01 SU-CF: ctrgate: ctrprobe2.plain 1: D = 6,085,930  residual +85,930  ticks <= 10+35  tolerance 18,945  FAIL
+2026-12-01T05:47:18Z 01 SU-CF: ctrgate: ctrprobe2.plain 1: D = 6,080,384  residual +80,384  ticks <= 10+35  tolerance 18,945  FAIL
+2026-12-01T05:47:18Z 01 SU-CF: ctrgate: ctrprobe2.plain 1: hpmcounter3 trapped (SIGILL); binary FAIL
+2026-12-01T05:47:18Z 01 SU-CF: ctrgate: ctrprobe2.dom 2: D = 6,087,080  residual +87,080  ticks <= 10+35  tolerance 18,945  FAIL
+2026-12-01T05:47:18Z 01 SU-CF: ctrgate: ctrprobe2.dom 2: D = 6,073,100  residual +73,100  ticks <= 10+35  tolerance 18,945  FAIL
+2026-12-01T05:47:18Z 01 SU-CF: ctrgate: ctrprobe2.dom 2: hpmcounter3 trapped (SIGILL); binary FAIL
+2026-12-01T05:47:18Z 01 SU-CF: ctrgate: ctrprobe2.plain 2: D = 6,089,050  residual +89,050  ticks <= 10+35  tolerance 18,945  FAIL
+2026-12-01T05:47:18Z 01 SU-CF: ctrgate: ctrprobe2.plain 2: D = 6,070,934  residual +70,934  ticks <= 10+35  tolerance 18,945  FAIL
+2026-12-01T05:47:18Z 01 SU-CF: ctrgate: ctrprobe2.plain 2: hpmcounter3 trapped (SIGILL); binary FAIL
+2026-12-01T05:47:18Z 01 SU-CF: ctrgate: CTRGATE FAIL
+2026-12-01T05:47:18Z 01 SU-CF: SIZE PROOF on b42c8c644: 23759368 B loaded and reached /init
+2026-12-01T05:47:18Z 01 SU-CF: READ: RUN END rc=0, TRAPTEST: done seen, grade done=yes reader=PASS
+2026-12-01T05:47:18Z 01 SU-CF: CTRGATE FAIL:   ctrgate.py: ctrprobe2.dom 1: D = 6,088,525  residual +88,525  ticks <= 10+35  tolerance 18,945  FAIL;  ctrgate.py: ctrprobe2.dom 1: D = 6,073,014  residual +73,014  ticks <= 10+35  tolerance 18,945  FAIL;  ctrgate.py: ctrprobe2.dom 1: hpmcounter3 trapped (SIGILL); binary FAIL;
+2026-12-01T05:47:18Z STOP: 01 SU-CF: CTRGATE FAIL on CF, where PER_TICK was measured: no boot's cycles could be read; nothing more runs (REPORT)
+
+## .done
+STOP rc=1 at 2026-12-01T05:47:18Z | last: 2026-12-01T05:47:18Z STOP: 01 SU-CF: CTRGATE FAIL on CF, where PER_TICK was measured: no boot's cycles could be read; nothing more runs (REPORT)
+
+### boot 01-SU-CF
+#### chain.log
+LX 2026-12-01 05:04:08 START dry=0 board 3 image 7bfbe274db0fd820
+LX 2026-12-01 05:04:08 PREFLIGHT exit 1 BLOCKED at 05:04:08Z by C10's 20 MB working budget only: C10 BLOCK at 23759368 B (23.76 MB), proceeded by the PREREG's C10 (the size rule only); first boot of this size on b42c8c644, the size proof
+FREE board 3
+LX 2026-12-01 05:04:09 holder started
+LX 2026-12-01 05:04:09 BOOKED 1748
+[fpga-board] 3
+[fpga-lease] board 3: held, until 1796101944.6833012, purpose 'nv-readback.py pid 2655739'
+[fpga-users] board 3 start 1
+[fpga-users] board 3 start 1 max 1 end 1; samples (count@seconds): 1@0s
+[fpga-lease] board 3: released (HTTP 200)
+NVRB name 'caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77_b42c8c644.bit' sha256 NOT EXPOSED
+LX 2026-12-01 05:04:10 READBACK before = caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77_b42c8c644.bit rc=3
+LX 2026-12-01 05:47:17 RUN END rc=0 [lx 13:47:16] end: TRAPTEST: done seen; 668959 chars
+[fpga-board] 3
+[fpga-lease] board 3: held, until 1796104532.5195246, purpose 'nv-readback.py pid 2713038'
+[fpga-users] board 3 start 1
+[fpga-users] board 3 start 1 max 1 end 1; samples (count@seconds): 1@0s
+[fpga-lease] board 3: released (HTTP 200)
+NVRB name 'caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77_b42c8c644.bit' sha256 NOT EXPOSED
+LX 2026-12-01 05:47:18 READBACK after = caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77_b42c8c644.bit rc=3 (0: name and sha256 match; 3: name matches, the console exposes no sha256)
+LX 2026-12-01 05:47:18 GRADE rc=1 B5B2-SUITE done=yes reader=PASS ctrgate=FAIL
+UNBOOK 1748: 200
+LX 2026-12-01 05:47:18 UNBOOKED 1748
+LX 2026-12-01 05:47:18 END
+#### grade (binding)
+Run /init present
+  suite-twin-read.py: CF <path>/b5b2linux/su-b3-20261201T0344-01-SU-CF/uart.txt: 440 END lines, 440 rc=0, 2419 BENCH lines over 103 programs; ctrprobe ENDs [('ctrprobe2.dom', '1', '132'), ('ctrprobe2.plain', '1', '132'), ('ctrprobe2.dom', '2', '132'), ('ctrprobe2.plain', '2', '132')]; ctl-empty instret [14, 14, 14, 14]; ctl-loop instret [20402161, 20398249, 20403573, 20404489]
+  suite-twin-read.py: CF: READS
+  suite-twin-read.py: CS <path>/b5b2linux/su-b3-20261201T0344-01-SU-CF/uart.txt: 440 END lines, 440 rc=0, 2419 BENCH lines over 103 programs; ctrprobe ENDs [('ctrprobe2.dom', '1', '132'), ('ctrprobe2.plain', '1', '132'), ('ctrprobe2.dom', '2', '132'), ('ctrprobe2.plain', '2', '132')]; ctl-empty instret [14, 14, 14, 14]; ctl-loop instret [20402161, 20398249, 20403573, 20404489]
+  suite-twin-read.py: CS: READS
+  suite-twin-read.py: checks equal CF vs CS: 103 of 103 programs
+  suite-twin-read.py: SUITE-TWIN PASS
+suite-twin-read.py rc=0
+  ctrgate.py: ctrprobe2.dom 1: D = 6,088,525  residual +88,525  ticks <= 10+35  tolerance 18,945  FAIL
+  ctrgate.py: ctrprobe2.dom 1: D = 6,073,014  residual +73,014  ticks <= 10+35  tolerance 18,945  FAIL
+  ctrgate.py: ctrprobe2.dom 1: hpmcounter3 trapped (SIGILL); binary FAIL
+  ctrgate.py: ctrprobe2.plain 1: D = 6,085,930  residual +85,930  ticks <= 10+35  tolerance 18,945  FAIL
+  ctrgate.py: ctrprobe2.plain 1: D = 6,080,384  residual +80,384  ticks <= 10+35  tolerance 18,945  FAIL
+  ctrgate.py: ctrprobe2.plain 1: hpmcounter3 trapped (SIGILL); binary FAIL
+  ctrgate.py: ctrprobe2.dom 2: D = 6,087,080  residual +87,080  ticks <= 10+35  tolerance 18,945  FAIL
+  ctrgate.py: ctrprobe2.dom 2: D = 6,073,100  residual +73,100  ticks <= 10+35  tolerance 18,945  FAIL
+  ctrgate.py: ctrprobe2.dom 2: hpmcounter3 trapped (SIGILL); binary FAIL
+  ctrgate.py: ctrprobe2.plain 2: D = 6,089,050  residual +89,050  ticks <= 10+35  tolerance 18,945  FAIL
+  ctrgate.py: ctrprobe2.plain 2: D = 6,070,934  residual +70,934  ticks <= 10+35  tolerance 18,945  FAIL
+  ctrgate.py: ctrprobe2.plain 2: hpmcounter3 trapped (SIGILL); binary FAIL
+  ctrgate.py: CTRGATE FAIL
+ctrgate.py rc=1
+B5B2-SUITE done=yes reader=PASS ctrgate=FAIL
+#### capture stage/SPEC lines
+TRAPTEST: stage SU-ctrprobe begin
+@@QSTEP-BEGIN SU-ctrprobe
+TRAPTEST: stage SU-ctrprobe bound 600s
+@@QSTEP-END SU-ctrprobe rc=0
+TRAPTEST: stage SU-ctrprobe rc=0
+TRAPTEST: stage SU-su1 begin
+@@QSTEP-BEGIN SU-su1
+TRAPTEST: stage SU-su1 bound 26339s
+@@QSTEP-END SU-su1 rc=0
+TRAPTEST: stage SU-su1 rc=0
+TRAPTEST: done
+
+### boot FLASH-START
+#### chain.log
+FS 2026-12-01 05:04:06 START dry=0 board 3 seal b42c8c644
+FS 2026-12-01 05:04:06 seal b42c8c644 sha 6a09f34d50842e01 (local sha256 equal to the verdict's); fallback 14f2ef81a sha df9de4d49b21b475934e3a90ee81722ece98f6b1207c893bbc9a475e4c928be9 (local, equal to its verdict's)
+FS 2026-12-01 05:04:07 holder started FPGA_BOARD=3
+FS 2026-12-01 05:04:07 BOOKED 1747
+FS 2026-12-01 05:04:08 power state before the flash: PWR state 'off' api None
+[fpga-board] 3
+[fpga-lease] board 3: held, until 1796101942.9861565, purpose 'nv-readback.py pid 2655641'
+[fpga-users] board 3 start 1
+[fpga-users] board 3 start 1 max 1 end 1; samples (count@seconds): 1@0s
+[fpga-lease] board 3: released (HTTP 200)
+NVRB name 'caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77_b42c8c644.bit' sha256 NOT EXPOSED
+FS 2026-12-01 05:04:08 READBACK resident = caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77_b42c8c644.bit rc=3 (no flash)
+FS 2026-12-01 05:04:08 RESULT b42c8c644 RESIDENT on board 3 (caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77_b42c8c644.bit read back); fallback 14f2ef81a registered locally, sha checked
+UNBOOK 1747: 200
+FS 2026-12-01 05:04:08 UNBOOKED 1747
+FS 2026-12-01 05:04:08 END

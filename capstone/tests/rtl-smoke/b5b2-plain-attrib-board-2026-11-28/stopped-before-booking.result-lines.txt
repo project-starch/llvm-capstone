@@ -1,0 +1,121 @@
+# board 3, attrib's first arm: STOP at the resident gate (crevcost's 'after loads' readback line not matched; orch-attrib2.sh matches it), no booking
+# cut at 2026-12-01T05:50:38Z; session attrib-b3-20261130T1329
+
+## every boot's binding grade line (its .grade.txt, last line)
+(no graded boot)
+
+## orchestrator log
+2026-11-30T13:29:53Z armed dry=0 board 3; waits for <path>/b5b2linux/cc-b3-20261130T0741.done
+2026-11-30T13:29:53Z the previous session ended: 'DONE rc=0 at 2026-11-30T07:53:20Z | last: 2026-11-30T07:53:20Z CREVCOST SESSION END: board 3, all 15 loads read, b42c8c644 resident; the grade is the rtl lane's'
+2026-11-30T13:29:54Z Amendment 1 99b8206cbfda on origin/runtime/b5b2-linux
+2026-11-30T13:29:54Z STOP: board 3's newest readback (none) does not name b42c8c644; no booking
+
+## .done
+STOP rc=1 at 2026-11-30T13:29:54Z | last: 2026-11-30T13:29:54Z STOP: board 3's newest readback (none) does not name b42c8c644; no booking
+
+# board 1, the suites session's first arm: FLASH-START found board 1's console host unreachable (ISSUES I-18, new instance); nothing uploaded or programmed
+# cut at 2026-12-01T05:50:38Z; session su-b1-20261130T1327
+
+## every boot's binding grade line (its .grade.txt, last line)
+(no graded boot)
+
+## orchestrator log
+2026-11-30T13:27:01Z armed dry=0 board 1; waits for <path>/b5b2linux/plm3-20261128T0834.done
+2026-11-30T13:27:01Z the previous session ended: 'DONE rc=0 at 2026-11-29T10:25:02Z | last: 2026-11-29T10:25:02Z PLAIN A2 SESSION END: board 1, 8db8f9cda flashed, four boots read, 14f2ef81a restored'
+2026-11-30T13:27:02Z gates PASS: Amendment 1 7b1501f8a201 (payload table and the one-board order) on origin/runtime/b5b2-linux; CF 7bfbe274db0fd820 and CS e3669516fcaaf361 (23759368 B) on disk and in their SHA256SUMS; reader b48aa7823ab842b4, ctrgate 20c5574e4519b3ca = cfdcbedbedae's; steps.tsv 4e2cbeae51fb1d86; grade-suite 4203e2cfbdbc2f1d; seals b42c8c644 and 14f2ef81a resolve; preflight 6daffca3824c
+2026-11-30T13:27:48Z FLASH-START: rc=1: power state before the flash: PWR ERROR RuntimeError FLASH END caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16 STOP: flash rc=1 RESULT FAILED: b42c8c644 not read back resident on board 1 
+2026-11-30T13:27:48Z STOP: FLASH-START: the flash to b42c8c644 did not read it back
+2026-11-30T13:27:48Z STOP: FLASH-START did not read b42c8c644 back; no boot
+2026-11-30T13:28:40Z FLASH-BACK-STOP: rc=1: power state before the flash: PWR ERROR RuntimeError FLASH END caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16 STOP: flash rc=1 RESULT FAILED: b42c8c644 not read back resident on board 1 
+2026-11-30T13:28:40Z STOP: FLASH-BACK-STOP: the flash to b42c8c644 did not read it back
+2026-11-30T13:28:40Z FLASH-BACK after the stop FAILED: board 1 is not known to hold b42c8c644 (REPORT)
+
+## .done
+STOP rc=1 at 2026-11-30T13:28:40Z | last: 2026-11-30T13:28:40Z FLASH-BACK after the stop FAILED: board 1 is not known to hold b42c8c644 (REPORT)
+
+### boot FLASH-BACK-STOP
+#### chain.log
+FS 2026-11-30 13:27:48 START dry=0 board 1 seal b42c8c644
+FS 2026-11-30 13:27:48 seal b42c8c644 sha 6a09f34d50842e01 (local sha256 equal to the verdict's); fallback 14f2ef81a sha df9de4d49b21b475934e3a90ee81722ece98f6b1207c893bbc9a475e4c928be9 (local, equal to its verdict's)
+FS 2026-11-30 13:27:55 holder started FPGA_BOARD=1
+FS 2026-11-30 13:27:55 BOOKED 1718
+FS 2026-11-30 13:28:10 power state before the flash: PWR ERROR RuntimeError
+[fpga-board] 1
+NVRB ERROR RuntimeError
+FS 2026-11-30 13:28:25 FLASH BEGIN caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77_b42c8c644.bit (resident readback rc=2)
+[flash 21:28:25] local sha256 matches the synth lane's sealed hash
+[fpga-board] 1
+Traceback (most recent call last):
+  File "<path>/wt-b5b2drv2/capstone/tests/rtl-smoke/drivers/flash-bitstream.py", line 82, in <module>
+    rc = main(); print(f"rc={rc}", flush=True); os._exit(rc)
+         ^^^^^^
+  File "<path>/wt-b5b2drv2/capstone/tests/rtl-smoke/drivers/flash-bitstream.py", line 47, in main
+    c = FpgaConsole(URL); c.connect()
+                          ^^^^^^^^^^^
+  File "<path>/wt-b5b2drv2/capstone/tests/rtl-smoke/fpga_driver/fpga_console.py", line 289, in connect
+    self.lease_take()
+  File "<path>/wt-b5b2drv2/capstone/tests/rtl-smoke/fpga_driver/fpga_console.py", line 888, in lease_take
+    raise RuntimeError("[fpga-lease] lease request failed: " + _redact(str(e), self.url)) from None
+RuntimeError: [fpga-lease] lease request failed: HTTPConnectionPool(host='<FPGA-CONSOLE-HOST>', port=5000): Max retries exceeded with url: /<REDACTED>/api/lease (Caused by ConnectTimeoutError(<urllib3.connection.HTTPConnection object at 0x7db6dd695d00>, 'Connection to <FPGA-CONSOLE-HOST> timed out. (connect timeout=15.0)'))
+FS 2026-11-30 13:28:40 FLASH END caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77_b42c8c644.bit rc=1
+FS 2026-11-30 13:28:40 STOP: flash rc=1
+UNBOOK 1718: 200
+FS 2026-11-30 13:28:40 UNBOOKED 1718
+FS 2026-11-30 13:28:40 RESULT FAILED: b42c8c644 not read back resident on board 1
+FS 2026-11-30 13:28:40 END
+
+### boot FLASH-START
+#### chain.log
+FS 2026-11-30 13:27:02 START dry=0 board 1 seal b42c8c644
+FS 2026-11-30 13:27:02 seal b42c8c644 sha 6a09f34d50842e01 (local sha256 equal to the verdict's); fallback 14f2ef81a sha df9de4d49b21b475934e3a90ee81722ece98f6b1207c893bbc9a475e4c928be9 (local, equal to its verdict's)
+FS 2026-11-30 13:27:03 holder started FPGA_BOARD=1
+FS 2026-11-30 13:27:03 BOOKED 1717
+FS 2026-11-30 13:27:18 power state before the flash: PWR ERROR RuntimeError
+[fpga-board] 1
+NVRB ERROR RuntimeError
+FS 2026-11-30 13:27:33 FLASH BEGIN caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77_b42c8c644.bit (resident readback rc=2)
+[flash 21:27:33] local sha256 matches the synth lane's sealed hash
+[fpga-board] 1
+Traceback (most recent call last):
+  File "<path>/wt-b5b2drv2/capstone/tests/rtl-smoke/drivers/flash-bitstream.py", line 82, in <module>
+    rc = main(); print(f"rc={rc}", flush=True); os._exit(rc)
+         ^^^^^^
+  File "<path>/wt-b5b2drv2/capstone/tests/rtl-smoke/drivers/flash-bitstream.py", line 47, in main
+    c = FpgaConsole(URL); c.connect()
+                          ^^^^^^^^^^^
+  File "<path>/wt-b5b2drv2/capstone/tests/rtl-smoke/fpga_driver/fpga_console.py", line 289, in connect
+    self.lease_take()
+  File "<path>/wt-b5b2drv2/capstone/tests/rtl-smoke/fpga_driver/fpga_console.py", line 888, in lease_take
+    raise RuntimeError("[fpga-lease] lease request failed: " + _redact(str(e), self.url)) from None
+RuntimeError: [fpga-lease] lease request failed: HTTPConnectionPool(host='<FPGA-CONSOLE-HOST>', port=5000): Max retries exceeded with url: /<REDACTED>/api/lease (Caused by ConnectTimeoutError(<urllib3.connection.HTTPConnection object at 0x7ae9efe50710>, 'Connection to <FPGA-CONSOLE-HOST> timed out. (connect timeout=15.0)'))
+FS 2026-11-30 13:27:48 FLASH END caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77_b42c8c644.bit rc=1
+FS 2026-11-30 13:27:48 STOP: flash rc=1
+UNBOOK 1717: 200
+FS 2026-11-30 13:27:48 UNBOOKED 1717
+FS 2026-11-30 13:27:48 RESULT FAILED: b42c8c644 not read back resident on board 1
+FS 2026-11-30 13:27:48 END
+
+# board 3, the suites session's second arm: WITHDRAWN by the runtime lane while waiting (board 3's order changed), no booking
+# cut at 2026-12-01T05:50:38Z; session su-b3-20261130T1709
+
+## every boot's binding grade line (its .grade.txt, last line)
+(no graded boot)
+
+## orchestrator log
+2026-11-30T17:09:19Z armed dry=0 board 3; waits for <path>/b5b2linux/gtr-b3-20261130T1709.done
+2026-12-01T03:44:05Z WITHDRAWN before any booking by the runtime lane: board 3's order changed to suites first (non-train), gcc train after; re-armed under a new OB
+
+## .done
+STOP
+# board 3, the gcc-train session's first arm: WITHDRAWN by the runtime lane while waiting, no booking
+# cut at 2026-12-01T05:50:38Z; session gtr-b3-20261130T1709
+
+## every boot's binding grade line (its .grade.txt, last line)
+(no graded boot)
+
+## orchestrator log
+2026-11-30T17:09:06Z armed dry=0 board 3; waits for <path>/b5b2linux/attrib-b3-20261130T1343.done
+2026-12-01T03:44:05Z WITHDRAWN before any booking by the runtime lane: board 3's order changed to suites first (non-train), gcc train after; re-armed under a new OB
+
+## .done
+(no .done: the session is still running)
