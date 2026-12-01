@@ -11258,6 +11258,35 @@ copy for Plain). Its controls ran on recorded captures:
 
 **Budget.** About 4 h per arm (about 13,000-14,000 s plus upload), one boot each.
 
+#### Amendment 1 to the perl full-test board pre-registration: three runs per arm (written 2026-12-01 17:13 host time (+08), 09:13Z, before any boot; asked by the runtime lane)
+
+**N = 3 per arm**, the paper's footing, so the repeats can be armed behind the first boots without another
+pre-registration.
+- **The same payloads** as above (CF `d21ba0b53db1224a`, CS `c690e2a849dadc30`, Plain `1714dba039b721bd`), unchanged
+  between runs. Every run reads by the rules above; the CF and CS psel check runs in every boot, not only the first.
+- **The same board per arm where the board lane can**: runtime's slotting is CF on board 1, CS on board 3 (flashed to
+  14f2ef81a), Plain on board 2 (flashed to rvbase 8db8f9cda). A run on another board is allowed. It is reported with
+  its board ID, and the arm's spread is then read with that difference stated.
+- **Drift-balanced across the week.** No arm's three runs fall on one day. Where the boards allow, each day holds
+  runs of more than one arm, so the arms share the week's drift. The order is the board lane's to arrange, and every
+  run's board ID and UTC window are recorded.
+- **Reading per arm:** the mean and the spread (max-min over mean) of the three runs' whole-stage seconds, and of
+  makerand and test.pl apart.
+  - The outputs are predicted identical in all three runs, as the first.
+  - The arm's spread is predicted under 2 %. P1's three Full runs spanned 13,048.14-13,100.44 s, 0.40 %
+    (capability-rvc-stage2 plan, Addendum 208).
+- **A run with no reading** (a watchdog kill, no `TRAPTEST: done`, a differing output under investigation) does not
+  count toward N. One replacement run per arm, on the same payload, is allowed, and the replaced run is reported.
+- The arms' ratio is read only from three counted runs per arm. With fewer, each run is a reading and no ratio is
+  stated.
+
+**The comparison with P1 is not like-for-like.** The runtime lane states that P1's 13,074.67 s (Full) and 10,806 s
+(Plain) carried a tick asymmetry: P1 Full deferred its timer ticks. Line B's kernels do not share that difference
+by construction. So the 0.5-1.5x band above is a plausibility band for the prediction only. A Line B / P1 ratio is
+reported beside that statement and never read as the same measurement.
+
+**Budget:** about 4 h per run, nine runs, about 36 board-hours across three boards.
+
 ## The security corpus on Line B (2026-12-01; instruments and result lines in `tests/corpus-lineb/`)
 
 The paper's security corpus is 159 cases in 9 applications (`\qeSecurityCases`). Per application, nested-allocator
