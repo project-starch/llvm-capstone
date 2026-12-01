@@ -89,3 +89,24 @@ What each outcome would mean, written now:
 - Anything about Full. That comes from the Full experiment seal (eb0eed044, the rtl lane's 5 Dec session).
 - Whether the gain survives on longer or tick-heavier workloads beyond these five stages.
 - Any campaign row: this bitstream is an experiment.
+
+## Amendment 1 (runtime lane, 2026-12-02): the twin replay read; the seal; before any boot
+
+**Twin: PASS, as required.** `twin-plain-sstc.py` (`-cpu rv64,sstc=true`) booted PLMs-g4mk (boot log
+sstcexp/twin/PLM-g4mk, 29 s of guest time).
+- **Firmware.** OpenSBI prints `Boot HART ISA Extensions  : time,sstc`.
+- **Kernel.** It prints `riscv-timer: Timer interrupt in S-mode is available via sstc extension`.
+- **Grade.** grade-spec-chain-v2-plain.py with the Plain stage root reads PASS: specdiff 1/1, 557 hashes, 0 differing
+  from the Plain campaign twin's.
+- **The kernel-line check separates the configurations.** The Plain campaign twin's log (sstc=false) carries that
+  line 0 times.
+
+**The seal.** rtl lane, Addendum 9 part 8 at land/rtl-crevoke-levers 11f2ec3b8f93: gate and build graded PASS.
+- File: bitstreams/caplifive_rvbase-matched-ic32k-dtlb64-sstc_c2733742c.bit, mode 444, 11,443,722 B, sha256
+  da682bcdd34e0ae4cf27d0b0d2d073885ea5c34fe321312a1d1ccf45971a157f, equal to leffe's hash and the tarball's .bit.
+- Registered under "Named seals" in docs/ref/board-bitstream-default.md, for pre-registered sessions only.
+- The fallback is rvbase 8db8f9cda.
+
+**The session** is the board lane's orch-sstc.sh, after its dry run of 9 scenarios. It runs on board 2 after the perl
+full test's Plain run 2, while rvbase is resident. The order, checks and read gate are as above. A configuration-check
+failure stops the session with rc 4, flashes back, and no later boot runs.
