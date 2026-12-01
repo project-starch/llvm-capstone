@@ -279,3 +279,11 @@ L03 pl-pools rc=0 kernel-timestamp span 24.9 s over 22 lines
 2026-12-01 17:00:47 done
 L00 jul-seeded rc=0 kernel-timestamp span 33.6 s over 77 lines
 L01 jul-census rc=0 kernel-timestamp span 3483.4 s over 1210 lines
+## twin-lb6d: Juliet with dmesg -c after each @@JBATCH-BEGIN (juliet/stage-census-dc aafa706aef044e2a, stage-seeded-dc 93e53b34547c9056); capture 7756c050ba1e2db0, initramfs 84dbe64ec97bfdbc; lock asked 17:04:04, done 20:13:55 +08; guest uptime at the end 575.5 s (census span 519.2 s)
+## lineb-cases.py v8 juliet-read twin-lb6d; exit 0
+CWE-415: caught 228 missed 0; bad {'CAUGHT': 228}; good {'CORRECT': 228}; strict {'STRICT:unique': 228}
+CWE-416: caught 138 missed 0; bad {'CAUGHT': 138}; good {'CORRECT': 138}; strict {'STRICT:unique': 138}
+runs: {'census': (12, 12), 'seeded': (1, 1)}
+jul-census: 12 batches (12 completed), 804 steps -> part2c/juliet-d/run-census
+jul-seeded: 1 batches (1 completed), 59 steps -> part2c/juliet-d/run-seeded
+step start->next-start medians: 0-600 s nofault 0.52 s (n=396), fault 0.70 s (n=407); steps 816, rc 124: 0 (lb6: 58)

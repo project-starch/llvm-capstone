@@ -11541,8 +11541,15 @@ unchanged on run.py's observations.
   - Hypothesis: capstone-vexec's per-run shell loops over `dmesg | grep`, once for every run and again for a fault,
     whose input grows with the kernel log. A kernel-side cost that grows with the boot would read the same, so it is
     not established.
-  - Test: twin-lb6d, the same stages with `dmesg -c` after each `@@JBATCH-BEGIN` (`juliet/stage-*-dc`; the reading
-    rules unchanged), queued. Flat step times mean the transport; the same slope goes to the runtime lane.
+  - **Tested, and it is the transport.** twin-lb6d ran the same stages with `dmesg -c` after each `@@JBATCH-BEGIN`
+    (`juliet/stage-*-dc`; the reading rules unchanged; lock asked 17:04:04, done 20:13:55 +08). The census took 519 s
+    of guest time against 3,483 s, step times stayed flat (median 0.52 s without a fault, 0.70 s with one, against
+    1.35 / 2.19 s in lb6's first 600 s), and no step timed out (lb6: 58).
+- **Juliet on Line B's twin, from twin-lb6d: 366 of 366 CAUGHT, 0 MISSED.** CWE-415 228 and CWE-416 138 CAUGHT, every
+  one `STRICT:unique`. Every good image is CORRECT, all 12 census batches and the seeded batch count, and the judge
+  exits 0. twin-lb6 above is the same images with the log uncleared, and its 79 NO-READINGs are that transport's cost.
+  capstone-vexec is the runtime lane's tool, so the finding goes to that lane: its per-run cost grows with the kernel
+  log over a long boot.
 - The battery's lb6 checks PASS: splice into 4,715 lines, reading identical (exit 75 both); batch000's uaf control
   losing its fault line turns 111 rows NO-READING; batch001 without its end line turns 111 rows NO-READING.
 
