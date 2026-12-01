@@ -40,6 +40,6 @@ def main():
     for s in set(a) | set(b):
         dl = b[s]['LUT'] - a[s]['LUT']; df = b[s]['FF'] - a[s]['FF']
         if dl or df: rows.append((s, a[s]['LUT'], b[s]['LUT'], dl, a[s]['FF'], b[s]['FF'], df))
-    for r in sorted(rows, key=lambda r: -abs(r[3]))[:60]:
+    for r in sorted(rows, key=lambda r: (-abs(r[3]), -abs(r[6]))):   # every moved stem: a cut at N rows hid FF-only stems
         print(f"{r[0]:40s} LUT {r[1]:5d} -> {r[2]:5d} ({r[3]:+5d})  FF {r[4]:5d} -> {r[5]:5d} ({r[6]:+5d})")
 main()

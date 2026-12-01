@@ -998,3 +998,24 @@ single-process alarm). The base gate ran on apollo (b42c8c644, 2026-11-25), so t
   - an empty session reads NO DATA.
 - sstc-board and the optional pre-flash run on b42c8c644 are functional gates too (runtime's (d)).
 - Runtime's b5b2-sstc-full is chained after the session on the same seal and is skipped on any functional-gate miss.
+- **Post-route census** (runtime's request "if the full build keeps -729"; it does). This compares the two routed
+  hierarchical reports:
+  - rev_node 5,750 -> 5,012 (-738);
+  - _spawn_0 1,821 -> 6,037;
+  - IRO 35,381 -> 31,829;
+  - scoreboard 16,947 -> 18,324;
+  - core 124,710 -> 126,284 (+1,574).
+  The census dumps rev_node's cells from both routed dcps (base: b42c8c644's seal worktree, its .bit = the seal's
+  sha256; experiment: the cxs tarball), on apollo under vivado-guard 16 GB (peak 2.77 GB each), with census/dump.tcl
+  and stem.py. The result, in census/diff-routed.txt:
+  - base 9,294 cells (6,907 LUT), experiment 9,679 (6,202 LUT);
+  - mem_q 2,091 -> 1 LUT;
+  - FSM one-hot (1,482 LUT / 65 FF) -> sequential (1,311 / 28);
+  - every L3 stem present.
+  - Every stem's LUT and FF deltas equal the synthesis-stage census's (census/diff.txt; 80 against 79 stems), except
+    wbuffer_q, which moved -1 LUT at synthesis and 0 after routing. fb_slot_q's +465 FF is among the equal rows.
+  - Instrument note: stem.py's two-dump mode printed only the 60 rows with the largest LUT delta. The first routed diff
+    therefore omitted FF-only stems such as fb_slot_q. The cross-check against the synthesis-stage table caught it,
+    and stem.py now prints every moved stem. The earlier tables are unaffected: the synthesis-stage diff came from
+    tabdiff.py over synth's full tables, and the base table from stem.py's single-dump mode, which never truncated.
+  So the -729 is the same re-homing after routing; no logic was pruned between synthesis and route.
