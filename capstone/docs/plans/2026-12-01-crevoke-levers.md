@@ -538,3 +538,52 @@ written in Addendum 8:
   part of the property. If it happens, the arm is re-run with the stop pinned before p6 is graded.
 - The p6 key is graded together with the stop's position: which records are released when the window opens, read
   from the trace's record writes.
+
+## Addendum 9, part 2 (2026-12-01 ~09:40Z): b67748915's window arms read; the test fixed again; the re-run's predictions before it runs
+
+**b67748915** (lev6-wt .sup/wbase and wl3):
+- Every arm completed, SUCCESS.
+- **MISS:** p3 (windows) read 7, 9, 9, 9, 10 on wbase and 7, 1, 8, 8, 1 on wl3, against 1. The test opened more than
+  one window:
+  - The window path turned the timer off, but MTIP was still pending, so the next trap landed in the window itself.
+  - That trap was not at the site, so the re-arm path turned the timer on again, and every later PARTIAL opened
+    another window.
+  - The window also opened on the replay counter alone.
+- The readings are kept and not graded. Every wl3 arm read the property anyway:
+  - p12-p15 0x19; X 0x19 where made; Y 0x19 in w2, where it was made;
+  - p8 6 and p9 0x186b000006ba48, both equal to wbase in all five arms;
+  - p10 = p11 = 1.
+- One reading the design did not foresee. In w7 on wl3, with one window, (i) succeeded (p4 = p5 = 0) and then (ii)'s
+  derive from B failed (p6 0x19). In w2 on wl3, Y was made (p17 0x19 means a tagged Y whose record is dead).
+  - The hypothesis, from the release rule:
+    - L3's first chunk (A, a_200 ... a_186) is released and spliced out, so after the stop the list reads o, B,
+      a_184 ... a_1, Z.
+    - (i)'s X = cderive(o) is inserted after o at depth 2, so B ... a_1 (depth 3) follow it deeper.
+    - crevoke(X) then revokes B and A's remaining children, which are not X's descendants.
+  - On the old path, A is still in place after the stop, so X's run is empty.
+  - This is a window-visible divergence. It is not a miss of the ruling's property: every record it kills is derived
+    from o, and no record outside o's subtree changes.
+
+**The fix**, 891afd594 (crevoke-win, test only; prints and positions unchanged):
+- Once a window has run, a timer trap turns the timer off and returns.
+- A window opens only when the counter moved AND word 1 of A or of a_1 differs from M's snapshot at the arm.
+- M stores word 1 of A, B and a_1 at the window's entry, and B's again after (i), to wsnap (0x80004178 + 16/24/32/40).
+  Reader: wsnap.py, which reports a missing entry store as an error; it fired on a b67748915 log.
+
+**Predictions for 891afd594**, wbase and wl3 as in Addendum 8. Where nothing is said, Addendum 8's prediction stands.
+- Every arm, both builds: p3 = 1 exactly. Exactly one window-entry store; p1 0x0; p2 at least 1.
+- p8 6 and p9 0x186b000006ba48 (b67748915's value) in all ten runs; p10 = p11 = 1; p12-p15 0x19; p19 = p20 = 0x0.
+- Stop position, from wsnap:
+  - wbase: a_1 moved, A unchanged, at the window's entry (the old path releases from the run's end).
+  - wl3: A moved, a_1 unchanged (prefix-first).
+  - wl3 in w2: B live at the entry, p6 0x0 (the stop at the first chunk boundary; Addendum 9 part 1's dependence).
+- (i), w1 and w7: p4 = p5 = 0x0 and p16 0x19 on both builds.
+  - B after (i): unchanged on wbase; MOVED on wl3. This is the over-revocation hypothesis above, graded here.
+- w7: p6 0x0 on wbase; 0x19 on wl3, because (i) has killed B. p17 0x19 on wbase; 0x18 on wl3 (Y never made).
+- w2: p6 0x0 and p17 0x19 on both builds.
+- w4 and w7: p7 0x0 on wbase and 0x19 on wl3. p18 0x19 on wbase, 0x18 on wl3.
+- p21 counts the failing derives. w0-w2 0x7 on both builds; w4 0x7 / 0x8; w7 0x7 / 0x9 (wbase / wl3).
+- **The property (the ruling's key)**, unchanged: in every wl3 arm with p3 = 1, every capability made is dead after the
+  restart, p8 and p9 equal wbase's, and p10 = p11 = 1. A miss takes L3 out.
+- The over-revocation in the window is reported to the semantics owner either way. It is a further divergence for the
+  experiment's README if confirmed.
