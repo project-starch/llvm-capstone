@@ -86,3 +86,6 @@ broken control) on every capture. `results-twin-2.txt` holds the result lines.
   twin's own reader (`emit` freezes the twin's cells; `grade` exits 0 equal, 1 a cell differs, 2 a stage or a step
   absent). It adds no splice repair; the readers cut splices themselves. `grade-lineb-controls.sh` runs its controls
   on recorded captures (self 0, spliced 0, cut 2, a removed fault line 1); `grade-lineb-controls.txt` is the record.
+- `results-board.txt`: the six board boots' result lines (CB1-CB6, board 1, b42c8c644, 2026-12-01 15:10-18:31Z): the
+  gate lines, each stage's end, the guest spans beside the twins', and `grade-lineb.py grade`'s output, rerun by this
+  lane on each capture. 265 of 266 cells equal; the one that differs is SQLite malloc 11's registered infra/inconclusive pair.

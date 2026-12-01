@@ -11894,3 +11894,64 @@ board lane's runner calls it so)
   CB1 0.22 h, CB2 0.19 h, CB3 0.18 h, CB4 0.58 h, CB5 0.46 h, CB6 0.27 h, about 1.9 h in all.
 - nested-corpus's slowest single runs were 5-13 times the twin, so up to about 3 h.
 - The bounds cap any one boot far above that.
+
+### Result: the Line B corpus on the board. 265 of 266 cells equal their twin's; the one that differs is the registered timing pair, SQLite malloc 11, NO-READING on both sides (board 1, b42c8c644, boots 2026-12-01 15:10-18:31Z, read against the pre-registration above; result lines in `tests/corpus-lineb/results-board.txt`)
+
+**The boots.** All six ran on board 1 by the board lane's runner, in the registered order.
+- Each image is the pre-registration's fw_payload.bin, by the runner's own hash line.
+- preflight-board-run.sh read GO before each one (C10 in its declared-bake mode), so none is UNGATED.
+- The Full seal b42c8c644 was read back by name before and after each boot.
+- Every capture holds `TRAPTEST: control smoke.dom rc=7`, an `@@QSTEP-END ... rc=0` for every stage, and
+  `TRAPTEST: done`. No stage reached its bound.
+
+The grades are this lane's own (`grade-lineb.py grade`, rerun on each capture). They equal the board lane's relays.
+
+| boot | cells | grader | tallies, as the twin's |
+|---|---|---|---|
+| CB1 | 72 / 72 | 0 | FFmpeg, memcached and Wireshark plain-temporal CAUGHT 13, 3 and 10; wmem malloc MISSED 23, pools CAUGHT 23 |
+| CB2 | 26 / 26 | 0 | memcached malloc CAUGHT 1 MISSED 8, pools CAUGHT 8 NO-READING 1; FFmpeg pool malloc MISSED 4, pools CAUGHT 4 |
+| CB3 | 10 / 10 | 0 | PostgreSQL mmgr malloc MISSED 5, pools CAUGHT 5 |
+| CB4 | 138 / 139 | 1 | SQLite platform CAUGHT 26 MISSED 5 NO-READING 2; pools CAUGHT 27 MISSED 6; malloc MISSED 29 NO-READING 4; pymalloc malloc MISSED 20, pools CAUGHT 20 |
+| CB5 | 3 / 3 | 0 | CPython allocator-boundary 19-21 CAUGHT 3 (8 MiB image, board stdlib closure) |
+| CB6 | 16 / 16 | 0 | mruby CAUGHT 11, Perl CAUGHT 5 |
+
+**CB4's one cell is a change of reason only, inside NO-READING.**
+- The cell is SQLite malloc 11 (fts3 zterm, memsys5). The twin reads `inconclusive`; the board reads `infra`.
+- On both, the case prints nothing after `repro allocator=memsys5` and is killed by its per-run watchdog with rc 137.
+  - The twin killed it at 300 s.
+  - The board killed it at the raised 900 s.
+- The reasons differ because of the captures, not the run. The board's capture holds the watchdog's
+  `@@CASE-TIMEOUT` line, so the reader says `infra`. twin-lb3's capture has `Killed` but no `@@CASE-TIMEOUT` line,
+  so it says `inconclusive`.
+- The corpus has read both reasons for this cell (part 2 above; earlier corpus readings record `11 infra`). So it is
+  the pre-registration's named timing case.
+
+**So silicon's trap route, under the Full seal, reads the Line B corpus as the twin does, cell for cell.** That
+includes:
+- every CAUGHT, with its cause;
+- every MISSED;
+- CB4's 19 SQLite temporal cases, CAUGHT in pools;
+- CB5's three CPython cells on the 8 MiB image.
+
+**Times: readings, not predictions.** The budget assumed 2.76 times the twin's guest time. The boots ran 6.4 to
+15.5 times it.
+
+| boot | board, guest s | twin, guest s | ratio |
+|---|---|---|---|
+| CB1 | 746 | 73 | 10.2 |
+| CB2 | 350 | 30 | 11.8 |
+| CB3 | 173 | 12 | 14.0 |
+| CB4 | 3,456 | 537 | 6.4 |
+| CB5 | 3,870 | 380 | 10.2 |
+| CB6 | 1,966 | 127 | 15.5 |
+
+Guest time is the last kernel, `@@UP` or tick stamp before `TRAPTEST: done`. CB4's span includes case 11's 900 s
+against the twin's 300 s.
+
+The whole session took 3.34 h of board time (15:10:34-18:31:36Z), against the budget's 1.9 h and its "up to about 3 h".
+Each stage stayed far inside its bound: the largest, CB5, took 3,870 s of 11,400. nested-corpus's whole-boot ratio did
+not carry over to these overlays. Any later corpus budget should use this table instead.
+
+**What these readings are.** Each boot ran once (N=1), on one board, with each boot's ratio as one reading. They are
+Line B's board readings of the corpus beside its twin readings (parts 1 and 2). Juliet stays a twin reading, as
+registered, and PHP's board reading is nested-corpus's.

@@ -1,0 +1,59 @@
+# Line B corpus on the board: result lines only (nested lane, 2026-12-02). Six boots on board 1, full seal b42c8c644.
+# Each boot: preflight-board-run.sh GO (C10 declared bake), the seal read back by name before and after, image = the pre-registration's.
+# Graded by this lane: python3 <hdd>/nested/b5b2/corpus/grade-lineb.py grade <capture> <hdd>/nested/b5b2/corpus/board-pred/cbN.json <outdir>
+# Times: board runner clock (UTC); guest span = last kernel/@@UP/tick stamp before TRAPTEST: done.
+== CB1 session b5b2linux/cb-b1-20261201T1055-01-CB1, fw_payload 6aa9eea2d15e19ea, boot 15:10:34-15:26:38Z, preflight: GO
+  TRAPTEST: control smoke.dom rc=7
+  @@QSTEP-END L00 rc=0 | @@QSTEP-END L01 rc=0 | @@QSTEP-END L02 rc=0 | @@QSTEP-END L03 rc=0 | @@QSTEP-END L04 rc=0
+  TRAPTEST: done
+  @@CASE-TIMEOUT lines 0; guest span board 746 s, twin-lb1 73 s
+  CAPTURE <hdd>/capstone/b5b2linux/cb-b1-20261201T1055-01-CB1/uart.txt sha256 0028236e786995498ad15551b7dbb1aa7ca5606dbc268de02d0ccf9f06c69e25 reader rc=0
+  TALLY ffmpeg-plain:CAUGHT=13 memcached-plain:CAUGHT=3 wireshark-plain:CAUGHT=10 wmem-malloc:MISSED=23 wmem-pools:CAUGHT=23
+  CELLS predicted 72 read 72 equal 72 differ 0 extra 0 missing 0
+  GRADE 0
+== CB2 session b5b2linux/cb-b1-20261201T1055-02-CB2, fw_payload 01471487dd91a79b, boot 15:26:44-15:36:09Z, preflight: GO
+  TRAPTEST: control smoke.dom rc=7
+  @@QSTEP-END L00 rc=0 | @@QSTEP-END L01 rc=0 | @@QSTEP-END L02 rc=0 | @@QSTEP-END L03 rc=0
+  TRAPTEST: done
+  @@CASE-TIMEOUT lines 0; guest span board 350 s, twin-lb2 30 s
+  CAPTURE <hdd>/capstone/b5b2linux/cb-b1-20261201T1055-02-CB2/uart.txt sha256 f535ecb5a731535ae522848e01391bffac6f6edc258716585783839538229333 reader rc=0
+  TALLY mc-malloc:CAUGHT=1 mc-malloc:MISSED=8 mc-pools:CAUGHT=8 mc-pools:NO-READING=1 pool-malloc:MISSED=4 pool-pools:CAUGHT=4
+  CELLS predicted 26 read 26 equal 26 differ 0 extra 0 missing 0
+  GRADE 0
+== CB3 session b5b2linux/cb-b1-20261201T1055-03-CB3, fw_payload 5d202568047d71a2, boot 15:36:15-15:42:45Z, preflight: GO
+  TRAPTEST: control smoke.dom rc=7
+  @@QSTEP-END G0 rc=0 | @@QSTEP-END G1 rc=0 | @@QSTEP-END G2 rc=0 | @@QSTEP-END G3 rc=0
+  TRAPTEST: done
+  @@CASE-TIMEOUT lines 0; guest span board 173 s, twin-pgmm1 12 s
+  CAPTURE <hdd>/capstone/b5b2linux/cb-b1-20261201T1055-03-CB3/uart.txt sha256 2f49948610324ba432d6450c144d9e131ef397e6c865e301c002f5e9c9262420 reader rc=0
+  TALLY malloc:MISSED=5 pools:CAUGHT=5
+  CELLS predicted 10 read 10 equal 10 differ 0 extra 0 missing 0
+  GRADE 0
+== CB4 session b5b2linux/cb-b1-20261201T1055-04-CB4, fw_payload 06ff2f3d43ed652f, boot 15:42:52-16:44:51Z, preflight: GO
+  TRAPTEST: control smoke.dom rc=7
+  @@QSTEP-END L00 rc=0 | @@QSTEP-END L01 rc=0 | @@QSTEP-END L02 rc=0 | @@QSTEP-END L03 rc=0 | @@QSTEP-END L04 rc=0
+  TRAPTEST: done
+  @@CASE-TIMEOUT lines 1; guest span board 3456 s, twin-lb3 537 s
+  CAPTURE <hdd>/capstone/b5b2linux/cb-b1-20261201T1055-04-CB4/uart.txt sha256 3304770d7ea90bfbd38da6065623ff03f59bfc224be955dfdacf4b84a67e833e reader rc=0
+  DIFF sq-malloc|virtual-malloc|11_dee0359ddb_fts3_zterm_stale_buffer|: twin ['NO-READING', 'inconclusive'] board ['NO-READING', 'infra'] (runner timeout)
+  TALLY pym-malloc:MISSED=20 pym-pools:CAUGHT=20 sq-malloc:MISSED=29 sq-malloc:NO-READING=4 sq-platform:CAUGHT=26 sq-platform:MISSED=5 sq-platform:NO-READING=2 sq-pools:CAUGHT=27 sq-pools:MISSED=6
+  CELLS predicted 139 read 139 equal 138 differ 1 extra 0 missing 0
+  GRADE 1
+== CB5 session b5b2linux/cb-b1-20261201T1055-05-CB5, fw_payload beda221195d2fd18, boot 16:45:01-17:54:00Z, preflight: GO
+  TRAPTEST: control smoke.dom rc=7
+  @@QSTEP-END L00 rc=0
+  TRAPTEST: done
+  @@CASE-TIMEOUT lines 0; guest span board 3870 s, twin-lb4s 380 s
+  CAPTURE <hdd>/capstone/b5b2linux/cb-b1-20261201T1055-05-CB5/uart.txt sha256 3163afa7ad9df230331f30a739d714c197350c5c9054a927588d4728dc68798d reader rc=0
+  TALLY abrs-malloc:CAUGHT=3
+  CELLS predicted 3 read 3 equal 3 differ 0 extra 0 missing 0
+  GRADE 0
+== CB6 session b5b2linux/cb-b1-20261201T1055-06-CB6, fw_payload 5ba8d8a239368492, boot 17:54:08-18:31:36Z, preflight: GO
+  TRAPTEST: control smoke.dom rc=7
+  @@QSTEP-END L00 rc=0 | @@QSTEP-END L01 rc=0 | @@QSTEP-END L02 rc=0 | @@QSTEP-END L03 rc=0
+  TRAPTEST: done
+  @@CASE-TIMEOUT lines 0; guest span board 1966 s, twin-lb5c 127 s
+  CAPTURE <hdd>/capstone/b5b2linux/cb-b1-20261201T1055-06-CB6/uart.txt sha256 f99e2339db7e9290dab0a4e10c9152fb15cf110d6f9925c8ca58eefb7146ae85 reader rc=0
+  TALLY mruby:CAUGHT=11 perl:CAUGHT=5
+  CELLS predicted 16 read 16 equal 16 differ 0 extra 0 missing 0
+  GRADE 0
