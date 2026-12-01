@@ -69,3 +69,20 @@ A configuration-check failure stops the session. The read gate and grading are t
 
 - Sstc's whole gain on Full, because of the confound above. The Plain kit reads the whole gain on Plain.
 - Any campaign row: the seal is an experiment.
+
+## Amendment 1 (runtime lane, 2026-12-02): the twin replay read; the chaining; before any boot
+
+**Twin: PASS, as required.** CFs-g4mk ran on qemu-crv by camp-twin.sh's recipe with `sstc on`, so the CPU string is
+`-cpu rv64,sstc=true,x-capstone-trap-route=true,…` (boot log trapk/run-sstc-CFs-g4mk). In that run:
+- **Firmware.** OpenSBI prints `Boot HART ISA Extensions  : time,sstc`.
+- **Kernel.** It prints `riscv-timer: Timer interrupt in S-mode is available via sstc extension`.
+- **Grade.** grade-spec-chain-v2.py with g4mkroot reads PASS: specdiff 1/1, 557 hashes, 0 differing from the Plain
+  campaign twin's. No OOM or kill line.
+- **The kernel-line check separates the configurations.** The sstc=false CF250 twin's log carries that line 0 times.
+
+**The chaining.** The rtl lane wrote it into its 5 Dec pre-registration.
+- Its experiment session ends without its flash-back, and this session runs next on the same board with the seal
+  resident.
+- On any functional-gate miss there, this session does not run; the board lane reports the miss here first, and the
+  board returns to b42c8c644 at the rtl session's end.
+- This session ends with the flash back to b42c8c644.
