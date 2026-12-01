@@ -410,3 +410,83 @@ on paper.
     - cycles within 1 % of l3k64's;
     - each timer arm's checksum equals its twin's.
   - Lint on 54eb2c202 with and without SL_FWD1: no new name outside capstone_sublet_life.
+
+## Addendum 8 (2026-12-01 ~08:30Z): the semantics owner's condition on failure B, L3 at K16/K15, Plain Sstc; the window arms' predictions (written before they run)
+
+**The ruling (runtime, 2026-12-01):** failure B, prefix-first release, is ACCEPTED for the experiment bitstream and
+stated in its README as a divergence from the reference's reachable-state invariant. It is NOT accepted for a campaign
+seal without a further ruling.
+- The condition: sim arms that run lifetime operations in the window between a stop and its restart. After the restart:
+  - no record derived from o, before or during the window, is live;
+  - every record outside o's subtree is unchanged.
+  If any arm leaves a live descendant or changes an outside record, L3 is out.
+- The README also logs that L3 detects a not-live record, a cycle or the visit bound per chunk, after earlier chunks
+  are released.
+- SL_FWD1 is enabled on crevoke-sstc-exp once these arms read as predicted.
+- Runtime's argument: every record left live at a stop is inside o's run, so the restart revokes it, and anything
+  derived in the window lands deeper than o inside the run. I checked the one route to under-revocation, a window
+  CREVOKE running past o's run. A new child X of o sits at depth d + 1, so X's run ends at the first record no deeper
+  than d + 1, which is inside o's run.
+
+**L3 at K16 and K15** (lev-wt 2a2e2f246, SL_FWD1):
+
+| arm | cycles/n | walks/n | acc/n | L1D/n | scan |
+|---|---|---|---|---|---|
+| K16 c10k | 112.9 | 0.003 | 2.188 | 0.852 | 514 |
+| K16 s10k | 116.0 | 1.011 | 2.188 | 0.837 | 863 |
+| K15 c10k | 113.0 | 0.003 | 2.201 | 0.852 | 508 |
+| K15 s10k | 116.3 | 1.015 | 2.201 | 0.837 | 800 |
+
+- As predicted: scattered walks 0.9-1.2 and accesses 2.15-2.25 (K15 inside K16's band). Ids and checksums equal K64's.
+- MISS: the scan under K x 30 (480 and 450). Read 508-863.
+- Cycles: within 1 % of L3 K64 (111.8, 116.6). The halved walks buy nothing in sim, where a walk costs about 4 cycles.
+- **K16 is the experimental bitstream's chunk.**
+  - Its sim cost equals K64's.
+  - It halves the scattered walks, which counts if a silicon walk costs about 12 cycles. That figure is read from
+    today's silicon gap, 107.5 scattered against 70.4 contiguous per node at 3 walks per node; it is not measured.
+  - It shrinks the non-interruptible chunk and the chunk buffer the audit named for synthesis four times (64 x 63 bits
+    -> 16 x 63).
+  - K15 is not taken: it is no cheaper and not a power of two.
+
+**Plain Sstc**, both as predicted.
+- sstc-plain c2733742c: SUCCESS (tohost 1) after 13,811 cycles.
+- The control on 8db8f9cda: tohost 19, check 9 first, after 455 cycles.
+- The two ELFs differ only in their symbol tables (the source path); the loaded images are identical (sha256/16
+  a31708c2373cb6d2). The runner's rc 2 is its disassembly step after the run, which had no ISA string.
+- Plain lint: the gate's verilator flags with TARGET_CFG baseline_cv64a6_imafdc_sv39, 8db8f9cda against c2733742c.
+  - Errors 0, 4,048 lines each.
+  - LATCH 41, MULTIDRIVEN 0, UNOPTFLAT 33, BLKSEQ 1, UNDRIVEN 26, UNUSEDSIGNAL 269, SELRANGE 76.
+  - Names identical in every class.
+  - It read the edited files: its csr_regfile lines shift 2396 -> 2421, cva6 1306 -> 1309.
+
+**The window arms** (capstone-ariane crevoke-win e2919fccd, on 54eb2c202; test b5b2-crevwin.S):
+- The table is crevcost's.
+- S builds Z (the root's child), Z2 (Z's child), o (the root's child), A (o's child) and 200 children of A. The list is
+  root, o, A, a_200 ... a_1, Z, Z2, 6, 5, 4; depths o 1, A 2, a_i 3, Z 1, Z2 2. B = a_185, the first record after an
+  L3 first chunk of 16.
+- M arms the timer 16 mtime ticks before CREVOKE(o). The first timer trap at the site after a PARTIAL (the R-43 replay
+  counter moved) turns the timer off and sends S to the window. The window runs the arm's operations and jumps back:
+  - w0: nothing (the control);
+  - w1: X = cderive(o), then crevoke(X);
+  - w2: Y = cderive(B);
+  - w4: W = cderive(A);
+  - w7: all three.
+- After the restart M walks the root's list and compares Z (next, depth, generation) and Z2 (both words) with its
+  snapshot from before the site. S then derives from o, A, a_200, B, X, Y, W, Z and Z2.
+- Builds: wbase = 54eb2c202 + the test, no SL_FWD1 (the old path, b42c8c644's tokens), SL_SIM_KCHUNK 16. wl3 = the
+  same + SL_FWD1.
+- Predictions, positions 1-21 (cause; replays; windows; (i) derive and revoke; (ii); (iii); list count; list hash;
+  Z flag; Z2 flag; o, A, a_200, B, X, Y, W, Z, Z2; M traps):
+  - every arm, both builds:
+    - p1 0x0, p2 at least 1, p3 1 (p3 0 makes the arm VOID: no window ran);
+    - p8 6 (root, Z, Z2, 6, 5, 4), p9 one value for all ten runs, p10 1, p11 1;
+    - p12-p15 (o, A, a_200, B) 0x19, p19 and p20 (Z, Z2) 0x0;
+  - w1 and w7: p4 0x0, p5 0x0, p16 (X) 0x19;
+  - w2 and w7: p6 0x0, p17 (Y) 0x19;
+  - w4 and w7: p7 0x0 on wbase (A still live) and 0x19 on wl3 (A released). p18 (W) 0x19 on wbase. On wl3 W is never
+    made, so p18 reads what an unmade register reads in w0;
+  - positions of capabilities an arm does not make (p16-p18) read the same value in both builds;
+  - p21: wbase and wl3 equal in w0, w1 and w2. In w4 and w7, wl3 = wbase + 1 if a derive from an untagged register
+    traps (p16 in w0 nonzero), and equal otherwise.
+- **The property the ruling names** is the conjunction of: p12-p18 dead wherever the capability was made; p8 and p9
+  equal to wbase's; p10 = p11 = 1. A miss on any of these in a wl3 arm with p3 = 1 takes L3 out.
