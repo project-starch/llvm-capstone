@@ -13,3 +13,23 @@ bf0f67a850dbea2b  wt-trap bug-corpora/tools/run-virtual-cases.py (imported)
 d0a4acd2b273c78e  wt-trap postgres/mmgr-repros/shared/run-defects.py (imported)
 ed8cc375c2b1  wt-trap HEAD
 749fed2606e3ebca  the twin kernel Image.twin
+# part 2 and the board side (2026-12-01 18:17:25 +08)
+c67c972823240b54  corpus/lineb-cases.py v7 (the fork's; read lb3-lb6 in run-part2.sh)
+cd8a4e95e7b555dd  corpus/lineb-cases.v8.py (committed here as lineb-cases.py)
+b51b40d20f725bd4  corpus/lineb-cases.v7.py (the main session's closure staging before the merge; staged lb2b/*, read lb4c and lb5c in run-closure-ab.sh)
+919c1783fe126c3c  corpus/battery-2.py v3
+1cebae0804bf127c  corpus/splice-corpus.py v2
+9fbbe0e57129cae6  corpus/run-part2.sh
+3a8c5164f4a1ed51  corpus/run-closure-ab.sh
+4bed0393144d150f  corpus/grade-lineb.py
+ea42190e76de4a44  corpus/grade-lineb-controls.sh
+59dce559a5866f16  corpus/build-sqlite-platform.sh
+c54cb94d0e8699d3  corpus/build-pym.sh
+a104f063020796ef  corpus/build-cpy-corpus.sh
+68388f6e2f3e7700  corpus/build-perl-corpus.sh
+ff37f82650bc4809  corpus/build-mruby-corpus.sh
+4b908d613f63a41e  corpus/build-juliet.sh
+b41545623090d0cf  wt-trap cpython stage-closure.txt (the abr board closure)
+2a472e21452045e1  wt-trap perl lib-closure.txt (the perl board closure)
+d4386f04682a9fd4  cpy/malloc cpython.dom
+46b983784729ce15  cpy/malloc-s8 cpython.dom (+ .capstone_domreq 8 MiB)

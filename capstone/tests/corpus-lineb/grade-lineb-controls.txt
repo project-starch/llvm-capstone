@@ -1,0 +1,9 @@
+# grade-lineb.py 4bed0393144d150f, splice-corpus.py 1cebae0804bf127c, lineb-cases.v8.py cd8a4e95e7b555dd; 2026-12-01 15:55:35 +08
+lb1-self: grade 0 (expected 0) PASS | CELLS predicted 72 read 72 equal 72 differ 0 extra 0 missing 0 
+lb1-spliced: grade 0 (expected 0) PASS | CELLS predicted 72 read 72 equal 72 differ 0 extra 0 missing 0 
+lb1-cut: grade 2 (expected 2) PASS |  
+lb1-nofault: grade 1 (expected 1) PASS | CELLS predicted 72 read 72 equal 71 differ 1 extra 0 missing 0 DIFF wmem-pools|virtual-nested-pools|00_3c8be14c82_rpcrdma_write_offsets_global|: twin ['CAUGHT', None] board ['NO-READING', 'inconclusive'] (signal 11 with no 
+pg-self: grade 0 (expected 0) PASS | CELLS predicted 10 read 10 equal 10 differ 0 extra 0 missing 0 
+pg-spliced: grade 0 (expected 0) PASS | CELLS predicted 10 read 10 equal 10 differ 0 extra 0 missing 0 
+pg-vs-lb1: grade 2 (expected 2) PASS |  
+spliced lines: lb1 spliced 747 lines, pg spliced 101 lines

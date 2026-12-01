@@ -54,3 +54,35 @@ rules (`clean()`), as t3-read-board.py does. `reader-controls.txt` records the c
 `results-twin-1.txt` holds part 1's result lines: three captures, every control, every row and the plans' hashes. The
 splice-safe readers reproduce it byte for byte. `RAN-SHA256.txt` hashes the scripts as they ran, the imported runner
 files, the SDK and the twin kernel.
+
+## Part 2 (2026-12-01): SQLite, CPython, mruby, Perl, Juliet
+
+`lineb-cases.py` v7 adds engines that reuse each remaining corpus's own runner unchanged, as `stage --engine X`:
+- `sqlite`: engine-repros' `shared/run-virtual.py` (plan, `observe`, `control_seen`), all three arms, the platform arm
+  being the paper's "17 control runs";
+- `pymalloc`: pymalloc-repros' `runners/virtual/run-virtual.py` (its fixture and `observe`);
+- `abr`: allocator-boundary-repros' `runners/virtual/run-virtual.py` (its `stage_stdlib`, launcher, workload, control
+  rule and `attribute_by_control`, whose `run_script` is pointed at the recorded runs; probes and negative controls run
+  unconditionally, as the runner's collect pass does);
+- `perl`, `mruby`: each runner's `outcome()`, judged by the corpus's registered pair rule (in the code, with sources);
+  a run is MISSED only when it ENDED (v7);
+- `juliet-stage` / `juliet-read`: juliet/run.py's batch plan, turned back into run.py's own observations.json through
+  its `observe()`, then juliet/judge.py unchanged.
+
+Builds: `build-sqlite-platform.sh`, `build-pym.sh`, `build-cpy-corpus.sh` (`CPY_TEST_CAPI=1`, and
+`CAPSTONE_SDK_EXTRA_CODEGEN=-fno-builtin` so the relink SDK passes the C-81 gate), `build-perl-corpus.sh`,
+`build-mruby-corpus.sh`, `build-juliet.sh` (written down after the commands ran by hand). `run-part2.sh` waits for
+the twins and reads them. `battery-2.py` is part 2's negative battery (splice, deleted fault line, missing end line,
+broken control) on every capture. `results-twin-2.txt` holds the result lines.
+
+**v8 and the board side (main session, 2026-12-01).**
+- `lineb-cases.py` v8 is v7 plus `stage --closure FILE` for the perl and abr engines: only the library files the
+  corpus's own board closure lists, as the runners' `--lib-closure` and `stage_stdlib(closure)` stage them, so a
+  stage fits the board's 26,000,000-byte firmware cap. Readings are unchanged (v8 reads lb4c as v7 did, lb5 as the
+  fork's v7). `run-closure-ab.sh` runs the twin A/B of the closure stages against the full ones.
+- `cpy-malloc-s8.txt`: the CPython image for Line B with an 8 MiB `.capstone_domreq` added by llvm-objcopy, every
+  loaded section byte-equal (allocator-boundary case 21 overflows the trap-route loader's default 1 MiB stack).
+- `grade-lineb.py`: grades a board capture against the twin's reading of the same overlay, cell by cell, with the
+  twin's own reader (`emit` freezes the twin's cells; `grade` exits 0 equal, 1 a cell differs, 2 a stage or a step
+  absent). It adds no splice repair; the readers cut splices themselves. `grade-lineb-controls.sh` runs its controls
+  on recorded captures (self 0, spliced 0, cut 2, a removed fault line 1); `grade-lineb-controls.txt` is the record.

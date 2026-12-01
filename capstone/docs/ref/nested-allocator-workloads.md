@@ -11366,3 +11366,187 @@ These are twin readings. They become the board's predictions, and the board boot
 - mruby 4 + 6 and Perl 2 + 3, triggers on the interpreter images. Their nested/system split is not reconstructed for
   Perl (and case 07 for mruby), because the paper's count derivation is not in either repo;
 - PHP's 33 + 15, whose partition over zend-alloc, plain-temporal and engine repros is also unreconstructed.
+
+### Twin readings, part 2: SQLite, CPython, mruby, Perl and Juliet (twin-lb3..lb6, lb4c, lb4s; 2026-12-01 12:13-17:16 +08, lock request to done)
+
+**Method.** `lineb-cases.py` v6 adds five engines. Each reuses its corpus's own runner unchanged, as part 1 did for
+run-virtual-cases.py, and only the transport is new:
+- `--engine sqlite`: SQLite engine-repros, `engine-repros/shared/run-virtual.py` (plan, `observe`, `control_seen`).
+- `--engine pymalloc`: CPython pymalloc-repros, `runners/virtual/run-virtual.py` (fixture, `observe`).
+- `--engine abr`: CPython allocator-boundary-repros, `runners/virtual/run-virtual.py` (its `stage_stdlib`, `LAUNCH`,
+  `WORKLOAD`, `observe`, the control rule, and `attribute_by_control` with its `run_script` pointed at the recorded
+  runs of the same tags; the probe and negative control run unconditionally, as the runner's collect pass does).
+- `--engine perl` and `--engine mruby`: each corpus's runner `outcome()`, read by the corpus's registered rules (below).
+- `juliet-stage` / `juliet-read`: juliet/run.py's batch plan; the capture is turned into run.py's own
+  observations.json through run.py's `observe()`, and juliet/judge.py runs unchanged on it.
+Every engine reads after the same `clean()`. On a synthetic log with every step present and empty, every engine reads
+every row NO-READING (controls fail), exit 0 (Juliet: every batch void, exit 75): the gates fire.
+
+**What the paper's counts are, reconstructed** (paper repo `macros/results.tex`, and its history: bd753a96, 443303c9,
+8aa73f86, 6de14178; the derivation `corpus-count-review-2026-11-09/` is in none of the paper repo's refs and in no
+`<hdd>/capstone` top-level name):
+- **SQLite 19 + 0.** The 19 = engine-repros' 19 active temporal cases (classification.json): 02 03 05 06 07 10 11 12
+  13 14 15 16 17 19 20 21 22 23 24. The paper's "17 control runs" = the `virtual-platform` arm (mallocng, no
+  memsys5): its 2026-10-29 bundle reads 17 CAUGHT, and 07 and 22 are out-of-denominator, which `build-virtual.py`
+  marks not applicable to that arm (they configure `sqlite_heap` themselves). The Line B platform build reproduces
+  that: 31 built, 07 and 22 not applicable.
+- **CPython 20 + 3.** pymalloc-repros 00-19 (nested), allocator-boundary-repros 19, 20, 21 (system: 443303c9's
+  comment "CPython through free: allocator-boundary-repros 19-21").
+- **Perl 2 + 3.** 443303c9's comment: "Perl: release-differential 04,07,10 through free; 02,05 SV heads".
+- **mruby 4 + 6.** 443303c9 read 5 + 3 ("03,06,09,10,11 through free; 04,05,08 GC slots"); 8aa73f86 changed it to
+  6 + 4 with no per-case list. Nested 4 = 02, 04, 05, 08: the cases `results/2026-10-11-virtual` reads cause 25 on
+  the patch-0008 arm only (02 is cause 24 without it). System: 03, 06, 09, 10, 11 plus one of 01 and 17 (both read
+  cause 25 on virtual-malloc there); which one is the paper's sixth is NOT recorded anywhere searched, so both run and
+  are reported apart.
+- **PHP 33 + 15: not reconstructed.** At ea9e89bea engine-repros' populations are asan-blind 39 / temporal-asan-visible
+  31; its temporal cases caught by virtual-nested-exact number 25; the 2026-11-02 release-destination record splits
+  the 55 temporal cases 31 nested / 3 until-teardown / 14 non-nested / 2 not-Zend / 5 unobserved. No combination
+  searched gives 33 + 15. The 70 engine-repros already have a Line B board reading (nested-corpus, 2026-11-26, with the
+  resplice re-read); zend-alloc-repros and plain-temporal-repros (status "built") were not carried over here.
+
+**Builds** (all on the corpus SDK family with `-fno-builtin`, checked by `tools/check-sdk-builtins.py`; every image
+ILLEGAL=0 with `trap_altstack`):
+- `build-sqlite-platform.sh`: the platform arm, 31 built, 07/22 not applicable, controls `control_{uaf,bounds}_malloc`.
+- `build-pym.sh`: pymalloc-repros, PYMALLOC_SUBLET OFF/ON, 20 + 1 control each; ON adds CDERIVE 2 / CREVOKE 1 (patch 0003).
+- `build-cpy-corpus.sh`: `CPY_TEST_CAPI=1 build-virtual.sh cpython`, virtual-malloc arm. v1's relink SDK (image/sdk)
+  carried no `-fno-builtin` (the C-81 gate refused it); v2 passes `CAPSTONE_SDK_EXTRA_CODEGEN=-fno-builtin`, and both
+  SDK records then read effective `-fno-builtin`.
+- `build-perl-corpus.sh`: `build-perl-domain.sh` virtual, PERLD_SUBLET 0/1 (the SV-head arm carries CDERIVE 32 against 4).
+- `build-mruby-corpus.sh`: `build-mruby-domain.sh` 4.0.0-rc2, MRBD_SUBLET 0/1 (patch 0008: CDERIVE 6 / CREVOKE 5 against
+  4 / 3), and `probe/build-capi.sh` (capi-11).
+- `build-juliet.sh`: the archive checked by `fetch-juliet.sh`'s pinned sha256; `select.py --set temporal`: 366 cases
+  (CWE-415 228, CWE-416 138; rand_flow 13; wchar_t 58; none left out); census 732 images, seeded 52, all built.
+
+**Stages and twins** (`lb2/` and `juliet/stage-*`; overlays `ovl-lb3`..`ovl-lb6`, `twin-plain.sh`):
+- lb3: sq-platform (33 steps), pym-malloc, pym-pools (21 each), sq-pools, sq-malloc (35 each), per-run bound 300 s.
+- lb4: abr-malloc, cases 19-21 with 19's probe and negative control, the workload and both controls; the whole
+  release Lib (compiled by the build's native 3.13.7) in the stage (21.4 MB xz); per-run bound 1,800 s, the runner's.
+- lb5: mr-malloc, mr-pools (12 steps each, 120 s, the runner's TIMEOUT), pl-malloc, pl-pools (13 each, 600 s, the
+  runner's default; the build's lib, 7.3 MB xz).
+- lb6: Juliet seeded (1 batch) and census (12 batches of 32 pairs), each program under juliet-timeout at 10 s. The
+  twin's QEMU prints the `[CAPSTONE] Cap mem access ...` lines judge.py's strict check reads; the board has no such
+  line, so Juliet is a twin reading only (as the plan says).
+
+**Rules for the pair engines** (from each corpus's own registered text):
+- Perl (`results/2026-10-11-virtual/PREDICTIONS.md`): a system case is CAUGHT when virtual-malloc faults with cause 25
+  in one of its fault_sites; a nested case needs virtual-malloc to reach it and end without a fault (any exit), and
+  is CAUGHT when virtual-nested-pools faults with cause 25. Both arms' eval and shim controls must pass.
+- mruby (README "On the virtual profile"): system CAUGHT when virtual-malloc faults with cause 25; nested CAUGHT when
+  virtual-nested-pools faults with cause 25 and virtual-malloc does not. Both arms' smoke.rb must end SMOKE_DONE.
+
+**Readings, twin-lb3 (lock asked 12:13:56, granted after 10,494 s, done 15:17:50 +08; all five stages rc 0; result
+lines in `tests/corpus-lineb/results-twin-2.txt`).** Every control read as its configuration expects.
+
+| corpus | the paper's cases | malloc arm | protected arm | system-allocator arm (platform) |
+|---|---|---|---|---|
+| SQLite engine-repros, the 19 temporal | 19 nested | 15 MISSED, 4 NO-READING (02, 20 unattributed; 06, 11 inconclusive) | **19 CAUGHT** | 17 CAUGHT, 07 and 22 out-of-denominator: **the paper's 17 control runs, 17 of 17** |
+| CPython pymalloc-repros | 20 nested | 20 MISSED | **20 CAUGHT** | |
+
+- Against twin-board4's predictions (the registered nested-corpus cells), 64 of the 66 SQLite cells are equal. The two
+  that differ are known: malloc 11 reads `inconclusive` for `infra`, the registered timing pair; pools 31 reads MISSED
+  (cause 24 in statDecodePage) because lineb-cases.py applies the judge alone, without grade-corpus.py's registered
+  cause-24 rule, which reads it CAUGHT. Pools 29 is MISSED with cause 24 in sqlite3Get4byte in both. Both are spatial.
+- Against the 2026-10-29 bundles: malloc 33 of 33 equal; pools differs on 29 and 31 (the compact-bounds cause 24,
+  recorded 2026-11-23); platform differs on 28 only (spatial: CAUGHT, cause 28 in fts3EvalUpdateCounts, where 10-29
+  read MISSED). None of the three is in the paper's count.
+- Guest time per stage (span of kernel timestamps inside the stage, an estimate): sq-platform 35 s, pym-malloc 10 s,
+  pym-pools 15 s, sq-pools 42 s, sq-malloc 343 s, of which 300 s is case 11 cut by its per-run watchdog (rc 137,
+  `Killed`; the cell reads inconclusive, as above). Whole boot about 540 s of guest time.
+- Battery (`battery-2.py` v2): splice into 652 lines, reading identical; pools 03's fault line deleted -> NO-READING;
+  one @@CASE-END deleted -> exit 2; the uaf-mem5 control's fault line deleted -> 33 of 33 pools rows NO-READING. All
+  four PASS. (v1 of the battery printed FAIL for the last: its row filter dropped every line containing the word
+  "control", which is every control-failed row. The reading was 33 of 33; the battery was fixed, not the reader.)
+
+**Readings, twin-lb4 (CPython allocator-boundary 19-21, virtual-malloc; lock asked 12:23:17, done 15:23:55 +08).**
+The workload ran (CPYTHON-OK 1000); both controls read `complete`, as virtual-cpython expects.
+- 19 CAUGHT: cause 25 in fnv, attributed by its probe and negative control (the runner's own rule), as 10-20 and 10-22.
+- 20 CAUGHT: cause 25 in memcpy, a declared site.
+- **21 NO-READING (unattributed), not a miss.** The fault is cause 28 at pc in PyFunction_NewWithQualName on a store
+  through x2 (sp) at 0x3ff6effff0, just below the stack capability (0x3ff6f00000, 0x3ff7000000): 1 MiB. The image's
+  manifest asks for an 8 MiB stack (stack_bytes 8388608), which the runner README says CPython needs for deep
+  recursion. So on the trap route the trigger's recursion overflows a 1 MiB stack before reaching the defect.
+  - **Traced in the loader.** The trap route's `.dom` loader (`arch/riscv/kernel/sublet/binfmt.h:100-111`) gives a
+    domain 1 MiB of stack unless the image carries `.capstone_domreq` with a stack request. This trap-route
+    cpython.dom carries neither `.capstone_domreq` nor `.capstone_application` (its 15 sections, by llvm-readelf).
+    build-virtual.sh sets cpython's stack to 8 MiB (`STACK=8388608`, `build.py --stack-bytes`), and only cpython asks
+    for more than 1 MiB, but on this route the request does not reach the image.
+  - **Prior art.** The corpus's own `results/2026-10-11-system/PREDICTIONS.md` records the same fault at 1 MiB and
+    the 8 MiB fix (CPython 3.13.7 sizes `Py_C_RECURSION_LIMIT` 10,000 for an 8 MiB main stack). The corpus's later
+    vp2 runs read 21 CAUGHT at little2_toUtf8 in all 13 lt0 runs.
+  - **The corpus image for Line B, `cpy/malloc-s8`** (`46b983784729ce15`): cpy/malloc's image plus one non-alloc
+    section, `.capstone_domreq` {magic, 9 MiB, 8 MiB}, 8-byte aligned, by llvm-objcopy. Every loaded section (.text
+    .rodata .capstone_cap_init .gct .text_end .data) and both PT_LOAD headers are byte-equal to the original's. The
+    runtime lane agreed to it for the corpus image; the proper fix, build-virtual.sh emitting `.capstone_domreq` on
+    the trap route, is a follow-up.
+  - **twin-lb4s** (the 8 MiB image with the board closure below; lock 15:27:16, done 17:16:08): **21 CAUGHT**, cause
+    25 at little2_toUtf8, by function, the corpus's site. 19 and 20 read as before, at the same pcs.
+  - **Table 3's CPython is matched:** its stock (`e47ab1975a8e79b2`) and protected (`a269a6b5de6858e9`) images carry
+    no `.capstone_domreq` either, so both arms ran the same 1 MiB stack. That is a disclosure for Table 3, not a
+    difference between its arms.
+- So CPython's 3 system cases read **3 CAUGHT** on Line B's twin with the 8 MiB stack (2 CAUGHT, 1 NO-READING at
+  1 MiB).
+
+**Readings, twin-lb5 (mruby and Perl, both arms; lock asked 12:31:25, done 15:26:55 +08).** All four arms' controls
+passed (mruby smoke.rb ends SMOKE_DONE; Perl eval and shim).
+
+| corpus | the paper's cases | Line B twin, by the corpus's registered rule |
+|---|---|---|
+| Perl | 2 nested (02, 05) | **2 CAUGHT**: virtual-malloc reaches both with no fault (02 Perl's own panic "attempt to copy freed scalar", exit 255; 05 completes [FAIL]); virtual-nested-pools faults cause 25 in Perl_sv_setsv_flags / Perl_cv_undef_flags |
+| Perl | 3 system (04, 07, 10) | **3 CAUGHT**: virtual-malloc cause 25 at a declared site (memmove, S_regcppop, memmove) |
+| mruby | 4 nested (02, 04, 05, 08) | **4 CAUGHT**: virtual-nested-pools cause 25; virtual-malloc completes (04, 05, 08) or faults cause 24 (02) |
+| mruby | 6 system (03, 06, 09, 10, 11, and 01 or 17) | **all 7 candidates CAUGHT**: virtual-malloc cause 25 (11 through its C-API driver, in gc_mark_children). So the paper's 6 read CAUGHT whichever of 01 and 17 is its sixth |
+
+- Every row matches the corpus's 2026-10-11 records (`perl/.../2026-10-11-virtual/README.md`, `mruby/.../2026-10-11-virtual/README.md`),
+  fault function for fault function.
+- A transport note: the stage reads the shell's `$?`, so Perl 02's exit 255 is recorded as "signal 127". The verdict
+  does not depend on it (the rule asks only that the baseline did not fault, and no domain fault line is in that run);
+  the capture shows `capstone-exec: exit` and Perl's panic line.
+
+**Reader change found by the battery: lineb-cases.py v7.** battery-2.py's B control on Perl 07 (its fault lines
+deleted) read MISSED under v6: the pair rules read every non-fault run as MISSED, including a signal death with no
+fault line. v7 reads MISSED only for a run that ENDED (completed, an exit status, or a signal-coded `$?` whose text holds
+the launcher's `capstone-exec: exit` line); anything else is NO-READING. No reading changed (lb1 to lb5 read identically
+to v6, apart from Perl 02's baseline now named "ended" for "signal127"). The battery v3 adds that check, its mruby twin
+(mr-pools 05) and lb4's B control: on lb3, lb4 and lb5 every control PASSES (splice 652 / 35 / 182 lines, readings
+identical; deleted fault lines -> NO-READING; a missing end line -> exit 2; a broken control or workload -> every
+guarded row NO-READING).
+
+**The board closures: an A/B on the twin.** The full libraries do not fit the board's 26,000,000-byte firmware cap
+(abr's Lib is 21.4 MB as xz, perl's lib 7.3 MB). `lineb-cases.py` v8 adds `stage --closure FILE` for the perl and abr
+engines (v7 plus that option only). It stages only the files the corpus's own board closure lists, as the runners'
+`--lib-closure` and `stage_stdlib(closure)` do:
+- CPython: `results/2026-10-19-vp2-trimmed-pinned/stage-closure.txt`, 350 files (sha256/16 b41545623090d0cf).
+- Perl: `runners/virtual/board/lib-closure.txt`, 60 files (2a472e21452045e1).
+Each closure stage equals its full stage in every step, argv and image (plan.json compared). Only the library files
+differ, and in abr one generated `.pyc` of sysconfigdata by its mtime.
+- **twin-lb4c** (abr with the closure, 1 MiB image; done 15:32): the same three cells as twin-lb4, at the same pcs.
+- twin-lb5c (mruby and Perl with the closure) is queued.
+
+**Readings, twin-lb6 (Juliet temporal, 366 cases; lock asked 15:26:56, done 17:00:47 +08).** juliet/judge.py
+unchanged on run.py's observations.
+
+| class | CAUGHT | MISSED | NO-READING | good images |
+|---|---|---|---|---|
+| CWE-415 (228) | 227 | 0 | 1 (timeout) | 228 CORRECT |
+| CWE-416 (138) | 60 | 0 | 78 (74 batch-void, 4 whose good image is in a void batch) | 60 CORRECT, 78 batch-void |
+
+- Every CAUGHT row passes the strict check `:unique` (QEMU's line names a revoked capability of the declared
+  object's size). The 13 rand_flow cases are caught on the seeded run.
+- The judge exits 75: 9 of 12 census batches count. Batches 009-011 are void because their controls timed out.
+- **Not a hang: a steady slowdown, and not a protection reading.** The controls of batches 009-011 faulted with
+  the right cause at the right pc. Then `capstone-exec` printed no `domain fault` line within juliet-timeout's 10 s,
+  so the step read rc 124. Per 600 s of guest time, the median start-to-next-start of a step grew from 1.35 s
+  (no fault) / 2.19 s (fault) at 0-600 s to 5.66 / 10.03 s at 3,000 s. Every step slowed, and a faulting one by
+  about twice as much (`corpus/part2/juliet-slowdown.txt`).
+  - Hypothesis: capstone-vexec's per-run shell loops over `dmesg | grep`, once for every run and again for a fault,
+    whose input grows with the kernel log. A kernel-side cost that grows with the boot would read the same, so it is
+    not established.
+  - Test: twin-lb6d, the same stages with `dmesg -c` after each `@@JBATCH-BEGIN` (`juliet/stage-*-dc`; the reading
+    rules unchanged), queued. Flat step times mean the transport; the same slope goes to the runtime lane.
+- The battery's lb6 checks PASS: splice into 4,715 lines, reading identical (exit 75 both); batch000's uaf control
+  losing its fault line turns 111 rows NO-READING; batch001 without its end line turns 111 rows NO-READING.
+
+**Guest time per stage** (span of kernel timestamps inside the stage, an estimate; `corpus/part2/stage-times.txt`):
+lb3 above; abr-malloc 307 s (lb4s 363 s); mr-malloc 12.5 s, mr-pools 13.2 s, pl-malloc 35.2 s, pl-pools 24.9 s;
+jul-seeded 33.6 s, jul-census 3,483 s, of which about 570 s is the 57 timeouts. Each of lb3-lb5 waited about
+10,400 s for the QEMU lock.

@@ -1,0 +1,281 @@
+# Line B corpus, twin readings part 2 (nested lane fork, 2026-12-01): result lines only
+## twin-lb3: capture 8bec765c9247e1e0, initramfs 10c9ce516a833dce, BOOT: EOF; lock asked 12:13:56, done 15:17:50 +08 (waited 10,494 s)
+## lineb-cases.py v7 (c67c972823240b54; lb3, lb4 read identically by v6 dd67fa297a204248) read twin-lb3 (SQLite platform/pools/malloc, pymalloc malloc/pools); exit 0
+sq-platform control bounds-malloc    fault     (expected fault)
+sq-platform control uaf-malloc       fault     (expected fault)
+sq-platform 00_adfb203a7d_fts5_getvarint_stale_read              CAUGHT  cause=28 pc=0x3ff7e03c68 in sqlite3Fts5GetVarint; by function: sqlite3Fts5GetVar
+sq-platform 01_5e4233a9e4_agginfo_stale_after_realloc            MISSED  reached (the case began (BEGIN line; no marker at the access on this harness)) a
+sq-platform 02_b9e0f62c3a_backup_pager_after_detach              CAUGHT  cause=25 pc=0x3ff7c049c0 in sqlite3BtreePager; by function: sqlite3BtreePager is
+sq-platform 03_e464802d49_blob_close_after_db_close              CAUGHT  cause=25 pc=0x3ff7c455a8 in sqlite3DbFreeNN; by function: sqlite3DbFreeNN is whe
+sq-platform 04_8504d37b99_blob_write_after_reopen                MISSED  reached (the case began (BEGIN line; no marker at the access on this harness)) a
+sq-platform 05_6397a78b2b_detach_with_pending_trigger            CAUGHT  cause=25 pc=0x3ff7ce7c4c in findElementWithHash; by function: findElementWithHas
+sq-platform 06_0c8c9a64b3_expert_rem_ctx_freed                   CAUGHT  cause=25 pc=0x3ff7c0efe0 in idxRemFunc; by function: idxRemFunc is where host AS
+sq-platform 07_129371553c_fts3_destroy_oom_stale_table           NO-READING:out-of-denominator  the builder marks it not applicable to this arm (it configures s
+sq-platform 08_51dd67080a_fts3_offsets_stale_buffer              MISSED  reached (the case began (BEGIN line; no marker at the access on this harness)) a
+sq-platform 09_fix-2026-08-17_fts3_snippet_stale_buffer          MISSED  reached (the case began (BEGIN line; no marker at the access on this harness)) a
+sq-platform 10_becd68ba0d_fts3_snippet_or_stale_iter             CAUGHT  cause=25 pc=0x3ff7e4a08c in fts3SnippetAdvance; by function: fts3SnippetAdvance 
+sq-platform 11_dee0359ddb_fts3_zterm_stale_buffer                CAUGHT  cause=25 pc=0x3ff7e65304 in memcmp; by function: memcmp is where host ASan repor
+sq-platform 12_fb8ca7de0c_fts5_inplace_stale_leaf                CAUGHT  cause=25 pc=0x3ff7e10c54 in fts5SegIterNextPage; by function: fts5SegIterNextPag
+sq-platform 13_fix-2026-06-08_fts5_near_stale_phrase             CAUGHT  cause=25 pc=0x3ff7e18bd4 in sqlite3Fts5PoslistNext64; by function: sqlite3Fts5Po
+sq-platform 14_25e3073741_fts5_structure_release_refcount        CAUGHT  cause=25 pc=0x3ff7dfddf4 in fts5StructureRelease; by function: fts5StructureRele
+sq-platform 15_2639ddc474_fts5_vocab_eof_stale_poslist           CAUGHT  cause=25 pc=0x3ff7e18c34 in sqlite3Fts5PoslistNext64; by function: sqlite3Fts5Po
+sq-platform 16_unfixed_json_each_root_stale_key                  CAUGHT  cause=25 pc=0x3ff7e0ff7c in memcmp; by function: memcmp is where host ASan repor
+sq-platform 17_28001204f4_json_each_static_stale_key             CAUGHT  cause=25 pc=0x3ff7e0fe0c in memcmp; by function: memcmp is where host ASan repor
+sq-platform 18_mem5-design_memsys5_inband_freelist_overwrite     CAUGHT  cause=25 pc=0x3ff7c02408 in run_case; by function: run_case is where host ASan r
+sq-platform 19_c8c9cdd9dd_rtree_cursor_stale_node                CAUGHT  cause=25 pc=0x3ff7df9a30 in nodeRelease; by function: nodeRelease is where host 
+sq-platform 20_d21bd37c7c_rtree_inode0_stale_node                CAUGHT  cause=25 pc=0x3ff7dfd350 in nodeHashLookup; by function: nodeHashLookup is where
+sq-platform 21_eab0e10304_rtree_static_bind_stale_text           CAUGHT  cause=25 pc=0x3ff7c00ed0 in memcpy; by function: memcpy is where host ASan repor
+sq-platform 22_fix-2026-07-26_spellfix_oom_stale_vtab            NO-READING:out-of-denominator  the builder marks it not applicable to this arm (it configures s
+sq-platform 23_eab0e10304_fts3_static_bind_stale_text            CAUGHT  cause=25 pc=0x3ff7c00ef0 in memcpy; by function: memcpy is where host ASan repor
+sq-platform 24_d4b646997a_writable_schema_stale_table            CAUGHT  cause=25 pc=0x3ff7d3e38c in sqlite3OpenTable; by function: sqlite3OpenTable is w
+sq-platform 25_415540ddaa_fts5_getvarint_overread                CAUGHT  cause=28 pc=0x3ff7e03c68 in sqlite3Fts5GetVarint; by function: sqlite3Fts5GetVar
+sq-platform 26_8f5b14a5c2_fts5_decode_getvarint32_overread       CAUGHT  cause=28 pc=0x3ff7e038b8 in sqlite3Fts5GetVarint32; by function: sqlite3Fts5GetV
+sq-platform 27_a783931794_fts3_getvarint_overread                MISSED  reached (the case began (BEGIN line; no marker at the access on this harness)) a
+sq-platform 28_c7def600bd_fts3_matchinfo_overread                CAUGHT  cause=28 pc=0x3ff7e53170 in fts3EvalUpdateCounts; by function: fts3EvalUpdateCou
+sq-platform 29_fz02_btree_get4byte_page_overread                 CAUGHT  cause=24 pc=0x3ff7c56fc8 in sqlite3Get4byte; by function: sqlite3Get4byte is whe
+sq-platform 30_fz06_recordcompareint_overread                    CAUGHT  cause=28 pc=0x3ff7ccb680 in vdbeRecordCompareInt; by function: vdbeRecordCompare
+sq-platform 31_fz10_dbstat_decodepage_overflow                   CAUGHT  cause=24 pc=0x3ff7df4c90 in statDecodePage; by function: statDecodePage is where
+sq-platform 32_fz11_dbstat_freechain_overflow                    CAUGHT  cause=28 pc=0x3ff7df476c in statDecodePage; by function: statDecodePage is where
+TALLY sq-platform CAUGHT=26 MISSED=5 NO-READING=2 of 33
+pym-malloc control uaf-block        complete  (expected complete)
+pym-malloc 00_gh-143543_groupby_reentrant_eq                    MISSED  reached (PYM completed=1, after the case's read_probe) and completed with no fau
+pym-malloc 01_gh-146613_grouper_parent_key                      MISSED  reached (PYM completed=1, after the case's read_probe) and completed with no fau
+pym-malloc 02_gh-142829_hamt_eq_interior_cursor                 MISSED  reached (PYM completed=1, after the case's read_probe) and completed with no fau
+pym-malloc 03_gh-142831_json_encoder_list_item                  MISSED  reached (PYM completed=1, after the case's read_probe) and completed with no fau
+pym-malloc 04_gh-145244_json_encoder_dict_key                   MISSED  reached (PYM completed=1, after the case's read_probe) and completed with no fau
+pym-malloc 05_gh-148660_odict_copy_stale_link                   MISSED  reached (PYM completed=1, after the case's read_probe) and completed with no fau
+pym-malloc 06_gh-151295_bytes_join_reentrant_buffer             MISSED  reached (PYM completed=1, after the case's read_probe) and completed with no fau
+pym-malloc 07_gh-148395_decompressor_next_in                    MISSED  reached (PYM completed=1, after the case's read_probe) and completed with no fau
+pym-malloc 08_gh-112127_atexit_unregister_borrowed_tuple        MISSED  reached (PYM completed=1, after the case's read_probe) and completed with no fau
+pym-malloc 09_gh-139210_iterparse_event_name                    MISSED  reached (PYM completed=1, after the case's read_probe) and completed with no fau
+pym-malloc 10_gh-142560_bytearray_search_realloc                MISSED  reached (PYM completed=1, after the case's read_probe) and completed with no fau
+pym-malloc 11_gh-142783_zoneinfo_eager_decref                   MISSED  reached (PYM completed=1, after the case's read_probe) and completed with no fau
+pym-malloc 12_gh-143004_counter_update_borrowed_value           MISSED  reached (PYM completed=1, after the case's read_probe) and completed with no fau
+pym-malloc 13_gh-144833_ssl_decref_self_then_read               MISSED  reached (PYM completed=1, after the case's read_probe) and completed with no fau
+pym-malloc 14_gh-146011_decimal_signaldict_outlives_context     MISSED  reached (PYM completed=1, after the case's read_probe) and completed with no fau
+pym-malloc 15_gh-149449_unicodedata_capi_cached                 MISSED  reached (PYM completed=1, after the case's read_probe) and completed with no fau
+pym-malloc 16_gh-151403_fork_exec_fspath                        MISSED  reached (PYM completed=1, after the case's read_probe) and completed with no fau
+pym-malloc 17_gh-151416_spawnv_fspath                           MISSED  reached (PYM completed=1, after the case's read_probe) and completed with no fau
+pym-malloc 18_gh-151695_curses_screen_encoding_global           MISSED  reached (PYM completed=1, after the case's read_probe) and completed with no fau
+pym-malloc 19_gh-153539_textio_tell_reentrant_decoder           MISSED  reached (PYM completed=1, after the case's read_probe) and completed with no fau
+TALLY pym-malloc MISSED=20 of 20
+pym-pools control uaf-block        fault     (expected fault)
+pym-pools 00_gh-143543_groupby_reentrant_eq                    CAUGHT  cause=25 pc=0x3ff7f08f44 in read_probe; by probe: the pc lies in read_probe (pyc
+pym-pools 01_gh-146613_grouper_parent_key                      CAUGHT  cause=25 pc=0x3ff7f0902c in read_probe; by probe: the pc lies in read_probe (pyc
+pym-pools 02_gh-142829_hamt_eq_interior_cursor                 CAUGHT  cause=25 pc=0x3ff7f08f74 in read_probe; by probe: the pc lies in read_probe (pyc
+pym-pools 03_gh-142831_json_encoder_list_item                  CAUGHT  cause=25 pc=0x3ff7f08fac in read_probe; by probe: the pc lies in read_probe (pyc
+pym-pools 04_gh-145244_json_encoder_dict_key                   CAUGHT  cause=25 pc=0x3ff7f090e0 in read_probe; by probe: the pc lies in read_probe (pyc
+pym-pools 05_gh-148660_odict_copy_stale_link                   CAUGHT  cause=25 pc=0x3ff7f090e4 in read_probe; by probe: the pc lies in read_probe (pyc
+pym-pools 06_gh-151295_bytes_join_reentrant_buffer             CAUGHT  cause=25 pc=0x3ff7f08f74 in read_probe; by probe: the pc lies in read_probe (pyc
+pym-pools 07_gh-148395_decompressor_next_in                    CAUGHT  cause=25 pc=0x3ff7f08ff4 in read_probe; by probe: the pc lies in read_probe (pyc
+pym-pools 08_gh-112127_atexit_unregister_borrowed_tuple        CAUGHT  cause=25 pc=0x3ff7f09054 in read_probe; by probe: the pc lies in read_probe (pyc
+pym-pools 09_gh-139210_iterparse_event_name                    CAUGHT  cause=25 pc=0x3ff7f08f74 in read_probe; by probe: the pc lies in read_probe (pyc
+pym-pools 10_gh-142560_bytearray_search_realloc                CAUGHT  cause=25 pc=0x3ff7f09a64 in read_probe; by probe: the pc lies in read_probe (pyc
+pym-pools 11_gh-142783_zoneinfo_eager_decref                   CAUGHT  cause=25 pc=0x3ff7f08f48 in read_probe; by probe: the pc lies in read_probe (pyc
+pym-pools 12_gh-143004_counter_update_borrowed_value           CAUGHT  cause=25 pc=0x3ff7f08fd8 in read_probe; by probe: the pc lies in read_probe (pyc
+pym-pools 13_gh-144833_ssl_decref_self_then_read               CAUGHT  cause=25 pc=0x3ff7f08f74 in read_probe; by probe: the pc lies in read_probe (pyc
+pym-pools 14_gh-146011_decimal_signaldict_outlives_context     CAUGHT  cause=25 pc=0x3ff7f0901c in read_probe; by probe: the pc lies in read_probe (pyc
+pym-pools 15_gh-149449_unicodedata_capi_cached                 CAUGHT  cause=25 pc=0x3ff7f08f64 in read_probe; by probe: the pc lies in read_probe (pyc
+pym-pools 16_gh-151403_fork_exec_fspath                        CAUGHT  cause=25 pc=0x3ff7f08fa4 in read_probe; by probe: the pc lies in read_probe (pyc
+pym-pools 17_gh-151416_spawnv_fspath                           CAUGHT  cause=25 pc=0x3ff7f08fac in read_probe; by probe: the pc lies in read_probe (pyc
+pym-pools 18_gh-151695_curses_screen_encoding_global           CAUGHT  cause=25 pc=0x3ff7f08f74 in read_probe; by probe: the pc lies in read_probe (pyc
+pym-pools 19_gh-153539_textio_tell_reentrant_decoder           CAUGHT  cause=25 pc=0x3ff7f08f70 in read_probe; by probe: the pc lies in read_probe (pyc
+TALLY pym-pools CAUGHT=20 of 20
+sq-pools control uaf-mem5         fault     (expected fault)
+sq-pools control bounds-mem5      fault     (expected fault)
+sq-pools 00_adfb203a7d_fts5_getvarint_stale_read              CAUGHT  cause=28 pc=0x3ff7e06dc4 in sqlite3Fts5GetVarint; by function: sqlite3Fts5GetVar
+sq-pools 01_5e4233a9e4_agginfo_stale_after_realloc            MISSED  reached (the case began (BEGIN line; no marker at the access on this harness)) a
+sq-pools 02_b9e0f62c3a_backup_pager_after_detach              CAUGHT  cause=25 pc=0x3ff7c04b5c in sqlite3BtreePager; by function: sqlite3BtreePager is
+sq-pools 03_e464802d49_blob_close_after_db_close              CAUGHT  cause=25 pc=0x3ff7c45d60 in sqlite3DbFreeNN; by function: sqlite3DbFreeNN is whe
+sq-pools 04_8504d37b99_blob_write_after_reopen                MISSED  reached (the case began (BEGIN line; no marker at the access on this harness)) a
+sq-pools 05_6397a78b2b_detach_with_pending_trigger            CAUGHT  cause=25 pc=0x3ff7ce890c in findElementWithHash; by function: findElementWithHas
+sq-pools 06_0c8c9a64b3_expert_rem_ctx_freed                   CAUGHT  cause=25 pc=0x3ff7c0f184 in idxRemFunc; by function: idxRemFunc is where host AS
+sq-pools 07_129371553c_fts3_destroy_oom_stale_table           CAUGHT  cause=25 pc=0x3ff7e0fa34 in fts3DestroyMethod; by function: fts3DestroyMethod is
+sq-pools 08_51dd67080a_fts3_offsets_stale_buffer              MISSED  reached (the case began (BEGIN line; no marker at the access on this harness)) a
+sq-pools 09_fix-2026-08-17_fts3_snippet_stale_buffer          MISSED  reached (the case began (BEGIN line; no marker at the access on this harness)) a
+sq-pools 10_becd68ba0d_fts3_snippet_or_stale_iter             CAUGHT  cause=25 pc=0x3ff7e4d1f0 in fts3SnippetAdvance; by function: fts3SnippetAdvance 
+sq-pools 11_dee0359ddb_fts3_zterm_stale_buffer                CAUGHT  cause=25 pc=0x3ff7e68500 in memcmp; by function: memcmp is where host ASan repor
+sq-pools 12_fb8ca7de0c_fts5_inplace_stale_leaf                CAUGHT  cause=25 pc=0x3ff7e13db8 in fts5SegIterNextPage; by function: fts5SegIterNextPag
+sq-pools 13_fix-2026-06-08_fts5_near_stale_phrase             CAUGHT  cause=25 pc=0x3ff7e1bd38 in sqlite3Fts5PoslistNext64; by function: sqlite3Fts5Po
+sq-pools 14_25e3073741_fts5_structure_release_refcount        CAUGHT  cause=25 pc=0x3ff7e00f58 in fts5StructureRelease; by function: fts5StructureRele
+sq-pools 15_2639ddc474_fts5_vocab_eof_stale_poslist           CAUGHT  cause=25 pc=0x3ff7e1bd90 in sqlite3Fts5PoslistNext64; by function: sqlite3Fts5Po
+sq-pools 16_unfixed_json_each_root_stale_key                  CAUGHT  cause=25 pc=0x3ff7e13030 in memcmp; by function: memcmp is where host ASan repor
+sq-pools 17_28001204f4_json_each_static_stale_key             CAUGHT  cause=25 pc=0x3ff7e12ec8 in memcmp; by function: memcmp is where host ASan repor
+sq-pools 18_mem5-design_memsys5_inband_freelist_overwrite     CAUGHT  cause=25 pc=0x3ff7c02480 in run_case; by function: run_case is where host ASan r
+sq-pools 19_c8c9cdd9dd_rtree_cursor_stale_node                CAUGHT  cause=25 pc=0x3ff7dfcb94 in nodeRelease; by function: nodeRelease is where host 
+sq-pools 20_d21bd37c7c_rtree_inode0_stale_node                CAUGHT  cause=25 pc=0x3ff7e004b4 in nodeHashLookup; by function: nodeHashLookup is where
+sq-pools 21_eab0e10304_rtree_static_bind_stale_text           CAUGHT  cause=25 pc=0x3ff7c00ed0 in memcpy; by function: memcpy is where host ASan repor
+sq-pools 22_fix-2026-07-26_spellfix_oom_stale_vtab            CAUGHT  cause=25 pc=0x3ff7c0f7dc in editDist3FindLang; by function: editDist3FindLang is
+sq-pools 23_eab0e10304_fts3_static_bind_stale_text            CAUGHT  cause=25 pc=0x3ff7c00ef0 in memcpy; by function: memcpy is where host ASan repor
+sq-pools 24_d4b646997a_writable_schema_stale_table            CAUGHT  cause=25 pc=0x3ff7d3f04c in sqlite3OpenTable; by function: sqlite3OpenTable is w
+sq-pools 25_415540ddaa_fts5_getvarint_overread                CAUGHT  cause=28 pc=0x3ff7e06dc4 in sqlite3Fts5GetVarint; by function: sqlite3Fts5GetVar
+sq-pools 26_8f5b14a5c2_fts5_decode_getvarint32_overread       CAUGHT  cause=28 pc=0x3ff7e06a14 in sqlite3Fts5GetVarint32; by function: sqlite3Fts5GetV
+sq-pools 27_a783931794_fts3_getvarint_overread                CAUGHT  cause=28 pc=0x3ff7e023a0 in sqlite3Fts3GetVarint; by function: sqlite3Fts3GetVar
+sq-pools 28_c7def600bd_fts3_matchinfo_overread                CAUGHT  cause=28 pc=0x3ff7e562cc in fts3EvalUpdateCounts; by function: fts3EvalUpdateCou
+sq-pools 29_fz02_btree_get4byte_page_overread                 MISSED  reached, and faulted with cause=24 in sqlite3Get4byte -- not one of this arm's m
+sq-pools 30_fz06_recordcompareint_overread                    CAUGHT  cause=28 pc=0x3ff7ccc340 in vdbeRecordCompareInt; by function: vdbeRecordCompare
+sq-pools 31_fz10_dbstat_decodepage_overflow                   MISSED  reached, and faulted with cause=24 in statDecodePage -- not one of this arm's me
+sq-pools 32_fz11_dbstat_freechain_overflow                    CAUGHT  cause=28 pc=0x3ff7df78d0 in statDecodePage; by function: statDecodePage is where
+TALLY sq-pools CAUGHT=27 MISSED=6 of 33
+sq-malloc control uaf-mem5         complete  (expected complete)
+sq-malloc control bounds-mem5      complete  (expected complete)
+sq-malloc 00_adfb203a7d_fts5_getvarint_stale_read              MISSED  reached (the case began (BEGIN line; no marker at the access on this harness)) a
+sq-malloc 01_5e4233a9e4_agginfo_stale_after_realloc            MISSED  reached (the case began (BEGIN line; no marker at the access on this harness)) a
+sq-malloc 02_b9e0f62c3a_backup_pager_after_detach              NO-READING:unattributed  cause=24 pc=0x3ff7c57108 in sqlite3PagerSetPagesize; in sqlite3PagerSetP
+sq-malloc 03_e464802d49_blob_close_after_db_close              MISSED  reached (the case began (BEGIN line; no marker at the access on this harness)) a
+sq-malloc 04_8504d37b99_blob_write_after_reopen                MISSED  reached (the case began (BEGIN line; no marker at the access on this harness)) a
+sq-malloc 05_6397a78b2b_detach_with_pending_trigger            MISSED  reached, and faulted with cause=24 in sqlite3DropTriggerPtr -- not one of this a
+sq-malloc 06_0c8c9a64b3_expert_rem_ctx_freed                   NO-READING:inconclusive  reached, then neither completed nor faulted
+sq-malloc 07_129371553c_fts3_destroy_oom_stale_table           MISSED  reached (the case began (BEGIN line; no marker at the access on this harness)) a
+sq-malloc 08_51dd67080a_fts3_offsets_stale_buffer              MISSED  reached (the case began (BEGIN line; no marker at the access on this harness)) a
+sq-malloc 09_fix-2026-08-17_fts3_snippet_stale_buffer          MISSED  reached (the case began (BEGIN line; no marker at the access on this harness)) a
+sq-malloc 10_becd68ba0d_fts3_snippet_or_stale_iter             MISSED  reached (the case began (BEGIN line; no marker at the access on this harness)) a
+sq-malloc 11_dee0359ddb_fts3_zterm_stale_buffer                NO-READING:inconclusive  reached, then neither completed nor faulted
+sq-malloc 12_fb8ca7de0c_fts5_inplace_stale_leaf                MISSED  reached (the case began (BEGIN line; no marker at the access on this harness)) a
+sq-malloc 13_fix-2026-06-08_fts5_near_stale_phrase             MISSED  reached (the case began (BEGIN line; no marker at the access on this harness)) a
+sq-malloc 14_25e3073741_fts5_structure_release_refcount        MISSED  reached (the case began (BEGIN line; no marker at the access on this harness)) a
+sq-malloc 15_2639ddc474_fts5_vocab_eof_stale_poslist           MISSED  reached (the case began (BEGIN line; no marker at the access on this harness)) a
+sq-malloc 16_unfixed_json_each_root_stale_key                  MISSED  reached (the case began (BEGIN line; no marker at the access on this harness)) a
+sq-malloc 17_28001204f4_json_each_static_stale_key             MISSED  reached (the case began (BEGIN line; no marker at the access on this harness)) a
+sq-malloc 18_mem5-design_memsys5_inband_freelist_overwrite     MISSED  reached (the case began (BEGIN line; no marker at the access on this harness)) a
+sq-malloc 19_c8c9cdd9dd_rtree_cursor_stale_node                MISSED  reached, and faulted with cause=24 in nodeRelease -- not one of this arm's mecha
+sq-malloc 20_d21bd37c7c_rtree_inode0_stale_node                NO-READING:unattributed  cause=24 pc=0x3ff7dfba70 in nodeRelease; in nodeRelease; ASan site ['nod
+sq-malloc 21_eab0e10304_rtree_static_bind_stale_text           MISSED  reached (the case began (BEGIN line; no marker at the access on this harness)) a
+sq-malloc 22_fix-2026-07-26_spellfix_oom_stale_vtab            MISSED  reached, and faulted with cause=24 in editDist3FindLang -- not one of this arm's
+sq-malloc 23_eab0e10304_fts3_static_bind_stale_text            MISSED  reached (the case began (BEGIN line; no marker at the access on this harness)) a
+sq-malloc 24_d4b646997a_writable_schema_stale_table            MISSED  reached (the case began (BEGIN line; no marker at the access on this harness)) a
+sq-malloc 25_415540ddaa_fts5_getvarint_overread                MISSED  reached (the case began (BEGIN line; no marker at the access on this harness)) a
+sq-malloc 26_8f5b14a5c2_fts5_decode_getvarint32_overread       MISSED  reached (the case began (BEGIN line; no marker at the access on this harness)) a
+sq-malloc 27_a783931794_fts3_getvarint_overread                MISSED  reached (the case began (BEGIN line; no marker at the access on this harness)) a
+sq-malloc 28_c7def600bd_fts3_matchinfo_overread                MISSED  reached (the case began (BEGIN line; no marker at the access on this harness)) a
+sq-malloc 29_fz02_btree_get4byte_page_overread                 MISSED  reached (the case began (BEGIN line; no marker at the access on this harness)) a
+sq-malloc 30_fz06_recordcompareint_overread                    MISSED  reached (the case began (BEGIN line; no marker at the access on this harness)) a
+sq-malloc 31_fz10_dbstat_decodepage_overflow                   MISSED  reached (the case began (BEGIN line; no marker at the access on this harness)) a
+sq-malloc 32_fz11_dbstat_freechain_overflow                    MISSED  reached (the case began (BEGIN line; no marker at the access on this harness)) a
+TALLY sq-malloc MISSED=29 NO-READING=4 of 33
+## plans
+sq-platform plan.json 01fdd45287d454d3 img.tar.xz edae89bd6cf38bc5
+pym-malloc plan.json ab5deed5c2802cee img.tar.xz 594fa03cc49caa0f
+pym-pools plan.json 61175c01f8dcd500 img.tar.xz d6627ae238d4a687
+sq-pools plan.json cfef734a9b912d40 img.tar.xz dd400ba53793a8b3
+sq-malloc plan.json e34a0a5b28c9c8f0 img.tar.xz 52c7b6f5c4075318
+## twin-lb4: capture 1b19181a13812e04, initramfs 0709787d848c0da5, BOOT: EOF; lock asked 12:23:17, done 15:23:55 +08
+## lineb-cases.py read twin-lb4 (CPython allocator-boundary 19-21, virtual-malloc); exit 0
+abr-malloc workload ok
+abr-malloc control uaf-block        complete  (expected complete)
+abr-malloc control bounds-block     complete  (expected complete)
+abr-malloc 19_gh-142664_fix-uaf-in-memoryview-hash-via          CAUGHT  cause=25 pc=0x3ff730e4b0 in fnv; by control: probe-142664.py (the defect's tests
+abr-malloc 20_gh-143308_use-after-free-in-save-picklebuffer     CAUGHT  cause=25 pc=0x3ff70013c8 in memcpy; by function: memcpy is where host ASan repor
+abr-malloc 21_gh-146169_segfault-ub-from-expat-when-re          NO-READING:unattributed  cause=28 pc=0x3ff70c418c in PyFunction_NewWithQualName; in PyFunction_NewWithQua
+TALLY abr-malloc CAUGHT=2 NO-READING=1 of 3
+case 21 fault: rs1 = x2 (sp), addr 0x3ff6effff0 below bounds (0x3ff6f00000, 0x3ff7000000) = 1 MiB; image manifest stack_bytes 8388608
+abr-malloc plan.json 32e185848f961108 img.tar.xz 4e88e8bb749f512c
+## twin-lb5: capture 5ad1a0189f966c6f, initramfs 9e7cab3d5234be63, BOOT: EOF; lock asked 12:31:25, done 15:26:55 +08
+## lineb-cases.py read twin-lb5 (mruby, Perl, both arms each; the corpora's registered pair rules); exit 0
+pl-malloc control eval ok, shim ok
+pl-pools control eval ok, shim ok
+perl 02_d2cddbe1df_caller-args-freed-sv           nested CAUGHT     baseline ended ([PASS] 0 panic: attempt to cop); virtual-nested-pools cause 25 in Perl_sv_
+perl 04_e4be969235_join-delimiter-freed-by-magic  system CAUGHT     virtual-malloc cause 25 in memmove (a fault site)
+perl 05_17535c984a_cloned-const-sub-unrefcounted  nested CAUGHT     baseline completed ([FAIL] 1 of 2: 2,ok,no 'Attemp); virtual-nested-pools cause 25 in Perl
+perl 07_39b4841b25_recursive-code-eval-rex-freed  system CAUGHT     virtual-malloc cause 25 in S_regcppop (a fault site)
+perl 10_254b30e378_perlio-scalar-write-overlap    system CAUGHT     virtual-malloc cause 25 in memmove (a fault site)
+TALLY perl nested/CAUGHT=2 system/CAUGHT=3
+mr-malloc control smoke completed SMOKE_DONE
+mr-pools control smoke completed SMOKE_DONE
+mruby 01_13e017c2f_opgetidx0-stale-regs        system-sixth? CAUGHT     virtual-malloc cause 25 in mrb_vm_exec
+mruby 02_39aecc143_openter-block-collected     nested        CAUGHT     pools cause 25 in mrb_gc_protect; malloc fault 24 mrb_vm_exec
+mruby 03_59552ecb8_sprintf-format-mutated      system        CAUGHT     virtual-malloc cause 25 in mrb_str_format
+mruby 04_606d9a6b2_merge-pair-collected        nested        CAUGHT     pools cause 25 in mrb_field_write_barrier; malloc completed
+mruby 05_628ccec60_task-values-unmarked        nested        CAUGHT     pools cause 25 in mrb_vm_exec; malloc completed
+mruby 06_84cc5aa60_khash-freed-buckets         system        CAUGHT     virtual-malloc cause 25 in kh_get_set_val
+mruby 08_fb4974528_hash-ext-walk-carries       nested        CAUGHT     pools cause 25 in mrb_vm_exec; malloc completed
+mruby 09_0cf969a2b_shaped-iv-reshaped          system        CAUGHT     virtual-malloc cause 25 in mrb_iv_foreach
+mruby 10_7c5915799_struct-member-storage       system        CAUGHT     virtual-malloc cause 25 in mrb_struct_equal
+mruby 11_cb51fce92_task-stack-envs             system        CAUGHT     virtual-malloc cause 25 in gc_mark_children
+mruby 17_bef45e223_pat-values-stale-ptr-and-le system-sixth? CAUGHT     virtual-malloc cause 25 in mrb_hash_pat_values
+TALLY mruby nested/CAUGHT=4 system/CAUGHT=5 system-sixth?/CAUGHT=2
+mr-malloc plan.json dba25bcbf0c35ad7 img.tar.xz 4a02702c45bb7782
+mr-pools plan.json a73cf63cf50843be img.tar.xz 63591c8d73bd4527
+pl-malloc plan.json be2455586b701cbf img.tar.xz 69669f995b8dfff7
+pl-pools plan.json 392ae929f7c765fc img.tar.xz 1a712512d7cae4f8
+## twin-lb4c: capture 1153c1fadc360289, initramfs 170c76377b75b321; lock asked/done 14:09:19 15:32:16 +08
+## lineb-cases.py v8 (cd8a4e95e7b555dd) read twin-lb4c (CPython allocator-boundary 19-21 with the board stdlib closure, 1 MiB image); exit 0
+abrc-malloc workload ok
+abrc-malloc control uaf-block        complete  (expected complete)
+abrc-malloc control bounds-block     complete  (expected complete)
+abrc-malloc 19_gh-142664_fix-uaf-in-memoryview-hash-via          CAUGHT  cause=25 pc=0x3ff730e4b0 in fnv; by control: probe-142664.py (the defect's tests
+abrc-malloc 20_gh-143308_use-after-free-in-save-picklebuffer     CAUGHT  cause=25 pc=0x3ff70013c8 in memcpy; by function: memcpy is where host ASan repor
+abrc-malloc 21_gh-146169_segfault-ub-from-expat-when-re          NO-READING:unattributed  cause=28 pc=0x3ff70c418c in PyFunction_NewWithQualName; in PyFunction_NewWithQua
+TALLY abrc-malloc CAUGHT=2 NO-READING=1 of 3
+abrc-malloc plan.json 6a73ea666cab9dc7 img.tar.xz 9989d540b1763307
+## twin-lb4s: capture acc3f7d22b9c187a, initramfs e6d8dfe2d2e6f48a; lock asked/done 15:27:16 17:16:08 +08
+## lineb-cases.py v8 (cd8a4e95e7b555dd) read twin-lb4s (the same with cpy/malloc-s8, the 8 MiB .capstone_domreq image); exit 0
+abrs-malloc workload ok
+abrs-malloc control uaf-block        complete  (expected complete)
+abrs-malloc control bounds-block     complete  (expected complete)
+abrs-malloc 19_gh-142664_fix-uaf-in-memoryview-hash-via          CAUGHT  cause=25 pc=0x3ff730e4b0 in fnv; by control: probe-142664.py (the defect's tests
+abrs-malloc 20_gh-143308_use-after-free-in-save-picklebuffer     CAUGHT  cause=25 pc=0x3ff70013c8 in memcpy; by function: memcpy is where host ASan repor
+abrs-malloc 21_gh-146169_segfault-ub-from-expat-when-re          CAUGHT  cause=25 pc=0x3ff76192c8 in little2_toUtf8; by function: little2_toUtf8 is where
+TALLY abrs-malloc CAUGHT=3 of 3
+abrs-malloc plan.json 662230d6be35d0fa img.tar.xz 4b2149093a22eb44
+cpy/malloc-s8 cpython.dom 46b983784729ce15 (cpy/malloc d4386f04682a9fd4 + .capstone_domreq; loaded sections byte-equal)
+## twin-lb6: capture c9bfbe140cf27b55, initramfs c0183671aa9407b3; lock asked/done 15:26:56 17:00:47 +08
+## lineb-cases.py juliet-read twin-lb6 (juliet/judge.py unchanged); exit 75 (9 of 12 census batches count)
+CWE-415: caught 227 missed 0; bad {'CAUGHT': 227, 'NO-READING:timeout': 1}; good {'CORRECT': 228}; strict {'STRICT:unique': 227}
+CWE-416: caught 60 missed 0; bad {'CAUGHT': 60, 'NO-READING:batch-void': 74, 'NO-READING:good-image-not-correct': 4}; good {'CORRECT': 60, 'NO-READING:batch-void': 78}; strict {'STRICT:unique': 60}
+runs: {'census': (9, 12), 'seeded': (1, 1)}
+jul-census: 12 batches (12 completed), 804 steps -> part2/juliet/run-census
+jul-seeded: 1 batches (1 completed), 59 steps -> part2/juliet/run-seeded
+## why batch009-011 are void (part2/juliet-slowdown.txt)
+Not a hang: a steady slowdown. Per 600 s of guest uptime, median start->next-start of a step (kernel 'enters' timestamps):
+  0s     nofault 1.35 s   fault 2.19 s
+  600s   nofault 2.87 s   fault 5.28 s
+  1200s  nofault 3.79 s   fault 6.96 s
+  1800s  nofault 4.43 s   fault 8.36 s
+  2400s  nofault 5.07 s   fault 9.80 s
+  3000s  nofault 5.66 s   fault 10.03 s   (juliet-timeout's 10,000 ms limit: rc 124, no capstone-exec line)
+fault -> next start, per 300 s: median 1.20 s (0-300) rising to 9.40 s (2400-2700), then pinned at 10.02 s.
+Every step slows; a faulting one by about twice as much. Hypothesis: capstone-vexec's per-run shell loops over its
+`dmesg | grep` (kernel_faults() for every run, report() again for a fault), whose input grows with the kernel log.
+Not established: a kernel-side cost growing with the boot would read the same.
+Test: twin-lb6d = ovl-lb6 with `dmesg -c` after each @@JBATCH-BEGIN (juliet/stage-*-dc; reading rules unchanged).
+  Flat step times -> the transport (dmesg); the same slope -> kernel side, to the runtime lane.
+## battery-2.py v3 on twin-lb3..lb6 (part2/battery.txt)
+PASS lb3 A splice: spliced 652 lines; exit 0 (base 0); reading IDENTICAL
+PASS lb3 B fault line: sq-pools 03_e464802d49_blob_close_after_db_close              NO-READING:inconclusive  reached, then neither completed n
+PASS lb3 C end line: exit 2
+PASS lb3 D control: 33 of 33 sq-pools rows NO-READING
+PASS lb4 A splice: spliced 35 lines; exit 0 (base 0); reading IDENTICAL
+PASS lb4 D workload: 3 of 3 rows NO-READING
+PASS lb4 B fault line: abr-malloc 20_gh-143308_use-after-free-in-save-picklebuffer     NO-READING:inconclusive  reached, then neither completed
+PASS lb4 C end line: exit 2
+PASS lb5 A splice: spliced 182 lines; exit 0 (base 0); reading IDENTICAL
+PASS lb5 D smoke: 11 of 11 mruby rows NO-READING
+PASS lb5 B fault line: perl 07_39b4841b25_recursive-code-eval-rex-freed  system NO-READING virtual-malloc signal11 with no domain fault line: n
+PASS lb5 B2 fault line (mruby nested): mruby 05_628ccec60_task-values-unmarked        nested        NO-READING pools signal11  : neither ended nor faulted with
+PASS lb5 C end line: exit 2
+PASS lb6 A splice: spliced 4715 lines; exit 75 (base 75); reading IDENTICAL
+PASS lb6 D control: 111 rows NO-READING after the batch000 uaf control lost its fault
+PASS lb6 C batch end: 111 rows NO-READING with batch001 incomplete
+BATTERY ALL PASS
+## guest time per stage (part2/stage-times.txt: span of kernel timestamps inside the stage, an estimate)
+== twin-lb3: 2026-12-01 12:13:56 asking for the QEMU lock
+2026-12-01 15:17:50 done
+L00 sq-platform rc=0 kernel-timestamp span 35.3 s over 61 lines
+L01 pym-malloc rc=0 kernel-timestamp span 9.6 s over 21 lines
+L02 pym-pools rc=0 kernel-timestamp span 14.6 s over 42 lines
+L03 sq-pools rc=0 kernel-timestamp span 41.5 s over 66 lines
+L04 sq-malloc rc=0 kernel-timestamp span 343.4 s over 40 lines
+== twin-lb4: 2026-12-01 12:23:17 asking for the QEMU lock
+2026-12-01 15:23:55 done
+L00 abr-malloc rc=0 kernel-timestamp span 306.9 s over 12 lines
+== twin-lb5: 2026-12-01 12:31:25 asking for the QEMU lock
+2026-12-01 15:26:55 done
+L00 mr-malloc rc=0 kernel-timestamp span 12.5 s over 20 lines
+L01 mr-pools rc=0 kernel-timestamp span 13.2 s over 23 lines
+L02 pl-malloc rc=0 kernel-timestamp span 35.2 s over 19 lines
+L03 pl-pools rc=0 kernel-timestamp span 24.9 s over 22 lines
+== twin-lb6: 2026-12-01 15:26:56 asking for the QEMU lock
+2026-12-01 17:00:47 done
+L00 jul-seeded rc=0 kernel-timestamp span 33.6 s over 77 lines
+L01 jul-census rc=0 kernel-timestamp span 3483.4 s over 1210 lines

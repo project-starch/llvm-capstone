@@ -1,0 +1,8 @@
+malloc-s8 (nested lane, 2026-12-01): cpy/malloc's cpython.dom with one added non-alloc section, .capstone_domreq
+{magic 0x5145524d4f445043, data 9 MiB, stack 8 MiB}, 8-byte aligned, by llvm-c9 llvm-objcopy --add-section then
+--set-section-alignment. Why: build-virtual.sh sets cpython's main stack to 8 MiB (build.py --stack-bytes 8388608;
+the corpus's 2026-10-11-system PREDICTIONS.md, case 21 overflowing 1 MiB), but this trap-route image carries neither
+.capstone_application nor .capstone_domreq, and the trap-route .dom loader (arch/riscv/kernel/sublet/binfmt.h) gives
+1 MiB unless .capstone_domreq names a stack. Every loaded section (.text .rodata .capstone_cap_init .gct .text_end
+.data) and both PT_LOAD headers are byte-equal to cpy/malloc's. source/ and image/sdk are links to cpy/malloc's.
+manifest.json is cpy/malloc's, so its image_sha256 names the original image; plan.json records the image that runs.
