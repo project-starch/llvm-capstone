@@ -1,0 +1,51 @@
+# the six board payloads and their predictions (sha256/16), nested lane, 2026-12-01 18:43:16 +08
+== CB1
+6aa9eea2d15e19ea  fw_payload.bin
+aa9c912174123304  Image
+ff6e4816dbc29c6b  overlay.cpio
+385b811220aad469  initramfs.cpio
+17463304 bytes fw_payload.bin
+dc0571b5580dafa9  board-pred/cb1.json
+69d856af32d41b51  ovl-cb1/stages.bound
+== CB2
+01471487dd91a79b  fw_payload.bin
+64722011d2ca6e8c  Image
+62ab4db60b46b9ec  overlay.cpio
+385cd4ac17632b7a  initramfs.cpio
+17463304 bytes fw_payload.bin
+b3c82e11d0561fff  board-pred/cb2.json
+c3d256eb0550d0f3  ovl-cb2/stages.bound
+== CB3
+5d202568047d71a2  fw_payload.bin
+1a34c31071b429f4  Image
+503aef92b304387e  overlay.cpio
+7203870829a0a66f  initramfs.cpio
+17463304 bytes fw_payload.bin
+69aa977e97e27523  board-pred/cb3.json
+fc8578432437de0b  ovl-cb3/stages.bound
+== CB4
+06ff2f3d43ed652f  fw_payload.bin
+1ef017cd200012ce  Image
+f94e746c3ea06f8e  overlay.cpio
+abc8f0e5b903d3b8  initramfs.cpio
+23754760 bytes fw_payload.bin
+d4146133687dcc6b  board-pred/cb4.json
+e803bd0f399be406  ovl-cb4/stages.bound
+== CB5
+beda221195d2fd18  fw_payload.bin
+2756673bbec8baa0  Image
+694c642efd035212  overlay.cpio
+2f891f83314d633b  initramfs.cpio
+23754760 bytes fw_payload.bin
+d1b88a990674210c  board-pred/cb5.json
+14e89186c1149ec9  ovl-cb5/stages.bound
+== CB6
+5ba8d8a239368492  fw_payload.bin
+e0aeb850825d963d  Image
+04147804731d9ad0  overlay.cpio
+cc17fbfa127ad498  initramfs.cpio
+25851912 bytes fw_payload.bin
+3728491210e2abd1  board-pred/cb6.json
+8d04b71e5fbbece4  ovl-cb6/stages.bound
+6462764bf874814d  trapk/fpga/init-ordered-bound (every CB /init)
+3d223e80e2983338  caplifive-b5b2-wide.dtb

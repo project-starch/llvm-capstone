@@ -11550,3 +11550,110 @@ unchanged on run.py's observations.
 lb3 above; abr-malloc 307 s (lb4s 363 s); mr-malloc 12.5 s, mr-pools 13.2 s, pl-malloc 35.2 s, pl-pools 24.9 s;
 jul-seeded 33.6 s, jul-census 3,483 s, of which about 570 s is the 57 timeouts. Each of lb3-lb5 waited about
 10,400 s for the QEMU lock.
+
+### Pre-registration: the Line B corpus on the board, six boots on the full seal b42c8c644 (written 2026-12-01 18:42 host time (+08), 10:42Z, before any boot)
+
+**What it is.** The twin readings of parts 1 and 2 above, on silicon, as runtime's Line B item 2 asks. Each boot is
+one twin-read overlay, changed only in time limits and `@@UP` stamps by `make-board-kit.py`, as the nested-corpus
+boot was. Its twin's reading of the same overlay is its prediction, cell for cell.
+
+| boot | overlay (twin-read) | corpora and arms | twin | cells | predictions (sha256/16) |
+|---|---|---|---|---|---|
+| CB1 | `ovl-lb1` | memcached, FFmpeg, Wireshark plain-temporal; wmem malloc and pools | twin-lb1 | 72 | `dc0571b5580dafa9` |
+| CB2 | `ovl-lb2` | FFmpeg pool and memcached allocator, malloc and pools each | twin-lb2 | 26 | `b3c82e11d0561fff` |
+| CB3 | `ovl-pgmm` | PostgreSQL mmgr, malloc and pools | twin-pgmm1 | 10 | `69aa977e97e27523` |
+| CB4 | `ovl-lb3` | SQLite platform, pools, malloc; pymalloc malloc and pools | twin-lb3 | 139 | `d4146133687dcc6b` |
+| CB5 | `ovl-lb4s` | CPython allocator-boundary 19-21, workload, controls (8 MiB image, board stdlib closure) | twin-lb4s | 3 | `d1b88a990674210c` |
+| CB6 | `ovl-lb5c` | mruby and Perl, both arms each (Perl on the board lib closure) | twin-lb5c | 16 | `3728491210e2abd1` |
+
+Predictions are `<hdd>/nested/b5b2/corpus/board-pred/<boot>.json`, written by `grade-lineb.py emit` from each twin's
+capture with the twin's own reader. Their tallies are those of parts 1 and 2 above: CB4's SQLite pools 27 CAUGHT /
+6 MISSED counts every case, spatial ones included, and the 19 temporal cases are all CAUGHT.
+
+Juliet stays a twin reading: judge.py's strict check reads QEMU's `[CAPSTONE] Cap mem access` line, which the board
+does not print. PHP's engine repros already have their board reading (nested-corpus).
+
+**What each boot carries beyond its twin's overlay.**
+- `/init` is trapk/fpga/init-ordered-bound (`6462764b…`). It reads per-stage bounds from `/stages.bound`.
+- Every per-run watchdog is raised three times: 300 → 900 s, mruby 120 → 360, Perl 600 → 1,800, abr 1,800 →
+  5,400. A run that completes on the twin is not affected.
+- `@@UP <uptime>` after each run's end line. Control: with these lines inserted after every `@@CASE-END` of all six
+  twin captures, `grade-lineb.py` reads each equal to its predictions (72, 26, 10, 139, 3 and 16 of them, exit 0).
+- **Stage bounds** (`board-kit/cb<N>.spec`): each is max(15× the stage's twin span without its hung runs, 600 s), plus
+  one raised per-run watchdog per run that hung on the twin, plus one more for a board-only hang.
+  - CB1-CB3: 1,500 s per stage.
+  - CB4: 1,500 s for sq-platform and pymalloc, 1,800 s for sq-pools, 2,700 s for sq-malloc (case 11 is cut by its
+    watchdog on the twin).
+  - CB5: 11,400 s.
+  - CB6: 960 s for mruby, 2,400 s for Perl.
+
+**The images that differ from the corpora's own builds, each with its twin A/B.**
+- CB5's `cpy/malloc-s8` (`46b983784729ce15`): cpy/malloc plus a non-alloc `.capstone_domreq` asking 8 MiB of stack.
+  Every loaded section and both PT_LOADs are byte-equal to cpy/malloc's (`d4386f04682a9fd4`).
+  - At 1 MiB, case 21 overflows the stack (twin-lb4). At 8 MiB it reads CAUGHT at little2_toUtf8 (twin-lb4s), the
+    corpus's site.
+- The board closures, by `lineb-cases.py stage --closure`:
+  - CPython's `stage-closure.txt` (350 files, `b41545623090d0cf`), in CB5;
+  - Perl's `lib-closure.txt` (60 files, `2a472e21452045e1`), in CB6.
+  - Each closure stage equals its full stage in every step, argv and image.
+  - The A/B: twin-lb4c reads lb4's three cells at the same pcs, and twin-lb5c reads lb5's 16 cells identically.
+
+**Platform.**
+- The full seal b42c8c644, never its spatial-only variant (where every cause-25 catch is MISSED by design), on the
+  board and session the runtime lane allocates. Each reading carries its board ID.
+- The board lane's runner, with its own booking and readbacks. A boot whose driver reads `PREFLIGHT SKIPPED` is
+  reported UNGATED.
+- **The board kernel** is the nested-corpus boot's: trapk/fpga/linux-6.1 (the series at 6d4504f8b073 plus the msghdr
+  loader), relinked with each initramfs.
+  - Since that boot only `init/version-timestamp.o` has been recompiled in the tree. No other object or source is
+    newer than 2026-11-26 02:00. Each payload's build log shows one CC line, version-timestamp.
+  - The twin ran Image.twin `749fed26…`, the same series built for the trap-route QEMU, as for nested-corpus.
+- Firmware sbi-keep KEEP_TAGS=y; DTB caplifive-b5b2-wide.dtb (`sublet.dom_wide_grants=1`, as the twin).
+- **Payloads** (`<hdd>/nested/b5b2/corpus/board-kit/payload-cb<N>/`, runtime's `trapk/fpga/make-payload.sh`, KEEP=y,
+  DTB wide; each under the 26,000,000-byte cap):
+
+| boot | fw_payload.bin | bytes | Image | overlay.cpio | initramfs.cpio |
+|---|---|---|---|---|---|
+| CB1 | `6aa9eea2d15e19ea` | 17,463,304 | `aa9c912174123304` | `ff6e4816dbc29c6b` | `385b811220aad469` |
+| CB2 | `01471487dd91a79b` | 17,463,304 | `64722011d2ca6e8c` | `62ab4db60b46b9ec` | `385cd4ac17632b7a` |
+| CB3 | `5d202568047d71a2` | 17,463,304 | `1a34c31071b429f4` | `503aef92b304387e` | `7203870829a0a66f` |
+| CB4 | `06ff2f3d43ed652f` | 23,754,760 | `1ef017cd200012ce` | `f94e746c3ea06f8e` | `abc8f0e5b903d3b8` |
+| CB5 | `beda221195d2fd18` | 23,754,760 | `2756673bbec8baa0` | `694c642efd035212` | `2f891f83314d633b` |
+| CB6 | `5ba8d8a239368492` | 25,851,912 | `e0aeb850825d963d` | `04147804731d9ad0` | `cc17fbfa127ad498` |
+
+CB6 is the tightest, 148,088 B under the cap.
+
+**Grader.** `python3 <hdd>/nested/b5b2/corpus/grade-lineb.py grade <UART capture> <new out dir>
+<hdd>/nested/b5b2/corpus/board-pred/<boot>.json`
+- It runs the twin's own reader on the capture: `lineb-cases.py` v8 (`cd8a4e95e7b555dd`), or `read-pgmm.py` for
+  CB3. It compares [verdict, reason] per cell.
+- Exit 0: every cell equal. Exit 1: a cell differs, or the board read a cell the twin did not. Exit 2: the reader
+  found a stage or step absent, or a predicted cell has no reading.
+- The readers cut console splices themselves (`clean()`, read-ticklog.py's two rules). This is the instrument change
+  the nested-corpus boot asked for: there, every control-failed cell came from a spliced fault line.
+- **Controls, run before this pre-registration** (`grade-lineb-controls.txt`; battery-2.py v3 in `results-twin-2.txt`):
+  - twin-lb1: self 0 (72/72); spliced, 747 lines, 0; cut inside wmem-pools 2; one CAUGHT row's fault lines removed 1.
+  - twin-pgmm1: spliced, 101 lines, 0. pgmm's predictions against lb1's capture: 2.
+  - battery-2.py on lb3, lb4 and lb5: splice into 652, 35 and 182 lines, readings identical; a deleted fault line
+    moves its row out of CAUGHT; a missing end line exits 2; a broken control or workload turns every guarded row
+    NO-READING.
+
+**Predictions: every cell equals its twin's, and each grader exits 0.**
+
+**How each outcome reads.**
+- **Exit 0:** silicon's trap route, under the full seal, reads that corpus as the twin does, cell for cell.
+- **CAUGHT ↔ MISSED in a cell:** a protection finding, reported with its fault line (cause, pc, symbol).
+- **A change of reason only, inside NO-READING:** a timing case if the twin or the corpus has read both reasons for
+  that cell (SQLite malloc 11 infra ↔ inconclusive). Otherwise it is listed apart.
+- **CPython (CB5):** this corpus is not run-to-run deterministic without a pin (the 2026-10-19 record: 3 of 32 cells
+  differ between two unpinned QEMU runs). A differing cell grades 1, as registered. It is then read against the three
+  twin readings of the same image family (lb4, lb4c, lb4s), whose cells 19 and 20 agree at the same pcs, and against
+  the corpus's recorded sets.
+- **A stage cut at its bound, or a silence stop:** that stage has no reading (exit 2). The other stages' cells stand.
+- **Board/twin times** per run from `@@UP`: readings, not predictions.
+
+**Budget.**
+- At nested-corpus's whole-boot ratio, 2.76 times the twin's guest time, plus about 10 min of upload and boot each:
+  CB1 0.22 h, CB2 0.19 h, CB3 0.18 h, CB4 0.58 h, CB5 0.46 h, CB6 0.27 h, about 1.9 h in all.
+- nested-corpus's slowest single runs were 5-13 times the twin, so up to about 3 h.
+- The bounds cap any one boot far above that.
