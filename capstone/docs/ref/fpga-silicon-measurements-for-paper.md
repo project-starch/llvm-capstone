@@ -8144,6 +8144,10 @@ alternating, under kernel K and the sbi-crvc firmware:
 - **Not established:** lbm, mcf, xz and x264 were never built for the mode (an x264 bracket on N is planned); N has
   not run the silicon kits that qualified b42c8c644. **Decision (Line B plan, 8880ecd564ea): stage 2 does not
   replace b42c8c644 in this campaign.**
+- **For the paper (the lead, 2026-12-01):** stage 2 is reported as a separate result on its own seal, and every test is
+  re-measured on it later, when there is time. **Caveat:** its only positive reading is gcc on t1.c, the test input,
+  and under the lead's rule gcc is read on train01 only. So stage 2 has no positive reading on the paper's footing
+  until gcc train01 runs on N.
 
 ## The record cache's last open lever, LB 1024x8 on mcf: NO BUILD on silicon's own tick positions (b42c8c644, board 2, 2026-11-27)
 
@@ -8204,7 +8208,7 @@ nothing (ISSUES I-18) and rerun on board 2.
   −4.7 %, xz −5.7 %, x264 −5.1 %, imagick −8.3 %; P1 Plain ran with live 100 Hz ticks and stock OpenSBI v1.3; corrected 2026-12-01: its kernel was K2N, Linux 6.4.14 NO_HZ_IDLE HZ=100, not a bring-up kernel), and
   Line B's Full is slower than P1's Full on mcf (+7.1 %), x264 (+7.0 %), nab (+4.8 %) and lbm (+2.7 %), faster on xz
   (−5.3 %) and imagick (−1.6 %). Not attributed: the core (Sublet format, the walker, the trap route), the trap-route
-  kernel, and the Plain arm's own changes are all candidates. **Partly attributed 2026-12-01:** the Line B split, b5b2-attrib (next entry).
+  kernel, and the Plain arm's own changes are all candidates. **Partly attributed 2026-12-01, next entries:** the Line B split (b5b2-attrib) and the P1 tick asymmetry; the rest is open.
 - **+Spatial's cost here is a separate seal's** (14f2ef81a, the spatial-only core), not P1's software arm.
 - **Does not establish:** any row on the paper's footing for gcc (train01) or perlbench (full test); intervals; the
   long Plain rows at N = 3. It is the first reading, and its size is a finding to attribute before any paper number
@@ -8269,3 +8273,52 @@ Each cell gives the mean in seconds, then (range, N).
 - (1) ran on board 2, the rest on board 3. The campaign measured the offset at about 0.06 %.
 - **Does not establish** any per-tick or per-fault cost of a protected task. That sits inside (4)/(3); b5b2-tickshare
   (175509343fb8) measures it.
+
+## Line B's 1.146 against the paper's 1.087: the paper's arms differed in timer ticks, Line B's take ticks at the same rate, at a cost not yet measured (2026-12-01)
+
+**P1 (the paper, ebc1700a macros/results.tex:235-262, generated/spec-runtime/spec-runtime.dat):**
+- P1 Plain took live 100 Hz ticks through M-mode firmware, costing it 7.4-11.0 % (250 Hz reruns; x264's 8.45 % is
+  imputed as the mean of the other seven).
+- P1 Full's kernel deferred ticks while a Sublet program ran: 0.455 % from a probe.
+- The paper's 1.087 is the ratio as measured, one run per build (results.tex:177). Its appendix estimate with ticks
+  removed is **1.1815** for Full and 1.1695 for +Spatial. That estimate carries a transfer error of at least ±0.5 pp
+  (P1 train PREREG Addendum 162), and Addendum 189's 2.460 factor raises it by about 0.3 pp.
+- Both P1 arms ran K2N (Linux 6.4.14, NO_HZ_IDLE, HZ=100).
+
+**Line B:**
+- Both kernels are NO_HZ_IDLE at HZ=100, so both arms take ticks while busy.
+- Full's tick count is measured only on the qualification kernel trapk/fpga-v1: 664,521 ticks in 6,647.43 s of mcf
+  (b5b2-ticklog b341d69fcca6). That kernel is HZ_PERIODIC with TRAP_TEST on, and its firmware has no FW_FAST_RDTIME.
+  The run was 4.4 % longer than the campaign's Full mcf.
+- Plain's tick exposure is configuration only.
+- Neither arm's tick cost is measured on Line B. b5b2-tickshare (175509343fb8) measures it.
+
+**On the six stages both lines share** (imagick, lbm, nab, xz, mcf, x264), Full/Plain reads:
+
+| footing | geomean | without x264 |
+|---|---|---|
+| P1 as measured | 1.050 | |
+| P1 with ticks removed (the paper's estimate) | **1.135** | 1.162 |
+| Line B as measured | **1.137** | 1.156 |
+
+- **The geomeans agree, the stages do not.** Line B over P1's tick-free estimate reads: imagick 0.990, lbm 0.996,
+  nab 1.023, **xz 0.932**, mcf 1.036, x264 1.037. With a 4.0 % spread across stages, the geomean match is precise
+  only to about ±3 %.
+- **Differences beyond ticks exist in both directions.** On xz and imagick, Line B's Full is faster than P1's
+  tick-free Full: 4,694.83 against 4,934.13 s, and 11.21 against 11.35 s. Tick exposure only adds time, so it cannot
+  produce those rows.
+- **The mcf program time does not settle it.**
+  - In the tick-log window, the cycles outside the kernel's stamps were 149.14 G = 5,966 s. That excludes kernel time
+    on page faults and syscalls, and includes the M-mode timer path and tick refill, on the qualification
+    configuration.
+  - P1 Full's 5,918 s (5,945.18 s less its 0.455 % share) includes P1's page-fault and syscall time.
+  - These are different quantities, so the two programs' times agree only to within several percent either way.
+- **The x264 row** compares different bit-writer work on both lines (the WORD_SIZE defect, above).
+
+**Correction to an earlier line of this doc.** "Line B's Full is slower than P1's Full" is true of time. Part of it is
+tick exposure that P1 Full avoided. Not all of it: xz and imagick are faster on Line B than on P1's tick-free Full.
+The rest is not attributed.
+
+## Code placement band on Line B: relinking alone moves perlbench 4.1 % and nab 0.3 % (b42c8c644, board 2, 2026-11-27)
+
+N = 1 per arm. Compiler lane, tests/stage2-placement-b42 RESULTS (dev 8a229f971b0b). The LSHOFFL image's own objects were relinked five ways with no object recompiled: two object-order shuffles (PL1, PL2) and three pad shifts (PL3-PL5). Each relink's twin instruction count equals LSHOFFL's within ±0.001 % per stage (PL1 passes the rule only on nab, and PL2 only on nab and perlbench; an arm is not read on a stage it fails. PL2 resizes 894 of perlbench's functions through linker relaxation, so its perlbench reading may carry code effects as well as placement.). Placement alone moves: **perlbench 11.38 s (4.08 % of 279.16 s)**, boot-to-boot 1.58 s; over the pure pad arms only, 3.47 s (1.24 %). **nab 2.21 s (0.30 %)**, boot-to-boot 0.45 s. **imagick 0.05 s (0.44 %)**, one 0.01 s tick. **gcc test 0.00 s.** **Not measured: lbm, mcf, xz, x264** (not relinked): there the size is unknown, not zero. LSRH's board failure (perlbench +3.55 s, nab +2.24 s) and the ZCB pair's (+1.15 s, +1.00 s) lie within this band. Use (the lead, 2026-12-01): every Line B row whose arms differ in code layout carries this band beside it as an uncertainty where it was measured; one placement policy for all arms is prepared (compiler/stage2-trap-spec d285d0c4b085) and applies at the next full re-run, not to campaign images. Mechanism not established: the I$ (32 KiB, 8-way, 16 B lines) and the PC-indexed branch predictors are candidates.
