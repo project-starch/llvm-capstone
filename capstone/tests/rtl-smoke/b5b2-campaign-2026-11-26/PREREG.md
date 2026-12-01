@@ -205,3 +205,16 @@ were read here from `nested/b5b2/ports/gcc-v2/board-grade/g3v2`:
 
 Each C2 CFP boot must also carry payload 724f0027fdf5fe59, graded with `SPEC_STAGE_ROOT=nested/b5b2/ports/gcc-v2/boardroot`.
 Pointed out by the nested lane.
+
+## Amendment 4 (runtime lane, 2026-12-01): CF-g1b to N = 3 on one board; a filler session, before its boot
+
+The lead's rule is that the boards stay loaded 24/7. CF's long stages have never had three runs on one board. Of the
+4 CF-g1b boots read, 2 are on board 3, 1 on board 2 and 1 on board 1 (the board lane's count from the grade files,
+2026-12-01). One more CF-g1b on board 3 makes three on one board, which phase 3's intervals need.
+
+- **Image.** The campaign's own CF-B5TL1-g1b, fw_payload.bin sha256 592d6e9bef95d83c… (SHA256SUMS.camp), unchanged.
+- **Board.** Board 3 with b42c8c644 resident and read back before and after. No flash.
+- **Rules.** As this PREREG: bound 45,300 s, grading, the read gate, and the g1b tools.
+- **Prediction.** Each stage's time lies within board 3's two earlier readings ± 0.1 %, and every hash equals the
+  twin's.
+- **Priority.** A filler: a registered kit (perl full test, the corpus, x264w, tickshare) takes board 3 first.
