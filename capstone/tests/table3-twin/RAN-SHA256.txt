@@ -33,3 +33,7 @@ e62d28db1c491bf7  t3/make-payload-t3.sh
 735207c28dafe666  t3/cpy-keep.txt
 f8ca3d51f0f6de0d  splice.py (scratch)
 49a75ffd39bc187c  t3/t3-read-board.py (v2, Amendment 2: rc graded against the twin's)
+b59ab29bc4c9f5bb  t3/make-t3.py (v10, Amendment 3: the perl app; ovl-pl1)
+f3c8c80d71844564  image ports/exes/perl-stock.strip.dom (B5TL1's perlbench)
+b4eb3e6f267f5f34  image ports/exes/perl-full.strip.dom (the Full + ports perl-full)
+0a4aec21bcf1218f  input makerand.pl (SPEC's, from the campaign's g4mk stage)

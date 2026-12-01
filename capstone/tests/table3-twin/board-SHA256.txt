@@ -127,3 +127,19 @@ phpb/fw_payload.bin blob 1 segment 2: 15 entries, /init ['f452e46b2445'], stages
   imgstages.py pattern B5TL1-525.x264_r inside the CONTENT of init
 phpb/Image gzip cpio blobs 1 stages ['B5TL1-525.x264_r']
 phpb/fw_payload.bin gzip cpio blobs 1 stages ['B5TL1-525.x264_r']
+== pl (overlay ovl-pl1; Amendment 3)
+854f9d8610b4f759e6edb49810cb248d04bff13d26a7458b42d7962df37edc5e  fw_payload.bin
+bc609d7fa7fa9bc221826401297334870e27b61313c675b7b74e022153f6219d  Image
+182495f40d51fb3f81caddc2c64f1cec475c388baab6aa74f44ec5266cd22216  overlay.cpio
+71231f4e8ab623f40c29797a5e88a851d34237d446db70f0f88ce9d3d8baf94c  initramfs.cpio
+fw_payload.bin bytes 19565064
+vmlinux.o .text 3316816 bytes, equal to tickfinal's
+vmlinux.o .head.text 8192 bytes, equal to tickfinal's
+pl/Image blob 1 segment 1: 457 entries, /init ['b2b964a5b67f'], stages []
+pl/Image blob 1 segment 2: 16 entries, /init ['f452e46b2445'], stages ['T1-perl', 'ZZ-TICK-dump']
+  imgstages.py pattern B5TL1-525.x264_r inside the CONTENT of init
+pl/fw_payload.bin blob 1 segment 1: 457 entries, /init ['b2b964a5b67f'], stages []
+pl/fw_payload.bin blob 1 segment 2: 16 entries, /init ['f452e46b2445'], stages ['T1-perl', 'ZZ-TICK-dump']
+  imgstages.py pattern B5TL1-525.x264_r inside the CONTENT of init
+pl/Image gzip cpio blobs 1 stages ['B5TL1-525.x264_r']
+pl/fw_payload.bin gzip cpio blobs 1 stages ['B5TL1-525.x264_r']

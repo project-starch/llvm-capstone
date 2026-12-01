@@ -10905,7 +10905,8 @@ and pa4/pb4 read `8f692e64` in all four commands.
     - `sysv_shmem.c` and `dsm_impl.c` call the shims by `#define`.
   - Protected adds 82 CDERIVE and 6 CREVOKE, as set 10.
   - Images `fd6b5bd6` / `13e5cc10`.
-- **perlbench test**, the eighth row: not built for the trap route yet.
+- **perlbench**, the eighth row: makerand only, perl-stock against perl-full, twin pl1 +3.695 % (Amendment 3 below,
+  2026-12-01 12:10).
 
 **Not read.** Cost on silicon. A board run needs a payload kernel built with the overlay as its initramfs, and a
 pre-registration that lists each payload Image's built-in stages.
@@ -11099,6 +11100,62 @@ one its native reference was checked against. Nothing else changes.
 **For the board lane.** Its READ gate is console-level, and it relays this reader's output beside it. That is
 unchanged. Only the reader's exit status for ff changes.
 
+#### Amendment 3 to the Table 3 board pre-registration: the perl row, a ninth boot (written 2026-12-01 12:10 host time (+08), 04:10Z, before the boot; asked by the runtime lane)
+
+**What is added.** One boot, `pl`, for Table 3's eighth application, perlbench. The other eight boots, their payloads,
+order and readings are unchanged. `pl` runs after them, or wherever the board lane slots it.
+
+**The row is makerand only.** The paper's perlbench is makerand + test.pl. This row runs SPEC's test `makerand.pl`
+alone, for two reasons:
+- test.pl's harness cannot run inside a domain: a domain's perl gets ENOSYS from fork (ISSUES M-17);
+- four test.pl commands (about 1,700 s each on the twin) would exceed the tick log's 2^20 records.
+
+The runtime lane chose this. **makerand exercises the nested allocator very little** (it is a loop of `rand`, `int`
+and one `print` in a thousand), and this caveat goes beside the row wherever it is quoted.
+
+**The pair:** perl-stock against perl-full, both Full, the "Full + ports" images.
+- perl-stock (`f3c8c80d`) is B5TL1's own perlbench image.
+- perl-full (`b4eb3e6f`) is that tree with the SV heads, bodies, hash entries and op slabs on Sublet lifetimes
+  (`ports/build-ports.sh`).
+
+The command line is runcpu's (`-I. -I./lib makerand.pl`). Each command's output is makerand.out.
+
+**The payload.** `pl`, fw_payload.bin `854f9d8610b4f759`, 19,565,064 bytes. It is made as the other eight:
+- `make-payload-t3.sh` on overlay `ovl-pl1` (make-t3.py v10, whose only change is the `perl` app);
+- vmlinux.o's `.text` and `.head.text` are equal to tickfinal's;
+- the stages are segment 2's `T1-perl` and `ZZ-TICK-dump` only;
+- the overlay files equal twin-pl1's;
+- init-t3 (`f452e46b`) and smoke `8a464c11`, as Amendment 1 states for every boot.
+
+Hashes, sizes and the parsed stage lists are in `tests/table3-twin/board-SHA256.txt` (`== pl`).
+
+**The twin reading** (twin-pl1, 2026-12-01 11:47-12:09 +08; `tests/table3-twin/results-pl1.txt`):
+- every output is SPEC's own makerand.out (`539d02dc`), rc 0, no stderr;
+- run time 413.54 s against 428.82 s, **+3.695 %**;
+- cycles outside the kernel and program instructions +3.695 %;
+- repeat spread 0.002 % or less;
+- table 190,696 records, lost 0;
+- KEY-MATCH +0.081 %.
+
+t3-read-board.py v2 reads twin-pl1 against itself with exit 0.
+
+**Graded against:** twin-pl1, by the pre-registration's reader and options.
+
+**Predictions:**
+- every output SAME as the twin's (makerand.out `539d02dc`), rc 0, in all four commands;
+- the table clean (lost 0, fw_ok 1, the clock within 0.1 % of 25 MHz);
+- each command's board/twin run-time ratio between 0.5 and 1.75. The campaign's makerand on the board took about
+  276 s (ratio about 0.67).
+- **Sign.** Protected above stock, in both run time and cycles outside the kernel. The size is between 0 and the
+  twin's +3.7 %. The "Full + ports" boots read +0.68 % in run time for makerand at N=3: 278.61, 278.55 and 280.42 s
+  against 277.87, 276.92 and 277.10 s (the measurements doc's perl-full row). So a board reading near +0.68 %, rather
+  than near the twin's instruction count of +3.7 %, is expected. That row is cited by its label, not by an image
+  hash.
+
+Budget: four commands of about 280 s, plus the upload and a table of about 190,000 records, about 0.6 h.
+
+The pre-registration's outcome rules and Amendment 1's control and end-of-boot rules apply unchanged.
+
 ## The security corpus on Line B (2026-12-01; instruments and result lines in `tests/corpus-lineb/`)
 
 The paper's security corpus is 159 cases in 9 applications (`\qeSecurityCases`). Per application, nested-allocator
@@ -11150,10 +11207,21 @@ These are twin readings. They become the board's predictions, and the board boot
 **A finding outside the paper's count: memcached allocator case 05's FIXED run faults on the protected arm.**
 - The fault is cause 24 (a load through an untagged value) in `do_slabs_free`, called from `slabs_free`.
 - The same case's malloc-arm image prints `VERDICT FIXED` and exits 0. The protected arm is slabs.c and cache.c with
-  patch 0006 plus `driver-virtual.c` and no ledger, so the reading names that arm. Which part of it loses the tag is
-  not traced.
-- Case 05 is spatial, so it does not enter the paper's 5 + 3. The port's other 8 fixed runs pass. Not attributed further
-  yet.
+  patch 0006 plus `driver-virtual.c` and no ledger, so the reading names that arm.
+- Case 05 is spatial, so it does not enter the paper's 5 + 3. The port's other 8 fixed runs pass.
+- **Traced (12:10 +08, from source and the image's disassembly; no run yet): this is the case's setup meeting the
+  port's chunk header, not a protection finding.**
+  - Before either arm's write, case.c marks the next chunk: `memset((unsigned char *)next, 0x5a, 1)`. The byte lands on
+    the chunk's offset 0.
+  - Under patch 0006, offset 0 of every chunk is `item.sublet_parent`, the page generation's capability (the item
+    struct's first field, patch lines 79-83). A one-byte store into that slot clears its tag.
+  - `slabs_free` calls `slabs_take_back` (patch line 128), which reloads `((item *)ptr)->sublet_parent` and returns
+    `gen + (ptr - gen)`. With an untagged gen, that is an integer at the chunk's address.
+  - `do_slabs_free` then reads `it->it_flags` through it: `lhu a0, 0x4e(a0)` at image 0x13c08. That is the fault's pc
+    offset (0x3c08 from entry). The fault address is the value + 0x4e, and cause 24 is a load through a non-capability.
+  - The buggy run never gets there: its third write at `next + 0` is the bounds fault the case expects.
+  - So the protected arm has no reading for case 05 without changing the case, for example by moving the marker past
+    the header. The corpus's sources are not edited here.
 
 **First-pass instruments, superseded and not committed.**
 - `build-plain.sh` + `read-plain.py` built without the runner's `-DCORPUS_VIRTUAL` and judged by hand-written rules.

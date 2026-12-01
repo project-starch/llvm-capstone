@@ -20,7 +20,9 @@ framemd5 hash column, whose sha256 for stock-10s.framemd5 is 06865ce60d0da2f2); 
 single-user pgbench-derived w2-main, b5b2/pg/build-pg-t3.sh with image set 10's settings, the native ABBA stage pg/stages/a1's
 in.tar.xz (cluster fix2, share, w.sql) unpacked per command before its window and the image moved to pg/bin/postgres,
 the same postgres --single command line and w.sql on stdin; st.chk is that stage's CHECK/ROWS extract, and the native
-reference is work/nref4-main/ref.txt: 4 CHECK lines, ROWS 2000)."""
+reference is work/nref4-main/ref.txt: 4 CHECK lines, ROWS 2000); perl (v10, 2026-12-01: the
+Full + ports pair, b5b2/ports/exes perl-stock against perl-full, on SPEC's test makerand.pl with runcpu's own command
+line `-I. -I./lib makerand.pl`; st.out is makerand.out, whose SPEC reference is data/test/output/makerand.out)."""
 import hashlib, io, lzma, os, shutil, subprocess, sys, tarfile
 from pathlib import Path
 B5 = Path('<hdd>/capstone/nested/b5b2')
@@ -32,6 +34,8 @@ PGARGS = ('--single -D /tmp/nt/sr/pg/cluster -c shared_buffers=4MB -c max_connec
           '-c dynamic_shared_memory_type=sysv -c exit_on_error=true -c fsync=off -c log_startup_progress_interval=0 postgres')
 FFIN = Path('<hdd>/capstone/nested/ffmpeg/work/input-10s.mkv')
 PHPIN = Path('<hdd>/capstone/nested/appd/php10s/stage/in/bench10-check.php')
+PLX = Path('<hdd>/capstone/nested/b5b2/ports/exes')
+PLMK = Path('<hdd>/capstone/trapk/fpga/spec/SP-B5TL1-g4mk/ovl/stages/B5TL1-500.perlbench_r/stage/in/makerand.pl')
 MRB = Path('<hdd>/capstone/nested/oneop/fig10/mruby/prot/source/src/mruby/benchmark/bm_ao_render.rb')
 WT = '<hdd>/capstone/wt-nested'
 DUMP = 'capstone/tests/rtl-smoke/b5b2-ticklog-2026-11-27/ovl-extra/TICK-dump/run.sh'
@@ -148,6 +152,9 @@ for k, app in enumerate(apps):
         P = pair('php', 'php', '-n bench10-check.php', 'st.norm', pre=('env PHP_CAP_MODE=4 ', 'env PHP_CAP_MODE=6 '))
         P = {'php': P, 'php-a': P[:2], 'php-b': P[2:]}[app]
         h.update(stage(S / f'T{k + 1}-{app}', f't3-{app}', {'php': B5 / 'strip/php-nested.dom'}, {'bench10-check.php': PHPIN}, P))
+    elif app == 'perl':
+        h.update(stage(S / f'T{k + 1}-perl', 't3-perl', {'pl_u': PLX / 'perl-stock.strip.dom', 'pl_p': PLX / 'perl-full.strip.dom'},
+                       {'makerand.pl': PLMK}, pair('pl_u', 'pl_p', '-I. -I./lib makerand.pl', 'st.out')))
     elif app == 'postgres':
         h.update(stage(S / f'T{k + 1}-postgres', 't3-postgres', {'pg_u': B5 / 'strip/postgres-stock.dom', 'pg_p': B5 / 'strip/postgres-prot.dom'},
                        {'in.tar.xz': PGIN}, pair('pg_u', 'pg_p', PGARGS, 'st.chk', prep=PGPREP, exe='/tmp/nt/sr/pg/bin/postgres', stdin='w.sql')))

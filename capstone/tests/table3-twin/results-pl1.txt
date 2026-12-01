@@ -1,0 +1,28 @@
+# twin pl1 (2026-12-01 11:47-12:09 +08, lock request to done): Table 3's perl row, makerand.pl, perl-stock (f3c8c80d) against perl-full (b4eb3e6f), make-t3.py v10
+## pl1 capture 2af6dd6e069a02bc initramfs 8ca3df69832d72ca verdict qemu-lock: global shared + domain ports-twin.lock exclusive granted 1796097945.8 (waited 1092.8 s)
+okTRAPTEST: control smoke.dom rc=7
+@@B5-OUT u1 sha256=539d02dc10fabf7096fdc8331ec144d1e42f813913ec48e4f611bce3f840950e bytes=43841
+@@B5-ERR u1 bytes=0
+@@B5-OUT p1 sha256=539d02dc10fabf7096fdc8331ec144d1e42f813913ec48e4f611bce3f840950e bytes=43841
+@@B5-ERR p1 bytes=0
+@@B5-OUT p2 sha256=539d02dc10fabf7096fdc8331ec144d1e42f813913ec48e4f611bce3f840950e bytes=43841
+@@B5-ERR p2 bytes=0
+@@B5-OUT u2 sha256=539d02dc10fabf7096fdc8331ec144d1e42f813913ec48e4f611bce3f840950e bytes=43841
+@@B5-ERR u2 bytes=0
+SPEC makerand.out 539d02dc10fabf7096fdc8331ec144d1e42f813913ec48e4f611bce3f840950e (data/test/output)
+TABLE sha256 9865b860117f0aa7e78121dee3e06747fbe89f6720f5945e4a3ffebe254c871c n=190696 lost=0 fw_ok=1 f=1,000,000,001 unit 1/128 fw_fixed 251.0 k_entry 170.0
+CMD t3-perl u1 rc=0 run 413.54 s ticks 41353 cycles 3,230,703,125 outside-kernel 3,118,232,758 program 3,097,161,259 hpm3 413,530,000,000 K-entries 42,327 MTI 41,284
+CMD t3-perl p1 rc=0 run 428.83 s ticks 42882 cycles 3,350,156,251 outside-kernel 3,233,449,812 program 3,211,592,550 hpm3 428,820,000,128 K-entries 43,933 MTI 42,810
+CMD t3-perl p2 rc=0 run 428.82 s ticks 42881 cycles 3,350,078,125 outside-kernel 3,233,442,488 program 3,211,591,900 hpm3 428,810,000,000 K-entries 43,908 MTI 42,803
+CMD t3-perl u2 rc=0 run 413.55 s ticks 41354 cycles 3,230,781,250 outside-kernel 3,118,236,238 program 3,097,163,818 hpm3 413,540,000,000 K-entries 42,336 MTI 41,283
+PAIR t3-perl run time: stock 413.54 protected 428.82 change +3.695 % (repeat spread stock 0.002 %, protected 0.002 %)
+PAIR t3-perl cycles outside the kernel: stock 3,118,234,498.00 protected 3,233,446,150.00 change +3.695 % (repeat spread stock 0.000 %, protected 0.000 %)
+PAIR t3-perl program instructions: stock 3,097,162,538.50 protected 3,211,592,225.00 change +3.695 % (repeat spread stock 0.000 %, protected 0.000 %)
+KEY-MATCH program in every window 12,617,509,527 against the image region 12,607,332,458: +10,177,069 = +0.0807 % (MATCH at 0.1 %)
+END
+## pl1 read against itself by t3-read-board.py v2 (the board reader): exit 0
+OUTPUT t3-perl u1 SAME as the twin (1 graded lines)
+OUTPUT t3-perl p1 SAME as the twin (1 graded lines)
+OUTPUT t3-perl p2 SAME as the twin (1 graded lines)
+OUTPUT t3-perl u2 SAME as the twin (1 graded lines)
+END ok
