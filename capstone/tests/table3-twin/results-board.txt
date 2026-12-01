@@ -1,0 +1,167 @@
+# Table 3 on the board (board 2, b42c8c644), nine boots, 2026-12-01. Reader: t3-read-board.py v2 read-ticklog.py --fw-fixed 251 --k-entry 170
+# rerun by the nested lane on each capture; pre-registration ad79305f6fdb + Amendments 1-3 (3b561ac5dea4 for pl).
+== t3-b2-20261130T2142-01-ff capture sha256 7025c88c13b4a93c
+2026-12-01 05:50:00 START dry=0 board 2 image b91308c6da00ae11
+2026-12-01 05:50:00 PREFLIGHT exit 0 GO at 05:50:00Z; C10 a DECLARED bake within 26,000,000: 2 archive(s) of [105, 9] regular files
+2026-12-01 05:50:01 READBACK before = <seal>_b42c8c644.bit rc=3
+2026-12-01 06:04:17 READBACK after = <seal>_b42c8c644.bit rc=3 (0: name and sha256 match; 3: name matches, the console exposes no sha256)
+control lines: 1; TICKLOG-END 1; TRAPTEST: done 1
+== t3-b2-20261130T2142-02-mc capture sha256 701c05d9292fc9be
+2026-12-01 06:04:23 START dry=0 board 2 image 6ef6b654ddd9face
+2026-12-01 06:04:23 PREFLIGHT exit 0 GO at 06:04:18Z; C10 a DECLARED bake within 26,000,000: 2 archive(s) of [105, 8] regular files
+2026-12-01 06:04:24 READBACK before = <seal>_b42c8c644.bit rc=3
+2026-12-01 06:31:12 READBACK after = <seal>_b42c8c644.bit rc=3 (0: name and sha256 match; 3: name matches, the console exposes no sha256)
+control lines: 1; TICKLOG-END 1; TRAPTEST: done 1
+== t3-b2-20261130T2142-03-sm capture sha256 229d253f0f4cbfa2
+2026-12-01 06:31:17 START dry=0 board 2 image 9be25e87b9730308
+2026-12-01 06:31:17 PREFLIGHT exit 0 GO at 06:31:12Z; C10 a DECLARED bake within 26,000,000: 2 archive(s) of [105, 13] regular files
+2026-12-01 06:31:19 READBACK before = <seal>_b42c8c644.bit rc=3
+2026-12-01 07:27:37 READBACK after = <seal>_b42c8c644.bit rc=3 (0: name and sha256 match; 3: name matches, the console exposes no sha256)
+control lines: 1; TICKLOG-END 1; TRAPTEST: done 1
+== t3-b2-20261130T2142-04-pg capture sha256 a33a6d81cf1d16c3
+2026-12-01 07:27:43 START dry=0 board 2 image b88e04dc3453d118
+2026-12-01 07:27:43 PREFLIGHT exit 0 GO at 07:27:37Z; C10 a DECLARED bake within 26,000,000: 2 archive(s) of [105, 9] regular files
+2026-12-01 07:27:44 READBACK before = <seal>_b42c8c644.bit rc=3
+2026-12-01 08:55:45 READBACK after = <seal>_b42c8c644.bit rc=3 (0: name and sha256 match; 3: name matches, the console exposes no sha256)
+control lines: 1; TICKLOG-END 1; TRAPTEST: done 1
+== t3-b2-20261130T2142-05-cpya capture sha256 35b40c6ff117da41
+2026-12-01 08:55:51 START dry=0 board 2 image 2a52a55a75066263
+2026-12-01 08:55:51 PREFLIGHT exit 0 GO at 08:55:46Z; C10 a DECLARED bake within 26,000,000: 2 archive(s) of [105, 10] regular files
+2026-12-01 08:55:53 READBACK before = <seal>_b42c8c644.bit rc=3
+2026-12-01 09:57:40 READBACK after = <seal>_b42c8c644.bit rc=3 (0: name and sha256 match; 3: name matches, the console exposes no sha256)
+control lines: 1; TICKLOG-END 1; TRAPTEST: done 1
+== t3-b2-20261130T2142-06-cpyb capture sha256 b8fde81cbd9473aa
+2026-12-01 09:57:41 START dry=0 board 2 image 3b67ce5b3a2d4c37
+2026-12-01 09:57:41 PREFLIGHT exit 0 GO at 09:57:41Z; C10 a DECLARED bake within 26,000,000: 2 archive(s) of [105, 10] regular files
+2026-12-01 09:57:43 READBACK before = <seal>_b42c8c644.bit rc=3
+2026-12-01 10:59:27 READBACK after = <seal>_b42c8c644.bit rc=3 (0: name and sha256 match; 3: name matches, the console exposes no sha256)
+control lines: 1; TICKLOG-END 1; TRAPTEST: done 1
+== t3-b2-20261130T2142-07-phpa capture sha256 f5f603b9bd75870d
+2026-12-01 10:59:34 START dry=0 board 2 image 84e11e0488401b53
+2026-12-01 10:59:34 PREFLIGHT exit 0 GO at 10:59:29Z; C10 a DECLARED bake within 26,000,000: 2 archive(s) of [105, 8] regular files
+2026-12-01 10:59:35 READBACK before = <seal>_b42c8c644.bit rc=3
+2026-12-01 13:10:05 READBACK after = <seal>_b42c8c644.bit rc=3 (0: name and sha256 match; 3: name matches, the console exposes no sha256)
+control lines: 1; TICKLOG-END 1; TRAPTEST: done 1
+== t3-b2-20261130T2142-08-phpb capture sha256 ab15f4b683835e60
+2026-12-01 13:10:06 START dry=0 board 2 image d742434affdac99e
+2026-12-01 13:10:06 PREFLIGHT exit 0 GO at 13:10:06Z; C10 a DECLARED bake within 26,000,000: 2 archive(s) of [105, 8] regular files
+2026-12-01 13:10:08 READBACK before = <seal>_b42c8c644.bit rc=3
+2026-12-01 15:20:38 READBACK after = <seal>_b42c8c644.bit rc=3 (0: name and sha256 match; 3: name matches, the console exposes no sha256)
+control lines: 1; TICKLOG-END 1; TRAPTEST: done 1
+== t3pl-b2-20261201T0421-01-pl capture sha256 e8ca894e495d632b
+2026-12-01 15:21:02 START dry=0 board 2 image 854f9d8610b4f759
+2026-12-01 15:21:02 PREFLIGHT exit 0 GO at 15:21:02Z; C10 a DECLARED bake within 26,000,000: 2 archive(s) of [105, 9] regular files
+2026-12-01 15:21:03 READBACK before = <seal>_b42c8c644.bit rc=3
+2026-12-01 15:51:27 READBACK after = <seal>_b42c8c644.bit rc=3 (0: name and sha256 match; 3: name matches, the console exposes no sha256)
+control lines: 1; TICKLOG-END 1; TRAPTEST: done 1
+== read 01-ff
+CAPTURE <hdd>/capstone/b5b2linux/t3-b2-20261130T2142-01-ff/uart.txt TABLE sha256 c83a864b8165f9259d35a52e556ecfb4352826f89e78ef8b5b8c8393bd17c6f9 n=42421 lost=0 fw_ok=1 f=25,000,000 last-interrupt 434.35 s
+OUTPUT t3-ffmpeg u1 SAME as the twin (1 graded lines)
+CMD t3-ffmpeg u1 rc=5 run 83.22 s (board/twin 0.669) ticks 8321 cycles 2,080,249,490 outside-kernel 1,737,842,484 program 891,723,891
+OUTPUT t3-ffmpeg p1 SAME as the twin (1 graded lines)
+CMD t3-ffmpeg p1 rc=5 run 83.55 s (board/twin 0.672) ticks 8354 cycles 2,088,499,626 outside-kernel 1,740,161,004 program 892,088,266
+OUTPUT t3-ffmpeg p2 SAME as the twin (1 graded lines)
+CMD t3-ffmpeg p2 rc=5 run 83.53 s (board/twin 0.672) ticks 8351 cycles 2,087,999,117 outside-kernel 1,740,032,286 program 892,088,140
+OUTPUT t3-ffmpeg u2 SAME as the twin (1 graded lines)
+CMD t3-ffmpeg u2 rc=5 run 83.54 s (board/twin 0.672) ticks 8353 cycles 2,088,249,852 outside-kernel 1,740,074,771 program 892,355,359
+PAIR t3-ffmpeg run time: stock 83.38 protected 83.54 change +0.192 % (repeat spread stock 0.384 %, protected 0.024 %)
+PAIR t3-ffmpeg cycles outside the kernel: stock 1,738,958,627.50 protected 1,740,096,645.00 change +0.065 % (repeat spread stock 0.128 %, protected 0.007 %)
+PAIR t3-ffmpeg program instructions: stock 892,039,625.00 protected 892,088,203.00 change +0.005 % (repeat spread stock 0.071 %, protected 0.000 %)
+END ok
+== read 02-mc
+CAPTURE <hdd>/capstone/b5b2linux/t3-b2-20261130T2142-02-mc/uart.txt TABLE sha256 04b7fd771705cf69790efadcadecb3dd82f5610a4b4c6a0a8c031eea94dc0651 n=99864 lost=0 fw_ok=1 f=25,000,000 last-interrupt 1009.98 s
+OUTPUT t3-memcached u1 SAME as the twin (5 graded lines)
+CMD t3-memcached u1 rc=0 run 238.69 s (board/twin 0.547) ticks 23836 cycles 5,966,999,666 outside-kernel 5,286,597,729 program 3,199,033,001
+OUTPUT t3-memcached p1 SAME as the twin (5 graded lines)
+CMD t3-memcached p1 rc=0 run 243.41 s (board/twin 0.556) ticks 24309 cycles 6,084,999,186 outside-kernel 5,368,442,639 program 3,202,721,960
+OUTPUT t3-memcached p2 SAME as the twin (5 graded lines)
+CMD t3-memcached p2 rc=0 run 243.38 s (board/twin 0.556) ticks 24307 cycles 6,084,249,746 outside-kernel 5,366,725,404 program 3,202,727,824
+OUTPUT t3-memcached u2 SAME as the twin (5 graded lines)
+CMD t3-memcached u2 rc=0 run 238.79 s (board/twin 0.547) ticks 23847 cycles 5,969,499,662 outside-kernel 5,289,640,372 program 3,199,022,827
+PAIR t3-memcached run time: stock 238.74 protected 243.39 change +1.950 % (repeat spread stock 0.042 %, protected 0.012 %)
+PAIR t3-memcached cycles outside the kernel: stock 5,288,119,050.50 protected 5,367,584,021.50 change +1.503 % (repeat spread stock 0.058 %, protected 0.032 %)
+PAIR t3-memcached program instructions: stock 3,199,027,914.00 protected 3,202,724,892.00 change +0.116 % (repeat spread stock 0.000 %, protected 0.000 %)
+END ok
+== read 03-sm
+CAPTURE <hdd>/capstone/b5b2linux/t3-b2-20261130T2142-03-sm/uart.txt TABLE sha256 fb3abef856fada45303dbb11fd0ce78c6e3592fc66c478798cb7bc92b1e28d60 n=232235 lost=0 fw_ok=1 f=25,000,000 last-interrupt 2332.49 s
+OUTPUT t3-sqlite u1 SAME as the twin (32 graded lines)
+CMD t3-sqlite u1 rc=0 run 34.30 s (board/twin 1.092) ticks 3429 cycles 857,248,985 outside-kernel 574,612,910 program 183,611,710
+OUTPUT t3-sqlite p1 SAME as the twin (32 graded lines)
+CMD t3-sqlite p1 rc=0 run 32.37 s (board/twin 1.024) ticks 3236 cycles 808,999,514 outside-kernel 588,949,748 program 184,920,303
+OUTPUT t3-sqlite p2 SAME as the twin (32 graded lines)
+CMD t3-sqlite p2 rc=0 run 32.72 s (board/twin 1.035) ticks 3270 cycles 817,749,172 outside-kernel 591,851,835 program 185,552,587
+OUTPUT t3-sqlite u2 SAME as the twin (32 graded lines)
+CMD t3-sqlite u2 rc=0 run 31.70 s (board/twin 1.009) ticks 3169 cycles 792,250,023 outside-kernel 574,079,153 program 183,608,564
+OUTPUT t3-mruby u1 SAME as the twin (1 graded lines)
+CMD t3-mruby u1 rc=0 run 499.81 s (board/twin 0.842) ticks 49979 cycles 12,495,000,183 outside-kernel 11,685,722,109 program 4,420,186,534
+OUTPUT t3-mruby p1 SAME as the twin (1 graded lines)
+CMD t3-mruby p1 rc=0 run 526.82 s (board/twin 0.873) ticks 52680 cycles 13,170,249,891 outside-kernel 12,295,843,575 program 4,495,886,013
+OUTPUT t3-mruby p2 SAME as the twin (1 graded lines)
+CMD t3-mruby p2 rc=0 run 526.28 s (board/twin 0.872) ticks 52627 cycles 13,156,750,258 outside-kernel 12,290,943,625 program 4,495,259,017
+OUTPUT t3-mruby u2 SAME as the twin (1 graded lines)
+CMD t3-mruby u2 rc=0 run 499.96 s (board/twin 0.842) ticks 49994 cycles 12,498,749,344 outside-kernel 11,684,623,636 program 4,420,808,746
+PAIR t3-sqlite run time: stock 33.00 protected 32.54 change -1.379 % (repeat spread stock 7.879 %, protected 1.075 %)
+PAIR t3-sqlite cycles outside the kernel: stock 574,346,031.50 protected 590,400,791.50 change +2.795 % (repeat spread stock 0.093 %, protected 0.492 %)
+PAIR t3-sqlite program instructions: stock 183,610,137.00 protected 185,236,445.00 change +0.886 % (repeat spread stock 0.002 %, protected 0.341 %)
+PAIR t3-mruby run time: stock 499.88 protected 526.55 change +5.334 % (repeat spread stock 0.030 %, protected 0.103 %)
+PAIR t3-mruby cycles outside the kernel: stock 11,685,172,872.50 protected 12,293,393,600.00 change +5.205 % (repeat spread stock 0.009 %, protected 0.040 %)
+PAIR t3-mruby program instructions: stock 4,420,497,640.00 protected 4,495,572,515.00 change +1.698 % (repeat spread stock 0.014 %, protected 0.014 %)
+END ok
+== read 04-pg
+CAPTURE <hdd>/capstone/b5b2linux/t3-b2-20261130T2142-04-pg/uart.txt TABLE sha256 b1c8c4980285302d39bc3a1b6af051aec1f7d9cf0e18c8aadf2a3142e267aec3 n=353236 lost=0 fw_ok=1 f=25,000,000 last-interrupt 3543.34 s
+OUTPUT t3-postgres u1 SAME as the twin (18 graded lines)
+CMD t3-postgres u1 rc=0 run 694.55 s (board/twin 1.481) ticks 69450 cycles 17,363,500,077 outside-kernel 12,115,645,082 program 2,752,762,677
+OUTPUT t3-postgres p1 SAME as the twin (18 graded lines)
+CMD t3-postgres p1 rc=0 run 757.55 s (board/twin 1.530) ticks 75740 cycles 18,938,500,075 outside-kernel 13,142,738,218 program 2,857,710,215
+OUTPUT t3-postgres p2 SAME as the twin (18 graded lines)
+CMD t3-postgres p2 rc=0 run 757.62 s (board/twin 1.531) ticks 75749 cycles 18,940,249,263 outside-kernel 13,143,046,914 program 2,857,865,804
+OUTPUT t3-postgres u2 SAME as the twin (18 graded lines)
+CMD t3-postgres u2 rc=0 run 691.72 s (board/twin 1.476) ticks 69168 cycles 17,292,748,952 outside-kernel 12,114,745,330 program 2,753,091,561
+PAIR t3-postgres run time: stock 693.13 protected 757.59 change +9.298 % (repeat spread stock 0.408 %, protected 0.009 %)
+PAIR t3-postgres cycles outside the kernel: stock 12,115,195,206.00 protected 13,142,892,566.00 change +8.483 % (repeat spread stock 0.007 %, protected 0.002 %)
+PAIR t3-postgres program instructions: stock 2,752,927,119.00 protected 2,857,788,009.50 change +3.809 % (repeat spread stock 0.012 %, protected 0.005 %)
+END ok
+== read 06-cpy-joined
+CAPTURE <hdd>/capstone/b5b2linux/t3-b2-20261130T2142-05-cpya/uart.txt TABLE sha256 c3c69d0e29eba95d82abba56955dc56f7f92d464ceb1bf4d2ca76f79bd94c522 n=253979 lost=0 fw_ok=1 f=25,000,000 last-interrupt 2550.32 s
+OUTPUT t3-cpython-a u1 SAME as the twin (8 graded lines)
+CMD t3-cpython-a u1 rc=0 run 1121.83 s (board/twin 0.984) ticks 112166 cycles 28,045,499,690 outside-kernel 24,953,443,290 program 8,266,983,243
+OUTPUT t3-cpython-a p1 SAME as the twin (8 graded lines)
+CMD t3-cpython-a p1 rc=0 run 1180.56 s (board/twin 1.019) ticks 118043 cycles 29,513,750,439 outside-kernel 26,350,995,021 program 8,404,024,298
+CAPTURE <hdd>/capstone/b5b2linux/t3-b2-20261130T2142-06-cpyb/uart.txt TABLE sha256 a7cabc4ddd2c4ccff7a27cf505ecf52bfda3529bf7a85591161897dd39ee8f51 n=253802 lost=0 fw_ok=1 f=25,000,000 last-interrupt 2548.60 s
+OUTPUT t3-cpython-b p2 SAME as the twin (8 graded lines)
+CMD t3-cpython-b p2 rc=0 run 1179.72 s (board/twin 1.018) ticks 117956 cycles 29,492,749,434 outside-kernel 26,337,597,092 program 8,404,010,372
+OUTPUT t3-cpython-b u2 SAME as the twin (8 graded lines)
+CMD t3-cpython-b u2 rc=0 run 1121.08 s (board/twin 0.983) ticks 112091 cycles 28,026,749,753 outside-kernel 24,940,318,842 program 8,267,013,349
+PAIR t3-cpython run time: stock 1,121.46 protected 1,180.14 change +5.233 % (repeat spread stock 0.067 %, protected 0.071 %)
+PAIR t3-cpython cycles outside the kernel: stock 24,946,881,066.00 protected 26,344,296,056.50 change +5.602 % (repeat spread stock 0.053 %, protected 0.051 %)
+PAIR t3-cpython program instructions: stock 8,266,998,296.00 protected 8,404,017,335.00 change +1.657 % (repeat spread stock 0.000 %, protected 0.000 %)
+END ok
+== read 08-php-joined
+CAPTURE <hdd>/capstone/b5b2linux/t3-b2-20261130T2142-07-phpa/uart.txt TABLE sha256 a7986876e1b8e21852918c3cbfd663e951d0f1309625031c094ece79db625413 n=562838 lost=0 fw_ok=1 f=25,000,000 last-interrupt 5638.48 s
+OUTPUT t3-php-a u1 SAME as the twin (1 graded lines)
+CMD t3-php-a u1 rc=0 run 2769.52 s (board/twin 1.057) ticks 276951 cycles 69,237,749,356 outside-kernel 49,775,897,454 program 16,705,236,717
+OUTPUT t3-php-a p1 SAME as the twin (1 graded lines)
+CMD t3-php-a p1 rc=0 run 2806.10 s (board/twin 1.065) ticks 280608 cycles 70,152,249,861 outside-kernel 51,032,925,966 program 16,835,760,138
+CAPTURE <hdd>/capstone/b5b2linux/t3-b2-20261130T2142-08-phpb/uart.txt TABLE sha256 d9b1c8da14b21e8efa2509f964b1ca315563ee7ba87ee0cca6e31223b7310280 n=562748 lost=0 fw_ok=1 f=25,000,000 last-interrupt 5637.62 s
+OUTPUT t3-php-b p2 SAME as the twin (1 graded lines)
+CMD t3-php-b p2 rc=0 run 2824.13 s (board/twin 1.071) ticks 282411 cycles 70,602,999,173 outside-kernel 51,109,135,443 program 16,835,817,215
+OUTPUT t3-php-b u2 SAME as the twin (1 graded lines)
+CMD t3-php-b u2 rc=0 run 2750.57 s (board/twin 1.051) ticks 275055 cycles 68,764,000,605 outside-kernel 49,729,993,258 program 16,705,165,646
+PAIR t3-php run time: stock 2,760.05 protected 2,815.11 change +1.995 % (repeat spread stock 0.687 %, protected 0.640 %)
+PAIR t3-php cycles outside the kernel: stock 49,752,945,356.00 protected 51,071,030,704.50 change +2.649 % (repeat spread stock 0.092 %, protected 0.149 %)
+PAIR t3-php program instructions: stock 16,705,201,181.50 protected 16,835,788,676.50 change +0.782 % (repeat spread stock 0.000 %, protected 0.000 %)
+END ok
+== read 09-pl
+CAPTURE <hdd>/capstone/b5b2linux/t3pl-b2-20261201T0421-01-pl/uart.txt TABLE sha256 6aa7f0c7ada4ea3a0e7674c5f69e745416613095e03ac38eed616e4ba589d345 n=122954 lost=0 fw_ok=1 f=25,000,000 last-interrupt 1239.64 s
+OUTPUT t3-perl u1 SAME as the twin (1 graded lines)
+CMD t3-perl u1 rc=0 run 276.77 s (board/twin 0.669) ticks 27676 cycles 6,918,998,966 outside-kernel 6,635,527,796 program 3,096,613,994
+OUTPUT t3-perl p1 SAME as the twin (1 graded lines)
+CMD t3-perl p1 rc=0 run 281.00 s (board/twin 0.655) ticks 28099 cycles 7,024,749,823 outside-kernel 6,722,854,919 program 3,211,675,943
+OUTPUT t3-perl p2 SAME as the twin (1 graded lines)
+CMD t3-perl p2 rc=0 run 280.41 s (board/twin 0.654) ticks 28040 cycles 7,009,999,569 outside-kernel 6,713,663,933 program 3,211,051,323
+OUTPUT t3-perl u2 SAME as the twin (1 graded lines)
+CMD t3-perl u2 rc=0 run 278.20 s (board/twin 0.673) ticks 27819 cycles 6,954,750,185 outside-kernel 6,664,754,371 program 3,097,247,180
+PAIR t3-perl run time: stock 277.49 protected 280.71 change +1.160 % (repeat spread stock 0.515 %, protected 0.210 %)
+PAIR t3-perl cycles outside the kernel: stock 6,650,141,083.50 protected 6,718,259,426.00 change +1.024 % (repeat spread stock 0.439 %, protected 0.137 %)
+PAIR t3-perl program instructions: stock 3,096,930,587.00 protected 3,211,363,633.00 change +3.695 % (repeat spread stock 0.020 %, protected 0.019 %)
+END ok

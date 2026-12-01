@@ -11156,6 +11156,103 @@ Budget: four commands of about 280 s, plus the upload and a table of about 190,0
 
 The pre-registration's outcome rules and Amendment 1's control and end-of-boot rules apply unchanged.
 
+### Result: Table 3 on the board, nine boots. Every output is the twin's and every table is clean. Seven of eight applications' predictions held; memcached's ±1 % band was missed (+1.503 %). Program instructions change as on the twin; cycles per instruction change by -2.6 to +4.5 %, which the -icount twin cannot see (board 2, b42c8c644, boots 2026-12-01 05:50-15:51Z, read against ad79305f6fdb with Amendments 1-3 and 3b561ac5dea4; result lines in `tests/table3-twin/results-board.txt`)
+
+**The boots.** All nine ran on board 2 by the board lane's runner: the eight in the registered order, then `pl`
+(Amendment 3).
+- Each boot's image is the pre-registration's fw_payload.bin.
+- preflight-board-run.sh exited 0 (GO) before each one, C10 in its declared-bake mode.
+- The Full seal b42c8c644 was read back by name before and after each boot; the console exposes no sha256.
+- Every capture holds `okTRAPTEST: control smoke.dom rc=7` (Amendment 1), then `@@TICKLOG-END`,
+  `@@QSTEP-END ZZ-TICK-dump rc=0` and `TRAPTEST: done`. No boot is void or incomplete.
+- Every table reads lost=0, fw_ok=1 and f=25,000,000 Hz.
+- No command was TRUNCATED, and no fault line appears.
+
+The grades are the reader's own (`t3-read-board.py` v2 `read-ticklog.py --fw-fixed 251 --k-entry 170`), rerun by this
+lane on each capture. They equal the board lane's relays. The CPython and PHP pairs are read joined across their two
+boots (exit 0). Each half alone exits 1 with "incomplete", by design.
+
+**Outputs.** Every command of every boot is SAME as the twin's same command, so every output equals native's (32 of 32
+commands). Every rc equals the twin's.
+
+**Board/twin run-time ratios.** All lie in the registered 0.5-1.75:
+
+| application | ratios |
+|---|---|
+| FFmpeg | 0.669-0.672 |
+| memcached | 0.547-0.556 |
+| SQLite | 1.009-1.092 |
+| mruby | 0.842-0.873 |
+| PostgreSQL | 1.476-1.531 |
+| CPython | 0.983-1.019 |
+| PHP | 1.051-1.071 |
+| perl (makerand) | 0.654-0.673 |
+
+**The pairs, protected against stock** (N=1 per arm pair; repeat spreads are u1/u2 and p1/p2):
+
+| application | run time, board (twin) | cycles outside the kernel, board (twin) | program instructions, board (twin) | prediction | |
+|---|---|---|---|---|---|
+| FFmpeg | +0.192 % (-0.036) | **+0.065 %** (-0.030) | +0.005 % (-0.030) | within ±1 % | held |
+| memcached | +1.950 % (+0.305) | **+1.503 %** (+0.144) | +0.116 % (+0.135) | within ±1 % | **MISSED** |
+| SQLite | not read (-1.379 %) | **+2.795 %** (+0.705) | +0.886 % (+0.712) | the twin's sign | held |
+| mruby | +5.334 % (+1.707) | **+5.205 %** (+1.705) | +1.698 % (+1.705) | the twin's sign | held |
+| PostgreSQL | +9.298 % (+5.587) | **+8.483 %** (+3.840) | +3.809 % (+3.789) | the twin's sign | held |
+| CPython | +5.233 % (+1.630, c4) | **+5.602 %** (+1.656, c4) | +1.657 % (+1.658) | the twin's sign | held |
+| PHP | +1.995 % (+0.687) | **+2.649 %** (+0.777) | +0.782 % (+0.782) | the twin's sign | held |
+| perl (makerand only) | +1.160 % (+3.695) | **+1.024 %** (+3.695) | +3.695 % (+3.695) | protected above stock in both, between 0 and +3.7 % | held |
+
+- **Repeat spreads.** Every cycles spread is at most 0.492 % (SQLite protected). Every other spread is at most
+  0.149 %, except perl's (run time and cycles up to 0.515 %) and SQLite's run time (below).
+- **perl** reads +1.160 % in run time, against the +0.68 % the "Full + ports" boots read for makerand at N=3, which
+  Amendment 3 expected the board to be near. Both lie inside the registered 0 to +3.7 %. makerand exercises the nested
+  allocator very little (Amendment 3's caveat goes beside this row).
+- **SQLite's run time is not read.** Its stock repeat spread is 7.879 % (u1 34.30 s against u2 31.70 s), wider than
+  the change. The cycles outside the kernel are tight (stock spread 0.093 %).
+- **memcached's miss.** The prediction is reported as it reads and the boot is not rerun (the pre-registration's
+  rule). Its repeat spreads are 0.058 % and 0.032 %, so the +1.503 % is resolved.
+
+**Board against twin: instructions agree, cycles per instruction do not.** This is a reading of the table above, not a
+prediction that was tested.
+- **Instructions agree.** Program instructions change by the same amount on both platforms. In every row the board's
+  change is within 0.18 points of the twin's, and within 0.04 points everywhere but SQLite (perl: +3.695 % on both).
+- **The twin's cycles track its instructions.** Under -icount its cycles outside the kernel change within 0.06 points
+  of its program instructions in every row. So the twin's cycle readings, the basis of the ±1 % bands, cannot show a
+  change in cycles per instruction.
+- **The board's do not.** Cycles per program instruction change in the protected arm, in both directions:
+
+  | application | cycles per instruction |
+  |---|---|
+  | FFmpeg | +0.06 % |
+  | memcached | +1.39 % |
+  | PHP | +1.85 % |
+  | SQLite | +1.89 % |
+  | mruby | +3.45 % |
+  | CPython | +3.88 % |
+  | PostgreSQL | +4.50 % |
+  | perl (makerand) | **-2.58 %** |
+
+  - For six applications the cycles change exceeds the instruction change; FFmpeg's is flat.
+  - For perl it falls short: makerand's protected arm runs 3.7 % more program instructions in 1.0 % more cycles.
+  - So the per-instruction term is per application, with either sign. It is not a fixed overhead of the protected
+    arm. Candidates for its causes are the caches, the TLB and the trap route's tag work. For perl, the ports' changed
+    code layout is also a candidate.
+- **memcached's band was miscast.** It was drawn from a twin quantity that, by construction, could not carry this
+  term. memcached's instruction change (+0.116 %) is inside ±1 %; its cycles are not.
+- **For any later board prediction drawn from an -icount twin:** predict instructions from the twin, and cycles only
+  with a stated per-instruction term.
+- **What these boots cannot say:** how that term divides between caches, TLB, tag work and code layout. No counter
+  here separates them.
+
+**Disclosure: CPython's stack.** CPython's stock (`e47ab1975a8e79b2`) and protected (`a269a6b5de6858e9`) images both
+carry no `.capstone_domreq` / `.capstone_application`. So both ran the trap-route loader's default 1 MiB stack
+(`arch/riscv/kernel/sublet/binfmt.h:100`), not the 8 MiB that build-virtual.sh declares for cpython on the virtual
+profile. The arms are matched, the twin ran the same images, and every output is the twin's. Follow-up, not done
+here: build-virtual.sh should emit `.capstone_domreq` on the trap route.
+
+**What these readings are.** These are Line B's board readings of Table 3, N=1 per arm pair, on the trap route under
+the Full seal. They are not cost estimates. They stand beside the twin's (the table's parentheses) and beside P1's
+Table 3 row, which they do not replace.
+
 ## perlbench's full test on Line B: CF, CS and Plain with the pselect6 loader (2026-12-01; instruments in `tests/perl-fulltest/`)
 
 ### Pre-registration: the perl full test on the board, CF, CS and Plain (written 2026-12-01 17:11 host time (+08), 09:11Z, before any boot)
