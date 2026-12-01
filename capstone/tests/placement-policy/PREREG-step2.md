@@ -146,3 +146,22 @@ the mean of the two S-LSHOFFL boots, in seconds and percent, beside gate 2's ins
 - Anything on lbm, mcf, xz or x264.
 - Whether one placement can be equal ACROSS arms with different code. This tests sensitivity to relinking within an
   arm, the quantity the placement band reports.
+
+## Amendment 1 (2026-12-02, before any twin or board reading of the POL arms): the board images
+
+Built by c4/spec8/board/make-board.sh POL0..POL5. Each S overlay check reads: 574 files equal to source, 4 natives
+equal to the arm, 0 mismatches. Each payload is 25,856,520 B, S-LSHOFFL's size on this seal, keep=y,
+fast-path-refs=2. The script also built an x264 X-POLn image from each arm, which this test does not use.
+
+| image | fw_payload.bin sha256 |
+|---|---|
+| S-LSHOFFL | 21d18193b86359a8 (stage2-placement-b42's) |
+| S-POL0 | 7df701c0390448a6e63f494a7401893a314dfd75ac3e1cae8f3c8586e273afa6 |
+| S-POL1 | 1ecd5b34608cc5c038fd2fbea3c6c1360acba5b4b5087f8d8833fb74eca6ad77 |
+| S-POL2 | 1c8f2549a879e2622f880db33ea201527159753dffc4c9d567436c3419514aac |
+| S-POL3 | 8e1787109b752572db9bd197c3f9488757af4d06805c6efeedff1d9c1f0d0ed6 |
+| S-POL4 | baf6749462ba91468dfcc4940df45b73c854f3cc0622607128c4a0863ca84983 |
+| S-POL5 | 8d067406c2dd5af3c01a0fac6a32976b10164a28ae4cce6a4440b3997c73269c |
+
+Gate 2's twin boots started at 2026-12-01 17:29Z (c4/spec8/pol-after.sh, qemu 457477d73dde1a2d). The kit goes to the
+board lane only after they read.
