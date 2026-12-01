@@ -725,3 +725,50 @@ regression is identical, and it does not touch the CREVOKE path.
   - cycles within 1 % of K16 with fix A (112.8 c, 116.6 s).
 - If it reads so, K15 (a 15-entry chunk buffer) replaces K16 for the bitstream. The decision is recorded with the
   reading.
+
+## Addendum 9, part 6 (2026-12-01 ~11:05Z): K15 read; the experimental chunk is 15 (eb0eed044); its gates' predictions before they run
+
+**K15 with fix A** (lev6-wt .sup/k15fix), against part 5's predictions:
+- s10k walks 1.074/n (in [0.95, 1.15]); c10k walks 0.003/n.
+- ids and checksums equal K16's; cycles 112.9 and 116.7 per node (within 1 %). As predicted.
+- **MISS:** accesses 22,677 against 22,669 +- 3. The rule 2 + 4/K was an approximation; this key gets no explanation.
+- **Decision:** the experimental chunk is 15 (crevoke-sstc-exp eb0eed044, pushed). It has the same sim cost as K16 and
+  0.8 fewer walks per record on scattered tables, and the chunk buffer drops to 15 x 63 bits.
+- The same commit carries the claim-auditor's documentation findings:
+  - the stop-record divergence (S_KF_W returns 29 where the reference repairs the stop's prev; corrupt tables only);
+  - "every check precedes its first write" now holds per chunk only.
+
+**The claim-auditor on b42c8c644..2571e9cf5:**
+- Synthesis: PLAUSIBLE BUT UNPROVEN, which only the gate can settle.
+  - New terms enter the loop-list cones update_access_exception and csr_rdata from flops only (priv_lvl_o, stce_q,
+    mtime_q, stimecmp_q).
+  - mtime is registered end to end (clint :59, csr_regfile :3558).
+  - STIP is a flop-to-flop 64-bit compare (:3561) into mip_d (:2362).
+  - The chunk buffer is fully registered, read through one 16:1 mux.
+  - The auditor's estimate is +1.1k FF and +0.3-0.8k LUT in sublet_life, and +130 FF and +100-200 LUT in csr_regfile.
+- Leakage: SUPPORTED. A verilator -E probe with positive controls found nothing else reading the defines.
+- The L3 restart: SUPPORTED at source.
+- Widths and drivers: clean on the bitstream path. time_i is unconnected in four tops that are not in the Xilinx flow.
+- Process: the lint top is cva6. ariane_xilinx.sv's mtime wiring is read by hand and is correct, but nothing elaborates
+  it before Vivado, so the gate runs synth_design on the ariane_xilinx top.
+- STIP lags a stimecmp write by about 2 cycles. A write-and-return can take one spurious S-timer interrupt, which the
+  privileged spec permits. This goes in the README.
+
+**Predictions for eb0eed044, no defines** (lane K's set again):
+- Lint: counts and names equal the base.
+- Window arms: all 21 positions and the wsnap words equal 891afd594's wl3. The first chunk is now A, a_200 ... a_187.
+  B (a_185) is still live at a first-boundary stop, and (i) still takes it.
+- x arms, as at K16 with a different count released:
+  - x1-x3: p1 0x1d, p13 0x0, p15 1. Member 64 is in the 5th chunk (61-75), so 60 records are released first. Their
+    checksums differ from xbase's and from 2571e9cf5's.
+  - x4: equals xbase.
+- sstc: SUCCESS after 17,695 cycles.
+- Regression against lane H's Sstc run:
+  - the same 52 identical, in readings and RVFI traces;
+  - the same 5 differ, in cycle counts, ids and checksums only;
+  - their ids and checksums equal 2571e9cf5's.
+- crevcost:
+  - ids and checksums equal 2571e9cf5's; the timer twins' checksums are equal;
+  - accesses at 10k = 22,677 (k15fix);
+  - s10k walks within 2 % of 1.074/n;
+  - cycles within 1 % of k15fix at 10k.
