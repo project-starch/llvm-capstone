@@ -587,3 +587,55 @@ written in Addendum 8:
   restart, p8 and p9 equal wbase's, and p10 = p11 = 1. A miss takes L3 out.
 - The over-revocation in the window is reported to the semantics owner either way. It is a further divergence for the
   experiment's README if confirmed.
+
+## Addendum 9, part 3 (2026-12-01 ~10:00Z): the window arms graded; the semantics owner's ruling on the over-revocation; L3 enabled; predictions for the enabled hash's gates before they run
+
+**891afd594's window arms** (lev6-wt .sup/wbase and wl3; winvec.py and wsnap.py):
+- Every position of Addendum 9 part 2 read as predicted, in all ten runs.
+- Each run had exactly one window-entry store, p1 0x0, p2 1, p3 1. p8 6, p9 0x186b000006ba48, p10 = p11 = 1 everywhere.
+- The stop:
+  - wbase: a_1's generation 0 -> 1, A unchanged.
+  - wl3: A's generation 0 -> 1, a_1 unchanged.
+  - B live (generation 0) at the entry in every run.
+- (i), w1 and w7: p4 = p5 = 0x0 and X dead after the restart, on both builds. B's generation after (i) was unchanged on
+  wbase and **0 -> 1 on wl3**: the over-revocation, as predicted.
+- p6, w7: 0x0 / 0x19 (wbase / wl3). p6, w2: 0x0 on both. p7, w4 and w7: 0x0 / 0x19.
+- p17 and p18 are 0x19 where the capability was made, and 0x18 where it was not (Y in w7 on wl3; W in w4 and w7 on wl3).
+- p21: 7 7 7 7 7 on wbase; 7 7 7 8 9 on wl3.
+- **The property holds in every wl3 arm.**
+- Instrument note: in wbase w0 the harness's SUCCESS line was printed into the middle of the last CAPPRINT's commit
+  line. winvec.py now also accepts a commit line cut short after "op=CAP". The RVFI log shows the print retired.
+- Earlier cuts: e2919fccd's runs are VOID (a livelock, no window). b67748915's are over-windowed (7-10 windows) and
+  are not graded.
+
+**The ruling** (runtime, 2026-12-01): the over-revocation is acceptable for the experiment bitstream and inside the
+property. It stays an experiment-only ruling; a campaign seal with L3 needs a separate ruling after the numbers. The
+README carries the semantics owner's sentence: "in the window between a PARTIAL stop and its restart, a CREVOKE of a
+fresh child of o can end records of o's run that are not that child's descendants (they are ended by o's restart in
+any case)".
+
+**L3 enabled:** crevoke-sstc-exp 2571e9cf5 (pushed), on c368554fd (the merge of 891afd594).
+- capstone_sublet_life.sv defines SL_FWD1 and SL_SIM_KCHUNK 16 itself unless SL_EXP_L3_OFF is set or a build sets them,
+  and undefines both at the end of the file. No other file reads either.
+- The header block names the three divergences.
+
+**Predictions for 2571e9cf5, no defines** (comb-wt; Sstc included):
+- **Lint**: no name that is not in the b42c8c644 base's lint (lev2-wt lint-base). Counts equal lane I's lint-fix-on
+  (LATCH 44, UNOPTFLAT 39, UNDRIVEN 24), except where Sstc's own lint (Addendum 6) already moved a count.
+- **Window arms** w0/w1/w2/w4/w7: all 21 positions and the wsnap words equal 891afd594's wl3.
+- **crevcost** c1k, s1k, c10k, s10k, c10k-t, s10k-t:
+  - ids and checksums equal l3fix's;
+  - each timer arm's checksum equals its twin's;
+  - record accesses at 10k: l3k16's 21,885 + 625 (one per full chunk) = 22,510 (+-2);
+  - cycles at 10k within 1 % of l3k16 (112.9 and 116.0 per node).
+- **Corrupt-pointer arms**, x1-x4, at K16 (Addendum 7 ran them at K64):
+  - p1 0x1d, p13 0x0 (o still live), p15 0x1 in all four.
+  - x1-x3 corrupt member 64 (slot 144), the last of the 4th chunk of 16. That chunk's boundary check fails after
+    chunks 1-3 (48 records) are released, so the checksum DIFFERS from xbase's. This is the per-chunk detection
+    divergence, now on the bitstream's K.
+  - x4 corrupts member 11, inside chunk 1, so x4 equals xbase at p1 and p10-p15.
+- **sstc**: SUCCESS (tohost 1).
+- **The 57-test Line B regression** against lane H's Sstc run (regsstc/regsstc1):
+  - The 34 tests whose source has no CREVOKE are identical in exceptions, readings, retired counts and RVFI traces.
+  - The other 23 (b5b2-crevint x3, crevsv x2, ctxport x5, nsedge, sbdrain x2; csmint, sublet-life, sublet-ns x8) have
+    no identity prediction. Each difference is read, and one not caused by release order or chunk size is a miss.
