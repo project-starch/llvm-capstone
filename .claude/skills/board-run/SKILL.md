@@ -391,6 +391,7 @@ Read the **last marker** in the run-scoped transcript, never "did not return":
 | no `SQ: G/enter` (ends at `SHA5:`) | **entry stall** — the domain never ran; says nothing about the code |
 | no boot banner / JTAG errors | infra — retry |
 | `ConnectionError`, HTTP 5xx on connect | **console/web-UI outage** — not a board fault |
+| a SILENCE end whose run logged `[fpga-lease] … renew failed` (and often `LOST (no_lease)`, `BadNamespaceError`) | **the console host's network dropped**: infra, not a reading, and never evidence about the bitstream. Check the host's network log at the last byte before blaming the seal (I-18: three "rvbase silences" were Wi-Fi drops, retracted) |
 | connect OK but **zero** UART bytes all run | **AMBIGUOUS** — dead firmware *or* dead UART relay |
 | GUI terminal shows only `?`/mojibake, no text | **web-UI fault** — not board output, not a baud problem |
 | `Proxy Error … Error reading from remote server` | the GUI is **rebooting** — transient, wait and retry |
