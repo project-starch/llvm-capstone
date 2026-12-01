@@ -1,0 +1,358 @@
+# board 1, b42c8c644: the runtime lane's b5b2-suites-2026-11-30 re-run under Amendment 2 98c219197f3b (ctrgate2), four boots
+# cut at 2026-12-01T15:22:51Z; session su-b1-20261201T0817
+
+## every boot's binding grade line (its .grade.txt, last line)
+01-SU-CF: B5B2-SUITE done=yes reader=PASS ctrgate=PASS
+02-SU-CS: B5B2-SUITE done=yes reader=PASS ctrgate=PASS
+03-SU-CS: B5B2-SUITE done=yes reader=PASS ctrgate=PASS
+04-SU-CF: B5B2-SUITE done=yes reader=PASS ctrgate=PASS
+
+## orchestrator log
+2026-12-01T08:17:08Z armed dry=0 board 1; waits for <path>/b5b2linux/b1c-b1-20261201T0422.done
+2026-12-01T08:17:08Z the previous session ended: 'DONE rc=0 at 2026-12-01T08:16:39Z | last: 2026-12-01T08:16:39Z B1 RETURN END: board 1 answers, b42c8c644 resident, the canary read; the runtime lane assigns the board'
+2026-12-01T08:17:09Z gates PASS: Amendment 1 7b1501f8a201 (payload table and the one-board order) on origin/runtime/b5b2-linux; CF 7bfbe274db0fd820 and CS e3669516fcaaf361 (23759368 B) on disk and in their SHA256SUMS; Amendment 2 98c219197f3b; reader b48aa7823ab842b4 = cfdcbedbedae's; ctrgate2 23f414eea97a0aac = dev f4c22200e3b7's; steps.tsv 4e2cbeae51fb1d86; grade-suite a383a0d4d0358a61; seals b42c8c644 and 14f2ef81a resolve; preflight 6daffca3824c
+2026-12-01T08:17:11Z FLASH-START: rc=0: power state before the flash: PWR state 'off' api None READBACK resident = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoc RESULT b42c8c644 RESIDENT on board 1 (caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfi 
+2026-12-01T08:17:11Z FLASH-START: b42c8c644 RESIDENT (readback name lifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16k-merge-f2-hpmtag-lrscfix-tagoverlap6c-pagedtbl-r76-r75d-b5b2n-crev4b-wap-flu-r80-r77_b42c8c644.bit)
+2026-12-01T08:17:11Z 01 SU-CF: PREFLIGHT exit 1 BLOCKED at 08:17:11Z by C10's 20 MB working budget only: C10 BLOCK at 23759368 B (23.76 MB), proceeded by the PREREG's C10 (the size rule only); this size ran on b42c8c644 as K0 (k-b2-20261127T0408-K0, 25,856,520 B, board 2, 2026-11-27; Amendment 2), the size proof
+2026-12-01T08:17:11Z IDLE: board free after 0 s
+2026-12-01T08:59:59Z 01 SU-CF: 59 RUN END rc=0 [lx 16:59:58] end: TRAPTEST: done seen; 668971 chars 59 READBACK after = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16k-merge-f2-hpmtag-lrscfix-tagoverlap6c-pagedtbl-r76-r 59 GRADE rc=0 B5B2-SUITE done=yes reader=PASS ctrgate=PASS 
+2026-12-01T08:59:59Z 01 SU-CF: grade: Run /init present suite-twin-read.py rc=0 ctrgate2.py rc=0 B5B2-SUITE done=yes reader=PASS ctrgate=PASS 
+2026-12-01T08:59:59Z 01 SU-CF: ctrgate2: ctrprobe2.dom 1: 7 complete brackets in 2 repeats, highest rate 0.01727 (<= 0.025); hpmcounter3 trapped (SIGILL); run PASS
+2026-12-01T08:59:59Z 01 SU-CF: ctrgate2: ctrprobe2.plain 1: 7 complete brackets in 2 repeats, highest rate 0.01817 (<= 0.025); hpmcounter3 trapped (SIGILL); run PASS
+2026-12-01T08:59:59Z 01 SU-CF: ctrgate2: ctrprobe2.dom 2: 7 complete brackets in 2 repeats, highest rate 0.01721 (<= 0.025); hpmcounter3 trapped (SIGILL); run PASS
+2026-12-01T08:59:59Z 01 SU-CF: ctrgate2: ctrprobe2.plain 2: 7 complete brackets in 2 repeats, highest rate 0.01720 (<= 0.025); hpmcounter3 trapped (SIGILL); run PASS
+2026-12-01T08:59:59Z 01 SU-CF: ctrgate2: CTRGATE2 PASS
+2026-12-01T08:59:59Z 01 SU-CF: READ: RUN END rc=0, TRAPTEST: done seen, grade done=yes reader=PASS
+2026-12-01T09:02:14Z FLASH-CS: rc=0: power state before the flash: PWR state 'off' api None FLASH END caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16 READBACK after flash = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stc RESULT 14f2ef81a RESIDENT on board 1 (caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfi 
+2026-12-01T09:02:14Z FLASH-CS: 14f2ef81a RESIDENT (readback name caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77-spatial_14f2ef81a.bit)
+2026-12-01T09:02:15Z 02 SU-CS: PREFLIGHT exit 1 BLOCKED at 09:02:15Z by C10's 20 MB working budget only: C10 BLOCK at 23759368 B (23.76 MB), proceeded by the PREREG's C10 (the size rule only); first boot of this size on 14f2ef81a, the size proof
+2026-12-01T09:02:20Z IDLE: board free after 5 s
+2026-12-01T09:45:04Z 02 SU-CS: 04 RUN END rc=0 [lx 17:45:03] end: TRAPTEST: done seen; 668932 chars 04 READBACK after = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16k-merge-f2-hpmtag-lrscfix-tagoverlap6c-pagedtbl-r76-r 04 GRADE rc=0 B5B2-SUITE done=yes reader=PASS ctrgate=PASS 
+2026-12-01T09:45:04Z 02 SU-CS: grade: Run /init present suite-twin-read.py rc=0 ctrgate2.py rc=0 B5B2-SUITE done=yes reader=PASS ctrgate=PASS 
+2026-12-01T09:45:04Z 02 SU-CS: ctrgate2: ctrprobe2.dom 1: 7 complete brackets in 2 repeats, highest rate 0.01867 (<= 0.025); hpmcounter3 trapped (SIGILL); run PASS
+2026-12-01T09:45:04Z 02 SU-CS: ctrgate2: ctrprobe2.plain 1: 7 complete brackets in 2 repeats, highest rate 0.01989 (<= 0.025); hpmcounter3 trapped (SIGILL); run PASS
+2026-12-01T09:45:04Z 02 SU-CS: ctrgate2: ctrprobe2.dom 2: 7 complete brackets in 2 repeats, highest rate 0.01871 (<= 0.025); hpmcounter3 trapped (SIGILL); run PASS
+2026-12-01T09:45:04Z 02 SU-CS: ctrgate2: ctrprobe2.plain 2: 7 complete brackets in 2 repeats, highest rate 0.01744 (<= 0.025); hpmcounter3 trapped (SIGILL); run PASS
+2026-12-01T09:45:04Z 02 SU-CS: ctrgate2: CTRGATE2 PASS
+2026-12-01T09:45:04Z 02 SU-CS: SIZE PROOF on 14f2ef81a: 23759368 B loaded and reached /init
+2026-12-01T09:45:04Z 02 SU-CS: READ: RUN END rc=0, TRAPTEST: done seen, grade done=yes reader=PASS
+2026-12-01T09:45:04Z 03 SU-CS: PREFLIGHT exit 1 BLOCKED at 09:45:04Z by C10's 20 MB working budget only: C10 BLOCK at 23759368 B (23.76 MB), proceeded by the PREREG's C10 (the size rule only); this size ran on 14f2ef81a as su-b1-20261201T0817-02-SU-CS (uart 32756a51267fbfc7), the size proof
+2026-12-01T09:45:09Z IDLE: board free after 5 s
+2026-12-01T10:27:52Z 03 SU-CS: 51 RUN END rc=0 [lx 18:27:50] end: TRAPTEST: done seen; 668931 chars 52 READBACK after = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16k-merge-f2-hpmtag-lrscfix-tagoverlap6c-pagedtbl-r76-r 52 GRADE rc=0 B5B2-SUITE done=yes reader=PASS ctrgate=PASS 
+2026-12-01T10:27:52Z 03 SU-CS: grade: Run /init present suite-twin-read.py rc=0 ctrgate2.py rc=0 B5B2-SUITE done=yes reader=PASS ctrgate=PASS 
+2026-12-01T10:27:52Z 03 SU-CS: ctrgate2: ctrprobe2.dom 1: 7 complete brackets in 2 repeats, highest rate 0.01718 (<= 0.025); hpmcounter3 trapped (SIGILL); run PASS
+2026-12-01T10:27:52Z 03 SU-CS: ctrgate2: ctrprobe2.plain 1: 7 complete brackets in 2 repeats, highest rate 0.01975 (<= 0.025); hpmcounter3 trapped (SIGILL); run PASS
+2026-12-01T10:27:52Z 03 SU-CS: ctrgate2: ctrprobe2.dom 2: 7 complete brackets in 2 repeats, highest rate 0.01739 (<= 0.025); hpmcounter3 trapped (SIGILL); run PASS
+2026-12-01T10:27:52Z 03 SU-CS: ctrgate2: ctrprobe2.plain 2: 7 complete brackets in 2 repeats, highest rate 0.01745 (<= 0.025); hpmcounter3 trapped (SIGILL); run PASS
+2026-12-01T10:27:52Z 03 SU-CS: ctrgate2: CTRGATE2 PASS
+2026-12-01T10:27:52Z 03 SU-CS: READ: RUN END rc=0, TRAPTEST: done seen, grade done=yes reader=PASS
+2026-12-01T10:30:07Z FLASH-BACK: rc=0: power state before the flash: PWR state 'off' api None FLASH END caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16 READBACK after flash = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stc RESULT b42c8c644 RESIDENT on board 1 (caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfi 
+2026-12-01T10:30:07Z FLASH-BACK: b42c8c644 RESIDENT (readback name caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77_b42c8c644.bit)
+2026-12-01T10:30:07Z 04 SU-CF: PREFLIGHT exit 1 BLOCKED at 10:30:07Z by C10's 20 MB working budget only: C10 BLOCK at 23759368 B (23.76 MB), proceeded by the PREREG's C10 (the size rule only); this size ran on b42c8c644 as K0 (k-b2-20261127T0408-K0, 25,856,520 B, board 2, 2026-11-27; Amendment 2), the size proof
+2026-12-01T10:30:13Z IDLE: board free after 5 s
+2026-12-01T11:13:02Z 04 SU-CF: 02 RUN END rc=0 [lx 19:13:01] end: TRAPTEST: done seen; 668966 chars 02 READBACK after = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16k-merge-f2-hpmtag-lrscfix-tagoverlap6c-pagedtbl-r76-r 02 GRADE rc=0 B5B2-SUITE done=yes reader=PASS ctrgate=PASS 
+2026-12-01T11:13:02Z 04 SU-CF: grade: Run /init present suite-twin-read.py rc=0 ctrgate2.py rc=0 B5B2-SUITE done=yes reader=PASS ctrgate=PASS 
+2026-12-01T11:13:02Z 04 SU-CF: ctrgate2: ctrprobe2.dom 1: 7 complete brackets in 2 repeats, highest rate 0.01737 (<= 0.025); hpmcounter3 trapped (SIGILL); run PASS
+2026-12-01T11:13:02Z 04 SU-CF: ctrgate2: ctrprobe2.plain 1: 7 complete brackets in 2 repeats, highest rate 0.01799 (<= 0.025); hpmcounter3 trapped (SIGILL); run PASS
+2026-12-01T11:13:02Z 04 SU-CF: ctrgate2: ctrprobe2.dom 2: 7 complete brackets in 2 repeats, highest rate 0.01740 (<= 0.025); hpmcounter3 trapped (SIGILL); run PASS
+2026-12-01T11:13:02Z 04 SU-CF: ctrgate2: ctrprobe2.plain 2: 7 complete brackets in 2 repeats, highest rate 0.01746 (<= 0.025); hpmcounter3 trapped (SIGILL); run PASS
+2026-12-01T11:13:02Z 04 SU-CF: ctrgate2: CTRGATE2 PASS
+2026-12-01T11:13:02Z 04 SU-CF: READ: RUN END rc=0, TRAPTEST: done seen, grade done=yes reader=PASS
+2026-12-01T11:13:02Z the boots: 4 of 4 READ
+2026-12-01T11:13:02Z SUITES SESSION END: board 1, all 4 boots READ with ctrgate PASS, b42c8c644 resident
+
+## .done
+DONE rc=0 at 2026-12-01T11:13:02Z | last: 2026-12-01T11:13:02Z SUITES SESSION END: board 1, all 4 boots READ with ctrgate PASS, b42c8c644 resident
+
+### boot 01-SU-CF
+#### chain.log
+LX 2026-12-01 08:17:11 START dry=0 board 1 image 7bfbe274db0fd820
+LX 2026-12-01 08:17:11 PREFLIGHT exit 1 BLOCKED at 08:17:11Z by C10's 20 MB working budget only: C10 BLOCK at 23759368 B (23.76 MB), proceeded by the PREREG's C10 (the size rule only); this size ran on b42c8c644 as K0 (k-b2-20261127T0408-K0, 25,856,520 B, board 2, 2026-11-27; Amendment 2), the size proof
+FREE board 1
+LX 2026-12-01 08:17:12 holder started
+LX 2026-12-01 08:17:12 BOOKED 1762
+[fpga-board] 1
+[fpga-lease] board 1: held, until 1796113527.4800563, purpose 'nv-readback.py pid 2956369'
+[fpga-lease] board 1: released (HTTP 200)
+NVRB name 'caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77_b42c8c644.bit' sha256 NOT EXPOSED
+LX 2026-12-01 08:17:13 READBACK before = caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77_b42c8c644.bit rc=3
+LX 2026-12-01 08:59:59 RUN END rc=0 [lx 16:59:58] end: TRAPTEST: done seen; 668971 chars
+[fpga-board] 1
+[fpga-lease] board 1: held, until 1796116093.682142, purpose 'nv-readback.py pid 3033708'
+[fpga-lease] board 1: released (HTTP 200)
+NVRB name 'caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77_b42c8c644.bit' sha256 NOT EXPOSED
+LX 2026-12-01 08:59:59 READBACK after = caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77_b42c8c644.bit rc=3 (0: name and sha256 match; 3: name matches, the console exposes no sha256)
+LX 2026-12-01 08:59:59 GRADE rc=0 B5B2-SUITE done=yes reader=PASS ctrgate=PASS
+UNBOOK 1762: 200
+LX 2026-12-01 08:59:59 UNBOOKED 1762
+LX 2026-12-01 08:59:59 END
+#### grade (binding)
+Run /init present
+  suite-twin-read.py: CF <path>/b5b2linux/su-b1-20261201T0817-01-SU-CF/uart.txt: 440 END lines, 440 rc=0, 2419 BENCH lines over 103 programs; ctrprobe ENDs [('ctrprobe2.dom', '1', '132'), ('ctrprobe2.plain', '1', '132'), ('ctrprobe2.dom', '2', '132'), ('ctrprobe2.plain', '2', '132')]; ctl-empty instret [14, 14, 14, 14]; ctl-loop instret [20397216, 20404036, 20401436, 20407227]
+  suite-twin-read.py: CF: READS
+  suite-twin-read.py: CS <path>/b5b2linux/su-b1-20261201T0817-01-SU-CF/uart.txt: 440 END lines, 440 rc=0, 2419 BENCH lines over 103 programs; ctrprobe ENDs [('ctrprobe2.dom', '1', '132'), ('ctrprobe2.plain', '1', '132'), ('ctrprobe2.dom', '2', '132'), ('ctrprobe2.plain', '2', '132')]; ctl-empty instret [14, 14, 14, 14]; ctl-loop instret [20397216, 20404036, 20401436, 20407227]
+  suite-twin-read.py: CS: READS
+  suite-twin-read.py: checks equal CF vs CS: 103 of 103 programs
+  suite-twin-read.py: SUITE-TWIN PASS
+suite-twin-read.py rc=0
+  ctrgate2.py: ctrprobe2.dom 1: 7 complete brackets in 2 repeats, highest rate 0.01727 (<= 0.025); hpmcounter3 trapped (SIGILL); run PASS
+  ctrgate2.py: ctrprobe2.plain 1: 7 complete brackets in 2 repeats, highest rate 0.01817 (<= 0.025); hpmcounter3 trapped (SIGILL); run PASS
+  ctrgate2.py: ctrprobe2.dom 2: 7 complete brackets in 2 repeats, highest rate 0.01721 (<= 0.025); hpmcounter3 trapped (SIGILL); run PASS
+  ctrgate2.py: ctrprobe2.plain 2: 7 complete brackets in 2 repeats, highest rate 0.01720 (<= 0.025); hpmcounter3 trapped (SIGILL); run PASS
+  ctrgate2.py: CTRGATE2 PASS
+ctrgate2.py rc=0
+B5B2-SUITE done=yes reader=PASS ctrgate=PASS
+#### capture stage/SPEC lines
+TRAPTEST: stage SU-ctrprobe begin
+@@QSTEP-BEGIN SU-ctrprobe
+TRAPTEST: stage SU-ctrprobe bound 600s
+@@QSTEP-END SU-ctrprobe rc=0
+TRAPTEST: stage SU-ctrprobe rc=0
+TRAPTEST: stage SU-su1 begin
+@@QSTEP-BEGIN SU-su1
+TRAPTEST: stage SU-su1 bound 26339s
+@@QSTEP-END SU-su1 rc=0
+TRAPTEST: stage SU-su1 rc=0
+TRAPTEST: done
+
+### boot 02-SU-CS
+#### chain.log
+LX 2026-12-01 09:02:20 START dry=0 board 1 image e3669516fcaaf361
+LX 2026-12-01 09:02:20 PREFLIGHT exit 1 BLOCKED at 09:02:15Z by C10's 20 MB working budget only: C10 BLOCK at 23759368 B (23.76 MB), proceeded by the PREREG's C10 (the size rule only); first boot of this size on 14f2ef81a, the size proof
+FREE board 1
+LX 2026-12-01 09:02:21 holder started
+LX 2026-12-01 09:02:21 BOOKED 1767
+[fpga-board] 1
+[fpga-lease] board 1: held, until 1796116235.844593, purpose 'nv-readback.py pid 3043791'
+[fpga-lease] board 1: released (HTTP 200)
+NVRB name 'caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77-spatial_14f2ef81a.bit' sha256 NOT EXPOSED
+LX 2026-12-01 09:02:21 READBACK before = caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77-spatial_14f2ef81a.bit rc=3
+LX 2026-12-01 09:45:04 RUN END rc=0 [lx 17:45:03] end: TRAPTEST: done seen; 668932 chars
+[fpga-board] 1
+[fpga-lease] board 1: held, until 1796118798.6187994, purpose 'nv-readback.py pid 3111949'
+[fpga-lease] board 1: released (HTTP 200)
+NVRB name 'caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77-spatial_14f2ef81a.bit' sha256 NOT EXPOSED
+LX 2026-12-01 09:45:04 READBACK after = caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77-spatial_14f2ef81a.bit rc=3 (0: name and sha256 match; 3: name matches, the console exposes no sha256)
+LX 2026-12-01 09:45:04 GRADE rc=0 B5B2-SUITE done=yes reader=PASS ctrgate=PASS
+UNBOOK 1767: 200
+LX 2026-12-01 09:45:04 UNBOOKED 1767
+LX 2026-12-01 09:45:04 END
+#### grade (binding)
+Run /init present
+  suite-twin-read.py: CF <path>/b5b2linux/su-b1-20261201T0817-02-SU-CS/uart.txt: 440 END lines, 440 rc=0, 2419 BENCH lines over 103 programs; ctrprobe ENDs [('ctrprobe2.dom', '1', '132'), ('ctrprobe2.plain', '1', '132'), ('ctrprobe2.dom', '2', '132'), ('ctrprobe2.plain', '2', '132')]; ctl-empty instret [14, 14, 14, 14]; ctl-loop instret [20400549, 20402754, 20402464, 20407366]
+  suite-twin-read.py: CF: READS
+  suite-twin-read.py: CS <path>/b5b2linux/su-b1-20261201T0817-02-SU-CS/uart.txt: 440 END lines, 440 rc=0, 2419 BENCH lines over 103 programs; ctrprobe ENDs [('ctrprobe2.dom', '1', '132'), ('ctrprobe2.plain', '1', '132'), ('ctrprobe2.dom', '2', '132'), ('ctrprobe2.plain', '2', '132')]; ctl-empty instret [14, 14, 14, 14]; ctl-loop instret [20400549, 20402754, 20402464, 20407366]
+  suite-twin-read.py: CS: READS
+  suite-twin-read.py: checks equal CF vs CS: 103 of 103 programs
+  suite-twin-read.py: SUITE-TWIN PASS
+suite-twin-read.py rc=0
+  ctrgate2.py: ctrprobe2.dom 1: 7 complete brackets in 2 repeats, highest rate 0.01867 (<= 0.025); hpmcounter3 trapped (SIGILL); run PASS
+  ctrgate2.py: ctrprobe2.plain 1: 7 complete brackets in 2 repeats, highest rate 0.01989 (<= 0.025); hpmcounter3 trapped (SIGILL); run PASS
+  ctrgate2.py: ctrprobe2.dom 2: 7 complete brackets in 2 repeats, highest rate 0.01871 (<= 0.025); hpmcounter3 trapped (SIGILL); run PASS
+  ctrgate2.py: ctrprobe2.plain 2: 7 complete brackets in 2 repeats, highest rate 0.01744 (<= 0.025); hpmcounter3 trapped (SIGILL); run PASS
+  ctrgate2.py: CTRGATE2 PASS
+ctrgate2.py rc=0
+B5B2-SUITE done=yes reader=PASS ctrgate=PASS
+#### capture stage/SPEC lines
+TRAPTEST: stage SU-ctrprobe begin
+@@QSTEP-BEGIN SU-ctrprobe
+TRAPTEST: stage SU-ctrprobe bound 600s
+@@QSTEP-END SU-ctrprobe rc=0
+TRAPTEST: stage SU-ctrprobe rc=0
+TRAPTEST: stage SU-su1 begin
+@@QSTEP-BEGIN SU-su1
+TRAPTEST: stage SU-su1 bound 26339s
+@@QSTEP-END SU-su1 rc=0
+TRAPTEST: stage SU-su1 rc=0
+TRAPTEST: done
+
+### boot 03-SU-CS
+#### chain.log
+LX 2026-12-01 09:45:09 START dry=0 board 1 image e3669516fcaaf361
+LX 2026-12-01 09:45:09 PREFLIGHT exit 1 BLOCKED at 09:45:04Z by C10's 20 MB working budget only: C10 BLOCK at 23759368 B (23.76 MB), proceeded by the PREREG's C10 (the size rule only); this size ran on 14f2ef81a as su-b1-20261201T0817-02-SU-CS (uart 32756a51267fbfc7), the size proof
+FREE board 1
+LX 2026-12-01 09:45:10 holder started
+LX 2026-12-01 09:45:10 BOOKED 1770
+[fpga-board] 1
+[fpga-lease] board 1: held, until 1796118805.4348178, purpose 'nv-readback.py pid 3112501'
+[fpga-lease] board 1: released (HTTP 200)
+NVRB name 'caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77-spatial_14f2ef81a.bit' sha256 NOT EXPOSED
+LX 2026-12-01 09:45:11 READBACK before = caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77-spatial_14f2ef81a.bit rc=3
+LX 2026-12-01 10:27:51 RUN END rc=0 [lx 18:27:50] end: TRAPTEST: done seen; 668931 chars
+[fpga-board] 1
+[fpga-lease] board 1: held, until 1796121366.3475752, purpose 'nv-readback.py pid 3208031'
+[fpga-lease] board 1: released (HTTP 200)
+NVRB name 'caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77-spatial_14f2ef81a.bit' sha256 NOT EXPOSED
+LX 2026-12-01 10:27:52 READBACK after = caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77-spatial_14f2ef81a.bit rc=3 (0: name and sha256 match; 3: name matches, the console exposes no sha256)
+LX 2026-12-01 10:27:52 GRADE rc=0 B5B2-SUITE done=yes reader=PASS ctrgate=PASS
+UNBOOK 1770: 200
+LX 2026-12-01 10:27:52 UNBOOKED 1770
+LX 2026-12-01 10:27:52 END
+#### grade (binding)
+Run /init present
+  suite-twin-read.py: CF <path>/b5b2linux/su-b1-20261201T0817-03-SU-CS/uart.txt: 440 END lines, 440 rc=0, 2419 BENCH lines over 103 programs; ctrprobe ENDs [('ctrprobe2.dom', '1', '132'), ('ctrprobe2.plain', '1', '132'), ('ctrprobe2.dom', '2', '132'), ('ctrprobe2.plain', '2', '132')]; ctl-empty instret [14, 14, 14, 14]; ctl-loop instret [20401131, 20407288, 20402779, 20400436]
+  suite-twin-read.py: CF: READS
+  suite-twin-read.py: CS <path>/b5b2linux/su-b1-20261201T0817-03-SU-CS/uart.txt: 440 END lines, 440 rc=0, 2419 BENCH lines over 103 programs; ctrprobe ENDs [('ctrprobe2.dom', '1', '132'), ('ctrprobe2.plain', '1', '132'), ('ctrprobe2.dom', '2', '132'), ('ctrprobe2.plain', '2', '132')]; ctl-empty instret [14, 14, 14, 14]; ctl-loop instret [20401131, 20407288, 20402779, 20400436]
+  suite-twin-read.py: CS: READS
+  suite-twin-read.py: checks equal CF vs CS: 103 of 103 programs
+  suite-twin-read.py: SUITE-TWIN PASS
+suite-twin-read.py rc=0
+  ctrgate2.py: ctrprobe2.dom 1: 7 complete brackets in 2 repeats, highest rate 0.01718 (<= 0.025); hpmcounter3 trapped (SIGILL); run PASS
+  ctrgate2.py: ctrprobe2.plain 1: 7 complete brackets in 2 repeats, highest rate 0.01975 (<= 0.025); hpmcounter3 trapped (SIGILL); run PASS
+  ctrgate2.py: ctrprobe2.dom 2: 7 complete brackets in 2 repeats, highest rate 0.01739 (<= 0.025); hpmcounter3 trapped (SIGILL); run PASS
+  ctrgate2.py: ctrprobe2.plain 2: 7 complete brackets in 2 repeats, highest rate 0.01745 (<= 0.025); hpmcounter3 trapped (SIGILL); run PASS
+  ctrgate2.py: CTRGATE2 PASS
+ctrgate2.py rc=0
+B5B2-SUITE done=yes reader=PASS ctrgate=PASS
+#### capture stage/SPEC lines
+TRAPTEST: stage SU-ctrprobe begin
+@@QSTEP-BEGIN SU-ctrprobe
+TRAPTEST: stage SU-ctrprobe bound 600s
+@@QSTEP-END SU-ctrprobe rc=0
+TRAPTEST: stage SU-ctrprobe rc=0
+TRAPTEST: stage SU-su1 begin
+@@QSTEP-BEGIN SU-su1
+TRAPTEST: stage SU-su1 bound 26339s
+@@QSTEP-END SU-su1 rc=0
+TRAPTEST: stage SU-su1 rc=0
+TRAPTEST: done
+
+### boot 04-SU-CF
+#### chain.log
+LX 2026-12-01 10:30:13 START dry=0 board 1 image 7bfbe274db0fd820
+LX 2026-12-01 10:30:13 PREFLIGHT exit 1 BLOCKED at 10:30:07Z by C10's 20 MB working budget only: C10 BLOCK at 23759368 B (23.76 MB), proceeded by the PREREG's C10 (the size rule only); this size ran on b42c8c644 as K0 (k-b2-20261127T0408-K0, 25,856,520 B, board 2, 2026-11-27; Amendment 2), the size proof
+FREE board 1
+LX 2026-12-01 10:30:14 holder started
+LX 2026-12-01 10:30:14 BOOKED 1774
+[fpga-board] 1
+[fpga-lease] board 1: held, until 1796121508.702296, purpose 'nv-readback.py pid 3209757'
+[fpga-lease] board 1: released (HTTP 200)
+NVRB name 'caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77_b42c8c644.bit' sha256 NOT EXPOSED
+LX 2026-12-01 10:30:14 READBACK before = caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77_b42c8c644.bit rc=3
+LX 2026-12-01 11:13:02 RUN END rc=0 [lx 19:13:01] end: TRAPTEST: done seen; 668966 chars
+[fpga-board] 1
+[fpga-lease] board 1: held, until 1796124076.6430218, purpose 'nv-readback.py pid 3310354'
+[fpga-lease] board 1: released (HTTP 200)
+NVRB name 'caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77_b42c8c644.bit' sha256 NOT EXPOSED
+LX 2026-12-01 11:13:02 READBACK after = caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77_b42c8c644.bit rc=3 (0: name and sha256 match; 3: name matches, the console exposes no sha256)
+LX 2026-12-01 11:13:02 GRADE rc=0 B5B2-SUITE done=yes reader=PASS ctrgate=PASS
+UNBOOK 1774: 200
+LX 2026-12-01 11:13:02 UNBOOKED 1774
+LX 2026-12-01 11:13:02 END
+#### grade (binding)
+Run /init present
+  suite-twin-read.py: CF <path>/b5b2linux/su-b1-20261201T0817-04-SU-CF/uart.txt: 440 END lines, 440 rc=0, 2419 BENCH lines over 103 programs; ctrprobe ENDs [('ctrprobe2.dom', '1', '132'), ('ctrprobe2.plain', '1', '132'), ('ctrprobe2.dom', '2', '132'), ('ctrprobe2.plain', '2', '132')]; ctl-empty instret [14, 14, 14, 14]; ctl-loop instret [20397864, 20408253, 20404603, 20407697]
+  suite-twin-read.py: CF: READS
+  suite-twin-read.py: CS <path>/b5b2linux/su-b1-20261201T0817-04-SU-CF/uart.txt: 440 END lines, 440 rc=0, 2419 BENCH lines over 103 programs; ctrprobe ENDs [('ctrprobe2.dom', '1', '132'), ('ctrprobe2.plain', '1', '132'), ('ctrprobe2.dom', '2', '132'), ('ctrprobe2.plain', '2', '132')]; ctl-empty instret [14, 14, 14, 14]; ctl-loop instret [20397864, 20408253, 20404603, 20407697]
+  suite-twin-read.py: CS: READS
+  suite-twin-read.py: checks equal CF vs CS: 103 of 103 programs
+  suite-twin-read.py: SUITE-TWIN PASS
+suite-twin-read.py rc=0
+  ctrgate2.py: ctrprobe2.dom 1: 7 complete brackets in 2 repeats, highest rate 0.01737 (<= 0.025); hpmcounter3 trapped (SIGILL); run PASS
+  ctrgate2.py: ctrprobe2.plain 1: 7 complete brackets in 2 repeats, highest rate 0.01799 (<= 0.025); hpmcounter3 trapped (SIGILL); run PASS
+  ctrgate2.py: ctrprobe2.dom 2: 7 complete brackets in 2 repeats, highest rate 0.01740 (<= 0.025); hpmcounter3 trapped (SIGILL); run PASS
+  ctrgate2.py: ctrprobe2.plain 2: 7 complete brackets in 2 repeats, highest rate 0.01746 (<= 0.025); hpmcounter3 trapped (SIGILL); run PASS
+  ctrgate2.py: CTRGATE2 PASS
+ctrgate2.py rc=0
+B5B2-SUITE done=yes reader=PASS ctrgate=PASS
+#### capture stage/SPEC lines
+TRAPTEST: stage SU-ctrprobe begin
+@@QSTEP-BEGIN SU-ctrprobe
+TRAPTEST: stage SU-ctrprobe bound 600s
+@@QSTEP-END SU-ctrprobe rc=0
+TRAPTEST: stage SU-ctrprobe rc=0
+TRAPTEST: stage SU-su1 begin
+@@QSTEP-BEGIN SU-su1
+TRAPTEST: stage SU-su1 bound 26339s
+@@QSTEP-END SU-su1 rc=0
+TRAPTEST: stage SU-su1 rc=0
+TRAPTEST: done
+
+### boot FLASH-BACK
+#### chain.log
+FS 2026-12-01 10:27:52 START dry=0 board 1 seal b42c8c644
+FS 2026-12-01 10:27:52 seal b42c8c644 sha 6a09f34d50842e01 (local sha256 equal to the verdict's); fallback 14f2ef81a sha df9de4d49b21b475934e3a90ee81722ece98f6b1207c893bbc9a475e4c928be9 (local, equal to its verdict's)
+FS 2026-12-01 10:27:58 holder started FPGA_BOARD=1
+FS 2026-12-01 10:27:58 BOOKED 1773
+FS 2026-12-01 10:27:58 power state before the flash: PWR state 'off' api None
+[fpga-board] 1
+[fpga-lease] board 1: held, until 1796121373.4343529, purpose 'nv-readback.py pid 3208193'
+[fpga-lease] board 1: released (HTTP 200)
+NVRB name 'caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77-spatial_14f2ef81a.bit' sha256 NOT EXPOSED
+NVRB MISMATCH
+FS 2026-12-01 10:27:59 FLASH BEGIN caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77_b42c8c644.bit (resident readback rc=1)
+[flash 18:27:59] local sha256 matches the synth lane's sealed hash
+[fpga-board] 1
+[fpga-lease] board 1: held, until 1796121373.7111418, purpose 'flash-bitstream.py pid 3208211'
+[flash 18:27:59] resident before: 'caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77-spatial_14f2ef81a.bit'
+[flash 18:27:59] present in the server store
+[flash 18:28:14] flashing caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77_b42c8c644.bit (~90 s)
+[flash 18:29:44] MANDATORY power cycle: off 8 s, on 15 s
+[flash 18:30:07] resident AFTER power cycle: 'caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77_b42c8c644.bit'
+[flash 18:30:07] powered off
+[flash 18:30:07] unlocked
+[fpga-lease] board 1: released (HTTP 200)
+rc=0
+FS 2026-12-01 10:30:07 FLASH END caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77_b42c8c644.bit rc=0
+[fpga-board] 1
+[fpga-lease] board 1: held, until 1796121501.7728581, purpose 'nv-readback.py pid 3209548'
+[fpga-lease] board 1: released (HTTP 200)
+NVRB name 'caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77_b42c8c644.bit' sha256 NOT EXPOSED
+FS 2026-12-01 10:30:07 READBACK after flash = caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77_b42c8c644.bit rc=3
+FS 2026-12-01 10:30:07 RESULT b42c8c644 RESIDENT on board 1 (caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77_b42c8c644.bit read back); fallback 14f2ef81a registered locally, sha checked
+UNBOOK 1773: 200
+FS 2026-12-01 10:30:07 UNBOOKED 1773
+FS 2026-12-01 10:30:07 END
+
+### boot FLASH-CS
+#### chain.log
+FS 2026-12-01 08:59:59 START dry=0 board 1 seal 14f2ef81a
+FS 2026-12-01 08:59:59 seal 14f2ef81a sha df9de4d49b21b475 (local sha256 equal to the verdict's); fallback b42c8c644 sha 6a09f34d50842e01deff19296c79c5e06021730ce0da37ec01d0fd86270b190a (local, equal to its verdict's)
+FS 2026-12-01 09:00:05 holder started FPGA_BOARD=1
+FS 2026-12-01 09:00:05 BOOKED 1766
+FS 2026-12-01 09:00:06 power state before the flash: PWR state 'off' api None
+[fpga-board] 1
+[fpga-lease] board 1: held, until 1796116100.8264222, purpose 'nv-readback.py pid 3034252'
+[fpga-lease] board 1: released (HTTP 200)
+NVRB name 'caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77_b42c8c644.bit' sha256 NOT EXPOSED
+NVRB MISMATCH
+FS 2026-12-01 09:00:06 FLASH BEGIN caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77-spatial_14f2ef81a.bit (resident readback rc=1)
+[flash 17:00:06] local sha256 matches the synth lane's sealed hash
+[fpga-board] 1
+[fpga-lease] board 1: held, until 1796116101.3308778, purpose 'flash-bitstream.py pid 3034354'
+[flash 17:00:06] resident before: 'caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77_b42c8c644.bit'
+[flash 17:00:07] present in the server store
+[flash 17:00:22] flashing caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77-spatial_14f2ef81a.bit (~90 s)
+[flash 17:01:51] MANDATORY power cycle: off 8 s, on 15 s
+[flash 17:02:14] resident AFTER power cycle: 'caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77-spatial_14f2ef81a.bit'
+[flash 17:02:14] powered off
+[flash 17:02:14] unlocked
+[fpga-lease] board 1: released (HTTP 200)
+rc=0
+FS 2026-12-01 09:02:14 FLASH END caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77-spatial_14f2ef81a.bit rc=0
+[fpga-board] 1
+[fpga-lease] board 1: held, until 1796116229.104126, purpose 'nv-readback.py pid 3043262'
+[fpga-lease] board 1: released (HTTP 200)
+NVRB name 'caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77-spatial_14f2ef81a.bit' sha256 NOT EXPOSED
+FS 2026-12-01 09:02:14 READBACK after flash = caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77-spatial_14f2ef81a.bit rc=3
+FS 2026-12-01 09:02:14 RESULT 14f2ef81a RESIDENT on board 1 (caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77-spatial_14f2ef81a.bit read back); fallback b42c8c644 registered locally, sha checked
+UNBOOK 1766: 200
+FS 2026-12-01 09:02:14 UNBOOKED 1766
+FS 2026-12-01 09:02:14 END
+
+### boot FLASH-START
+#### chain.log
+FS 2026-12-01 08:17:09 START dry=0 board 1 seal b42c8c644
+FS 2026-12-01 08:17:09 seal b42c8c644 sha 6a09f34d50842e01 (local sha256 equal to the verdict's); fallback 14f2ef81a sha df9de4d49b21b475934e3a90ee81722ece98f6b1207c893bbc9a475e4c928be9 (local, equal to its verdict's)
+FS 2026-12-01 08:17:10 holder started FPGA_BOARD=1
+FS 2026-12-01 08:17:10 BOOKED 1761
+FS 2026-12-01 08:17:11 power state before the flash: PWR state 'off' api None
+[fpga-board] 1
+[fpga-lease] board 1: held, until 1796113525.730394, purpose 'nv-readback.py pid 2956265'
+[fpga-lease] board 1: released (HTTP 200)
+NVRB name 'caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77_b42c8c644.bit' sha256 NOT EXPOSED
+FS 2026-12-01 08:17:11 READBACK resident = caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77_b42c8c644.bit rc=3 (no flash)
+FS 2026-12-01 08:17:11 RESULT b42c8c644 RESIDENT on board 1 (caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77_b42c8c644.bit read back); fallback 14f2ef81a registered locally, sha checked
+UNBOOK 1761: 200
+FS 2026-12-01 08:17:11 UNBOOKED 1761
+FS 2026-12-01 08:17:11 END

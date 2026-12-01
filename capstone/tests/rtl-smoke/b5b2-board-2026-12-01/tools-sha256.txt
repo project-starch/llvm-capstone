@@ -1,0 +1,19 @@
+# the board lane's b5b2linux tools these sessions ran, sha256 at 2026-12-01T15:22:51Z (the scripts stay local; their behaviour is in each
+# session's header and the commit message)
+cd07dda5636bb4dbdca2ab35a78f2e3b0ca4e43e37a8687e49ca7a6c78e4635a  orch-t3.sh
+2a44fc5dce7b538b3a6cc30d9f3207e8b3919105a7fd0de3d4e195dba683c519  orch-t3pl.sh
+dad0dfe8bf22391855c34bd07bb68cb74edbfd5c783f78feb42505d9d183b61c  orch-gtr.sh
+7ad682a4b344e67657f90e8a642dbc27375a26417a683e49cd3456bdd3da96a8  orch-b1canary.sh
+6f87a6b5b4633e20c88a5ff7b22ae24de8491442e8ee9c49bbc6fe37ad7896d8  orch-su3.sh
+32ed5f82d50323f3aed93a274ab939f3843651767457ca415389335cc49c31ec  orch-ft.sh
+0f661b500f7abbbd5f6ae7c7855e421174950656e459bb68193bd9119f3c66dc  run-one-i.sh
+e340181839f51cbb377cdbfd89173757b7f8d7922637d5309d7e4c8828173a2d  run-one-i-rt.sh
+d5c3cf31b8721a33f73c373b23afba999bec3f3dbfa13bc34393d60b27b2651d  flash-seal5.sh
+cbd2e657d71ee9feafdf69e0e7d21ccd581ffbacf7df7f47ecc057f31a457de2  pw-state.py
+b976d2884c8c42d5bf85a24ce4d8507ccf8b0c489b192eff8d6965a834ab2f82  grade-spec-chain-v2.py
+73e1af8574fac4a495ea27dae8d038a086500b43cdd66a65122cce4dac85c130  k-grade.py
+a383a0d4d0358a617130a90eb77eaff55397e98c041aa175b26450eb9485db0c  grade-suite3.py
+23f414eea97a0aacc322b9def8692ea9ff7bbe4010ebdf75d699d301865e90ba  suite-kit/ctrgate2.py
+3a09a5be0de369eb391dece6770df49b3460cd6e0ecf3f6e82078ba397aa67cb  t3-kit/grade-t3.py
+fe9082202c2edf30160b6afe77fce62b953b7adb5a390e2a1bc6eb8109092ead  t3-kit/grade-t3pl.py
+f56047dac0156a0c21abc14428ee7c39354b6319c2a92a6028de8255ff39054a  ft-kit/results-ft.py

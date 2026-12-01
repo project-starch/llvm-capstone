@@ -1,0 +1,455 @@
+# board 1, b42c8c644: the nested lane's perl full test (PREREG a9aacad2b606), CF run 1
+# cut at 2026-12-01T15:22:51Z; session ftCF-b1-20261201T0919
+# NOTE: B5TL1-500.perlbench_r=MISS is the registered prediction for CF and CS: test.out differs from SPEC's at lines 130 and 318
+# only (op/leaky-magic.t, one cause-28 fault from a .perl-native child), the twin's d9e88cdc. Every prediction held.
+
+## every boot's binding grade line (its .grade.txt, last line)
+01-CF-ft: B5B2-SPECCHAIN C=ok B5TL1-500.perlbench_r=MISS done=yes
+
+## orchestrator log
+2026-12-01T09:19:05Z armed dry=0 board 1 arm CF; waits for <path>/b5b2linux/su-b1-20261201T0817.done
+2026-12-01T11:13:05Z the previous session ended: 'DONE rc=0 at 2026-12-01T11:13:02Z | last: 2026-12-01T11:13:02Z SUITES SESSION END: board 1, all 4 boots READ with ctrgate PASS, b42c8c644 resident'
+2026-12-01T11:13:06Z gates PASS: PREREG a9aacad2b606 (heading; the CF row d21ba0b53db1224a, 21662216 B) on origin/nested-workloads; payload on disk; results-ft.py f56047dac0156a0c; grader b976d2884c8c42d5; stage root B5TL1; seals b42c8c644 and b42c8c644; preflight dev 18a42a151b49
+2026-12-01T11:13:08Z FLASH-CF: rc=0: power state before the flash: PWR state 'off' api None READBACK resident = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoc RESULT b42c8c644 RESIDENT on board 1 (caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfi 
+2026-12-01T11:13:08Z FLASH-CF: b42c8c644 RESIDENT (readback name lifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16k-merge-f2-hpmtag-lrscfix-tagoverlap6c-pagedtbl-r76-r75d-b5b2n-crev4b-wap-flu-r80-r77_b42c8c644.bit)
+2026-12-01T11:13:08Z 01 CF-ft: PREFLIGHT exit 1 BLOCKED at 11:13:08Z by C10's 20 MB working budget only: C10 BLOCK at 21662216 B, proceeded by the size rule: this size (at most 21,662,216 B) ran on b42c8c644
+2026-12-01T11:13:13Z IDLE: board free after 5 s
+2026-12-01T15:09:35Z 01 CF-ft: 34 RUN END rc=0 [lx 23:09:33] end: TRAPTEST: done seen; 138443 chars 35 READBACK after = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16k-merge-f2-hpmtag-lrscfix-tagoverlap6c-pagedtbl-r76-r 35 GRADE rc=1 B5B2-SPECCHAIN C=ok B5TL1-500.perlbench_r=MISS done=yes 
+2026-12-01T15:09:35Z 01 CF-ft: capture: 136683 chars; OpenSBI banner present; Run /init present C AS PREDICTED: okTRAPTEST: control smoke.dom rc=7 S B5TL1-500.perlbench_r MISS: QSTEP rc=0; read rc=1 
+2026-12-01T15:09:35Z 01 CF-ft: results-ft: capture sha256 2315ae53bba4385f
+2026-12-01T15:09:35Z 01 CF-ft: results-ft: okTRAPTEST: control smoke.dom rc=7
+2026-12-01T15:09:35Z 01 CF-ft: results-ft: @@PSEL native PSEL select 1 errno=0 isset=1
+2026-12-01T15:09:35Z 01 CF-ft: results-ft: @@PSEL native PSEL pselect-timeout 0 errno=0 mask-kept=1
+2026-12-01T15:09:35Z 01 CF-ft: results-ft: @@PSEL native PSEL pselect-masked 0 errno=0
+2026-12-01T15:09:35Z 01 CF-ft: results-ft: @@PSEL native PSEL before-unmask fails=0
+2026-12-01T15:09:35Z 01 CF-ft: results-ft: @@PSEL native User defined signal 1
+2026-12-01T15:09:35Z 01 CF-ft: results-ft: @@PSEL native rc=138
+2026-12-01T15:09:35Z 01 CF-ft: results-ft: @@PSEL protected PSEL select 1 errno=0 isset=1
+2026-12-01T15:09:35Z 01 CF-ft: results-ft: @@PSEL protected PSEL pselect-timeout 0 errno=0 mask-kept=1
+2026-12-01T15:09:35Z 01 CF-ft: results-ft: @@PSEL protected PSEL pselect-masked 0 errno=0
+2026-12-01T15:09:35Z 01 CF-ft: results-ft: @@PSEL protected PSEL before-unmask fails=0
+2026-12-01T15:09:35Z 01 CF-ft: results-ft: @@PSEL protected User defined signal 1
+2026-12-01T15:09:35Z 01 CF-ft: results-ft: @@PSEL protected rc=138
+2026-12-01T15:09:35Z 01 CF-ft: results-ft: TRAPTEST: stage B5TL1-500.perlbench_r bound 21600s
+2026-12-01T15:09:35Z 01 CF-ft: results-ft: @@SPEC-END 0 run capstone-lifetimes 0 rc=0 up0=60.95 up1=340.85 sys=0,0,0 nbench=0  ::
+2026-12-01T15:09:35Z 01 CF-ft: results-ft: @@SPEC-END 1 run capstone-lifetimes 1 rc=0 up0=346.95 up1=13742.54 sys=0,0,0 nbench=0  ::
+2026-12-01T15:09:35Z 01 CF-ft: results-ft: TRAPTEST: stage B5TL1-500.perlbench_r rc=0
+2026-12-01T15:09:35Z 01 CF-ft: results-ft: TRAPTEST: done
+2026-12-01T15:09:35Z 01 CF-ft: results-ft: grade: C AS PREDICTED: okTRAPTEST: control smoke.dom rc=7
+2026-12-01T15:09:35Z 01 CF-ft: results-ft: grade: S B5TL1-500.perlbench_r MISS: QSTEP rc=0; read rc=1
+2026-12-01T15:09:35Z 01 CF-ft: results-ft: grade: READ 500.perlbench_r test capstone-lifetimes: 2/2 commands ended, rc!=0: 0, hashes 560, in-band 4, specdiff 1/2 PASS
+2026-12-01T15:09:35Z 01 CF-ft: results-ft: grade: run0: rc 0 279.9 s instret None cycles None entries None peak_pages None nodes None collections None (bench line NOT fresh)
+2026-12-01T15:09:35Z 01 CF-ft: results-ft: grade: run1: rc 0 13395.59 s instret None cycles None entries None peak_pages None nodes None collections None (bench line NOT fresh)
+2026-12-01T15:09:35Z 01 CF-ft: results-ft: grade: specdiff FAIL: SPEC/benchspec/CPU/500.perlbench_r/data/test/output/test.out test.out :: (specdiff tail omitted)
+2026-12-01T15:09:35Z 01 CF-ft: results-ft: sublet: fault lines 2, distinct pids 1
+2026-12-01T15:09:35Z 01 CF-ft: results-ft:   fault pid 256 cause=28 pc 0x3ff7c01498 comm .perl-native
+2026-12-01T15:09:35Z 01 CF-ft: results-ft: makerand.out 539d02dc10fabf70 43841 B; SPEC 539d02dc10fabf70 43841 B; EQUALS SPEC's
+2026-12-01T15:09:35Z 01 CF-ft: results-ft: test.out d9e88cdc9c12ac02 15572 B; SPEC b41ee90a9ea04241 15555 B; DIFFERS from SPEC's
+2026-12-01T15:09:35Z 01 CF-ft: results-ft:   diff: --- SPEC
+2026-12-01T15:09:35Z 01 CF-ft: results-ft:   diff: +++ B5TL1-500.perlbench_r
+2026-12-01T15:09:35Z 01 CF-ft: results-ft:   diff: @@ -130 +130 @@
+2026-12-01T15:09:35Z 01 CF-ft: results-ft:   diff: @@ -318 +318 @@
+2026-12-01T15:09:35Z 01 CF-ft: results-ft: results-ft.py rc=0
+2026-12-01T15:09:35Z 01 CF-ft: results-ft: diff lines 4 (in <path>/b5b2linux/ftCF-b1-20261201T0919-01-CF-ft.results-ft.txt)
+2026-12-01T15:09:35Z 01 CF-ft: READ: RUN END rc=0, TRAPTEST: done seen, grade done=yes; capture <path>/b5b2linux/ftCF-b1-20261201T0919-01-CF-ft/uart.txt (sha16 2315ae53bba4385f); B5B2-SPECCHAIN C=ok B5TL1-500.perlbench_r=MISS done=yes
+2026-12-01T15:09:35Z PERL-FT SESSION END: board 1, CF READ, b42c8c644 resident; reading and grading are nested's
+
+## .done
+DONE rc=0 at 2026-12-01T15:09:35Z | last: 2026-12-01T15:09:35Z PERL-FT SESSION END: board 1, CF READ, b42c8c644 resident; reading and grading are nested's
+
+### boot 01-CF-ft
+#### chain.log
+LX 2026-12-01 11:13:13 START dry=0 board 1 image d21ba0b53db1224a
+LX 2026-12-01 11:13:13 PREFLIGHT exit 1 BLOCKED at 11:13:08Z by C10's 20 MB working budget only: C10 BLOCK at 21662216 B, proceeded by the size rule: this size (at most 21,662,216 B) ran on b42c8c644
+FREE board 1
+LX 2026-12-01 11:13:14 holder started
+LX 2026-12-01 11:13:14 BOOKED 1781
+[fpga-board] 1
+[fpga-lease] board 1: held, until 1796124089.2607014, purpose 'nv-readback.py pid 3310756'
+[fpga-lease] board 1: released (HTTP 200)
+NVRB name 'caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77_b42c8c644.bit' sha256 NOT EXPOSED
+LX 2026-12-01 11:13:15 READBACK before = caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77_b42c8c644.bit rc=3
+LX 2026-12-01 15:09:34 RUN END rc=0 [lx 23:09:33] end: TRAPTEST: done seen; 138443 chars
+[fpga-board] 1
+[fpga-lease] board 1: held, until 1796138269.2535808, purpose 'nv-readback.py pid 3596535'
+[fpga-lease] board 1: released (HTTP 200)
+NVRB name 'caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77_b42c8c644.bit' sha256 NOT EXPOSED
+LX 2026-12-01 15:09:35 READBACK after = caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77_b42c8c644.bit rc=3 (0: name and sha256 match; 3: name matches, the console exposes no sha256)
+LX 2026-12-01 15:09:35 GRADE rc=1 B5B2-SPECCHAIN C=ok B5TL1-500.perlbench_r=MISS done=yes
+UNBOOK 1781: 200
+LX 2026-12-01 15:09:35 UNBOOKED 1781
+LX 2026-12-01 15:09:35 END
+#### grade (binding)
+capture: 136683 chars; OpenSBI banner present; Run /init present
+  Capstone: register tags kept across M traps, causes 24-30 delegated
+  Boot HART MEDELEG         : 0x000000007f00b109
+  sublet: .dom loader registered
+  TRAPTEST: id uid=0(root) gid=0(root)
+  TRAPTEST: up, kernel 6.1.0, mem MemTotal:         955836 kB
+C AS PREDICTED: okTRAPTEST: control smoke.dom rc=7
+INBAND B5TL1-500.perlbench_r: 3 interleaved line(s) removed
+S B5TL1-500.perlbench_r MISS: QSTEP rc=0; read rc=1
+    READ 500.perlbench_r test capstone-lifetimes: 2/2 commands ended, rc!=0: 0, hashes 560, in-band 4, specdiff 1/2 PASS
+    run0: rc 0 279.9 s instret None cycles None entries None peak_pages None nodes None collections None (bench line NOT fresh)
+    run1: rc 0 13395.59 s instret None cycles None entries None peak_pages None nodes None collections None (bench line NOT fresh)
+    specdiff FAIL: SPEC/benchspec/CPU/500.perlbench_r/data/test/output/test.out test.out :: (specdiff tail omitted)
+  TRAPTEST: stage B5TL1-500.perlbench_r begin
+  TRAPTEST: stage B5TL1-500.perlbench_r bound 21600s
+  TRAPTEST: stage B5TL1-500.perlbench_r rc=0
+  TRAPTEST: dmesg [    0.000000] Kernel command line: earlycon console=ttyS0,57600 rdinit=/init sublet.dom_binfmt=1
+  TRAPTEST: dmesg [    0.197510] captag: bulk=0 (requires firmware S-mode CBZE permission)
+  TRAPTEST: dmesg [    1.144735] sublet: 63-bit Sublet format, exact bounds 0
+  TRAPTEST: dmesg [    1.888143] sublet: .dom loader registered
+  TRAPTEST: dmesg [   41.738195] sublet: smoke.dom[32] enters 0x3ff7ff0000, table 0x824b1000
+  TRAPTEST: dmesg [   42.797250] sublet: psel.dom[37] enters 0x3ff7fe0000, table 0x824b8000
+  TRAPTEST: dmesg [   61.307222] sublet: perlbench_r_bas[75] enters 0x3ff7c00000, table 0x82510000
+  TRAPTEST: dmesg [  350.474291] sublet: .perl-native[113] enters 0x3ff7c00000, table 0x824b6000
+  TRAPTEST: dmesg [  351.428964] sublet: .perl-native[114] enters 0x3ff7c00000, table 0x824b8000
+  TRAPTEST: dmesg [  352.299466] sublet: .perl-native[115] enters 0x3ff7c00000, table 0x82514000
+  TRAPTEST: dmesg [  356.375417] sublet: .perl-native[116] enters 0x3ff7c00000, table 0x824b8000
+  TRAPTEST: dmesg [  358.481850] sublet: .perl-native[117] enters 0x3ff7c00000, table 0x82526000
+  TRAPTEST: dmesg [  359.371596] sublet: .perl-native[118] enters 0x3ff7c00000, table 0x824b6000
+  TRAPTEST: dmesg [  361.667516] sublet: .perl-native[119] enters 0x3ff7c00000, table 0x82526000
+  TRAPTEST: dmesg [  362.785536] sublet: .perl-native[120] enters 0x3ff7c00000, table 0x8250d000
+  TRAPTEST: dmesg [  363.726296] sublet: .perl-native[121] enters 0x3ff7c00000, table 0x82503000
+  TRAPTEST: dmesg [  365.051002] sublet: .perl-native[122] enters 0x3ff7c00000, table 0x81a8b000
+  TRAPTEST: dmesg [  366.755683] sublet: .perl-native[123] enters 0x3ff7c00000, table 0x82522000
+  TRAPTEST: dmesg [  368.402025] sublet: .perl-native[124] enters 0x3ff7c00000, table 0x8251f000
+  TRAPTEST: dmesg [  370.732735] sublet: .perl-native[125] enters 0x3ff7c00000, table 0x82522000
+  TRAPTEST: dmesg [  372.318807] sublet: .perl-native[126] enters 0x3ff7c00000, table 0x8251f000
+  TRAPTEST: dmesg [  373.604456] sublet: .perl-native[127] enters 0x3ff7c00000, table 0x82522000
+  TRAPTEST: dmesg [  375.243482] sublet: .perl-native[128] enters 0x3ff7c00000, table 0x8251f000
+  TRAPTEST: dmesg [  377.620339] sublet: .perl-native[129] enters 0x3ff7c00000, table 0x81a8b000
+  TRAPTEST: dmesg [  378.631102] sublet: .perl-native[130] enters 0x3ff7c00000, table 0x8251f000
+  TRAPTEST: dmesg [  379.570152] sublet: .perl-native[131] enters 0x3ff7c00000, table 0x81a8b000
+  TRAPTEST: dmesg [  381.439913] sublet: .perl-native[132] enters 0x3ff7c00000, table 0x82519000
+  TRAPTEST: dmesg [  383.230449] sublet: .perl-native[133] enters 0x3ff7c00000, table 0x82508000
+  TRAPTEST: dmesg [  405.436190] sublet: .perl-native[135] enters 0x3ff7c00000, table 0x82606000
+  TRAPTEST: dmesg [  406.597743] sublet: .perl-native[136] enters 0x3ff7c00000, table 0x82617000
+  TRAPTEST: dmesg [  407.890326] sublet: .perl-native[137] enters 0x3ff7c00000, table 0x82606000
+  TRAPTEST: dmesg [  409.829594] sublet: .perl-native[138] enters 0x3ff7c00000, table 0x82617000
+  TRAPTEST: dmesg [  411.022348] sublet: .perl-native[139] enters 0x3ff7c00000, table 0x82514000
+  TRAPTEST: dmesg [  412.276432] sublet: .perl-native[140] enters 0x3ff7c00000, table 0x82617000
+  TRAPTEST: dmesg [  413.819609] sublet: .perl-native[141] enters 0x3ff7c00000, table 0x82514000
+  TRAPTEST: dmesg [  420.512531] sublet: .perl-native[142] enters 0x3ff7c00000, table 0x82617000
+  TRAPTEST: dmesg [  428.292923] sublet: .perl-native[143] enters 0x3ff7c00000, table 0x82627000
+  TRAPTEST: dmesg [  429.960773] sublet: .perl-native[144] enters 0x3ff7c00000, table 0x82606000
+  TRAPTEST: dmesg [  447.864079] sublet: .perl-native[145] enters 0x3ff7c00000, table 0x8260c000
+  TRAPTEST: dmesg [  450.326736] sublet: .perl-native[146] enters 0x3ff7c00000, table 0x8260d000
+  TRAPTEST: dmesg [  451.817946] sublet: .perl-native[147] enters 0x3ff7c00000, table 0x8260c000
+  TRAPTEST: dmesg [  453.675769] sublet: .perl-native[148] enters 0x3ff7c00000, table 0x825fb000
+  TRAPTEST: dmesg [  458.651591] sublet: .perl-native[149] enters 0x3ff7c00000, table 0x82603000
+  TRAPTEST: dmesg [  477.890034] sublet: .perl-native[150] enters 0x3ff7c00000, table 0x8260e000
+  TRAPTEST: dmesg [  565.472978] sublet: .perl-native[152] enters 0x3ff7c00000, table 0x8279f000
+  TRAPTEST: dmesg [  581.606367] sublet: .perl-native[153] enters 0x3ff7c00000, table 0x82798000
+  TRAPTEST: dmesg [  602.273603] sublet: .perl-native[154] enters 0x3ff7c00000, table 0x82628000
+  TRAPTEST: dmesg [  639.371996] sublet: .perl-native[155] enters 0x3ff7c00000, table 0x82796000
+  TRAPTEST: dmesg [  656.311190] sublet: .perl-native[157] enters 0x3ff7c00000, table 0x82791000
+  TRAPTEST: dmesg [  704.606912] sublet: .perl-native[158] enters 0x3ff7c00000, table 0x8272b000
+  TRAPTEST: dmesg [  733.109362] sublet: .perl-native[159] enters 0x3ff7c00000, table 0x8278a000
+  TRAPTEST: dmesg [  754.203701] sublet: .perl-native[160] enters 0x3ff7c00000, table 0x81a89000
+  TRAPTEST: dmesg [  771.790502] sublet: .perl-native[162] enters 0x3ff7c00000, table 0x82627000
+  TRAPTEST: dmesg [  780.821726] sublet: .perl-native[163] enters 0x3ff7c00000, table 0x827a4000
+  TRAPTEST: dmesg [  791.842209] sublet: .perl-native[164] enters 0x3ff7c00000, table 0x82792000
+  TRAPTEST: dmesg [ 1034.262021] sublet: .perl-native[167] enters 0x3ff7c00000, table 0x827a1000
+  TRAPTEST: dmesg [ 1063.774498] sublet: .perl-native[168] enters 0x3ff7c00000, table 0x827ae000
+  TRAPTEST: dmesg [ 1070.473554] sublet: .perl-native[169] enters 0x3ff7c00000, table 0x82614000
+  TRAPTEST: dmesg [ 1081.353994] sublet: .perl-native[170] enters 0x3ff7c00000, table 0x8250d000
+  TRAPTEST: dmesg [ 1089.819802] sublet: .perl-native[171] enters 0x3ff7c00000, table 0x8260e000
+  TRAPTEST: dmesg [ 1114.265374] sublet: .perl-native[172] enters 0x3ff7c00000, table 0x82524000
+  TRAPTEST: dmesg [ 1126.819252] sublet: .perl-native[174] enters 0x3ff7c00000, table 0x82624000
+  TRAPTEST: dmesg [ 1135.264385] sublet: .perl-native[175] enters 0x3ff7c00000, table 0x82610000
+  TRAPTEST: dmesg [ 1143.873008] sublet: .perl-native[176] enters 0x3ff7c00000, table 0x826c3000
+  TRAPTEST: dmesg [ 1154.963130] sublet: .perl-native[177] enters 0x3ff7c00000, table 0x825f9000
+  TRAPTEST: dmesg [ 1162.043300] sublet: .perl-native[178] enters 0x3ff7c00000, table 0x82741000
+  TRAPTEST: dmesg [ 1172.953710] sublet: .perl-native[179] enters 0x3ff7c00000, table 0x82618000
+  TRAPTEST: dmesg [ 1184.351766] sublet: .perl-native[180] enters 0x3ff7c00000, table 0x827a1000
+  TRAPTEST: dmesg [ 1193.475839] sublet: .perl-native[181] enters 0x3ff7c00000, table 0x82659000
+  TRAPTEST: dmesg [ 1219.516188] sublet: .perl-native[182] enters 0x3ff7c00000, table 0x82522000
+  TRAPTEST: dmesg [ 1236.530752] sublet: .perl-native[183] enters 0x3ff7c00000, table 0x82524000
+  TRAPTEST: dmesg [ 1259.908861] sublet: .perl-native[185] enters 0x3ff7c00000, table 0x8277d000
+  TRAPTEST: dmesg [ 1268.590665] sublet: .perl-native[186] enters 0x3ff7c00000, table 0x8265d000
+  TRAPTEST: dmesg [ 1280.871973] sublet: .perl-native[187] enters 0x3ff7c00000, table 0x82618000
+  TRAPTEST: dmesg [ 1293.213696] sublet: .perl-native[188] enters 0x3ff7c00000, table 0x8250d000
+  TRAPTEST: dmesg [ 1300.083899] sublet: .perl-native[189] enters 0x3ff7c00000, table 0x827a4000
+  TRAPTEST: dmesg [ 1306.949512] sublet: .perl-native[190] enters 0x3ff7c00000, table 0x82614000
+  TRAPTEST: dmesg [ 1314.081938] sublet: .perl-native[191] enters 0x3ff7c00000, table 0x82524000
+  TRAPTEST: dmesg [ 1327.716317] sublet: .perl-native[192] enters 0x3ff7c00000, table 0x8265c000
+  TRAPTEST: dmesg [ 1336.581439] sublet: .perl-native[193] enters 0x3ff7c00000, table 0x82729000
+  TRAPTEST: dmesg [ 1346.634500] sublet: .perl-native[194] enters 0x3ff7c00000, table 0x8276f000
+  TRAPTEST: dmesg [ 1360.869765] sublet: .perl-native[195] enters 0x3ff7c00000, table 0x82785000
+  TRAPTEST: dmesg [ 1374.649269] sublet: .perl-native[197] enters 0x3ff7c00000, table 0x82523000
+  TRAPTEST: dmesg [ 1396.654255] sublet: .perl-native[198] enters 0x3ff7c00000, table 0x82619000
+  TRAPTEST: dmesg [ 1404.363651] sublet: .perl-native[199] enters 0x3ff7c00000, table 0x82601000
+  TRAPTEST: dmesg [ 1417.479643] sublet: .perl-native[200] enters 0x3ff7c00000, table 0x82742000
+  TRAPTEST: dmesg [ 1428.959999] sublet: .perl-native[201] enters 0x3ff7c00000, table 0x82618000
+  TRAPTEST: dmesg [ 1460.058544] sublet: .perl-native[202] enters 0x3ff7c00000, table 0x8262a000
+  TRAPTEST: dmesg [ 1471.376906] sublet: .perl-native[203] enters 0x3ff7c00000, table 0x82615000
+  TRAPTEST: dmesg [ 1478.404159] sublet: .perl-native[204] enters 0x3ff7c00000, table 0x82610000
+  TRAPTEST: dmesg [ 1491.740385] sublet: .perl-native[206] enters 0x3ff7c00000, table 0x8262b000
+  TRAPTEST: dmesg [ 1501.626875] sublet: .perl-native[207] enters 0x3ff7c00000, table 0x824b8000
+  TRAPTEST: dmesg [ 1516.606312] sublet: .perl-native[208] enters 0x3ff7c00000, table 0x82614000
+  TRAPTEST: dmesg [ 1525.647689] sublet: .perl-native[209] enters 0x3ff7c00000, table 0x82606000
+  TRAPTEST: dmesg [ 1532.113079] sublet: .perl-native[210] enters 0x3ff7c00000, table 0x819a8000
+  TRAPTEST: dmesg [ 1538.848846] sublet: .perl-native[211] enters 0x3ff7c00000, table 0x82526000
+  TRAPTEST: dmesg [ 1594.409001] sublet: .perl-native[212] enters 0x3ff7c00000, table 0x8251a000
+  TRAPTEST: dmesg [ 1604.072905] sublet: .perl-native[213] enters 0x3ff7c00000, table 0x8251d000
+  TRAPTEST: dmesg [ 1611.949956] sublet: .perl-native[215] enters 0x3ff7c00000, table 0x82526000
+  TRAPTEST: dmesg [ 1620.012381] sublet: .perl-native[216] enters 0x3ff7c00000, table 0x8251c000
+  TRAPTEST: dmesg [ 1630.068633] sublet: .perl-native[217] enters 0x3ff7c00000, table 0x82623000
+  TRAPTEST: dmesg [ 1637.786993] sublet: .perl-native[218] enters 0x3ff7c00000, table 0x81a88000
+  TRAPTEST: dmesg [ 1646.574486] sublet: .perl-native[219] enters 0x3ff7c00000, table 0x82521000
+  TRAPTEST: dmesg [ 1653.650112] sublet: .perl-native[220] enters 0x3ff7c00000, table 0x8276b000
+  TRAPTEST: dmesg [ 1662.411865] sublet: .perl-native[221] enters 0x3ff7c00000, table 0x819a8000
+  TRAPTEST: dmesg [ 1669.479489] sublet: .perl-native[222] enters 0x3ff7c00000, table 0x82620000
+  TRAPTEST: dmesg [ 1680.342810] sublet: .perl-native[223] enters 0x3ff7c00000, table 0x82508000
+  TRAPTEST: dmesg [ 1687.613224] sublet: .perl-native[224] enters 0x3ff7c00000, table 0x82509000
+  TRAPTEST: dmesg [ 1698.301427] sublet: .perl-native[225] enters 0x3ff7c00000, table 0x82526000
+  TRAPTEST: dmesg [ 1708.257278] sublet: .perl-native[226] enters 0x3ff7c00000, table 0x825ee000
+  TRAPTEST: dmesg [ 1723.704295] sublet: .perl-native[227] enters 0x3ff7c00000, table 0x82796000
+  TRAPTEST: dmesg [ 1731.729738] sublet: .perl-native[229] enters 0x3ff7c00000, table 0x8252b000
+  TRAPTEST: dmesg [ 1738.626592] sublet: .perl-native[230] enters 0x3ff7c00000, table 0x8250d000
+  TRAPTEST: dmesg [ 1749.416993] sublet: .perl-native[231] enters 0x3ff7c00000, table 0x82741000
+  TRAPTEST: dmesg [ 1755.996201] sublet: .perl-native[232] enters 0x3ff7c00000, table 0x8250b000
+  TRAPTEST: dmesg [ 1773.485534] sublet: .perl-native[233] enters 0x3ff7c00000, table 0x824b8000
+  TRAPTEST: dmesg [ 1793.946099] sublet: .perl-native[234] enters 0x3ff7c00000, table 0x82729000
+  TRAPTEST: dmesg [ 1805.878234] sublet: .perl-native[235] enters 0x3ff7c00000, table 0x82659000
+  TRAPTEST: dmesg [ 1812.789517] sublet: .perl-native[236] enters 0x3ff7c00000, table 0x82742000
+  TRAPTEST: dmesg [ 1822.873458] sublet: .perl-native[237] enters 0x3ff7c00000, table 0x8265c000
+  TRAPTEST: dmesg [ 1833.817083] sublet: .perl-native[238] enters 0x3ff7c00000, table 0x825fc000
+  TRAPTEST: dmesg [ 1847.377065] sublet: .perl-native[239] enters 0x3ff7c00000, table 0x825ef000
+  TRAPTEST: dmesg [ 1859.652127] sublet: .perl-native[241] enters 0x3ff7c00000, table 0x8276b000
+  TRAPTEST: dmesg [ 1868.454004] sublet: .perl-native[242] enters 0x3ff7c00000, table 0x8251c000
+  TRAPTEST: dmesg [ 1894.260835] sublet: .perl-native[243] enters 0x3ff7c00000, table 0x82528000
+  TRAPTEST: dmesg [ 1917.348311] sublet: .perl-native[244] enters 0x3ff7c00000, table 0x82508000
+  TRAPTEST: dmesg [ 1933.635322] sublet: .perl-native[245] enters 0x3ff7c00000, table 0x826f4000
+  TRAPTEST: dmesg [ 1942.902576] sublet: .perl-native[246] enters 0x3ff7c00000, table 0x8262f000
+  TRAPTEST: dmesg [ 1955.465894] sublet: .perl-native[247] enters 0x3ff7c00000, table 0x8260a000
+  TRAPTEST: dmesg [ 1972.367314] sublet: .perl-native[249] enters 0x3ff7c00000, table 0x8276a000
+  TRAPTEST: dmesg [ 1988.361109] sublet: .perl-native[250] enters 0x3ff7c00000, table 0x82772000
+  TRAPTEST: dmesg [ 2001.490549] sublet: .perl-native[251] enters 0x3ff7c00000, table 0x82622000
+  TRAPTEST: dmesg [ 2008.363427] sublet: .perl-native[252] enters 0x3ff7c00000, table 0x8251a000
+  TRAPTEST: dmesg [ 2018.156441] sublet: .perl-native[253] enters 0x3ff7c00000, table 0x82728000
+  TRAPTEST: dmesg [ 2030.912400] sublet: .perl-native[254] enters 0x3ff7c00000, table 0x8276f000
+  TRAPTEST: dmesg [ 2043.532277] sublet: .perl-native[255] enters 0x3ff7c00000, table 0x826f4000
+  TRAPTEST: dmesg [ 2079.845327] sublet: .perl-native[256] enters 0x3ff7c00000, table 0x82528000
+  TRAPTEST: dmesg [ 2088.617715] sublet: fault cause=28 pc=0x3ff7c01498 address=0x3ff7bfff58 pid=256 comm=.perl-native ra=0x3ff7c34ff6 fp=0x3ff7f26f90 entry=0x3ff
+  TRAPTEST: dmesg [ 2089.273185] sublet: .perl-native[257] enters 0x3ff7c00000, table 0x81a87000
+  TRAPTEST: dmesg [ 2102.438296] sublet: .perl-native[259] enters 0x3ff7c00000, table 0x82500000
+  TRAPTEST: dmesg [ 2111.133657] sublet: .perl-native[260] enters 0x3ff7c00000, table 0x82525000
+  TRAPTEST: dmesg [ 2133.171621] sublet: .perl-native[261] enters 0x3ff7c00000, table 0x8250f000
+  TRAPTEST: dmesg [ 2150.456121] sublet: .perl-native[262] enters 0x3ff7c00000, table 0x8274f000
+  TRAPTEST: dmesg [ 2159.095648] sublet: .perl-native[263] enters 0x3ff7c00000, table 0x8251e000
+  TRAPTEST: dmesg [ 2175.900553] sublet: .perl-native[264] enters 0x3ff7c00000, table 0x8260f000
+  TRAPTEST: dmesg [ 2183.633503] sublet: .perl-native[265] enters 0x3ff7c00000, table 0x81a8f000
+  TRAPTEST: dmesg [ 2190.133951] sublet: .perl-native[266] enters 0x3ff7c00000, table 0x82529000
+  TRAPTEST: dmesg [ 2199.735539] sublet: .perl-native[267] enters 0x3ff7c00000, table 0x8260f000
+  TRAPTEST: dmesg [ 2206.445424] sublet: .perl-native[268] enters 0x3ff7c00000, table 0x82729000
+  TRAPTEST: dmesg [ 2213.947769] sublet: .perl-native[270] enters 0x3ff7c00000, table 0x82503000
+  TRAPTEST: dmesg [ 2236.016351] sublet: .perl-native[271] enters 0x3ff7c00000, table 0x82792000
+  TRAPTEST: dmesg [ 2254.065780] sublet: .perl-native[272] enters 0x3ff7c00000, table 0x82605000
+  TRAPTEST: dmesg [ 2261.547712] sublet: .perl-native[273] enters 0x3ff7c00000, table 0x82500000
+  TRAPTEST: dmesg [ 2271.134217] sublet: .perl-native[274] enters 0x3ff7c00000, table 0x8278c000
+  TRAPTEST: dmesg [ 2280.989823] sublet: .perl-native[275] enters 0x3ff7c00000, table 0x827a1000
+  TRAPTEST: dmesg [ 2290.254716] sublet: .perl-native[276] enters 0x3ff7c00000, table 0x81a8b000
+  TRAPTEST: dmesg [ 2301.873850] sublet: .perl-native[277] enters 0x3ff7c00000, table 0x82514000
+  TRAPTEST: dmesg [ 2400.393369] sublet: .perl-native[279] enters 0x3ff7c00000, table 0x8274f000
+  TRAPTEST: dmesg [ 2409.289048] sublet: .perl-native[280] enters 0x3ff7c00000, table 0x82788000
+  TRAPTEST: dmesg [ 2416.166073] sublet: .perl-native[281] enters 0x3ff7c00000, table 0x82403000
+  TRAPTEST: dmesg [ 2424.645770] sublet: .perl-native[282] enters 0x3ff7c00000, table 0x8258a000
+  TRAPTEST: dmesg [ 2433.901533] sublet: .perl-native[283] enters 0x3ff7c00000, table 0x82742000
+  TRAPTEST: dmesg [ 2445.605734] sublet: .perl-native[284] enters 0x3ff7c00000, table 0x82659000
+  TRAPTEST: dmesg [ 2689.583506] sublet: .perl-native[287] enters 0x3ff7c00000, table 0x8274f000
+  TRAPTEST: dmesg [ 2707.392767] sublet: .perl-native[289] enters 0x3ff7c00000, table 0x8250c000
+  TRAPTEST: dmesg [ 2714.773609] sublet: .perl-native[290] enters 0x3ff7c00000, table 0x827ae000
+  TRAPTEST: dmesg [ 2727.211862] sublet: .perl-native[291] enters 0x3ff7c00000, table 0x82508000
+  TRAPTEST: dmesg [ 2738.178853] sublet: .perl-native[292] enters 0x3ff7c00000, table 0x824ff000
+  TRAPTEST: dmesg [ 2747.377930] sublet: .perl-native[293] enters 0x3ff7c00000, table 0x8258a000
+  TRAPTEST: dmesg [ 2757.988590] sublet: .perl-native[294] enters 0x3ff7c00000, table 0x8278a000
+  TRAPTEST: dmesg [ 2765.541137] sublet: .perl-native[295] enters 0x3ff7c00000, table 0x82742000
+  TRAPTEST: dmesg [ 2778.752672] sublet: .perl-native[296] enters 0x3ff7c00000, table 0x82622000
+  TRAPTEST: dmesg [ 2810.028928] sublet: .perl-native[297] enters 0x3ff7c00000, table 0x82740000
+  TRAPTEST: dmesg [ 2824.316108] sublet: .perl-native[299] enters 0x3ff7c00000, table 0x82658000
+  TRAPTEST: dmesg [ 2876.950011] sublet: .perl-native[300] enters 0x3ff7c00000, table 0x8278f000
+  TRAPTEST: dmesg [ 2889.820345] sublet: .perl-native[301] enters 0x3ff7c00000, table 0x82795000
+  TRAPTEST: dmesg [ 2926.119812] sublet: .perl-native[302] enters 0x3ff7c00000, table 0x82622000
+  TRAPTEST: dmesg [ 2941.213317] sublet: .perl-native[304] enters 0x3ff7c00000, table 0x82740000
+  TRAPTEST: dmesg [ 2948.648338] sublet: .perl-native[305] enters 0x3ff7c00000, table 0x82623000
+  TRAPTEST: dmesg [ 2955.636428] sublet: .perl-native[306] enters 0x3ff7c00000, table 0x8278e000
+  TRAPTEST: dmesg [ 2970.237726] sublet: .perl-native[307] enters 0x3ff7c00000, table 0x82506000
+  TRAPTEST: dmesg [ 2979.424226] sublet: .perl-native[308] enters 0x3ff7c00000, table 0x8250c000
+  TRAPTEST: dmesg [ 2991.462305] sublet: .perl-native[309] enters 0x3ff7c00000, table 0x8258b000
+  TRAPTEST: dmesg [ 2998.939853] sublet: .perl-native[310] enters 0x3ff7c00000, table 0x824b6000
+  TRAPTEST: dmesg [ 3005.620540] sublet: .perl-native[311] enters 0x3ff7c00000, table 0x827a5000
+  TRAPTEST: dmesg [ 3064.536824] sublet: .perl-native[313] enters 0x3ff7c00000, table 0x8258d000
+  TRAPTEST: dmesg [ 3075.792259] sublet: .perl-native[314] enters 0x3ff7c00000, table 0x82601000
+  TRAPTEST: dmesg [ 3091.353181] sublet: .perl-native[315] enters 0x3ff7c00000, table 0x82775000
+  TRAPTEST: dmesg [ 3228.615972] sublet: .perl-native[317] enters 0x3ff7c00000, table 0x82509000
+  TRAPTEST: dmesg [ 3250.952141] sublet: .perl-native[318] enters 0x3ff7c00000, table 0x81a8f000
+  TRAPTEST: dmesg [ 3259.945738] sublet: .perl-native[319] enters 0x3ff7c00000, table 0x82776000
+  TRAPTEST: dmesg [ 3273.729010] sublet: .perl-native[320] enters 0x3ff7c00000, table 0x82748000
+  TRAPTEST: dmesg [ 3305.562168] sublet: .perl-native[322] enters 0x3ff7c00000, table 0x82618000
+  TRAPTEST: dmesg [ 3344.952377] sublet: .perl-native[323] enters 0x3ff7c00000, table 0x825fd000
+  TRAPTEST: dmesg [ 3353.744306] sublet: .perl-native[324] enters 0x3ff7c00000, table 0x82513000
+  TRAPTEST: dmesg [ 3366.982964] sublet: .perl-native[325] enters 0x3ff7c00000, table 0x82521000
+  TRAPTEST: dmesg [ 3378.222788] sublet: .perl-native[326] enters 0x3ff7c00000, table 0x8252b000
+  TRAPTEST: dmesg [ 3397.478447] sublet: .perl-native[327] enters 0x3ff7c00000, table 0x82600000
+  TRAPTEST: dmesg [ 3409.679619] sublet: .perl-native[328] enters 0x3ff7c00000, table 0x81a82000
+  TRAPTEST: dmesg [ 3421.200320] sublet: .perl-native[330] enters 0x3ff7c00000, table 0x81a8b000
+  TRAPTEST: dmesg [ 3429.664095] sublet: .perl-native[331] enters 0x3ff7c00000, table 0x81a8f000
+  TRAPTEST: dmesg [ 3442.805992] sublet: .perl-native[332] enters 0x3ff7c00000, table 0x827a3000
+  TRAPTEST: dmesg [ 3458.884709] sublet: .perl-native[333] enters 0x3ff7c00000, table 0x81a81000
+  TRAPTEST: dmesg [ 3479.463504] sublet: .perl-native[334] enters 0x3ff7c00000, table 0x81a82000
+  TRAPTEST: dmesg [ 3498.086734] sublet: .perl-native[335] enters 0x3ff7c00000, table 0x81a88000
+  TRAPTEST: dmesg [ 3505.003393] sublet: .perl-native[336] enters 0x3ff7c00000, table 0x82619000
+  TRAPTEST: dmesg [ 3523.817101] sublet: .perl-native[337] enters 0x3ff7c00000, table 0x82773000
+  TRAPTEST: dmesg [ 3531.933939] sublet: .perl-native[338] enters 0x3ff7c00000, table 0x82526000
+  TRAPTEST: dmesg [ 3544.373442] sublet: .perl-native[340] enters 0x3ff7c00000, table 0x81a82000
+  TRAPTEST: dmesg [ 3553.756458] sublet: .perl-native[341] enters 0x3ff7c00000, table 0x82606000
+  TRAPTEST: dmesg [ 3560.479211] sublet: .perl-native[342] enters 0x3ff7c00000, table 0x82521000
+  TRAPTEST: dmesg [ 3578.271154] sublet: .perl-native[343] enters 0x3ff7c00000, table 0x819ab000
+  TRAPTEST: dmesg [ 3588.084444] sublet: .perl-native[344] enters 0x3ff7c00000, table 0x81a8b000
+  TRAPTEST: dmesg [ 3603.399565] sublet: .perl-native[345] enters 0x3ff7c00000, table 0x824b8000
+  TRAPTEST: dmesg [ 3610.081043] sublet: .perl-native[346] enters 0x3ff7c00000, table 0x82505000
+  TRAPTEST: dmesg [ 3619.013955] sublet: .perl-native[347] enters 0x3ff7c00000, table 0x81a87000
+  TRAPTEST: dmesg [ 3626.631218] sublet: .perl-native[348] enters 0x3ff7c00000, table 0x82507000
+  TRAPTEST: dmesg [ 3636.684506] sublet: .perl-native[349] enters 0x3ff7c00000, table 0x824b8000
+  TRAPTEST: dmesg [ 3648.848485] sublet: .perl-native[350] enters 0x3ff7c00000, table 0x82604000
+  TRAPTEST: dmesg [ 3656.111858] sublet: .perl-native[351] enters 0x3ff7c00000, table 0x82513000
+  TRAPTEST: dmesg [ 3669.561492] sublet: .perl-native[353] enters 0x3ff7c00000, table 0x81a8d000
+  TRAPTEST: dmesg [ 3676.940065] sublet: .perl-native[354] enters 0x3ff7c00000, table 0x8261a000
+  TRAPTEST: dmesg [ 3712.686925] sublet: .perl-native[355] enters 0x3ff7c00000, table 0x82773000
+  TRAPTEST: dmesg [ 3719.839806] sublet: .perl-native[356] enters 0x3ff7c00000, table 0x827a1000
+  TRAPTEST: dmesg [ 3726.270213] sublet: .perl-native[357] enters 0x3ff7c00000, table 0x827a4000
+  TRAPTEST: dmesg [ 3771.646810] sublet: .perl-native[358] enters 0x3ff7c00000, table 0x82514000
+  TRAPTEST: dmesg [ 3776.376654] sublet: .perl-native[359] enters 0x3ff7c00000, table 0x827af000
+  TRAPTEST: dmesg [ 3779.911899] sublet: .perl-native[361] enters 0x3ff7c00000, table 0x82600000
+  TRAPTEST: dmesg [ 3783.138227] sublet: .perl-native[362] enters 0x3ff7c00000, table 0x827af000
+  TRAPTEST: dmesg [ 3794.166064] sublet: .perl-native[363] enters 0x3ff7c00000, table 0x827a3000
+  TRAPTEST: dmesg [ 3870.102474] sublet: .perl-native[364] enters 0x3ff7c00000, table 0x82604000
+  TRAPTEST: dmesg [ 3947.848147] sublet: .perl-native[366] enters 0x3ff7c00000, table 0x82403000
+  TRAPTEST: dmesg [ 3984.915416] sublet: .perl-native[367] enters 0x3ff7c00000, table 0x827a3000
+  TRAPTEST: dmesg [ 3998.943709] sublet: .perl-native[368] enters 0x3ff7c00000, table 0x82594000
+  TRAPTEST: dmesg [ 4122.349079] sublet: .perl-native[370] enters 0x3ff7c00000, table 0x825ca000
+  TRAPTEST: dmesg [ 7110.323376] sublet: .perl-native[396] enters 0x3ff7c00000, table 0x826b9000
+  TRAPTEST: dmesg [ 7154.441148] sublet: .perl-native[398] enters 0x3ff7c00000, table 0x8269f000
+  TRAPTEST: dmesg [ 7348.529969] sublet: .perl-native[400] enters 0x3ff7c00000, table 0x827a8000
+  TRAPTEST: dmesg [ 7428.520214] sublet: .perl-native[402] enters 0x3ff7c00000, table 0x827ad000
+  TRAPTEST: dmesg [ 7436.856042] sublet: .perl-native[403] enters 0x3ff7c00000, table 0x824ff000
+  TRAPTEST: dmesg [ 7444.887094] sublet: .perl-native[404] enters 0x3ff7c00000, table 0x8268d000
+  TRAPTEST: dmesg [ 7453.223125] sublet: .perl-native[405] enters 0x3ff7c00000, table 0x827a3000
+  TRAPTEST: dmesg [ 7459.743065] sublet: .perl-native[406] enters 0x3ff7c00000, table 0x827aa000
+  TRAPTEST: dmesg [ 7466.239729] sublet: .perl-native[407] enters 0x3ff7c00000, table 0x82699000
+  TRAPTEST: dmesg [ 7914.814175] sublet: .perl-native[412] enters 0x3ff7c00000, table 0x825cc000
+  TRAPTEST: dmesg [ 7936.172884] sublet: .perl-native[413] enters 0x3ff7c00000, table 0x826b3000
+  TRAPTEST: dmesg [ 8126.347264] sublet: .perl-native[416] enters 0x3ff7c00000, table 0x82606000
+  TRAPTEST: dmesg [ 8135.846044] sublet: .perl-native[417] enters 0x3ff7c00000, table 0x826b5000
+  TRAPTEST: dmesg [ 8267.357572] sublet: .perl-native[419] enters 0x3ff7c00000, table 0x825c3000
+  TRAPTEST: dmesg [ 8302.089068] sublet: .perl-native[420] enters 0x3ff7c00000, table 0x82679000
+  TRAPTEST: dmesg [ 8558.035440] sublet: .perl-native[423] enters 0x3ff7c00000, table 0x8269a000
+  TRAPTEST: dmesg [ 8874.317681] sublet: .perl-native[427] enters 0x3ff7c00000, table 0x8264c000
+  TRAPTEST: dmesg [ 9183.393779] sublet: .perl-native[430] enters 0x3ff7c00000, table 0x81a82000
+  TRAPTEST: dmesg [ 9509.612949] sublet: .perl-native[434] enters 0x3ff7c00000, table 0x826b9000
+  TRAPTEST: dmesg [ 9839.185624] sublet: .perl-native[438] enters 0x3ff7c00000, table 0x826be000
+  TRAPTEST: dmesg [10248.336435] sublet: .perl-native[442] enters 0x3ff7c00000, table 0x827b7000
+  TRAPTEST: dmesg [10578.348487] sublet: .perl-native[446] enters 0x3ff7c00000, table 0x82403000
+  TRAPTEST: dmesg [10589.443169] sublet: .perl-native[447] enters 0x3ff7c00000, table 0x82693000
+  TRAPTEST: dmesg [10613.717878] sublet: .perl-native[448] enters 0x3ff7c00000, table 0x82619000
+  TRAPTEST: dmesg [10638.032791] sublet: .perl-native[449] enters 0x3ff7c00000, table 0x82678000
+  TRAPTEST: dmesg [10645.411501] sublet: .perl-native[450] enters 0x3ff7c00000, table 0x82526000
+  TRAPTEST: dmesg [10669.952555] sublet: .perl-native[452] enters 0x3ff7c00000, table 0x827fd000
+  TRAPTEST: dmesg [10676.143333] sublet: .perl-native[453] enters 0x3ff7c00000, table 0x8251a000
+  TRAPTEST: dmesg [10682.286630] sublet: .perl-native[454] enters 0x3ff7c00000, table 0x8268c000
+  TRAPTEST: dmesg [10688.463472] sublet: .perl-native[455] enters 0x3ff7c00000, table 0x8268d000
+  TRAPTEST: dmesg [10694.669280] sublet: .perl-native[456] enters 0x3ff7c00000, table 0x825e2000
+  TRAPTEST: dmesg [10700.883034] sublet: .perl-native[457] enters 0x3ff7c00000, table 0x82678000
+  TRAPTEST: dmesg [10701.800955] sublet: .perl-native[458] enters 0x3ff7c00000, table 0x827a2000
+  TRAPTEST: dmesg [10708.733121] sublet: .perl-native[459] enters 0x3ff7c00000, table 0x82614000
+  TRAPTEST: dmesg [10726.559822] sublet: .perl-native[460] enters 0x3ff7c00000, table 0x82606000
+  TRAPTEST: dmesg [10738.359155] sublet: .perl-native[461] enters 0x3ff7c00000, table 0x826ce000
+  TRAPTEST: dmesg [10754.417860] sublet: .perl-native[462] enters 0x3ff7c00000, table 0x82686000
+  TRAPTEST: dmesg [10765.060411] sublet: .perl-native[463] enters 0x3ff7c00000, table 0x827ba000
+  TRAPTEST: dmesg [10784.973751] sublet: .perl-native[465] enters 0x3ff7c00000, table 0x826c7000
+  TRAPTEST: dmesg [10794.124211] sublet: .perl-native[466] enters 0x3ff7c00000, table 0x826c4000
+  TRAPTEST: dmesg [10814.835781] sublet: .perl-native[467] enters 0x3ff7c00000, table 0x824ff000
+  TRAPTEST: dmesg [10824.226837] sublet: .perl-native[468] enters 0x3ff7c00000, table 0x81a8b000
+  TRAPTEST: dmesg [10832.963080] sublet: .perl-native[469] enters 0x3ff7c00000, table 0x82673000
+  TRAPTEST: dmesg [10861.534284] sublet: .perl-native[470] enters 0x3ff7c00000, table 0x825e3000
+  TRAPTEST: dmesg [10892.804074] sublet: .perl-native[472] enters 0x3ff7c00000, table 0x827b7000
+  TRAPTEST: dmesg [10904.967874] sublet: .perl-native[473] enters 0x3ff7c00000, table 0x8268b000
+  TRAPTEST: dmesg [10915.182383] sublet: .perl-native[474] enters 0x3ff7c00000, table 0x825c8000
+  TRAPTEST: dmesg [10930.483182] sublet: .perl-native[475] enters 0x3ff7c00000, table 0x81a81000
+  TRAPTEST: dmesg [10939.693903] sublet: .perl-native[476] enters 0x3ff7c00000, table 0x824ff000
+  TRAPTEST: dmesg [10972.206263] sublet: .perl-native[477] enters 0x3ff7c00000, table 0x825c8000
+  TRAPTEST: dmesg [10982.478119] sublet: .perl-native[478] enters 0x3ff7c00000, table 0x827a0000
+  TRAPTEST: dmesg [10991.266436] sublet: .perl-native[479] enters 0x3ff7c00000, table 0x8267d000
+  TRAPTEST: dmesg [10998.848373] sublet: .perl-native[480] enters 0x3ff7c00000, table 0x82698000
+  TRAPTEST: dmesg [11012.479153] sublet: .perl-native[482] enters 0x3ff7c00000, table 0x826c1000
+  TRAPTEST: dmesg [11021.556726] sublet: .perl-native[483] enters 0x3ff7c00000, table 0x825cb000
+  TRAPTEST: dmesg [11033.509335] sublet: .perl-native[484] enters 0x3ff7c00000, table 0x82614000
+  TRAPTEST: dmesg [13375.342863] sublet: .perl-native[504] enters 0x3ff7c00000, table 0x825cb000
+  TRAPTEST: dmesg [13384.943674] sublet: .perl-native[505] enters 0x3ff7c00000, table 0x81952000
+  TRAPTEST: dmesg [13403.272343] sublet: .perl-native[506] enters 0x3ff7c00000, table 0x826bd000
+  TRAPTEST: dmesg [13418.817835] sublet: .perl-native[507] enters 0x3ff7c00000, table 0x82606000
+  TRAPTEST: dmesg [13437.121470] sublet: .perl-native[509] enters 0x3ff7c00000, table 0x81a8f000
+  TRAPTEST: dmesg [13451.639961] sublet: .perl-native[510] enters 0x3ff7c00000, table 0x82615000
+  TRAPTEST: dmesg [13456.173510] sublet: .perl-native[511] enters 0x3ff7c00000, table 0x8252a000
+  TRAPTEST: dmesg [13460.758762] sublet: .perl-native[512] enters 0x3ff7c00000, table 0x82500000
+  TRAPTEST: dmesg [13472.449035] sublet: .perl-native[513] enters 0x3ff7c00000, table 0x825cb000
+  TRAPTEST: dmesg [13477.156427] sublet: .perl-native[514] enters 0x3ff7c00000, table 0x827ad000
+  TRAPTEST: dmesg [13501.766853] sublet: .perl-native[515] enters 0x3ff7c00000, table 0x82593000
+  TRAPTEST: dmesg [13513.838905] sublet: .perl-native[516] enters 0x3ff7c00000, table 0x8268a000
+  TRAPTEST: dmesg [13518.544230] sublet:[13932.088797] reboot: System halted
+  TRAPTEST: dmesg [13527.729273] sublet: .perl-native[518] enters 0x3ff7c00000, table 0x81948000
+  TRAPTEST: dmesg [13536.966849] sublet: .perl-native[519] enters 0x3ff7c00000, table 0x82611000
+  TRAPTEST: dmesg [13547.313354] sublet: .perl-native[521] enters 0x3ff7c00000, table 0x82763000
+  TRAPTEST: dmesg [13556.463738] sublet: .perl-native[522] enters 0x3ff7c00000, table 0x825de000
+  TRAPTEST: dmesg [13565.742832] sublet: .perl-native[523] enters 0x3ff7c00000, table 0x825cb000
+  TRAPTEST: dmesg [13574.991156] sublet: .perl-native[524] enters 0x3ff7c00000, table 0x825d5000
+  TRAPTEST: dmesg [13584.294501] sublet: .perl-native[525] enters 0x3ff7c00000, table 0x82593000
+  TRAPTEST: dmesg [13593.680563] sublet: .perl-native[526] enters 0x3ff7c00000, table 0x825d1000
+  TRAPTEST: dmesg [13603.093783] sublet: .perl-native[527] enters 0x3ff7c00000, table 0x81944000
+  TRAPTEST: dmesg [13612.269246] sublet: .perl-native[528] enters 0x3ff7c00000, table 0x826c1000
+  TRAPTEST: dmesg [13621.488125] sublet: .perl-native[529] enters 0x3ff7c00000, table 0x827ad000
+  TRAPTEST: dmesg [13630.801101] sublet: .perl-native[530] enters 0x3ff7c00000, table 0x8194d000
+  TRAPTEST: dmesg [13640.213141] sublet: .perl-native[531] enters 0x3ff7c00000, table 0x82762000
+  TRAPTEST: dmesg [13649.516382] sublet: .perl-native[532] enters 0x3ff7c00000, table 0x82661000
+  TRAPTEST: dmesg [13661.178084] sublet: .perl-native[533] enters 0x3ff7c00000, table 0x8194a000
+  TRAPTEST: dmesg [13674.821912] sublet: .perl-native[535] enters 0x3ff7c00000, table 0x825dd000
+  TRAPTEST: dmesg [13688.150062] sublet: .perl-native[536] enters 0x3ff7c00000, table 0x825d6000
+  TRAPTEST: dmesg [13700.354253] sublet: .perl-native[537] enters 0x3ff7c00000, table 0x81946000
+  TRAPTEST: dmesg [13712.559273] sublet: .perl-native[538] enters 0x3ff7c00000, table 0x81945000
+  TRAPTEST: dmesg [13723.276590] sublet: .perl-native[539] enters 0x3ff7c00000, table 0x825d5000
+  TRAPTEST: dmesg [13732.590814] sublet: .perl-native[540] enters 0x3ff7c00000, table 0x8251a000
+
+B5B2-SPECCHAIN C=ok B5TL1-500.perlbench_r=MISS done=yes
+#### capture stage/SPEC lines
+TRAPTEST: stage B5TL1-500.perlbench_r begin
+@@QSTEP-BEGIN B5TL1-500.perlbench_r
+TRAPTEST: stage B5TL1-500.perlbench_r bound 21600s
+@@SPEC-STAGE 500.perlbench_r test arms=capstone-lifetimes commands=2 validations=0
+@@SPEC-BEGIN 0 run capstone-lifetimes 0
+@@SPEC-END 0 run capstone-lifetimes 0 rc=0 up0=60.95 up1=340.85 sys=0,0,0 nbench=0  :: (specdiff tail omitted)
+@@SPEC-BEGIN 1 run capstone-lifetimes 1
+@@SPEC-END 1 run capstone-lifetimes 1 rc=0 up0=346.95 up1=13742.54 sys=0,0,0 nbench=0  :: (specdiff tail omitted)
+@@SPEC-DONE 500.perlbench_r test
+@@QSTEP-END B5TL1-500.perlbench_r rc=0
+TRAPTEST: stage B5TL1-500.perlbench_r rc=0
+TRAPTEST: done
+
+### boot FLASH-CF
+#### chain.log
+FS 2026-12-01 11:13:06 START dry=0 board 1 seal b42c8c644
+FS 2026-12-01 11:13:06 seal b42c8c644 sha 6a09f34d50842e01 (local sha256 equal to the verdict's); fallback 14f2ef81a sha df9de4d49b21b475934e3a90ee81722ece98f6b1207c893bbc9a475e4c928be9 (local, equal to its verdict's)
+FS 2026-12-01 11:13:07 holder started FPGA_BOARD=1
+FS 2026-12-01 11:13:07 BOOKED 1780
+FS 2026-12-01 11:13:08 power state before the flash: PWR state 'off' api None
+[fpga-board] 1
+[fpga-lease] board 1: held, until 1796124082.5906372, purpose 'nv-readback.py pid 3310595'
+[fpga-lease] board 1: released (HTTP 200)
+NVRB name 'caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77_b42c8c644.bit' sha256 NOT EXPOSED
+FS 2026-12-01 11:13:08 READBACK resident = caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77_b42c8c644.bit rc=3 (no flash)
+FS 2026-12-01 11:13:08 RESULT b42c8c644 RESIDENT on board 1 (caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77_b42c8c644.bit read back); fallback 14f2ef81a registered locally, sha checked
+UNBOOK 1780: 200
+FS 2026-12-01 11:13:08 UNBOOKED 1780
+FS 2026-12-01 11:13:08 END

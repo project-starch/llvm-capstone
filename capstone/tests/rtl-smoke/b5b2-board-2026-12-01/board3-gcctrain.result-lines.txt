@@ -1,0 +1,732 @@
+# board 3: the runtime lane's gcc-train session (PREREG 903690978afb, Amendment 8a399a760631), nine boots on b42c8c644, 14f2ef81a and 8db8f9cda, b42c8c644 restored
+# cut at 2026-12-01T15:22:51Z; session gtr-b3-20261201T0344
+
+## every boot's binding grade line (its .grade.txt, last line)
+01-GTR-CF: B5B2-SPECCHAIN C=ok B5TL1-502.gcc_r=PASS done=yes
+02-GTR-CF: B5B2-SPECCHAIN C=ok B5TL1-502.gcc_r=PASS done=yes
+03-GTR-CF: B5B2-SPECCHAIN C=ok B5TL1-502.gcc_r=PASS done=yes
+04-GTR-CS: B5B2-SPECCHAIN C=ok B5TL1-502.gcc_r=PASS done=yes
+05-GTR-CS: B5B2-SPECCHAIN C=ok B5TL1-502.gcc_r=PASS done=yes
+06-GTR-CS: B5B2-SPECCHAIN C=ok B5TL1-502.gcc_r=PASS done=yes
+07-GTR-PLM: B5B2-SPECCHAIN C=ok PLM-502.gcc_r=PASS done=yes
+08-GTR-PLM: B5B2-SPECCHAIN C=ok PLM-502.gcc_r=PASS done=yes
+09-GTR-PLM: B5B2-SPECCHAIN C=ok PLM-502.gcc_r=PASS done=yes
+
+## orchestrator log
+2026-12-01T03:44:05Z armed dry=0 board 3; waits for <path>/b5b2linux/su-b3-20261201T0344.done
+2026-12-01T05:48:06Z the previous session ended: 'STOP rc=1 at 2026-12-01T05:47:18Z | last: 2026-12-01T05:47:18Z STOP: 01 SU-CF: CTRGATE FAIL on CF, where PER_TICK was measured: no boot's cycles could be read; nothing more runs (REPORT)'
+2026-12-01T05:48:06Z Amendment 1 8a399a760631 on origin/runtime/b5b2-linux
+2026-12-01T05:48:07Z gates PASS: PREREG 903690978afb (this order) and Amendment 8a399a760631 on origin/runtime/b5b2-linux; CF 4db7ede22d62e5b5, CS 90c0edeacde433a3, PLM b3736208425faade by 8a399a760631's SHA256SUMS and disk; graders v2 b976d288, plain 15847123; stage root files sha16 abcfa6a9d4df344d; seals b42c8c644, 14f2ef81a, 8db8f9cda; preflight 6daffca3824c; resident b42c8c644 (<path>/b5b2linux/su-b3-20261201T0344-01-SU-CF/chain.log)
+2026-12-01T05:48:07Z 01 GTR-CF: PREFLIGHT exit 1 BLOCKED at 05:48:07Z by C10's 20 MB working budget only: C10 BLOCK at 21662216 B, proceeded by the PREREG's C10 (the size rule); this size (21,662,216 B) ran on b42c8c644 as the campaign's CF-B5TL1-g3 (997e2fd6fdbdecdf)
+2026-12-01T05:48:07Z IDLE: board free after 0 s
+2026-12-01T06:26:06Z 01 GTR-CF: 05 RUN END rc=0 [lx 14:26:04] end: TRAPTEST: done seen; 105171 chars 05 READBACK after = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16k-merge-f2-hpmtag-lrscfix-tagoverlap6c-pagedtbl-r76-r 06 GRADE rc=0 B5B2-SPECCHAIN C=ok B5TL1-502.gcc_r=PASS done=yes 
+2026-12-01T06:26:06Z 01 GTR-CF: grade 'B5B2-SPECCHAIN C=ok B5TL1-502.gcc_r=PASS done=yes'; run 1925.34 s ; decoded: s=c786c07f51d56232 err=e3b0c44298fc1c14 out=e3b0c44298fc1c14; plain-smoke rc=7 lines: 0
+2026-12-01T06:26:06Z 01 GTR-CF: READ: RUN END rc=0, TRAPTEST: done seen, grade done=yes
+2026-12-01T06:26:06Z 02 GTR-CF: PREFLIGHT exit 1 BLOCKED at 06:26:06Z by C10's 20 MB working budget only: C10 BLOCK at 21662216 B, proceeded by the PREREG's C10 (the size rule); this size (21,662,216 B) ran on b42c8c644 as the campaign's CF-B5TL1-g3 (997e2fd6fdbdecdf)
+2026-12-01T06:26:11Z IDLE: board free after 5 s
+2026-12-01T07:04:12Z 02 GTR-CF: 12 RUN END rc=0 [lx 15:04:11] end: TRAPTEST: done seen; 105171 chars 12 READBACK after = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16k-merge-f2-hpmtag-lrscfix-tagoverlap6c-pagedtbl-r76-r 12 GRADE rc=0 B5B2-SPECCHAIN C=ok B5TL1-502.gcc_r=PASS done=yes 
+2026-12-01T07:04:12Z 02 GTR-CF: grade 'B5B2-SPECCHAIN C=ok B5TL1-502.gcc_r=PASS done=yes'; run 1927.62 s ; decoded: s=c786c07f51d56232 err=e3b0c44298fc1c14 out=e3b0c44298fc1c14; plain-smoke rc=7 lines: 0
+2026-12-01T07:04:12Z 02 GTR-CF: READ: RUN END rc=0, TRAPTEST: done seen, grade done=yes
+2026-12-01T07:04:13Z 03 GTR-CF: PREFLIGHT exit 1 BLOCKED at 07:04:13Z by C10's 20 MB working budget only: C10 BLOCK at 21662216 B, proceeded by the PREREG's C10 (the size rule); this size (21,662,216 B) ran on b42c8c644 as the campaign's CF-B5TL1-g3 (997e2fd6fdbdecdf)
+2026-12-01T07:04:18Z IDLE: board free after 5 s
+2026-12-01T07:42:19Z 03 GTR-CF: 18 RUN END rc=0 [lx 15:42:17] end: TRAPTEST: done seen; 105170 chars 19 READBACK after = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16k-merge-f2-hpmtag-lrscfix-tagoverlap6c-pagedtbl-r76-r 19 GRADE rc=0 B5B2-SPECCHAIN C=ok B5TL1-502.gcc_r=PASS done=yes 
+2026-12-01T07:42:19Z 03 GTR-CF: grade 'B5B2-SPECCHAIN C=ok B5TL1-502.gcc_r=PASS done=yes'; run 1927.51 s ; decoded: s=c786c07f51d56232 err=e3b0c44298fc1c14 out=e3b0c44298fc1c14; plain-smoke rc=7 lines: 0
+2026-12-01T07:42:19Z 03 GTR-CF: READ: RUN END rc=0, TRAPTEST: done seen, grade done=yes
+2026-12-01T07:44:41Z FLASH-CS: rc=0: power state before the flash: PWR state 'off' api None FLASH END caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16 READBACK after flash = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stc RESULT 14f2ef81a RESIDENT on board 3 (caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfi 
+2026-12-01T07:44:41Z FLASH-CS: 14f2ef81a RESIDENT (readback name caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77-spatial_14f2ef81a.bit)
+2026-12-01T07:44:41Z 04 GTR-CS: PREFLIGHT exit 1 BLOCKED at 07:44:41Z by C10's 20 MB working budget only: C10 BLOCK at 21662216 B, proceeded by the PREREG's C10 (the size rule); this size (21,662,216 B) ran on 14f2ef81a as camp2-b1-20261126T1544-03-CS-B5TL1-g3, the campaign's size proof
+2026-12-01T07:44:46Z IDLE: board free after 5 s
+2026-12-01T08:22:03Z 04 GTR-CS: 02 RUN END rc=0 [lx 16:22:01] end: TRAPTEST: done seen; 105171 chars 02 READBACK after = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16k-merge-f2-hpmtag-lrscfix-tagoverlap6c-pagedtbl-r76-r 03 GRADE rc=0 B5B2-SPECCHAIN C=ok B5TL1-502.gcc_r=PASS done=yes 
+2026-12-01T08:22:03Z 04 GTR-CS: grade 'B5B2-SPECCHAIN C=ok B5TL1-502.gcc_r=PASS done=yes'; run 1883.63 s ; decoded: s=c786c07f51d56232 err=e3b0c44298fc1c14 out=e3b0c44298fc1c14; plain-smoke rc=7 lines: 0
+2026-12-01T08:22:03Z 04 GTR-CS: READ: RUN END rc=0, TRAPTEST: done seen, grade done=yes
+2026-12-01T08:22:03Z 05 GTR-CS: PREFLIGHT exit 1 BLOCKED at 08:22:03Z by C10's 20 MB working budget only: C10 BLOCK at 21662216 B, proceeded by the PREREG's C10 (the size rule); this size (21,662,216 B) ran on 14f2ef81a as camp2-b1-20261126T1544-03-CS-B5TL1-g3, the campaign's size proof
+2026-12-01T08:22:08Z IDLE: board free after 5 s
+2026-12-01T08:59:27Z 05 GTR-CS: 26 RUN END rc=0 [lx 16:59:25] end: TRAPTEST: done seen; 105171 chars 26 READBACK after = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16k-merge-f2-hpmtag-lrscfix-tagoverlap6c-pagedtbl-r76-r 26 GRADE rc=0 B5B2-SPECCHAIN C=ok B5TL1-502.gcc_r=PASS done=yes 
+2026-12-01T08:59:27Z 05 GTR-CS: grade 'B5B2-SPECCHAIN C=ok B5TL1-502.gcc_r=PASS done=yes'; run 1884.83 s ; decoded: s=c786c07f51d56232 err=e3b0c44298fc1c14 out=e3b0c44298fc1c14; plain-smoke rc=7 lines: 0
+2026-12-01T08:59:27Z 05 GTR-CS: READ: RUN END rc=0, TRAPTEST: done seen, grade done=yes
+2026-12-01T08:59:27Z 06 GTR-CS: PREFLIGHT exit 1 BLOCKED at 08:59:27Z by C10's 20 MB working budget only: C10 BLOCK at 21662216 B, proceeded by the PREREG's C10 (the size rule); this size (21,662,216 B) ran on 14f2ef81a as camp2-b1-20261126T1544-03-CS-B5TL1-g3, the campaign's size proof
+2026-12-01T08:59:32Z IDLE: board free after 5 s
+2026-12-01T09:36:50Z 06 GTR-CS: 49 RUN END rc=0 [lx 17:36:48] end: TRAPTEST: done seen; 105171 chars 49 READBACK after = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16k-merge-f2-hpmtag-lrscfix-tagoverlap6c-pagedtbl-r76-r 50 GRADE rc=0 B5B2-SPECCHAIN C=ok B5TL1-502.gcc_r=PASS done=yes 
+2026-12-01T09:36:50Z 06 GTR-CS: grade 'B5B2-SPECCHAIN C=ok B5TL1-502.gcc_r=PASS done=yes'; run 1884.03 s ; decoded: s=c786c07f51d56232 err=e3b0c44298fc1c14 out=e3b0c44298fc1c14; plain-smoke rc=7 lines: 0
+2026-12-01T09:36:50Z 06 GTR-CS: READ: RUN END rc=0, TRAPTEST: done seen, grade done=yes
+2026-12-01T09:39:07Z FLASH-RVB: rc=0: power state before the flash: PWR state 'off' api None FLASH END caplifive_rvbase-matched-ic32k-dtlb64_8db8f9cda.bit rc=0 READBACK after flash = caplifive_rvbase-matched-ic32k-dtlb64_8db8f9cda.bit rc=3 RESULT 8db8f9cda RESIDENT on board 3 (caplifive_rvbase-matched-ic32k-dtlb64_8db8f9cda.bit read back); fallback b42c8c 
+2026-12-01T09:39:07Z FLASH-RVB: 8db8f9cda RESIDENT (readback name caplifive_rvbase-matched-ic32k-dtlb64_8db8f9cda.bit)
+2026-12-01T09:39:07Z 07 GTR-PLM: PREFLIGHT exit 1 BLOCKED at 09:39:07Z by C10's 20 MB working budget only: C10 BLOCK at 21661704 B, proceeded by the PREREG's C10 (the size rule); the first boot of this size on 8db8f9cda on board 3: boot 07 is the size proof
+2026-12-01T09:39:07Z IDLE: board free after 0 s
+2026-12-01T10:07:58Z 07 GTR-PLM: 57 RUN END rc=0 [lx 18:07:56] end: TRAPTEST: done seen; 104080 chars 58 READBACK after = caplifive_rvbase-matched-ic32k-dtlb64_8db8f9cda.bit rc=3 (0: name and sha256 match; 3: name matches, the console exposes no sha256) 58 GRADE rc=0 B5B2-SPECCHAIN C=ok PLM-502.gcc_r=PASS done=yes 
+2026-12-01T10:07:58Z 07 GTR-PLM: grade 'B5B2-SPECCHAIN C=ok PLM-502.gcc_r=PASS done=yes'; run 1382.91 s ; decoded: s=c786c07f51d56232 err=e3b0c44298fc1c14 out=e3b0c44298fc1c14; plain-smoke rc=7 lines: 1
+2026-12-01T10:07:58Z 07 GTR-PLM: READ: RUN END rc=0, TRAPTEST: done seen, grade done=yes
+2026-12-01T10:07:58Z 07 GTR-PLM: TIER 1 and SIZE PROOF of Line B's Plain kernel on 8db8f9cda, board 3: Run /init, plain-smoke rc=7 (gtr-b3-20261201T0344-07-GTR-PLM, uart 8e972ee1ebef608f)
+2026-12-01T10:07:58Z 08 GTR-PLM: PREFLIGHT exit 1 BLOCKED at 10:07:58Z by C10's 20 MB working budget only: C10 BLOCK at 21661704 B, proceeded by the PREREG's C10 (the size rule); the first boot of this size on 8db8f9cda on board 3: boot 07 is the size proof
+2026-12-01T10:08:03Z IDLE: board free after 5 s
+2026-12-01T10:36:58Z 08 GTR-PLM: 58 RUN END rc=0 [lx 18:36:57] end: TRAPTEST: done seen; 104080 chars 58 READBACK after = caplifive_rvbase-matched-ic32k-dtlb64_8db8f9cda.bit rc=3 (0: name and sha256 match; 3: name matches, the console exposes no sha256) 58 GRADE rc=0 B5B2-SPECCHAIN C=ok PLM-502.gcc_r=PASS done=yes 
+2026-12-01T10:36:58Z 08 GTR-PLM: grade 'B5B2-SPECCHAIN C=ok PLM-502.gcc_r=PASS done=yes'; run 1382.96 s ; decoded: s=c786c07f51d56232 err=e3b0c44298fc1c14 out=e3b0c44298fc1c14; plain-smoke rc=7 lines: 1
+2026-12-01T10:36:58Z 08 GTR-PLM: READ: RUN END rc=0, TRAPTEST: done seen, grade done=yes
+2026-12-01T10:36:59Z 09 GTR-PLM: PREFLIGHT exit 1 BLOCKED at 10:36:59Z by C10's 20 MB working budget only: C10 BLOCK at 21661704 B, proceeded by the PREREG's C10 (the size rule); the first boot of this size on 8db8f9cda on board 3: boot 07 is the size proof
+2026-12-01T10:37:04Z IDLE: board free after 5 s
+2026-12-01T11:05:55Z 09 GTR-PLM: 55 RUN END rc=0 [lx 19:05:54] end: TRAPTEST: done seen; 104080 chars 55 READBACK after = caplifive_rvbase-matched-ic32k-dtlb64_8db8f9cda.bit rc=3 (0: name and sha256 match; 3: name matches, the console exposes no sha256) 55 GRADE rc=0 B5B2-SPECCHAIN C=ok PLM-502.gcc_r=PASS done=yes 
+2026-12-01T11:05:55Z 09 GTR-PLM: grade 'B5B2-SPECCHAIN C=ok PLM-502.gcc_r=PASS done=yes'; run 1382.73 s ; decoded: s=c786c07f51d56232 err=e3b0c44298fc1c14 out=e3b0c44298fc1c14; plain-smoke rc=7 lines: 1
+2026-12-01T11:05:55Z 09 GTR-PLM: READ: RUN END rc=0, TRAPTEST: done seen, grade done=yes
+2026-12-01T11:05:55Z the boots: 9 of 9 READ
+2026-12-01T11:08:13Z FLASH-BACK: rc=0: power state before the flash: PWR state 'off' api None FLASH END caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16 READBACK after flash = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stc RESULT b42c8c644 RESIDENT on board 3 (caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfi 
+2026-12-01T11:08:13Z FLASH-BACK: b42c8c644 RESIDENT (readback name caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77_b42c8c644.bit)
+2026-12-01T11:08:13Z GCCTRAIN SESSION END: board 3, all 9 boots READ, b42c8c644 restored
+
+## .done
+DONE rc=0 at 2026-12-01T11:08:13Z | last: 2026-12-01T11:08:13Z GCCTRAIN SESSION END: board 3, all 9 boots READ, b42c8c644 restored
+
+### boot 01-GTR-CF
+#### chain.log
+LX 2026-12-01 05:48:07 START dry=0 board 3 image 4db7ede22d62e5b5
+LX 2026-12-01 05:48:07 PREFLIGHT exit 1 BLOCKED at 05:48:07Z by C10's 20 MB working budget only: C10 BLOCK at 21662216 B, proceeded by the PREREG's C10 (the size rule); this size (21,662,216 B) ran on b42c8c644 as the campaign's CF-B5TL1-g3 (997e2fd6fdbdecdf)
+FREE board 3
+LX 2026-12-01 05:48:08 holder started
+LX 2026-12-01 05:48:08 BOOKED 1750
+[fpga-board] 3
+[fpga-lease] board 3: held, until 1796104583.0602987, purpose 'nv-readback.py pid 2714485'
+[fpga-users] board 3 start 1
+[fpga-users] board 3 start 1 max 1 end 1; samples (count@seconds): 1@0s
+[fpga-lease] board 3: released (HTTP 200)
+NVRB name 'caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77_b42c8c644.bit' sha256 NOT EXPOSED
+LX 2026-12-01 05:48:08 READBACK before = caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77_b42c8c644.bit rc=3
+LX 2026-12-01 06:26:05 RUN END rc=0 [lx 14:26:04] end: TRAPTEST: done seen; 105171 chars
+[fpga-board] 3
+[fpga-lease] board 3: held, until 1796106859.9652505, purpose 'nv-readback.py pid 2785572'
+[fpga-users] board 3 start 1
+[fpga-users] board 3 start 1 max 1 end 1; samples (count@seconds): 1@0s
+[fpga-lease] board 3: released (HTTP 200)
+NVRB name 'caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77_b42c8c644.bit' sha256 NOT EXPOSED
+LX 2026-12-01 06:26:05 READBACK after = caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77_b42c8c644.bit rc=3 (0: name and sha256 match; 3: name matches, the console exposes no sha256)
+LX 2026-12-01 06:26:06 GRADE rc=0 B5B2-SPECCHAIN C=ok B5TL1-502.gcc_r=PASS done=yes
+UNBOOK 1750: 200
+LX 2026-12-01 06:26:06 UNBOOKED 1750
+LX 2026-12-01 06:26:06 END
+#### grade (binding)
+capture: 103764 chars; OpenSBI banner present; Run /init present
+  Capstone: register tags kept across M traps, causes 24-30 delegated
+  Boot HART MEDELEG         : 0x000000007f00b109
+  sublet: .dom loader registered
+  TRAPTEST: id uid=0(root) gid=0(root)
+  TRAPTEST: up, kernel 6.1.0, mem MemTotal:         955916 kB
+C AS PREDICTED: okTRAPTEST: control smoke.dom rc=7
+S B5TL1-502.gcc_r PASS: QSTEP rc=0; read rc=0
+    READ 502.gcc_r train capstone-lifetimes: 1/1 commands ended, rc!=0: 0, hashes 5, in-band 3, specdiff 1/1 PASS
+    run0: rc 0 1925.34 s instret None cycles None entries None peak_pages None nodes None collections None (bench line NOT fresh)
+  TRAPTEST: stage B5TL1-502.gcc_r begin
+  TRAPTEST: stage B5TL1-502.gcc_r bound 10800s
+  TRAPTEST: stage B5TL1-502.gcc_r rc=0
+  TRAPTEST: dmesg [    0.000000] Kernel command line: earlycon console=ttyS0,57600 rdinit=/init sublet.dom_binfmt=1
+  TRAPTEST: dmesg [    0.197150] captag: bulk=0 (requires firmware S-mode CBZE permission)
+  TRAPTEST: dmesg [    1.144020] sublet: 63-bit Sublet format, exact bounds 0
+  TRAPTEST: dmesg [    1.886646] sublet: .dom loader registered
+  TRAPTEST: dmesg [   36.614116] sublet: smoke.dom[32] enters 0x3ff7ff0000, table 0x8245c000
+  TRAPTEST: dmesg [   44.782640] sublet: cpugcc_r_base.n[60] enters 0x3ff7000000, table 0x82492000
+
+B5B2-SPECCHAIN C=ok B5TL1-502.gcc_r=PASS done=yes
+#### capture stage/SPEC lines
+TRAPTEST: stage B5TL1-502.gcc_r begin
+@@QSTEP-BEGIN B5TL1-502.gcc_r
+TRAPTEST: stage B5TL1-502.gcc_r bound 10800s
+@@SPEC-STAGE 502.gcc_r train arms=capstone-lifetimes commands=1 validations=0
+@@SPEC-BEGIN 0 run capstone-lifetimes 0
+@@SPEC-END 0 run capstone-lifetimes 0 rc=0 up0=44.43 up1=1969.77 sys=0,0,0 nbench=0  :: (specdiff tail omitted)
+@@SPEC-DONE 502.gcc_r train
+@@QSTEP-END B5TL1-502.gcc_r rc=0
+TRAPTEST: stage B5TL1-502.gcc_r rc=0
+TRAPTEST: done
+
+### boot 02-GTR-CF
+#### chain.log
+LX 2026-12-01 06:26:11 START dry=0 board 3 image 4db7ede22d62e5b5
+LX 2026-12-01 06:26:11 PREFLIGHT exit 1 BLOCKED at 06:26:06Z by C10's 20 MB working budget only: C10 BLOCK at 21662216 B, proceeded by the PREREG's C10 (the size rule); this size (21,662,216 B) ran on b42c8c644 as the campaign's CF-B5TL1-g3 (997e2fd6fdbdecdf)
+FREE board 3
+LX 2026-12-01 06:26:12 holder started
+LX 2026-12-01 06:26:12 BOOKED 1753
+[fpga-board] 3
+[fpga-lease] board 3: held, until 1796106867.5168147, purpose 'nv-readback.py pid 2785819'
+[fpga-users] board 3 start 1
+[fpga-users] board 3 start 1 max 1 end 1; samples (count@seconds): 1@0s
+[fpga-lease] board 3: released (HTTP 200)
+NVRB name 'caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77_b42c8c644.bit' sha256 NOT EXPOSED
+LX 2026-12-01 06:26:13 READBACK before = caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77_b42c8c644.bit rc=3
+LX 2026-12-01 07:04:12 RUN END rc=0 [lx 15:04:11] end: TRAPTEST: done seen; 105171 chars
+[fpga-board] 3
+[fpga-lease] board 3: held, until 1796109146.924042, purpose 'nv-readback.py pid 2851212'
+[fpga-users] board 3 start 1
+[fpga-users] board 3 start 1 max 1 end 1; samples (count@seconds): 1@0s
+[fpga-lease] board 3: released (HTTP 200)
+NVRB name 'caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77_b42c8c644.bit' sha256 NOT EXPOSED
+LX 2026-12-01 07:04:12 READBACK after = caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77_b42c8c644.bit rc=3 (0: name and sha256 match; 3: name matches, the console exposes no sha256)
+LX 2026-12-01 07:04:12 GRADE rc=0 B5B2-SPECCHAIN C=ok B5TL1-502.gcc_r=PASS done=yes
+UNBOOK 1753: 200
+LX 2026-12-01 07:04:12 UNBOOKED 1753
+LX 2026-12-01 07:04:12 END
+#### grade (binding)
+capture: 103764 chars; OpenSBI banner present; Run /init present
+  Capstone: register tags kept across M traps, causes 24-30 delegated
+  Boot HART MEDELEG         : 0x000000007f00b109
+  sublet: .dom loader registered
+  TRAPTEST: id uid=0(root) gid=0(root)
+  TRAPTEST: up, kernel 6.1.0, mem MemTotal:         955916 kB
+C AS PREDICTED: okTRAPTEST: control smoke.dom rc=7
+S B5TL1-502.gcc_r PASS: QSTEP rc=0; read rc=0
+    READ 502.gcc_r train capstone-lifetimes: 1/1 commands ended, rc!=0: 0, hashes 5, in-band 3, specdiff 1/1 PASS
+    run0: rc 0 1927.62 s instret None cycles None entries None peak_pages None nodes None collections None (bench line NOT fresh)
+  TRAPTEST: stage B5TL1-502.gcc_r begin
+  TRAPTEST: stage B5TL1-502.gcc_r bound 10800s
+  TRAPTEST: stage B5TL1-502.gcc_r rc=0
+  TRAPTEST: dmesg [    0.000000] Kernel command line: earlycon console=ttyS0,57600 rdinit=/init sublet.dom_binfmt=1
+  TRAPTEST: dmesg [    0.197204] captag: bulk=0 (requires firmware S-mode CBZE permission)
+  TRAPTEST: dmesg [    1.144645] sublet: 63-bit Sublet format, exact bounds 0
+  TRAPTEST: dmesg [    1.887963] sublet: .dom loader registered
+  TRAPTEST: dmesg [   36.613128] sublet: smoke.dom[32] enters 0x3ff7ff0000, table 0x82457000
+  TRAPTEST: dmesg [   44.775558] sublet: cpugcc_r_base.n[60] enters 0x3ff7000000, table 0x82475000
+
+B5B2-SPECCHAIN C=ok B5TL1-502.gcc_r=PASS done=yes
+#### capture stage/SPEC lines
+TRAPTEST: stage B5TL1-502.gcc_r begin
+@@QSTEP-BEGIN B5TL1-502.gcc_r
+TRAPTEST: stage B5TL1-502.gcc_r bound 10800s
+@@SPEC-STAGE 502.gcc_r train arms=capstone-lifetimes commands=1 validations=0
+@@SPEC-BEGIN 0 run capstone-lifetimes 0
+@@SPEC-END 0 run capstone-lifetimes 0 rc=0 up0=44.42 up1=1972.04 sys=0,0,0 nbench=0  :: (specdiff tail omitted)
+@@SPEC-DONE 502.gcc_r train
+@@QSTEP-END B5TL1-502.gcc_r rc=0
+TRAPTEST: stage B5TL1-502.gcc_r rc=0
+TRAPTEST: done
+
+### boot 03-GTR-CF
+#### chain.log
+LX 2026-12-01 07:04:18 START dry=0 board 3 image 4db7ede22d62e5b5
+LX 2026-12-01 07:04:18 PREFLIGHT exit 1 BLOCKED at 07:04:13Z by C10's 20 MB working budget only: C10 BLOCK at 21662216 B, proceeded by the PREREG's C10 (the size rule); this size (21,662,216 B) ran on b42c8c644 as the campaign's CF-B5TL1-g3 (997e2fd6fdbdecdf)
+FREE board 3
+LX 2026-12-01 07:04:19 holder started
+LX 2026-12-01 07:04:19 BOOKED 1755
+[fpga-board] 3
+[fpga-lease] board 3: held, until 1796109154.0302014, purpose 'nv-readback.py pid 2851396'
+[fpga-users] board 3 start 1
+[fpga-users] board 3 start 1 max 1 end 1; samples (count@seconds): 1@0s
+[fpga-lease] board 3: released (HTTP 200)
+NVRB name 'caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77_b42c8c644.bit' sha256 NOT EXPOSED
+LX 2026-12-01 07:04:19 READBACK before = caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77_b42c8c644.bit rc=3
+LX 2026-12-01 07:42:18 RUN END rc=0 [lx 15:42:17] end: TRAPTEST: done seen; 105170 chars
+[fpga-board] 3
+[fpga-lease] board 3: held, until 1796111433.3715534, purpose 'nv-readback.py pid 2921276'
+[fpga-users] board 3 start 1
+[fpga-users] board 3 start 1 max 1 end 1; samples (count@seconds): 1@0s
+[fpga-lease] board 3: released (HTTP 200)
+NVRB name 'caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77_b42c8c644.bit' sha256 NOT EXPOSED
+LX 2026-12-01 07:42:19 READBACK after = caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77_b42c8c644.bit rc=3 (0: name and sha256 match; 3: name matches, the console exposes no sha256)
+LX 2026-12-01 07:42:19 GRADE rc=0 B5B2-SPECCHAIN C=ok B5TL1-502.gcc_r=PASS done=yes
+UNBOOK 1755: 200
+LX 2026-12-01 07:42:19 UNBOOKED 1755
+LX 2026-12-01 07:42:19 END
+#### grade (binding)
+capture: 103763 chars; OpenSBI banner present; Run /init present
+  Capstone: register tags kept across M traps, causes 24-30 delegated
+  Boot HART MEDELEG         : 0x000000007f00b109
+  sublet: .dom loader registered
+  TRAPTEST: id uid=0(root) gid=0(root)
+  TRAPTEST: up, kernel 6.1.0, mem MemTotal:         955916 kB
+C AS PREDICTED: okTRAPTEST: control smoke.dom rc=7
+S B5TL1-502.gcc_r PASS: QSTEP rc=0; read rc=0
+    READ 502.gcc_r train capstone-lifetimes: 1/1 commands ended, rc!=0: 0, hashes 5, in-band 3, specdiff 1/1 PASS
+    run0: rc 0 1927.51 s instret None cycles None entries None peak_pages None nodes None collections None (bench line NOT fresh)
+  TRAPTEST: stage B5TL1-502.gcc_r begin
+  TRAPTEST: stage B5TL1-502.gcc_r bound 10800s
+  TRAPTEST: stage B5TL1-502.gcc_r rc=0
+  TRAPTEST: dmesg [    0.000000] Kernel command line: earlycon console=ttyS0,57600 rdinit=/init sublet.dom_binfmt=1
+  TRAPTEST: dmesg [    0.197354] captag: bulk=0 (requires firmware S-mode CBZE permission)
+  TRAPTEST: dmesg [    1.144248] sublet: 63-bit Sublet format, exact bounds 0
+  TRAPTEST: dmesg [    1.887122] sublet: .dom loader registered
+  TRAPTEST: dmesg [   36.603792] sublet: smoke.dom[32] enters 0x3ff7ff0000, table 0x82460000
+  TRAPTEST: dmesg [   44.770551] sublet: cpugcc_r_base.n[60] enters 0x3ff7000000, table 0x82481000
+
+B5B2-SPECCHAIN C=ok B5TL1-502.gcc_r=PASS done=yes
+#### capture stage/SPEC lines
+TRAPTEST: stage B5TL1-502.gcc_r begin
+@@QSTEP-BEGIN B5TL1-502.gcc_r
+TRAPTEST: stage B5TL1-502.gcc_r bound 10800s
+@@SPEC-STAGE 502.gcc_r train arms=capstone-lifetimes commands=1 validations=0
+@@SPEC-BEGIN 0 run capstone-lifetimes 0
+@@SPEC-END 0 run capstone-lifetimes 0 rc=0 up0=44.42 up1=1971.93 sys=0,0,0 nbench=0  :: (specdiff tail omitted)
+@@SPEC-DONE 502.gcc_r train
+@@QSTEP-END B5TL1-502.gcc_r rc=0
+TRAPTEST: stage B5TL1-502.gcc_r rc=0
+TRAPTEST: done
+
+### boot 04-GTR-CS
+#### chain.log
+LX 2026-12-01 07:44:46 START dry=0 board 3 image 90c0edeacde433a3
+LX 2026-12-01 07:44:46 PREFLIGHT exit 1 BLOCKED at 07:44:41Z by C10's 20 MB working budget only: C10 BLOCK at 21662216 B, proceeded by the PREREG's C10 (the size rule); this size (21,662,216 B) ran on 14f2ef81a as camp2-b1-20261126T1544-03-CS-B5TL1-g3, the campaign's size proof
+FREE board 3
+LX 2026-12-01 07:44:47 holder started
+LX 2026-12-01 07:44:47 BOOKED 1758
+[fpga-board] 3
+[fpga-lease] board 3: held, until 1796111582.3044624, purpose 'nv-readback.py pid 2923100'
+[fpga-users] board 3 start 1
+[fpga-users] board 3 start 1 max 1 end 1; samples (count@seconds): 1@0s
+[fpga-lease] board 3: released (HTTP 200)
+NVRB name 'caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77-spatial_14f2ef81a.bit' sha256 NOT EXPOSED
+LX 2026-12-01 07:44:47 READBACK before = caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77-spatial_14f2ef81a.bit rc=3
+LX 2026-12-01 08:22:02 RUN END rc=0 [lx 16:22:01] end: TRAPTEST: done seen; 105171 chars
+[fpga-board] 3
+[fpga-lease] board 3: held, until 1796113817.2119915, purpose 'nv-readback.py pid 2961649'
+[fpga-users] board 3 start 1
+[fpga-users] board 3 start 1 max 1 end 1; samples (count@seconds): 1@0s
+[fpga-lease] board 3: released (HTTP 200)
+NVRB name 'caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77-spatial_14f2ef81a.bit' sha256 NOT EXPOSED
+LX 2026-12-01 08:22:02 READBACK after = caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77-spatial_14f2ef81a.bit rc=3 (0: name and sha256 match; 3: name matches, the console exposes no sha256)
+LX 2026-12-01 08:22:03 GRADE rc=0 B5B2-SPECCHAIN C=ok B5TL1-502.gcc_r=PASS done=yes
+UNBOOK 1758: 200
+LX 2026-12-01 08:22:03 UNBOOKED 1758
+LX 2026-12-01 08:22:03 END
+#### grade (binding)
+capture: 103764 chars; OpenSBI banner present; Run /init present
+  Capstone: register tags kept across M traps, causes 24-30 delegated
+  Boot HART MEDELEG         : 0x000000007f00b109
+  sublet: .dom loader registered
+  TRAPTEST: id uid=0(root) gid=0(root)
+  TRAPTEST: up, kernel 6.1.0, mem MemTotal:         955916 kB
+C AS PREDICTED: okTRAPTEST: control smoke.dom rc=7
+INBAND B5TL1-502.gcc_r: 1 interleaved line(s) removed
+S B5TL1-502.gcc_r PASS: QSTEP rc=0; read rc=0
+    READ 502.gcc_r train capstone-lifetimes: 1/1 commands ended, rc!=0: 0, hashes 5, in-band 3, specdiff 1/1 PASS
+    run0: rc 0 1883.63 s instret None cycles None entries None peak_pages None nodes None collections None (bench line NOT fresh)
+  TRAPTEST: stage B5TL1-502.gcc_r begin
+  TRAPTEST: stage B5TL1-502.gcc_r bound 10800s
+  TRAPTEST: stage B5TL1-502.gcc_r rc=0
+  TRAPTEST: dmesg [    0.000000] Kernel command line: earlycon console=ttyS0,57600 rdinit=/init sublet.dom_binfmt=1
+  TRAPTEST: dmesg [    0.197120] captag: bulk=0 (requires firmware S-mode CBZE permission)
+  TRAPTEST: dmesg [    1.144779] sublet: 63-bit Sublet format, exact bounds 0
+  TRAPTEST: dmesg [    1.888814] sublet: .dom loader registered
+  TRAPTEST: dmesg [   36.670570] sublet: smoke.dom[33] enters 0x3ff7ff0000, table 0x8246b000
+  TRAPTEST: dmesg [   44.830966] sublet: cpugcc_r_base.n[61] enters 0x3ff7000000, table 0x8248a000
+
+B5B2-SPECCHAIN C=ok B5TL1-502.gcc_r=PASS done=yes
+#### capture stage/SPEC lines
+TRAPTEST: stage B5TL1-502.gcc_r begin
+@@QSTEP-BEGIN B5TL1-502.gcc_r
+TRAPTEST: stage B5TL1-502.gcc_r bound 10800s
+@@SPEC-STAGE 502.gcc_r train arms=capstone-lifetimes commands=1 validations=0
+@@SPEC-BEGIN 0 run capstone-lifetimes 0
+@@SPEC-END 0 run capstone-lifetimes 0 rc=0 up0=44.48 up1=1928.11 sys=0,0,0 nbench=0  :: (specdiff tail omitted)
+@@SPEC-DONE 502.gcc_r train
+@@QSTEP-END B5TL1-502.gcc_r rc=0
+TRAPTEST: stage B5TL1-502.gcc_r rc=0
+TRAPTEST: done
+
+### boot 05-GTR-CS
+#### chain.log
+LX 2026-12-01 08:22:08 START dry=0 board 3 image 90c0edeacde433a3
+LX 2026-12-01 08:22:08 PREFLIGHT exit 1 BLOCKED at 08:22:03Z by C10's 20 MB working budget only: C10 BLOCK at 21662216 B, proceeded by the PREREG's C10 (the size rule); this size (21,662,216 B) ran on 14f2ef81a as camp2-b1-20261126T1544-03-CS-B5TL1-g3, the campaign's size proof
+FREE board 3
+LX 2026-12-01 08:22:09 holder started
+LX 2026-12-01 08:22:09 BOOKED 1763
+[fpga-board] 3
+[fpga-lease] board 3: held, until 1796113824.262006, purpose 'nv-readback.py pid 2961861'
+[fpga-users] board 3 start 1
+[fpga-users] board 3 start 1 max 1 end 1; samples (count@seconds): 1@0s
+[fpga-lease] board 3: released (HTTP 200)
+NVRB name 'caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77-spatial_14f2ef81a.bit' sha256 NOT EXPOSED
+LX 2026-12-01 08:22:09 READBACK before = caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77-spatial_14f2ef81a.bit rc=3
+LX 2026-12-01 08:59:26 RUN END rc=0 [lx 16:59:25] end: TRAPTEST: done seen; 105171 chars
+[fpga-board] 3
+[fpga-lease] board 3: held, until 1796116060.9399765, purpose 'nv-readback.py pid 3032172'
+[fpga-users] board 3 start 1
+[fpga-users] board 3 start 1 max 1 end 1; samples (count@seconds): 1@0s
+[fpga-lease] board 3: released (HTTP 200)
+NVRB name 'caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77-spatial_14f2ef81a.bit' sha256 NOT EXPOSED
+LX 2026-12-01 08:59:26 READBACK after = caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77-spatial_14f2ef81a.bit rc=3 (0: name and sha256 match; 3: name matches, the console exposes no sha256)
+LX 2026-12-01 08:59:26 GRADE rc=0 B5B2-SPECCHAIN C=ok B5TL1-502.gcc_r=PASS done=yes
+UNBOOK 1763: 200
+LX 2026-12-01 08:59:27 UNBOOKED 1763
+LX 2026-12-01 08:59:27 END
+#### grade (binding)
+capture: 103764 chars; OpenSBI banner present; Run /init present
+  Capstone: register tags kept across M traps, causes 24-30 delegated
+  Boot HART MEDELEG         : 0x000000007f00b109
+  sublet: .dom loader registered
+  TRAPTEST: id uid=0(root) gid=0(root)
+  TRAPTEST: up, kernel 6.1.0, mem MemTotal:         955916 kB
+C AS PREDICTED: okTRAPTEST: control smoke.dom rc=7
+INBAND B5TL1-502.gcc_r: 1 interleaved line(s) removed
+S B5TL1-502.gcc_r PASS: QSTEP rc=0; read rc=0
+    READ 502.gcc_r train capstone-lifetimes: 1/1 commands ended, rc!=0: 0, hashes 5, in-band 3, specdiff 1/1 PASS
+    run0: rc 0 1884.83 s instret None cycles None entries None peak_pages None nodes None collections None (bench line NOT fresh)
+  TRAPTEST: stage B5TL1-502.gcc_r begin
+  TRAPTEST: stage B5TL1-502.gcc_r bound 10800s
+  TRAPTEST: stage B5TL1-502.gcc_r rc=0
+  TRAPTEST: dmesg [    0.000000] Kernel command line: earlycon console=ttyS0,57600 rdinit=/init sublet.dom_binfmt=1
+  TRAPTEST: dmesg [    0.197118] captag: bulk=0 (requires firmware S-mode CBZE permission)
+  TRAPTEST: dmesg [    1.144923] sublet: 63-bit Sublet format, exact bounds 0
+  TRAPTEST: dmesg [    1.888277] sublet: .dom loader registered
+  TRAPTEST: dmesg [   36.674624] sublet: smoke.dom[32] enters 0x3ff7ff0000, table 0x82463000
+  TRAPTEST: dmesg [   44.846751] sublet: cpugcc_r_base.n[60] enters 0x3ff7000000, table 0x82474000
+
+B5B2-SPECCHAIN C=ok B5TL1-502.gcc_r=PASS done=yes
+#### capture stage/SPEC lines
+TRAPTEST: stage B5TL1-502.gcc_r begin
+@@QSTEP-BEGIN B5TL1-502.gcc_r
+TRAPTEST: stage B5TL1-502.gcc_r bound 10800s
+@@SPEC-STAGE 502.gcc_r train arms=capstone-lifetimes commands=1 validations=0
+@@SPEC-BEGIN 0 run capstone-lifetimes 0
+@@SPEC-END 0 run capstone-lifetimes 0 rc=0 up0=44.49 up1=1929.32 sys=0,0,0 nbench=0  :: (specdiff tail omitted)
+@@SPEC-DONE 502.gcc_r train
+@@QSTEP-END B5TL1-502.gcc_r rc=0
+TRAPTEST: stage B5TL1-502.gcc_r rc=0
+TRAPTEST: done
+
+### boot 06-GTR-CS
+#### chain.log
+LX 2026-12-01 08:59:32 START dry=0 board 3 image 90c0edeacde433a3
+LX 2026-12-01 08:59:32 PREFLIGHT exit 1 BLOCKED at 08:59:27Z by C10's 20 MB working budget only: C10 BLOCK at 21662216 B, proceeded by the PREREG's C10 (the size rule); this size (21,662,216 B) ran on 14f2ef81a as camp2-b1-20261126T1544-03-CS-B5TL1-g3, the campaign's size proof
+FREE board 3
+LX 2026-12-01 08:59:33 holder started
+LX 2026-12-01 08:59:33 BOOKED 1765
+[fpga-board] 3
+[fpga-lease] board 3: held, until 1796116068.0009105, purpose 'nv-readback.py pid 3032738'
+[fpga-users] board 3 start 1
+[fpga-users] board 3 start 1 max 1 end 1; samples (count@seconds): 1@0s
+[fpga-lease] board 3: released (HTTP 200)
+NVRB name 'caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77-spatial_14f2ef81a.bit' sha256 NOT EXPOSED
+LX 2026-12-01 08:59:33 READBACK before = caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77-spatial_14f2ef81a.bit rc=3
+LX 2026-12-01 09:36:49 RUN END rc=0 [lx 17:36:48] end: TRAPTEST: done seen; 105171 chars
+[fpga-board] 3
+[fpga-lease] board 3: held, until 1796118304.0019557, purpose 'nv-readback.py pid 3100679'
+[fpga-users] board 3 start 1
+[fpga-users] board 3 start 1 max 1 end 1; samples (count@seconds): 1@0s
+[fpga-lease] board 3: released (HTTP 200)
+NVRB name 'caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77-spatial_14f2ef81a.bit' sha256 NOT EXPOSED
+LX 2026-12-01 09:36:49 READBACK after = caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77-spatial_14f2ef81a.bit rc=3 (0: name and sha256 match; 3: name matches, the console exposes no sha256)
+LX 2026-12-01 09:36:50 GRADE rc=0 B5B2-SPECCHAIN C=ok B5TL1-502.gcc_r=PASS done=yes
+UNBOOK 1765: 200
+LX 2026-12-01 09:36:50 UNBOOKED 1765
+LX 2026-12-01 09:36:50 END
+#### grade (binding)
+capture: 103764 chars; OpenSBI banner present; Run /init present
+  Capstone: register tags kept across M traps, causes 24-30 delegated
+  Boot HART MEDELEG         : 0x000000007f00b109
+  sublet: .dom loader registered
+  TRAPTEST: id uid=0(root) gid=0(root)
+  TRAPTEST: up, kernel 6.1.0, mem MemTotal:         955916 kB
+C AS PREDICTED: okTRAPTEST: control smoke.dom rc=7
+INBAND B5TL1-502.gcc_r: 1 interleaved line(s) removed
+S B5TL1-502.gcc_r PASS: QSTEP rc=0; read rc=0
+    READ 502.gcc_r train capstone-lifetimes: 1/1 commands ended, rc!=0: 0, hashes 5, in-band 3, specdiff 1/1 PASS
+    run0: rc 0 1884.03 s instret None cycles None entries None peak_pages None nodes None collections None (bench line NOT fresh)
+  TRAPTEST: stage B5TL1-502.gcc_r begin
+  TRAPTEST: stage B5TL1-502.gcc_r bound 10800s
+  TRAPTEST: stage B5TL1-502.gcc_r rc=0
+  TRAPTEST: dmesg [    0.000000] Kernel command line: earlycon console=ttyS0,57600 rdinit=/init sublet.dom_binfmt=1
+  TRAPTEST: dmesg [    0.197046] captag: bulk=0 (requires firmware S-mode CBZE permission)
+  TRAPTEST: dmesg [    1.144707] sublet: 63-bit Sublet format, exact bounds 0
+  TRAPTEST: dmesg [    1.887969] sublet: .dom loader registered
+  TRAPTEST: dmesg [   36.682448] sublet: smoke.dom[32] enters 0x3ff7ff0000, table 0x8245c000
+  TRAPTEST: dmesg [   44.853360] sublet: cpugcc_r_base.n[60] enters 0x3ff7000000, table 0x82499000
+
+B5B2-SPECCHAIN C=ok B5TL1-502.gcc_r=PASS done=yes
+#### capture stage/SPEC lines
+TRAPTEST: stage B5TL1-502.gcc_r begin
+@@QSTEP-BEGIN B5TL1-502.gcc_r
+TRAPTEST: stage B5TL1-502.gcc_r bound 10800s
+@@SPEC-STAGE 502.gcc_r train arms=capstone-lifetimes commands=1 validations=0
+@@SPEC-BEGIN 0 run capstone-lifetimes 0
+@@SPEC-END 0 run capstone-lifetimes 0 rc=0 up0=44.50 up1=1928.53 sys=0,0,0 nbench=0  :: (specdiff tail omitted)
+@@SPEC-DONE 502.gcc_r train
+@@QSTEP-END B5TL1-502.gcc_r rc=0
+TRAPTEST: stage B5TL1-502.gcc_r rc=0
+TRAPTEST: done
+
+### boot 07-GTR-PLM
+#### chain.log
+LX 2026-12-01 09:39:07 START dry=0 board 3 image b3736208425faade
+LX 2026-12-01 09:39:07 PREFLIGHT exit 1 BLOCKED at 09:39:07Z by C10's 20 MB working budget only: C10 BLOCK at 21661704 B, proceeded by the PREREG's C10 (the size rule); the first boot of this size on 8db8f9cda on board 3: boot 07 is the size proof
+FREE board 3
+LX 2026-12-01 09:39:08 holder started
+LX 2026-12-01 09:39:08 BOOKED 1769
+[fpga-board] 3
+[fpga-lease] board 3: held, until 1796118442.9644809, purpose 'nv-readback.py pid 3104206'
+[fpga-users] board 3 start 1
+[fpga-users] board 3 start 1 max 1 end 1; samples (count@seconds): 1@0s
+[fpga-lease] board 3: released (HTTP 200)
+NVRB name 'caplifive_…_8db8f9cda.bit' sha256 NOT EXPOSED
+LX 2026-12-01 09:39:08 READBACK before = caplifive_rvbase-matched-ic32k-dtlb64_8db8f9cda.bit rc=3
+LX 2026-12-01 10:07:57 RUN END rc=0 [lx 18:07:56] end: TRAPTEST: done seen; 104080 chars
+[fpga-board] 3
+[fpga-lease] board 3: held, until 1796120172.0032141, purpose 'nv-readback.py pid 3190669'
+[fpga-users] board 3 start 1
+[fpga-users] board 3 start 1 max 1 end 1; samples (count@seconds): 1@0s
+[fpga-lease] board 3: released (HTTP 200)
+NVRB name 'caplifive_…_8db8f9cda.bit' sha256 NOT EXPOSED
+LX 2026-12-01 10:07:58 READBACK after = caplifive_rvbase-matched-ic32k-dtlb64_8db8f9cda.bit rc=3 (0: name and sha256 match; 3: name matches, the console exposes no sha256)
+LX 2026-12-01 10:07:58 GRADE rc=0 B5B2-SPECCHAIN C=ok PLM-502.gcc_r=PASS done=yes
+UNBOOK 1769: 200
+LX 2026-12-01 10:07:58 UNBOOKED 1769
+LX 2026-12-01 10:07:58 END
+#### grade (binding)
+capture: 102689 chars; OpenSBI banner present; Run /init present
+  ABSENT: Capstone: register tags kept
+  Boot HART MEDELEG         : 0x000000000000b109
+  ABSENT: sublet: .dom loader registered
+  TRAPTEST: id uid=0(root) gid=0(root)
+  TRAPTEST: up, kernel 6.1.0, mem MemTotal:         955236 kB
+C AS PREDICTED: ok
+TRAPTEST: control plain-smoke rc=7
+S PLM-502.gcc_r PASS: QSTEP rc=0; read rc=0
+    READ 502.gcc_r train capstone-lifetimes: 1/1 commands ended, rc!=0: 0, hashes 5, in-band 3, specdiff 1/1 PASS
+    run0: rc 0 1382.91 s instret None cycles None entries None peak_pages None nodes None collections None (bench line NOT fresh)
+  TRAPTEST: stage PLM-502.gcc_r begin
+  TRAPTEST: stage PLM-502.gcc_r bound 10800s
+  TRAPTEST: stage PLM-502.gcc_r rc=0
+
+B5B2-SPECCHAIN C=ok PLM-502.gcc_r=PASS done=yes
+#### capture stage/SPEC lines
+TRAPTEST: stage PLM-502.gcc_r begin
+@@QSTEP-BEGIN PLM-502.gcc_r
+TRAPTEST: stage PLM-502.gcc_r bound 10800s
+@@SPEC-STAGE 502.gcc_r train arms=capstone-lifetimes commands=1 validations=0
+@@SPEC-BEGIN 0 run capstone-lifetimes 0
+@@SPEC-END 0 run capstone-lifetimes 0 rc=0 up0=40.83 up1=1423.74 sys=0,0,0 nbench=0  :: (specdiff tail omitted)
+@@SPEC-DONE 502.gcc_r train
+@@QSTEP-END PLM-502.gcc_r rc=0
+TRAPTEST: stage PLM-502.gcc_r rc=0
+TRAPTEST: done
+
+### boot 08-GTR-PLM
+#### chain.log
+LX 2026-12-01 10:08:03 START dry=0 board 3 image b3736208425faade
+LX 2026-12-01 10:08:03 PREFLIGHT exit 1 BLOCKED at 10:07:58Z by C10's 20 MB working budget only: C10 BLOCK at 21661704 B, proceeded by the PREREG's C10 (the size rule); the first boot of this size on 8db8f9cda on board 3: boot 07 is the size proof
+FREE board 3
+LX 2026-12-01 10:08:04 holder started
+LX 2026-12-01 10:08:04 BOOKED 1772
+[fpga-board] 3
+[fpga-lease] board 3: held, until 1796120179.3782463, purpose 'nv-readback.py pid 3190873'
+[fpga-users] board 3 start 1
+[fpga-users] board 3 start 1 max 1 end 1; samples (count@seconds): 1@0s
+[fpga-lease] board 3: released (HTTP 200)
+NVRB name 'caplifive_…_8db8f9cda.bit' sha256 NOT EXPOSED
+LX 2026-12-01 10:08:05 READBACK before = caplifive_rvbase-matched-ic32k-dtlb64_8db8f9cda.bit rc=3
+LX 2026-12-01 10:36:58 RUN END rc=0 [lx 18:36:57] end: TRAPTEST: done seen; 104080 chars
+[fpga-board] 3
+[fpga-lease] board 3: held, until 1796121912.7175415, purpose 'nv-readback.py pid 3214682'
+[fpga-users] board 3 start 1
+[fpga-users] board 3 start 1 max 1 end 1; samples (count@seconds): 1@0s
+[fpga-lease] board 3: released (HTTP 200)
+NVRB name 'caplifive_…_8db8f9cda.bit' sha256 NOT EXPOSED
+LX 2026-12-01 10:36:58 READBACK after = caplifive_rvbase-matched-ic32k-dtlb64_8db8f9cda.bit rc=3 (0: name and sha256 match; 3: name matches, the console exposes no sha256)
+LX 2026-12-01 10:36:58 GRADE rc=0 B5B2-SPECCHAIN C=ok PLM-502.gcc_r=PASS done=yes
+UNBOOK 1772: 200
+LX 2026-12-01 10:36:58 UNBOOKED 1772
+LX 2026-12-01 10:36:58 END
+#### grade (binding)
+capture: 102689 chars; OpenSBI banner present; Run /init present
+  ABSENT: Capstone: register tags kept
+  Boot HART MEDELEG         : 0x000000000000b109
+  ABSENT: sublet: .dom loader registered
+  TRAPTEST: id uid=0(root) gid=0(root)
+  TRAPTEST: up, kernel 6.1.0, mem MemTotal:         955236 kB
+C AS PREDICTED: ok
+TRAPTEST: control plain-smoke rc=7
+S PLM-502.gcc_r PASS: QSTEP rc=0; read rc=0
+    READ 502.gcc_r train capstone-lifetimes: 1/1 commands ended, rc!=0: 0, hashes 5, in-band 3, specdiff 1/1 PASS
+    run0: rc 0 1382.96 s instret None cycles None entries None peak_pages None nodes None collections None (bench line NOT fresh)
+  TRAPTEST: stage PLM-502.gcc_r begin
+  TRAPTEST: stage PLM-502.gcc_r bound 10800s
+  TRAPTEST: stage PLM-502.gcc_r rc=0
+
+B5B2-SPECCHAIN C=ok PLM-502.gcc_r=PASS done=yes
+#### capture stage/SPEC lines
+TRAPTEST: stage PLM-502.gcc_r begin
+@@QSTEP-BEGIN PLM-502.gcc_r
+TRAPTEST: stage PLM-502.gcc_r bound 10800s
+@@SPEC-STAGE 502.gcc_r train arms=capstone-lifetimes commands=1 validations=0
+@@SPEC-BEGIN 0 run capstone-lifetimes 0
+@@SPEC-END 0 run capstone-lifetimes 0 rc=0 up0=40.84 up1=1423.80 sys=0,0,0 nbench=0  :: (specdiff tail omitted)
+@@SPEC-DONE 502.gcc_r train
+@@QSTEP-END PLM-502.gcc_r rc=0
+TRAPTEST: stage PLM-502.gcc_r rc=0
+TRAPTEST: done
+
+### boot 09-GTR-PLM
+#### chain.log
+LX 2026-12-01 10:37:04 START dry=0 board 3 image b3736208425faade
+LX 2026-12-01 10:37:04 PREFLIGHT exit 1 BLOCKED at 10:36:59Z by C10's 20 MB working budget only: C10 BLOCK at 21661704 B, proceeded by the PREREG's C10 (the size rule); the first boot of this size on 8db8f9cda on board 3: boot 07 is the size proof
+FREE board 3
+LX 2026-12-01 10:37:05 holder started
+LX 2026-12-01 10:37:05 BOOKED 1775
+[fpga-board] 3
+[fpga-lease] board 3: held, until 1796121919.8094933, purpose 'nv-readback.py pid 3214851'
+[fpga-users] board 3 start 1
+[fpga-users] board 3 start 1 max 1 end 1; samples (count@seconds): 1@0s
+[fpga-lease] board 3: released (HTTP 200)
+NVRB name 'caplifive_…_8db8f9cda.bit' sha256 NOT EXPOSED
+LX 2026-12-01 10:37:05 READBACK before = caplifive_rvbase-matched-ic32k-dtlb64_8db8f9cda.bit rc=3
+LX 2026-12-01 11:05:55 RUN END rc=0 [lx 19:05:54] end: TRAPTEST: done seen; 104080 chars
+[fpga-board] 3
+[fpga-lease] board 3: held, until 1796123649.6657996, purpose 'nv-readback.py pid 3299146'
+[fpga-users] board 3 start 2
+[fpga-users] board 3 start 2 max 2 end 2; samples (count@seconds): 2@0s
+[fpga-lease] board 3: released (HTTP 200)
+NVRB name 'caplifive_…_8db8f9cda.bit' sha256 NOT EXPOSED
+LX 2026-12-01 11:05:55 READBACK after = caplifive_rvbase-matched-ic32k-dtlb64_8db8f9cda.bit rc=3 (0: name and sha256 match; 3: name matches, the console exposes no sha256)
+LX 2026-12-01 11:05:55 GRADE rc=0 B5B2-SPECCHAIN C=ok PLM-502.gcc_r=PASS done=yes
+UNBOOK 1775: 200
+LX 2026-12-01 11:05:55 UNBOOKED 1775
+LX 2026-12-01 11:05:55 END
+#### grade (binding)
+capture: 102689 chars; OpenSBI banner present; Run /init present
+  ABSENT: Capstone: register tags kept
+  Boot HART MEDELEG         : 0x000000000000b109
+  ABSENT: sublet: .dom loader registered
+  TRAPTEST: id uid=0(root) gid=0(root)
+  TRAPTEST: up, kernel 6.1.0, mem MemTotal:         955236 kB
+C AS PREDICTED: ok
+TRAPTEST: control plain-smoke rc=7
+S PLM-502.gcc_r PASS: QSTEP rc=0; read rc=0
+    READ 502.gcc_r train capstone-lifetimes: 1/1 commands ended, rc!=0: 0, hashes 5, in-band 3, specdiff 1/1 PASS
+    run0: rc 0 1382.73 s instret None cycles None entries None peak_pages None nodes None collections None (bench line NOT fresh)
+  TRAPTEST: stage PLM-502.gcc_r begin
+  TRAPTEST: stage PLM-502.gcc_r bound 10800s
+  TRAPTEST: stage PLM-502.gcc_r rc=0
+
+B5B2-SPECCHAIN C=ok PLM-502.gcc_r=PASS done=yes
+#### capture stage/SPEC lines
+TRAPTEST: stage PLM-502.gcc_r begin
+@@QSTEP-BEGIN PLM-502.gcc_r
+TRAPTEST: stage PLM-502.gcc_r bound 10800s
+@@SPEC-STAGE 502.gcc_r train arms=capstone-lifetimes commands=1 validations=0
+@@SPEC-BEGIN 0 run capstone-lifetimes 0
+@@SPEC-END 0 run capstone-lifetimes 0 rc=0 up0=40.84 up1=1423.57 sys=0,0,0 nbench=0  :: (specdiff tail omitted)
+@@SPEC-DONE 502.gcc_r train
+@@QSTEP-END PLM-502.gcc_r rc=0
+TRAPTEST: stage PLM-502.gcc_r rc=0
+TRAPTEST: done
+
+### boot FLASH-BACK
+#### chain.log
+FS 2026-12-01 11:05:55 START dry=0 board 3 seal b42c8c644
+FS 2026-12-01 11:05:55 seal b42c8c644 sha 6a09f34d50842e01 (local sha256 equal to the verdict's); fallback 14f2ef81a sha df9de4d49b21b475934e3a90ee81722ece98f6b1207c893bbc9a475e4c928be9 (local, equal to its verdict's)
+FS 2026-12-01 11:06:01 holder started FPGA_BOARD=3
+FS 2026-12-01 11:06:01 BOOKED 1777
+FS 2026-12-01 11:06:02 power state before the flash: PWR state 'off' api None
+[fpga-board] 3
+[fpga-lease] board 3: held, until 1796123656.8118105, purpose 'nv-readback.py pid 3299358'
+[fpga-users] board 3 start 2
+[fpga-users] board 3 start 2 max 2 end 2; samples (count@seconds): 2@0s
+[fpga-lease] board 3: released (HTTP 200)
+NVRB name 'caplifive_…_8db8f9cda.bit' sha256 NOT EXPOSED
+NVRB MISMATCH
+FS 2026-12-01 11:06:02 FLASH BEGIN caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77_b42c8c644.bit (resident readback rc=1)
+[flash 19:06:02] local sha256 matches the synth lane's sealed hash
+[fpga-board] 3
+[fpga-lease] board 3: held, until 1796123657.142667, purpose 'flash-bitstream.py pid 3299376'
+[fpga-users] board 3 start 2
+[flash 19:06:02] resident before: 'caplifive_rvbase-matched-ic32k-dtlb64_8db8f9cda.bit'
+[flash 19:06:02] present in the server store
+[flash 19:06:18] flashing caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77_b42c8c644.bit (~90 s)
+[flash 19:07:49] MANDATORY power cycle: off 8 s, on 15 s
+[flash 19:08:13] resident AFTER power cycle: 'caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77_b42c8c644.bit'
+[flash 19:08:13] powered off
+[flash 19:08:13] unlocked
+[fpga-users] board 3 start 2 max 2 end 1; samples (count@seconds): 2@0s 1@0s 2@0s 1@0s 2@116s 1@118s 2@118s 1@120s 2@120s 1@122s 2@122s 1@124s 2@124s 1@124s
+[fpga-lease] board 3: released (HTTP 200)
+rc=0
+FS 2026-12-01 11:08:13 FLASH END caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77_b42c8c644.bit rc=0
+[fpga-board] 3
+[fpga-lease] board 3: held, until 1796123787.563506, purpose 'nv-readback.py pid 3302091'
+[fpga-users] board 3 start 1
+[fpga-users] board 3 start 1 max 1 end 1; samples (count@seconds): 1@0s
+[fpga-lease] board 3: released (HTTP 200)
+NVRB name 'caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77_b42c8c644.bit' sha256 NOT EXPOSED
+FS 2026-12-01 11:08:13 READBACK after flash = caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77_b42c8c644.bit rc=3
+FS 2026-12-01 11:08:13 RESULT b42c8c644 RESIDENT on board 3 (caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77_b42c8c644.bit read back); fallback 14f2ef81a registered locally, sha checked
+UNBOOK 1777: 200
+FS 2026-12-01 11:08:13 UNBOOKED 1777
+FS 2026-12-01 11:08:13 END
+
+### boot FLASH-CS
+#### chain.log
+FS 2026-12-01 07:42:19 START dry=0 board 3 seal 14f2ef81a
+FS 2026-12-01 07:42:19 seal 14f2ef81a sha df9de4d49b21b475 (local sha256 equal to the verdict's); fallback b42c8c644 sha 6a09f34d50842e01deff19296c79c5e06021730ce0da37ec01d0fd86270b190a (local, equal to its verdict's)
+FS 2026-12-01 07:42:25 holder started FPGA_BOARD=3
+FS 2026-12-01 07:42:25 BOOKED 1757
+FS 2026-12-01 07:42:25 power state before the flash: PWR state 'off' api None
+[fpga-board] 3
+[fpga-lease] board 3: held, until 1796111440.4791524, purpose 'nv-readback.py pid 2921478'
+[fpga-users] board 3 start 1
+[fpga-users] board 3 start 1 max 1 end 1; samples (count@seconds): 1@0s
+[fpga-lease] board 3: released (HTTP 200)
+NVRB name 'caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77_b42c8c644.bit' sha256 NOT EXPOSED
+NVRB MISMATCH
+FS 2026-12-01 07:42:26 FLASH BEGIN caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77-spatial_14f2ef81a.bit (resident readback rc=1)
+[flash 15:42:26] local sha256 matches the synth lane's sealed hash
+[fpga-board] 3
+[fpga-lease] board 3: held, until 1796111440.7815459, purpose 'flash-bitstream.py pid 2921496'
+[fpga-users] board 3 start 1
+[flash 15:42:26] resident before: 'caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77_b42c8c644.bit'
+[flash 15:42:26] not in the server store -- uploading via API
+[flash 15:42:30] upload HTTP 201
+[flash 15:42:30] present in the server store
+[flash 15:42:45] flashing caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77-spatial_14f2ef81a.bit (~90 s)
+[flash 15:44:17] MANDATORY power cycle: off 8 s, on 15 s
+[flash 15:44:40] resident AFTER power cycle: 'caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77-spatial_14f2ef81a.bit'
+[flash 15:44:40] powered off
+[flash 15:44:40] unlocked
+[fpga-users] board 3 start 1 max 2 end 2; samples (count@seconds): 1@0s 2@3s 1@5s 2@5s 1@7s 2@7s 1@9s 2@9s 1@11s 2@11s 1@12s 2@133s
+[fpga-lease] board 3: released (HTTP 200)
+rc=0
+FS 2026-12-01 07:44:40 FLASH END caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77-spatial_14f2ef81a.bit rc=0
+[fpga-board] 3
+[fpga-lease] board 3: held, until 1796111575.510603, purpose 'nv-readback.py pid 2922873'
+[fpga-users] board 3 start 2
+[fpga-users] board 3 start 2 max 2 end 2; samples (count@seconds): 2@0s
+[fpga-lease] board 3: released (HTTP 200)
+NVRB name 'caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77-spatial_14f2ef81a.bit' sha256 NOT EXPOSED
+FS 2026-12-01 07:44:41 READBACK after flash = caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77-spatial_14f2ef81a.bit rc=3
+FS 2026-12-01 07:44:41 RESULT 14f2ef81a RESIDENT on board 3 (caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77-spatial_14f2ef81a.bit read back); fallback b42c8c644 registered locally, sha checked
+UNBOOK 1757: 200
+FS 2026-12-01 07:44:41 UNBOOKED 1757
+FS 2026-12-01 07:44:41 END
+
+### boot FLASH-RVB
+#### chain.log
+FS 2026-12-01 09:36:50 START dry=0 board 3 seal 8db8f9cda
+FS 2026-12-01 09:36:50 seal 8db8f9cda sha efc3ab8abd5aa194 (local sha256 equal to the verdict's); fallback b42c8c644 sha 6a09f34d50842e01deff19296c79c5e06021730ce0da37ec01d0fd86270b190a (local, equal to its verdict's)
+FS 2026-12-01 09:36:56 holder started FPGA_BOARD=3
+FS 2026-12-01 09:36:56 BOOKED 1768
+FS 2026-12-01 09:36:56 power state before the flash: PWR state 'off' api None
+[fpga-board] 3
+[fpga-lease] board 3: held, until 1796118311.3884106, purpose 'nv-readback.py pid 3100887'
+[fpga-users] board 3 start 1
+[fpga-users] board 3 start 1 max 1 end 1; samples (count@seconds): 1@0s
+[fpga-lease] board 3: released (HTTP 200)
+NVRB name 'caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77-spatial_14f2ef81a.bit' sha256 NOT EXPOSED
+NVRB MISMATCH
+FS 2026-12-01 09:36:57 FLASH BEGIN caplifive_rvbase-matched-ic32k-dtlb64_8db8f9cda.bit (resident readback rc=1)
+[flash 17:36:57] local sha256 matches the synth lane's sealed hash
+[fpga-board] 3
+[fpga-lease] board 3: held, until 1796118311.7590065, purpose 'flash-bitstream.py pid 3100905'
+[fpga-users] board 3 start 1
+[flash 17:36:57] resident before: 'caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77-spatial_14f2ef81a.bit'
+[flash 17:36:57] present in the server store
+[flash 17:37:12] flashing caplifive_rvbase-matched-ic32k-dtlb64_8db8f9cda.bit (~90 s)
+[flash 17:38:43] MANDATORY power cycle: off 8 s, on 15 s
+[flash 17:39:06] resident AFTER power cycle: 'caplifive_rvbase-matched-ic32k-dtlb64_8db8f9cda.bit'
+[flash 17:39:06] powered off
+[flash 17:39:06] unlocked
+[fpga-users] board 3 start 1 max 2 end 1; samples (count@seconds): 1@0s 2@72s 1@74s 2@74s 1@76s 2@77s 1@78s 2@78s 1@80s 2@81s 1@81s
+[fpga-lease] board 3: released (HTTP 200)
+rc=0
+FS 2026-12-01 09:39:06 FLASH END caplifive_rvbase-matched-ic32k-dtlb64_8db8f9cda.bit rc=0
+[fpga-board] 3
+[fpga-lease] board 3: held, until 1796118441.2314172, purpose 'nv-readback.py pid 3104084'
+[fpga-users] board 3 start 1
+[fpga-users] board 3 start 1 max 1 end 1; samples (count@seconds): 1@0s
+[fpga-lease] board 3: released (HTTP 200)
+NVRB name 'caplifive_…_8db8f9cda.bit' sha256 NOT EXPOSED
+FS 2026-12-01 09:39:06 READBACK after flash = caplifive_rvbase-matched-ic32k-dtlb64_8db8f9cda.bit rc=3
+FS 2026-12-01 09:39:06 RESULT 8db8f9cda RESIDENT on board 3 (caplifive_rvbase-matched-ic32k-dtlb64_8db8f9cda.bit read back); fallback b42c8c644 registered locally, sha checked
+UNBOOK 1768: 200
+FS 2026-12-01 09:39:07 UNBOOKED 1768
+FS 2026-12-01 09:39:07 END

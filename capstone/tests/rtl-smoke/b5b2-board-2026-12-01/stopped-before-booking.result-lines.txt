@@ -1,0 +1,220 @@
+# board 3, the suites re-run's first arm: WITHDRAWN while waiting, when board 1's canary read and the runtime lane moved the session to board 1
+# cut at 2026-12-01T15:22:51Z; session su-b3-20261201T0605
+
+## every boot's binding grade line (its .grade.txt, last line)
+(no graded boot)
+
+## orchestrator log
+2026-12-01T06:05:33Z armed dry=0 board 3; waits for <path>/b5b2linux/gtr-b3-20261201T0344.done
+2026-12-01T08:17:00Z WITHDRAWN before any booking by the board lane on the runtime lane's advance decision: board 1's canary read (b1c-b1-20261201T0422, 08:16:39Z), so the suites session moves to board 1; re-armed under a new OB
+
+## .done
+STOP
+# board 3, campaign A4's first arm: stopped by the board lane while waiting, before any booking: its plan file sat at the path the script copies the plan to; re-armed from a separate source plan
+# cut at 2026-12-01T15:22:51Z; session campA4-b3-20261201T0842
+
+## every boot's binding grade line (its .grade.txt, last line)
+(no graded boot)
+
+## orchestrator log
+2026-12-01T08:42:51Z armed dry=0 board 3 plan <path>/b5b2linux/campA4-b3-20261201T0842.plan; waits for <path>/b5b2linux/gtr-b3-20261201T0344.done
+
+## .done
+(no .done: the session is still running)
+
+# withdrawn while waiting, before any booking (queue order changed)
+# cut at 2026-12-01T15:22:51Z; session attrA2-b1-20261201T0838
+
+## every boot's binding grade line (its .grade.txt, last line)
+(no graded boot)
+
+## orchestrator log
+2026-12-01T08:38:50Z armed dry=0; candidates (board:previous .done): 1:<path>/b5b2linux/su-b1-20261201T0817.done
+2026-12-01T08:38:50Z Amendment 1 99b8206cbfda on origin/runtime/b5b2-linux
+2026-12-01T08:38:51Z gates PASS (pre-board): Amendment 2 0708e9914bfa (A3-g1b then A2-g1b); A2/A3 payloads by the kit's SHA256SUMS and disk; Plain grader 15847123c9ca5236; seal b42c8c644; preflight 6daffca3824c
+2026-12-01T09:18:48Z WITHDRAWN before any booking by the board lane: the perl full test (nested-workloads a9aacad2b606) preempts the filler on board 1 (the runtime lane's slotting); re-armed under a new OB
+
+## .done
+STOP
+# withdrawn while waiting, before any booking (queue order changed)
+# cut at 2026-12-01T15:22:51Z; session attrA2-b1-20261201T0919
+
+## every boot's binding grade line (its .grade.txt, last line)
+(no graded boot)
+
+## orchestrator log
+2026-12-01T09:19:07Z armed dry=0; candidates (board:previous .done): 1:<path>/b5b2linux/ftCF-b1-20261201T0919.done
+2026-12-01T09:19:08Z Amendment 1 99b8206cbfda on origin/runtime/b5b2-linux
+2026-12-01T09:19:08Z gates PASS (pre-board): Amendment 2 0708e9914bfa (A3-g1b then A2-g1b); A2/A3 payloads by the kit's SHA256SUMS and disk; Plain grader 15847123c9ca5236; seal b42c8c644; preflight 6daffca3824c
+2026-12-01T10:55:28Z WITHDRAWN before any booking by the board lane: the Line B corpus (nested-workloads 3abcc7bcfd6a, a registered kit) goes on board 1 ahead of this filler; re-armed under a new OB
+
+## .done
+(no .done: the session is still running)
+
+# withdrawn while waiting, before any booking (queue order changed)
+# cut at 2026-12-01T15:22:51Z; session attrA2-b1-20261201T1055
+
+## every boot's binding grade line (its .grade.txt, last line)
+(no graded boot)
+
+## orchestrator log
+2026-12-01T10:55:32Z armed dry=0; candidates (board:previous .done): 1:<path>/b5b2linux/cb-b1-20261201T1055.done
+2026-12-01T10:55:32Z Amendment 1 99b8206cbfda on origin/runtime/b5b2-linux
+2026-12-01T10:55:32Z gates PASS (pre-board): Amendment 2 0708e9914bfa (A3-g1b then A2-g1b); A2/A3 payloads by the kit's SHA256SUMS and disk; Plain grader 15847123c9ca5236; seal b42c8c644; preflight 6daffca3824c
+2026-12-01T12:42:42Z WITHDRAWN before any booking by the board lane: b5b2-tickshare (6697c25ed10c) CF goes ahead of this filler on board 1 (the runtime lane's order); re-armed under a new OB
+
+## .done
+STOP
+# withdrawn while waiting, before any booking (queue order changed)
+# cut at 2026-12-01T15:22:51Z; session campA4-b3-20261201T0843
+
+## every boot's binding grade line (its .grade.txt, last line)
+(no graded boot)
+
+## orchestrator log
+2026-12-01T08:43:08Z armed dry=0 board 3 plan <path>/b5b2linux/campA4-b3.src.plan; waits for <path>/b5b2linux/gtr-b3-20261201T0344.done
+2026-12-01T09:18:50Z WITHDRAWN before any booking by the board lane: the perl full test (nested-workloads a9aacad2b606) preempts the filler on board 3 (the runtime lane's slotting); re-armed under a new OB
+
+## .done
+(no .done: the session is still running)
+
+# withdrawn while waiting, before any booking (queue order changed)
+# cut at 2026-12-01T15:22:51Z; session campA4-b3-20261201T0919
+
+## every boot's binding grade line (its .grade.txt, last line)
+(no graded boot)
+
+## orchestrator log
+2026-12-01T09:19:07Z armed dry=0 board 3 plan <path>/b5b2linux/campA4-b3.src.plan; waits for <path>/b5b2linux/ftCS-b3-20261201T0919.done
+2026-12-01T12:11:02Z WITHDRAWN before any booking by the board lane: x264w CS and ftCS2 go ahead of it on board 3 (the runtime lane's order); re-armed under a new OB
+
+## .done
+(no .done: the session is still running)
+
+# withdrawn while waiting, before any booking (queue order changed)
+# cut at 2026-12-01T15:22:51Z; session ftCF2-b1-20261201T0923
+
+## every boot's binding grade line (its .grade.txt, last line)
+(no graded boot)
+
+## orchestrator log
+2026-12-01T09:23:24Z armed dry=0 board 1 arm CF run 2 (Amendment 1); waits for <path>/b5b2linux/attrA2-b1-20261201T0919.done, then not before 2026-12-02T00:00:00Z
+2026-12-01T09:24:03Z WITHDRAWN before any booking by the board lane: the A1 rule is no arm's THREE runs on one UTC day (the runtime lane's reading): run 2 needs no NOT_BEFORE; re-armed under a new OB
+
+## .done
+(no .done: the session is still running)
+
+# withdrawn while waiting, before any booking (queue order changed)
+# cut at 2026-12-01T15:22:51Z; session ftCF2-b1-20261201T0924
+
+## every boot's binding grade line (its .grade.txt, last line)
+(no graded boot)
+
+## orchestrator log
+2026-12-01T09:24:14Z armed dry=0 board 1 arm CF run 2 (Amendment 1); waits for <path>/b5b2linux/attrA2-b1-20261201T0919.done, then not before 2026-12-01T00:00:00Z
+2026-12-01T10:55:30Z WITHDRAWN before any booking by the board lane: the Line B corpus and the attrib filler go ahead of it on board 1; re-armed behind them; re-armed under a new OB
+
+## .done
+(no .done: the session is still running)
+
+# withdrawn while waiting, before any booking (queue order changed)
+# cut at 2026-12-01T15:22:51Z; session ftCF2-b1-20261201T1055
+
+## every boot's binding grade line (its .grade.txt, last line)
+(no graded boot)
+
+## orchestrator log
+2026-12-01T10:55:32Z armed dry=0 board 1 arm CF run 2 (Amendment 1); waits for <path>/b5b2linux/attrA2-b1-20261201T1055.done, then not before 2026-12-01T00:00:00Z
+2026-12-01T12:42:23Z WITHDRAWN before any booking by the board lane: b5b2-tickshare (6697c25ed10c) is placed in this queue (the runtime lane's order); re-armed under a new OB
+
+## .done
+STOP
+# withdrawn while waiting, before any booking (queue order changed)
+# cut at 2026-12-01T15:22:51Z; session ftCS2-b3-20261201T0923
+
+## every boot's binding grade line (its .grade.txt, last line)
+(no graded boot)
+
+## orchestrator log
+2026-12-01T09:23:24Z armed dry=0 board 3 arm CS run 2 (Amendment 1); waits for <path>/b5b2linux/campA4-b3-20261201T0919.done, then not before 2026-12-02T00:00:00Z
+2026-12-01T09:24:05Z WITHDRAWN before any booking by the board lane: the A1 rule is no arm's THREE runs on one UTC day (the runtime lane's reading): run 2 needs no NOT_BEFORE; re-armed under a new OB
+
+## .done
+(no .done: the session is still running)
+
+# withdrawn while waiting, before any booking (queue order changed)
+# cut at 2026-12-01T15:22:51Z; session ftCS2-b3-20261201T0924
+
+## every boot's binding grade line (its .grade.txt, last line)
+(no graded boot)
+
+## orchestrator log
+2026-12-01T09:24:14Z armed dry=0 board 3 arm CS run 2 (Amendment 1); waits for <path>/b5b2linux/campA4-b3-20261201T0919.done, then not before 2026-12-01T00:00:00Z
+2026-12-01T12:11:00Z WITHDRAWN before any booking by the board lane: x264w CS goes ahead of it on board 3 (the runtime lane's flash-saving order, 14f2ef81a kept resident); re-armed under a new OB
+
+## .done
+(no .done: the session is still running)
+
+# withdrawn while waiting, before any booking (queue order changed)
+# cut at 2026-12-01T15:22:51Z; session ftPLM-b2-20261201T0919
+
+## every boot's binding grade line (its .grade.txt, last line)
+(no graded boot)
+
+## orchestrator log
+2026-12-01T09:19:05Z armed dry=0 board 2 arm PLM; waits for <path>/b5b2linux/t3pl-b2-20261201T0421.done
+2026-12-01T12:42:17Z WITHDRAWN before any booking by the board lane: b5b2-tickshare (6697c25ed10c) is placed in this queue (the runtime lane's order); re-armed under a new OB
+
+## .done
+STOP
+# withdrawn while waiting, before any booking (queue order changed)
+# cut at 2026-12-01T15:22:51Z; session ftPLM2-b2-20261201T0923
+
+## every boot's binding grade line (its .grade.txt, last line)
+(no graded boot)
+
+## orchestrator log
+2026-12-01T09:23:24Z armed dry=0 board 2 arm PLM run 2 (Amendment 1); waits for <path>/b5b2linux/ftPLM-b2-20261201T0919.done, then not before 2026-12-02T00:00:00Z
+2026-12-01T09:24:07Z WITHDRAWN before any booking by the board lane: the A1 rule is no arm's THREE runs on one UTC day (the runtime lane's reading): run 2 needs no NOT_BEFORE; re-armed under a new OB
+
+## .done
+(no .done: the session is still running)
+
+# withdrawn while waiting, before any booking (queue order changed)
+# cut at 2026-12-01T15:22:51Z; session ftPLM2-b2-20261201T0924
+
+## every boot's binding grade line (its .grade.txt, last line)
+(no graded boot)
+
+## orchestrator log
+2026-12-01T09:24:14Z armed dry=0 board 2 arm PLM run 2 (Amendment 1); waits for <path>/b5b2linux/ftPLM-b2-20261201T0919.done, then not before 2026-12-01T00:00:00Z
+2026-12-01T12:42:19Z WITHDRAWN before any booking by the board lane: b5b2-tickshare (6697c25ed10c) is placed in this queue (the runtime lane's order); re-armed under a new OB
+
+## .done
+(no .done: the session is still running)
+
+# withdrawn while waiting, before any booking (queue order changed)
+# cut at 2026-12-01T15:22:51Z; session xwCF2-b2-20261201T1211
+
+## every boot's binding grade line (its .grade.txt, last line)
+(no graded boot)
+
+## orchestrator log
+2026-12-01T12:11:16Z armed dry=0 board 2 x264w CF run 2 (flash back: 1); waits for <path>/b5b2linux/ftPLM2-b2-20261201T0924.done
+2026-12-01T12:42:21Z WITHDRAWN before any booking by the board lane: b5b2-tickshare (6697c25ed10c) is placed in this queue (the runtime lane's order); re-armed under a new OB
+
+## .done
+(no .done: the session is still running)
+
+# withdrawn while waiting, before any booking (queue order changed)
+# cut at 2026-12-01T15:22:51Z; session xwCS2-b1-20261201T1211
+
+## every boot's binding grade line (its .grade.txt, last line)
+(no graded boot)
+
+## orchestrator log
+2026-12-01T12:11:16Z armed dry=0 board 1 x264w CS run 2 (flash back: 1); waits for <path>/b5b2linux/ftCF2-b1-20261201T1055.done
+2026-12-01T12:42:25Z WITHDRAWN before any booking by the board lane: b5b2-tickshare (6697c25ed10c) is placed in this queue (the runtime lane's order); re-armed under a new OB
+
+## .done
+STOP

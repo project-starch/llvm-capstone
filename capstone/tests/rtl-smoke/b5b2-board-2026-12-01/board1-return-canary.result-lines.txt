@@ -1,0 +1,182 @@
+# board 1's return after ISSUES I-18: pw-state until the console host answers, flash b42c8c644 with readback, one K0 canary boot (S-LSHOFFL-K, 25,856,520 B)
+# cut at 2026-12-01T15:22:51Z; session b1c-b1-20261201T0422
+
+## every boot's binding grade line (its .grade.txt, last line)
+CANARY: B5B2-SPECCHAIN C=ok B5TL1-502.gcc_r=PASS B5TL1-538.imagick_r=PASS B5TL1-500.perlbench_r=PASS B5TL1-544.nab_r=PASS done=yes
+
+## orchestrator log
+2026-12-01T04:22:07Z armed dry=0 board 1; waits for board 1's console host to answer (pw-state every 600 s, 7 days)
+2026-12-01T04:22:08Z gates PASS (pre-board): seal caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16k-merge-f2-hpmtag-lrscfix-tagoverlap6c-pagedtbl-r76-r75d-b5b2n-crev4b-wap-flu-r80-r77_b42c8c644; S-LSHOFFL-K ac582c15dbb9c208 25,856,520 B; preflight aca4580de705; k-grade 73e1af85, v2 b976d288
+2026-12-01T04:22:23Z probe 1: PWR ERROR RuntimeError; probing every 600 s
+2026-12-01T07:47:11Z BOARD 1 ANSWERS after 21 probe(s): PWR state 'off' api None
+2026-12-01T07:49:22Z FLASH-B42: rc=0: power state before the flash: PWR state 'off' api None FLASH END caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16 READBACK after flash = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stc RESULT b42c8c644 RESIDENT on board 1 (caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfi 
+2026-12-01T07:49:22Z FLASH-B42: b42c8c644 RESIDENT (readback name caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77_b42c8c644.bit)
+2026-12-01T07:49:22Z CANARY: PREFLIGHT exit 0 GO at 07:49:22Z; C10 DECLARED bake by content: a DECLARED bake within 26,000,000: 2 archive(s) of [105, 585] regular files; 689 files in the firmware's initramfs: 685 clean base, 4 declar; size proven on b42c8c644 by K0 (k-b2-20261127T0408-K0)
+2026-12-01T07:49:27Z IDLE: board free after 5 s
+2026-12-01T08:16:39Z CANARY: 38 RUN END rc=0 [lx 16:16:37] end: TRAPTEST: done seen; 82357 chars 38 READBACK after = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16k-merge-f2-hpmtag-lrscfix-tagoverlap6c-pagedtbl-r76-r 39 GRADE rc=0 B5B2-SPECCHAIN C=ok B5TL1-502.gcc_r=PASS B5TL1-538.imagick_r=PASS B5TL1-500.perlbench_r=PASS B5TL1-544.nab_r=PASS done=yes 
+2026-12-01T08:16:39Z CANARY: K-STRIP removed 239 B; copy sha256 0af02ef30412659143ad8e1751ab5a8de792d67c0e39afe24ece29fda4ba6e37 CRVCMIS K0 HOLDS  | capture: 81046 chars; OpenSBI banner present; Run /init present
+2026-12-01T08:16:39Z CANARY: READ: RUN END rc=0, TRAPTEST: done seen, grade done=yes, b42c8c644 read back after
+2026-12-01T08:16:39Z B1 RETURN END: board 1 answers, b42c8c644 resident, the canary read; the runtime lane assigns the board
+
+## .done
+DONE rc=0 at 2026-12-01T08:16:39Z | last: 2026-12-01T08:16:39Z B1 RETURN END: board 1 answers, b42c8c644 resident, the canary read; the runtime lane assigns the board
+
+### boot CANARY
+#### chain.log
+LX 2026-12-01 07:49:27 START dry=0 board 1 image ac582c15dbb9c208
+LX 2026-12-01 07:49:27 PREFLIGHT exit 0 GO at 07:49:22Z; C10 DECLARED bake by content: a DECLARED bake within 26,000,000: 2 archive(s) of [105, 585] regular files; 689 files in the firmware's initramfs: 685 clean base, 4 declar; size proven on b42c8c644 by K0 (k-b2-20261127T0408-K0)
+FREE board 1
+LX 2026-12-01 07:49:28 holder started
+LX 2026-12-01 07:49:28 BOOKED 1760
+[fpga-board] 1
+[fpga-lease] board 1: held, until 1796111863.811296, purpose 'nv-readback.py pid 2929448'
+[fpga-lease] board 1: released (HTTP 200)
+NVRB name 'caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77_b42c8c644.bit' sha256 NOT EXPOSED
+LX 2026-12-01 07:49:29 READBACK before = caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77_b42c8c644.bit rc=3
+LX 2026-12-01 08:16:38 RUN END rc=0 [lx 16:16:37] end: TRAPTEST: done seen; 82357 chars
+[fpga-board] 1
+[fpga-lease] board 1: held, until 1796113492.8023503, purpose 'nv-readback.py pid 2955478'
+[fpga-lease] board 1: released (HTTP 200)
+NVRB name 'caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77_b42c8c644.bit' sha256 NOT EXPOSED
+LX 2026-12-01 08:16:38 READBACK after = caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77_b42c8c644.bit rc=3 (0: name and sha256 match; 3: name matches, the console exposes no sha256)
+LX 2026-12-01 08:16:39 GRADE rc=0 B5B2-SPECCHAIN C=ok B5TL1-502.gcc_r=PASS B5TL1-538.imagick_r=PASS B5TL1-500.perlbench_r=PASS B5TL1-544.nab_r=PASS done=yes
+UNBOOK 1760: 200
+LX 2026-12-01 08:16:39 UNBOOKED 1760
+LX 2026-12-01 08:16:39 END
+#### grade (binding)
+K-STRIP removed 239 B; copy sha256 0af02ef30412659143ad8e1751ab5a8de792d67c0e39afe24ece29fda4ba6e37
+  OK   "CRVC image refused: this hart has no CRVC mode"
+  OK   "@@CRVCMIS rc=2"
+  OK   no "FWCRVC redirect" line (found 0)
+  OK   FWCRVC banner before "Linux version" (banner at 385, Linux at 2378)
+  OK   no "FWCRVC" inside the timed stages (found 0)
+CRVCMIS K0 HOLDS
+capture: 81046 chars; OpenSBI banner present; Run /init present
+  Capstone: register tags kept across M traps, causes 24-30 delegated
+  Boot HART MEDELEG         : 0x000000007f00b109
+  sublet: .dom loader registered
+  TRAPTEST: id uid=0(root) gid=0(root)
+  TRAPTEST: up, kernel 6.1.0, mem MemTotal:         955752 kB
+C AS PREDICTED: okTRAPTEST: control smoke.dom rc=7
+INBAND B5TL1-500.perlbench_r: 1 interleaved line(s) removed
+S B5TL1-502.gcc_r PASS: QSTEP rc=0; read rc=0
+    READ 502.gcc_r test capstone-lifetimes: 1/1 commands ended, rc!=0: 0, hashes 5, in-band 3, specdiff 1/1 PASS
+    run0: rc 0 5.57 s instret None cycles None entries None peak_pages None nodes None collections None (bench line NOT fresh)
+S B5TL1-538.imagick_r PASS: QSTEP rc=0; read rc=0
+    READ 538.imagick_r test capstone-lifetimes: 2/2 commands ended, rc!=0: 0, hashes 8, in-band 4, specdiff 1/1 PASS
+    run0: rc 0 11.24 s instret None cycles None entries None peak_pages None nodes None collections None (bench line NOT fresh)
+S B5TL1-500.perlbench_r PASS: QSTEP rc=0; read rc=0
+    READ 500.perlbench_r test capstone-lifetimes: 1/1 commands ended, rc!=0: 0, hashes 557, in-band 2, specdiff 1/1 PASS
+    run0: rc 0 277.76 s instret None cycles None entries None peak_pages None nodes None collections None (bench line NOT fresh)
+S B5TL1-544.nab_r PASS: QSTEP rc=0; read rc=0
+    READ 544.nab_r test capstone-lifetimes: 1/1 commands ended, rc!=0: 0, hashes 5, in-band 2, specdiff 1/1 PASS
+    run0: rc 0 730.05 s instret None cycles None entries None peak_pages None nodes None collections None (bench line NOT fresh)
+  TRAPTEST: stage B5TL1-502.gcc_r begin
+  TRAPTEST: stage B5TL1-502.gcc_r bound 3600s
+  TRAPTEST: stage B5TL1-502.gcc_r rc=0
+  TRAPTEST: dmesg [    0.000000] Kernel command line: earlycon console=ttyS0,57600 rdinit=/init sublet.dom_binfmt=1
+  TRAPTEST: dmesg [    0.197365] captag: bulk=0 (requires firmware S-mode CBZE permission)
+  TRAPTEST: dmesg [    0.319507] sublet: CRVC probe read 0x0 after writing 1: no CRVC mode, flagged images are refused
+  TRAPTEST: dmesg [    1.163401] sublet: 63-bit Sublet format, exact bounds 0
+  TRAPTEST: dmesg [    1.907437] sublet: .dom loader registered
+  TRAPTEST: dmesg [   55.224594] sublet: smoke.dom[32] enters 0x3ff7ff0000, table 0x828b5000
+  TRAPTEST: dmesg [   63.161180] sublet: cpugcc_r_base.n[60] enters 0x3ff7000000, table 0x82989000
+  TRAPTEST: stage B5TL1-538.imagick_r begin
+  TRAPTEST: stage B5TL1-538.imagick_r bound 3600s
+  TRAPTEST: stage B5TL1-538.imagick_r rc=0
+  TRAPTEST: dmesg [   85.063436] sublet: imagick_r_base.[131] enters 0x3ff7c00000, table 0x8299b000
+  TRAPTEST: stage B5TL1-500.perlbench_r begin
+  TRAPTEST: stage B5TL1-500.perlbench_r bound 3600s
+  TRAPTEST: stage B5TL1-500.perlbench_r rc=0
+  TRAPTEST: dmesg [  142.192309] sublet: perlbench_r_bas[244] enters 0x3ff7c00000, table 0x828b0000
+  TRAPTEST: stage B5TL1-544.nab_r begin
+  TRAPTEST: stage B5TL1-544.nab_r bound 3600s
+  TRAPTEST: stage B5TL1-544.nab_r rc=0
+  TRAPTEST: dmesg [  608.189806] sublet: nab_r_base.nati[867] enters 0x3ff7e00000, table 0x829b3000
+  TRAPTEST: stage K-crvcmis begin
+  TRAPTEST: stage K-crvcmis rc=0
+  TRAPTEST: dmesg [ 1348.985720] sublet: sh[924] CRVC image refused: this hart has no CRVC mode
+
+B5B2-SPECCHAIN C=ok B5TL1-502.gcc_r=PASS B5TL1-538.imagick_r=PASS B5TL1-500.perlbench_r=PASS B5TL1-544.nab_r=PASS done=yes
+#### capture stage/SPEC lines
+TRAPTEST: stage B5TL1-502.gcc_r begin
+@@QSTEP-BEGIN B5TL1-502.gcc_r
+TRAPTEST: stage B5TL1-502.gcc_r bound 3600s
+@@SPEC-STAGE 502.gcc_r test arms=capstone-lifetimes commands=1 validations=0
+@@SPEC-BEGIN 0 run capstone-lifetimes 0
+@@SPEC-END 0 run capstone-lifetimes 0 rc=0 up0=62.79 up1=68.36 sys=0,0,0 nbench=0  :: (specdiff tail omitted)
+@@SPEC-DONE 502.gcc_r test
+@@QSTEP-END B5TL1-502.gcc_r rc=0
+TRAPTEST: stage B5TL1-502.gcc_r rc=0
+TRAPTEST: stage B5TL1-538.imagick_r begin
+@@QSTEP-BEGIN B5TL1-538.imagick_r
+TRAPTEST: stage B5TL1-538.imagick_r bound 3600s
+@@SPEC-STAGE 538.imagick_r test arms=capstone-lifetimes commands=1 validations=1
+@@SPEC-BEGIN 0 run capstone-lifetimes 0
+@@SPEC-END 0 run capstone-lifetimes 0 rc=0 up0=84.69 up1=95.93 sys=0,0,0 nbench=0  :: (specdiff tail omitted)
+@@SPEC-BEGIN 1 val capstone-lifetimes 0
+@@SPEC-END 1 val capstone-lifetimes 0 rc=0 up0=101.80 up1=107.22 sys=0,0,0 nbench=0  :: (specdiff tail omitted)
+@@SPEC-DONE 538.imagick_r test
+@@QSTEP-END B5TL1-538.imagick_r rc=0
+TRAPTEST: stage B5TL1-538.imagick_r rc=0
+TRAPTEST: stage B5TL1-500.perlbench_r begin
+@@QSTEP-BEGIN B5TL1-500.perlbench_r
+TRAPTEST: stage B5TL1-500.perlbench_r bound 3600s
+@@SPEC-STAGE 500.perlbench_r test arms=capstone-lifetimes commands=1 validations=0
+@@SPEC-BEGIN 0 run capstone-lifetimes 0
+@@SPEC-END 0 run capstone-lifetimes 0 rc=0 up0=141.83 up1=419.59 sys=0,0,0 nbench=0  :: (specdiff tail omitted)
+@@SPEC-DONE 500.perlbench_r test
+@@QSTEP-END B5TL1-500.perlbench_r rc=0
+TRAPTEST: stage B5TL1-500.perlbench_r rc=0
+TRAPTEST: stage B5TL1-544.nab_r begin
+@@QSTEP-BEGIN B5TL1-544.nab_r
+TRAPTEST: stage B5TL1-544.nab_r bound 3600s
+@@SPEC-STAGE 544.nab_r test arms=capstone-lifetimes commands=1 validations=0
+@@SPEC-BEGIN 0 run capstone-lifetimes 0
+@@SPEC-END 0 run capstone-lifetimes 0 rc=0 up0=607.83 up1=1337.88 sys=0,0,0 nbench=0  :: (specdiff tail omitted)
+@@SPEC-DONE 544.nab_r test
+@@QSTEP-END B5TL1-544.nab_r rc=0
+TRAPTEST: stage B5TL1-544.nab_r rc=0
+TRAPTEST: stage K-crvcmis begin
+@@QSTEP-BEGIN K-crvcmis
+TRAPTEST: stage K-crvcmis bound 120s
+@@CRVCMIS rc=2
+@@QSTEP-END K-crvcmis rc=0
+TRAPTEST: stage K-crvcmis rc=0
+TRAPTEST: done
+
+### boot FLASH-B42
+#### chain.log
+FS 2026-12-01 07:47:11 START dry=0 board 1 seal b42c8c644
+FS 2026-12-01 07:47:11 seal b42c8c644 sha 6a09f34d50842e01 (local sha256 equal to the verdict's); fallback 14f2ef81a sha df9de4d49b21b475934e3a90ee81722ece98f6b1207c893bbc9a475e4c928be9 (local, equal to its verdict's)
+FS 2026-12-01 07:47:12 holder started FPGA_BOARD=1
+FS 2026-12-01 07:47:12 BOOKED 1759
+FS 2026-12-01 07:47:13 power state before the flash: PWR state 'off' api None
+[fpga-board] 1
+[fpga-lease] board 1: held, until 1796111727.8704717, purpose 'nv-readback.py pid 2925553'
+[fpga-lease] board 1: released (HTTP 200)
+NVRB name 'caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77-spatial_14f2ef81a.bit' sha256 NOT EXPOSED
+NVRB MISMATCH
+FS 2026-12-01 07:47:13 FLASH BEGIN caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77_b42c8c644.bit (resident readback rc=1)
+[flash 15:47:13] local sha256 matches the synth lane's sealed hash
+[fpga-board] 1
+[fpga-lease] board 1: held, until 1796111728.3146434, purpose 'flash-bitstream.py pid 2925578'
+[flash 15:47:13] resident before: 'caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77-spatial_14f2ef81a.bit'
+[flash 15:47:13] present in the server store
+[flash 15:47:29] flashing caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77_b42c8c644.bit (~90 s)
+[flash 15:48:58] MANDATORY power cycle: off 8 s, on 15 s
+[flash 15:49:21] resident AFTER power cycle: 'caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77_b42c8c644.bit'
+[flash 15:49:21] powered off
+[flash 15:49:21] unlocked
+[fpga-lease] board 1: released (HTTP 200)
+rc=0
+FS 2026-12-01 07:49:21 FLASH END caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77_b42c8c644.bit rc=0
+[fpga-board] 1
+[fpga-lease] board 1: held, until 1796111856.7165718, purpose 'nv-readback.py pid 2929215'
+[fpga-lease] board 1: released (HTTP 200)
+NVRB name 'caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77_b42c8c644.bit' sha256 NOT EXPOSED
+FS 2026-12-01 07:49:22 READBACK after flash = caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77_b42c8c644.bit rc=3
+FS 2026-12-01 07:49:22 RESULT b42c8c644 RESIDENT on board 1 (caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77_b42c8c644.bit read back); fallback 14f2ef81a registered locally, sha checked
+UNBOOK 1759: 200
+FS 2026-12-01 07:49:22 UNBOOKED 1759
+FS 2026-12-01 07:49:22 END
