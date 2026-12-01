@@ -13627,7 +13627,45 @@ fixed on board/console-reconnect 76bfcbb876ea): the power cycle succeeded in eve
 before any other boot. No mechanism is proposed: the debug module, the probe, the cable and OpenOCD's adapter
 timing are all open, and N = 4 over three seals and two boards does not separate them.
 
-### I-18 — board 1 under the Plain seal rvbase 8db8f9cda goes silent in the middle of long runs: /init's 120 s heartbeat stops and the runner ends the boot on 1,200 s of silence; the same images run to the end on board 2 `OPEN — filed 2026-11-30, three of three long boots on board 1; cause unknown (a stop of the board under rvbase and a console loss are both open)`
+### I-18 — board 1 under the Plain seal rvbase 8db8f9cda goes silent in the middle of long runs: /init's 120 s heartbeat stops and the runner ends the boot on 1,200 s of silence; the same images run to the end on board 2 `ROOT-CAUSED 2026-12-01: board 1's console host lost its Wi-Fi each time; rvbase is not implicated (RETRACTION below). Filed 2026-11-30, three of three long boots on board 1`
+
+**RETRACTION (2026-12-01, runtime and board lanes): the cause is board 1's console host, not rvbase.** This entry's title
+and its "Open" candidates pointed at rvbase on board 1: a stop of the board under rvbase, and a board-1 DDR margin under
+rvbase's placement. Withdrawn, and so is the rule "Until then rvbase does not run on board 1". All four board-1 failures
+below are the console host's Wi-Fi.
+- **The three silences.** The runtime lane read the host's own network-watchdog log (host time converted to UTC). The board
+  lane read the runner's SILENCE lines (the last byte is 1,200 s before each). In every case the host lost its gateway
+  within about a minute of the console's last byte:
+  - 02, PLM-x264b: last byte 2026-11-28T22:03:10Z. The watchdog's previous good probe was 22:02:20Z and its first failing
+    probe 22:04:20Z. The link was back at 22:10:47Z.
+  - 03, PLM-g1b: last byte 2026-11-29T00:28:15Z, first failing probe 00:28:28Z, back at 00:40:03Z.
+  - 04, PLM-x264b: last byte 2026-11-29T10:02:49Z, first failing probe 10:02:04Z, back at 10:14:02Z.
+- **Why each boot ended rather than resuming.** Each drop lasted 6-12 min, but the run's console session never came back:
+  in all three, the runner logged two lease renewals timing out against the host's API port (03 and 04 then "LOST
+  (no_lease)"; 02 logged no LOST line), and "BadNamespaceError: / is not a connected namespace" at the end. So no further byte could arrive, and the 1,200 s silence
+  rule ended the boot. The core's state after the drop was not observed. Nothing in these boots implicates it, and the
+  same images ran to the end on board 2.
+- **The host log also shows:** a roam at 2026-11-28T21:26:44Z (3 s, no failing probe), and one more drop on 29 Nov,
+  14:46-14:52Z, with no session running.
+- **The 29 Nov - 1 Dec outage.**
+  - 2026-11-29T21:31Z: the access point sent "Disassociation Imminent", the host's Wi-Fi dropped, and re-association kept
+    failing (SSID not found).
+  - The watchdog's ladder failed at every rung. The reapply found the device not activated. The re-associate and
+    radio-bounce rungs were refused by polkit: there is no network-control grant outside a desktop session, though the
+    script's header assumes one. That also makes the "recovered" lines after those rungs on 28-29 Nov coincidental or
+    partial. The driver-reload rung ran but logged nothing, because its log directory does not exist.
+  - Its NetworkManager restart was followed by an activation failure with "no-secrets". That blocks autoconnect until a
+    user activates the connection, and the ladder fires only at fixed consecutive counts, so for about 34 h the watchdog
+    only logged CRITICAL.
+  - Recovery: at 2026-12-01T07:40:51Z a person activated the connection from the desktop panel, with a display attached.
+    The link was back at 07:42:03Z; the tailnet handshake followed at 07:44:41Z and the canary's pw-state answered at
+    07:47:11Z.
+  - The host had not rebooted (uptime 35 days).
+- **What follows:**
+  - board 1's silences are infrastructure, not readings;
+  - the I-17-style rerun rule does not apply to them;
+  - fixing the host (the board owner's) is the runtime lane's proposal to the lead.
+  The text below is kept as it was written.
 
 **What is seen** (session plm3-20261128T0834, Plain Amendment 2, runtime/b5b2-linux 4450e7d1bbe9; read by the runtime
 lane from the captures): the flash to 8db8f9cda and its readback are clean, PLM-g2i (a short boot) reads, and each of
@@ -13653,7 +13691,7 @@ x264b), and board 1 in general (its 9-hour x264b boots on 14f2ef81a and b42c8c64
   kernel stopped writing); read kernel text from DRAM and compare with the Image; and a bare DRAM stress image on
   board 1 under rvbase against the same image under b42c8c644. The runner should also timestamp the socket's
   disconnect and poll the console host's health every 30 s. rvbase has no Capstone LED aperture mux.
-- **Until then rvbase does not run on board 1.**
+- **Until then rvbase does not run on board 1.** (Withdrawn 2026-12-01: see the RETRACTION above.)
 - **New instance, no boot and no rvbase (2026-11-30, board lane; read at source by the runtime lane):** the suites
   session (b5b2-suites Amendment 1, b5b2linux/su-b1-20261130T1327*) stopped at its first step, a flash to b42c8c644 on
   board 1 at 13:27Z. Board 1's console host did not answer: power-state and NV-readback queries failed, and the lease

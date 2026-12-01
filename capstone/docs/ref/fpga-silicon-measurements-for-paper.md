@@ -8187,7 +8187,8 @@ grader reads x264 MISS because its X264_REF is the malformed Capstone stream; Pl
 (eddbb331) equals the Plain twin's, and it is valid H.264: it is the stream the fixed Capstone x264 also writes, and
 it decodes completely and exactly (3e49b494644c, the x264 retraction above). Full and +Spatial are the campaign's means (previous
 entries). **N is 3 for the short stages, 2 for g1b's four and 1 for x264**; board 1's three long boots on rvbase read
-nothing (ISSUES I-18) and rerun on board 2.
+nothing and rerun on board 2. Their cause was board 1's console host losing its Wi-Fi, not rvbase (ISSUES I-18,
+retraction of 2026-12-01).
 
 | stage (test input) | Plain s | Full / Plain | +Spatial / Plain | paper P1 Full / Plain |
 |---|---|---|---|---|

@@ -5,7 +5,7 @@
   rows (board 2): Full over Plain 1.201, +Spatial over Plain 1.191, against the paper's 1.087 and 1.075 on P1
   (measurements doc, cb218cfd3f87; interim). The stage-2 x264 bracket on N: no worse holds, −0.78 %,
   indistinguishable from placement (the compiler lane's RESULTS, b9d39d1e2e1c).
-- **Running:** Plain Amendment 3 on board 2 (board 1's long rvbase boots go silent: ISSUES I-18, dev fb2217e5d1a6).
+- **Running:** Plain Amendment 3 on board 2 (board 1's long boots went silent when its console host lost Wi-Fi; rvbase is not implicated: ISSUES I-18's retraction).
 - **Next on the boards:** the attribution kit on board 3 (b5b2-attrib, runtime/b5b2-linux 23ae13d4bf60: core, kernel
   and natives split one at a time), then the embedded suites (b5b2-suites, 109370cec879; Amendment 1 from the
   compiler lane's single-group payloads), then rtl's revocation-cost kit when its PREREG is pushed.
