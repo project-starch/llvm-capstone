@@ -13665,6 +13665,29 @@ below are the console host's Wi-Fi.
   - board 1's silences are infrastructure, not readings;
   - the I-17-style rerun rule does not apply to them;
   - fixing the host (the board owner's) is the runtime lane's proposal to the lead.
+- **The hosts fixed (2026-12-01 ~08:15-08:40Z, by the runtime lane with the lead running the root part; checked at source on
+  each host by the runtime lane):**
+  - Board 1's console host:
+    - a polkit rule gives the host's user account NetworkManager network-control and enable-disable-wifi outside a
+      desktop session (nmcli permissions read yes; pkcheck from SSH now passes, where it answered "requires
+      authentication");
+    - the driver-reload rung's log path is fixed, and the rung activates the connection explicitly after the reload and
+      after a NetworkManager restart, which clears the "no-secrets" autoconnect block;
+    - a guarded last-resort reboot (uptime >= 30 min, >= 6 h since its last reboot, gateway still unreachable), which
+      refused with rc 4 when run with the network up, as designed;
+    - the watchdog: level 1 activates the connection when the device is down, the ladder repeats every 30 min
+      (activation and driver reload alternately) and reboots after 2 h, each action's rc is logged, and a missing
+      NetworkManager permission is reported.
+  - Boards 2 and 3's console hosts got the same fixes:
+    - the repeating ladder;
+    - the reload script installed (it did not exist there, so the ladder's level 4 could never run);
+    - the guarded reboot, refusing with rc 4 with the network up;
+    - sudo rules visible to the watchdog.
+    NetworkManager permissions already read yes there, and their logs show no outage since October/November.
+  - Every rung was dry-run on each host with TEST-NET addresses, and the old scripts are kept on the hosts.
+  - **Unproven until a real drop recovers.** These are dry runs only, and the board lane has seen no drop since, so the new
+    ladder has no positive control yet. Since the fix, board 1 has run its K0 canary, the four suites boots and the perl full
+    test's CF run 1 (about 4 h) with no session ending on silence; that is absence of a drop, not a recovery.
   The text below is kept as it was written.
 
 **What is seen** (session plm3-20261128T0834, Plain Amendment 2, runtime/b5b2-linux 4450e7d1bbe9; read by the runtime

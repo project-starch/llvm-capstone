@@ -1,0 +1,99 @@
+# board 2, b42c8c644, no flash: the nested lane's Table 3 ninth boot 'pl' (Amendment 3 3b561ac5dea4)
+# cut at 2026-12-01T15:51:53Z; session t3pl-b2-20261201T0421
+
+## every boot's binding grade line (its .grade.txt, last line)
+01-pl: B5B2-T3 done=yes ctl=ok dump=ok stages=T1-perl=0,ZZ-TICK-dump=0 cut=no reader=0
+
+## orchestrator log
+2026-12-01T04:21:59Z armed dry=0 board 2; waits for <path>/b5b2linux/t3-b2-20261130T2142.done
+2026-12-01T15:21:01Z the previous session ended: 'DONE rc=0 at 2026-12-01T15:20:41Z | last: 2026-12-01T15:20:41Z TABLE 3 SESSION END: board 2, all 8 boots READ, b42c8c644 resident throughout; reading and grading are nested's'
+2026-12-01T15:21:02Z gates PASS: PREREG ad79305f6fdb + Amendments 359a38933eee, 76e3c468ae23, 3b561ac5dea4 on origin/nested-workloads, boot 'pl'; manifest = Amendment 3's; the payload by manifest, Amendment 3's payload line and disk; reader v2 49a75ffd = A2's; grader fe9082202c2edf30, content 7596d1a0b3713a77; seal b42c8c644 sha 6a09f34d50842e01; preflight dev 18a42a151b49 (DECLARED); resident b42c8c644 (<path>/b5b2linux/t3-b2-20261130T2142-08-phpb/chain.log)
+2026-12-01T15:21:02Z 01 pl: T3-CONTENT OK: initramfs 71231f4e8ab623f4; 2 segments; 105 files in segment 1 against 105 in the clean base, 9 in segment 2 against 9 in overlay-files.sha256; 0 offending
+2026-12-01T15:21:02Z 01 pl: PREFLIGHT exit 0 GO at 15:21:02Z; C10 a DECLARED bake within 26,000,000: 2 archive(s) of [105, 9] regular files
+2026-12-01T15:21:02Z IDLE: board free after 0 s
+2026-12-01T15:51:27Z 01 pl: 03 READBACK before = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16k-merge-f2-hpmtag-lrscfix-tagoverlap6c-pagedtbl-r76-r75d-b5b2n-crev4b-wa 26 RUN END rc=0 [lx 23:51:26] end: TRAPTEST: done seen; 1641108 chars 27 READBACK after = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16k-merge-f2-hpmtag-lrscfix-tagoverlap6c-pagedtbl-r76-r75d-b5b2n-crev4b-wap 27 GRADE rc=0 B5B2-T3 done=yes ctl=ok dump=ok stages=T1-perl=0,ZZ-TICK-dump=0 cut=no reader=0 
+2026-12-01T15:51:27Z 01 pl: capture: 1620003 chars; OpenSBI banners 1; Run /init present; 7268 chars of splices cut C AS PREDICTED: ok (TRAPTEST: control smoke.dom rc=7) stage ends: T1-perl=0, ZZ-TICK-dump=0 dump: ok (SHA, BEGIN, END, ZZ rc=0, done each once and in that order); table sha256 6aa7f0c7ada4ea3a bytes 5410600 t3-read-board.py rc=0 (<path>/b5b2linux/t3pl-b2-20261201T0421-01-pl/uart.txt:<path>/b5b2linux/t3-kit/twi 
+2026-12-01T15:51:27Z 01 pl: READ: RUN END rc=0, TRAPTEST: done seen, grade done=yes; capture <path>/b5b2linux/t3pl-b2-20261201T0421-01-pl/uart.txt (sha16 e8ca894e495d632b); B5B2-T3 done=yes ctl=ok dump=ok stages=T1-perl=0,ZZ-TICK-dump=0 cut=no reader=0
+2026-12-01T15:51:27Z TABLE 3 PL SESSION END: board 2, all 1 boots READ, b42c8c644 resident throughout; reading and grading are nested's
+
+## .done
+DONE rc=0 at 2026-12-01T15:51:27Z | last: 2026-12-01T15:51:27Z TABLE 3 PL SESSION END: board 2, all 1 boots READ, b42c8c644 resident throughout; reading and grading are nested's
+
+### boot 01-pl
+#### chain.log
+LX 2026-12-01 15:21:02 START dry=0 board 2 image 854f9d8610b4f759
+LX 2026-12-01 15:21:02 PREFLIGHT exit 0 GO at 15:21:02Z; C10 a DECLARED bake within 26,000,000: 2 archive(s) of [105, 9] regular files
+FREE board 2
+LX 2026-12-01 15:21:03 holder started
+LX 2026-12-01 15:21:03 BOOKED 1787
+[fpga-board] 2
+[fpga-lease] board 2: held, until 1796138958.0521092, purpose 'nv-readback.py pid 3614881'
+[fpga-users] board 2 start 2
+[fpga-users] board 2 start 2 max 2 end 2; samples (count@seconds): 2@0s
+[fpga-lease] board 2: released (HTTP 200)
+NVRB name 'caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77_b42c8c644.bit' sha256 NOT EXPOSED
+LX 2026-12-01 15:21:03 READBACK before = caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77_b42c8c644.bit rc=3
+LX 2026-12-01 15:51:26 RUN END rc=0 [lx 23:51:26] end: TRAPTEST: done seen; 1641108 chars
+[fpga-board] 2
+[fpga-lease] board 2: held, until 1796140781.254851, purpose 'nv-readback.py pid 3665910'
+[fpga-users] board 2 start 2
+[fpga-users] board 2 start 2 max 2 end 2; samples (count@seconds): 2@0s
+[fpga-lease] board 2: released (HTTP 200)
+NVRB name 'caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77_b42c8c644.bit' sha256 NOT EXPOSED
+LX 2026-12-01 15:51:27 READBACK after = caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77_b42c8c644.bit rc=3 (0: name and sha256 match; 3: name matches, the console exposes no sha256)
+LX 2026-12-01 15:51:27 GRADE rc=0 B5B2-T3 done=yes ctl=ok dump=ok stages=T1-perl=0,ZZ-TICK-dump=0 cut=no reader=0
+UNBOOK 1787: 200
+LX 2026-12-01 15:51:27 UNBOOKED 1787
+LX 2026-12-01 15:51:27 END
+#### grade (binding)
+capture: 1620003 chars; OpenSBI banners 1; Run /init present; 7268 chars of splices cut
+C AS PREDICTED: ok (TRAPTEST: control smoke.dom rc=7)
+stages begun: ['T1-perl', 'ZZ-TICK-dump']; expected ['T1-perl', 'ZZ-TICK-dump']: equal
+stage ends: T1-perl=0, ZZ-TICK-dump=0
+@@TICKLOG-SHA: 1 occurrence(s) at 3850
+@@TICKLOG-BEGIN: 1 occurrence(s) at 3943
+@@TICKLOG-END: 1 occurrence(s) at 1612558
+@@QSTEP-END ZZ-TICK-dump rc=0: 1 occurrence(s) at 1612656
+TRAPTEST: done: 1 occurrence(s) at 1612720
+dump: ok (SHA, BEGIN, END, ZZ rc=0, done each once and in that order); table sha256 6aa7f0c7ada4ea3a bytes 5410600
+  t3-read-board.py: CAPTURE <path>/b5b2linux/t3pl-b2-20261201T0421-01-pl/uart.txt TABLE sha256 6aa7f0c7ada4ea3a0e7674c5f69e745416613095e03ac38eed616e4ba589d345 n=122954 lost=0 fw_ok=1 f=25,000,000 last-interrupt 1239.64 s
+  t3-read-board.py: OUTPUT t3-perl u1 SAME as the twin (1 graded lines)
+  t3-read-board.py: CMD t3-perl u1 rc=0 run 276.77 s (board/twin 0.669) ticks 27676 cycles 6,918,998,966 outside-kernel 6,635,527,796 program 3,096,613,994
+  t3-read-board.py: OUTPUT t3-perl p1 SAME as the twin (1 graded lines)
+  t3-read-board.py: CMD t3-perl p1 rc=0 run 281.00 s (board/twin 0.655) ticks 28099 cycles 7,024,749,823 outside-kernel 6,722,854,919 program 3,211,675,943
+  t3-read-board.py: OUTPUT t3-perl p2 SAME as the twin (1 graded lines)
+  t3-read-board.py: CMD t3-perl p2 rc=0 run 280.41 s (board/twin 0.654) ticks 28040 cycles 7,009,999,569 outside-kernel 6,713,663,933 program 3,211,051,323
+  t3-read-board.py: OUTPUT t3-perl u2 SAME as the twin (1 graded lines)
+  t3-read-board.py: CMD t3-perl u2 rc=0 run 278.20 s (board/twin 0.673) ticks 27819 cycles 6,954,750,185 outside-kernel 6,664,754,371 program 3,097,247,180
+  t3-read-board.py: PAIR t3-perl run time: stock 277.49 protected 280.71 change +1.160 % (repeat spread stock 0.515 %, protected 0.210 %)
+  t3-read-board.py: PAIR t3-perl cycles outside the kernel: stock 6,650,141,083.50 protected 6,718,259,426.00 change +1.024 % (repeat spread stock 0.439 %, protected 0.137 %)
+  t3-read-board.py: PAIR t3-perl program instructions: stock 3,096,930,587.00 protected 3,211,363,633.00 change +3.695 % (repeat spread stock 0.020 %, protected 0.019 %)
+  t3-read-board.py: END ok
+t3-read-board.py rc=0 (<path>/b5b2linux/t3pl-b2-20261201T0421-01-pl/uart.txt:<path>/b5b2linux/t3-kit/twins/pl1.log)
+B5B2-T3 done=yes ctl=ok dump=ok stages=T1-perl=0,ZZ-TICK-dump=0 cut=no reader=0
+#### capture stage/SPEC lines
+TICKFW mhpmevent3=2 mcountinhibit=0x1f0 trap=0,0
+[    9.744532] riscv-timer: ticklog: firmware M-path counters on (error 0 value 0x544b)
+[   10.283340] riscv-timer: ticklog: 1048576 records of 44 bytes (version 3)
+TRAPTEST: stage T1-perl begin
+@@QSTEP-BEGIN T1-perl
+@@SPEC-STAGE t3-perl arms=u1,p1,p2,u2 commands=4 validations=0
+@@SPEC-BEGIN 0 run u1 0
+@@SPEC-END 0 run u1 0 rc=0 up0=46.51 up1=323.28
+@@SPEC-BEGIN 1 run p1 0
+@@SPEC-END 1 run p1 0 rc=0 up0=347.35 up1=628.35
+@@SPEC-BEGIN 2 run p2 0
+@@SPEC-END 2 run p2 0 rc=0 up0=652.41 up1=932.82
+@@SPEC-BEGIN 3 run u2 0
+@@SPEC-END 3 run u2 0 rc=0 up0=956.81 up1=1235.01
+@@SPEC-DONE t3-perl
+TRAPTEST: stage T1-perl mem MemTotal-kB 955184 min-MemAvailable-kB not-sampled
+@@QSTEP-END T1-perl rc=0
+TRAPTEST: stage T1-perl rc=0
+TRAPTEST: stage ZZ-TICK-dump begin
+@@QSTEP-BEGIN ZZ-TICK-dump
+[ 1239.843469] riscv-timer: ticklog: frozen n=122954 lost=0
+TRAPTEST: stage ZZ-TICK-dump mem MemTotal-kB 955184 min-MemAvailable-kB not-sampled
+@@QSTEP-END ZZ-TICK-dump rc=0
+TRAPTEST: stage ZZ-TICK-dump rc=0
+TRAPTEST: done
