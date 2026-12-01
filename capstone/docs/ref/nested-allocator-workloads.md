@@ -11623,8 +11623,10 @@ does not print. PHP's engine repros already have their board reading (nested-cor
 
 CB6 is the tightest, 148,088 B under the cap.
 
-**Grader.** `python3 <hdd>/nested/b5b2/corpus/grade-lineb.py grade <UART capture> <new out dir>
-<hdd>/nested/b5b2/corpus/board-pred/<boot>.json`
+**Grader.** `python3 <hdd>/nested/b5b2/corpus/grade-lineb.py grade <UART capture>
+<hdd>/nested/b5b2/corpus/board-pred/<boot>.json <new out dir>` (corrected 2026-12-01 18:56 +08, before any boot: the first
+text gave the out dir before the predictions; the script's docstring and code take the predictions second, and the
+board lane's runner calls it so)
 - It runs the twin's own reader on the capture: `lineb-cases.py` v8 (`cd8a4e95e7b555dd`), or `read-pgmm.py` for
   CB3. It compares [verdict, reason] per cell.
 - Exit 0: every cell equal. Exit 1: a cell differs, or the board read a cell the twin did not. Exit 2: the reader
