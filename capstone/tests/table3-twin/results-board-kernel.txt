@@ -1,0 +1,74 @@
+# kernel-profile.py on each Table 3 board capture (T3DIR=<hdd>/nested/b5b2/t3, read-ticklog.py sha16 502e7573da1e8adb); bins are kernel s per 1 s, first 20 shown
+== t3-b2-20261130T2142-01-ff
+t3-ffmpeg u1 up0 41.69 run 83.22 ticks 8321 kernel 13.70s entries 16,855 kcyc/entry 20,315 other-traps 0 | first2s kernel 0.71s rest 12.98s
+   kernel s per 1-s bin: 0.51 0.20 0.16 0.15 0.15 0.16 0.14 0.15 0.16 0.16 0.15 0.15 0.16 0.15 0.16 0.16 0.15 0.16 0.16 0.16
+t3-ffmpeg p1 up0 142.65 run 83.55 ticks 8354 kernel 13.93s entries 17,020 kcyc/entry 20,466 other-traps 0 | first2s kernel 0.74s rest 13.19s
+   kernel s per 1-s bin: 0.52 0.23 0.29 0.14 0.15 0.16 0.16 0.15 0.16 0.16 0.13 0.16 0.16 0.17 0.14 0.15 0.17 0.16 0.16 0.17
+t3-ffmpeg p2 up0 243.92 run 83.53 ticks 8351 kernel 13.92s entries 16,997 kcyc/entry 20,472 other-traps 0 | first2s kernel 0.72s rest 13.20s
+   kernel s per 1-s bin: 0.51 0.20 0.15 0.15 0.15 0.16 0.15 0.15 0.16 0.16 0.15 0.14 0.16 0.15 0.16 0.16 0.15 0.16 0.17 0.16
+t3-ffmpeg u2 up0 345.15 run 83.54 ticks 8353 kernel 13.93s entries 16,964 kcyc/entry 20,524 other-traps 0 | first2s kernel 0.71s rest 13.22s
+   kernel s per 1-s bin: 0.51 0.20 0.16 0.15 0.16 0.16 0.14 0.15 0.16 0.16 0.14 0.15 0.16 0.15 0.17 0.16 0.15 0.16 0.17 0.16
+== t3-b2-20261130T2142-02-mc
+t3-memcached u1 up0 26.12 run 238.69 ticks 23836 kernel 27.22s entries 45,558 kcyc/entry 14,935 other-traps 0 | first2s kernel 0.92s rest 26.30s
+   kernel s per 1-s bin: 0.61 0.31 0.20 0.17 0.17 0.17 0.17 0.17 0.17 0.13 0.16 0.22 0.06 0.16 0.17 0.04 0.28 0.15 0.22 0.16
+t3-memcached p1 up0 269.75 run 243.41 ticks 24309 kernel 28.66s entries 47,487 kcyc/entry 15,090 other-traps 0 | first2s kernel 0.93s rest 27.74s
+   kernel s per 1-s bin: 0.61 0.32 0.20 0.18 0.17 0.25 0.09 0.17 0.17 0.17 0.22 0.13 0.17 0.17 0.04 0.17 0.30 0.17 0.17 0.04
+t3-memcached p2 up0 518.08 run 243.38 ticks 24307 kernel 28.70s entries 47,475 kcyc/entry 15,114 other-traps 0 | first2s kernel 0.92s rest 27.78s
+   kernel s per 1-s bin: 0.61 0.31 0.20 0.18 0.17 0.25 0.09 0.17 0.17 0.17 0.22 0.13 0.17 0.17 0.04 0.18 0.29 0.17 0.17 0.04
+t3-memcached u2 up0 766.37 run 238.79 ticks 23847 kernel 27.19s entries 45,600 kcyc/entry 14,909 other-traps 0 | first2s kernel 0.92s rest 26.27s
+   kernel s per 1-s bin: 0.61 0.31 0.20 0.17 0.17 0.17 0.17 0.17 0.17 0.13 0.16 0.23 0.05 0.16 0.17 0.04 0.26 0.15 0.23 0.15
+== t3-b2-20261130T2142-03-sm
+t3-sqlite u1 up0 35.60 run 34.30 ticks 3429 kernel 11.31s entries 18,192 kcyc/entry 15,536 other-traps 0 | first2s kernel 1.93s rest 9.38s
+   kernel s per 1-s bin: 0.93 1.00 0.95 0.09 0.12 0.06 0.06 0.07 0.06 0.12 0.08 0.08 0.18 0.12 0.44 0.19 0.22 0.14 0.13 0.22
+t3-sqlite p1 up0 83.01 run 32.37 ticks 3236 kernel 8.80s entries 18,273 kcyc/entry 12,042 other-traps 0 | first2s kernel 0.46s rest 8.34s
+   kernel s per 1-s bin: 0.37 0.09 0.09 0.06 0.05 0.07 0.08 0.11 0.08 0.09 0.21 0.14 0.43 0.22 0.16 0.14 0.13 0.22 0.08 0.08
+t3-sqlite p2 up0 128.47 run 32.72 ticks 3270 kernel 9.04s entries 18,438 kcyc/entry 12,252 other-traps 0 | first2s kernel 0.46s rest 8.57s
+   kernel s per 1-s bin: 0.37 0.09 0.09 0.06 0.05 0.07 0.08 0.11 0.08 0.09 0.21 0.13 0.43 0.26 0.30 0.16 0.12 0.19 0.13 0.08
+t3-sqlite u2 up0 174.28 run 31.70 ticks 3169 kernel 8.73s entries 18,178 kcyc/entry 12,002 other-traps 0 | first2s kernel 0.46s rest 8.26s
+   kernel s per 1-s bin: 0.37 0.09 0.09 0.06 0.04 0.08 0.08 0.11 0.09 0.18 0.11 0.39 0.17 0.22 0.20 0.11 0.19 0.16 0.06 0.17
+t3-mruby u1 up0 226.26 run 499.81 ticks 49979 kernel 32.37s entries 54,717 kcyc/entry 14,790 other-traps 0 | first2s kernel 0.79s rest 31.58s
+   kernel s per 1-s bin: 0.44 0.35 0.16 0.19 0.08 0.08 0.09 0.08 0.10 0.05 0.06 0.05 0.05 0.07 0.06 0.06 0.05 0.06 0.05 0.06
+t3-mruby p1 up0 742.52 run 526.82 ticks 52680 kernel 34.98s entries 57,608 kcyc/entry 15,179 other-traps 0 | first2s kernel 0.79s rest 34.19s
+   kernel s per 1-s bin: 0.44 0.35 0.33 0.21 0.08 0.08 0.08 0.09 0.09 0.08 0.06 0.06 0.05 0.06 0.07 0.06 0.06 0.06 0.06 0.05
+t3-mruby p2 up0 1285.77 run 526.28 ticks 52627 kernel 34.63s entries 57,403 kcyc/entry 15,083 other-traps 0 | first2s kernel 0.79s rest 33.85s
+   kernel s per 1-s bin: 0.44 0.35 0.16 0.20 0.08 0.08 0.09 0.08 0.10 0.07 0.05 0.06 0.05 0.05 0.07 0.06 0.06 0.05 0.06 0.05
+t3-mruby u2 up0 1828.47 run 499.96 ticks 49994 kernel 32.57s entries 54,854 kcyc/entry 14,842 other-traps 0 | first2s kernel 0.94s rest 31.62s
+   kernel s per 1-s bin: 0.44 0.50 0.18 0.21 0.08 0.08 0.09 0.08 0.09 0.06 0.06 0.05 0.05 0.06 0.06 0.06 0.05 0.06 0.05 0.06
+== t3-b2-20261130T2142-04-pg
+t3-postgres u1 up0 169.11 run 694.55 ticks 69450 kernel 209.91s entries 176,572 kcyc/entry 29,721 other-traps 0 | first2s kernel 1.91s rest 208.00s
+   kernel s per 1-s bin: 0.91 1.00 1.00 0.52 0.66 0.42 0.57 0.56 0.55 0.55 0.55 0.55 0.59 0.44 0.43 0.37 0.26 0.19 0.27 0.18
+t3-postgres p1 up0 1016.18 run 757.55 ticks 75740 kernel 231.83s entries 194,342 kcyc/entry 29,822 other-traps 0 | first2s kernel 1.26s rest 230.57s
+   kernel s per 1-s bin: 0.71 0.55 0.59 0.40 0.53 0.54 0.53 0.55 0.54 0.54 0.58 0.43 0.42 0.41 0.25 0.25 0.22 0.24 0.14 0.11
+t3-postgres p2 up0 1925.90 run 757.62 ticks 75749 kernel 231.89s entries 194,650 kcyc/entry 29,783 other-traps 0 | first2s kernel 1.25s rest 230.64s
+   kernel s per 1-s bin: 0.71 0.54 0.59 0.40 0.53 0.54 0.53 0.54 0.54 0.54 0.58 0.44 0.41 0.41 0.25 0.25 0.21 0.25 0.14 0.11
+t3-postgres u2 up0 2835.50 run 691.72 ticks 69168 kernel 207.12s entries 176,835 kcyc/entry 29,282 other-traps 0 | first2s kernel 1.26s rest 205.86s
+   kernel s per 1-s bin: 0.71 0.55 0.59 0.42 0.56 0.55 0.55 0.55 0.55 0.58 0.53 0.35 0.50 0.25 0.23 0.28 0.19 0.16 0.12 0.08
+== t3-b2-20261130T2142-05-cpya
+t3-cpython-a u1 up0 154.84 run 1121.83 ticks 112166 kernel 123.68s entries 164,145 kcyc/entry 18,837 other-traps 0 | first2s kernel 1.20s rest 122.48s
+   kernel s per 1-s bin: 0.79 0.41 0.29 0.20 0.24 0.25 0.20 0.16 0.29 0.23 0.30 0.30 0.21 0.12 0.20 0.18 0.13 0.12 0.22 0.14
+t3-cpython-a p1 up0 1363.08 run 1180.56 ticks 118043 kernel 126.51s entries 170,148 kcyc/entry 18,588 other-traps 0 | first2s kernel 1.18s rest 125.33s
+   kernel s per 1-s bin: 0.78 0.40 0.28 0.20 0.23 0.22 0.22 0.19 0.22 0.29 0.21 0.31 0.26 0.13 0.15 0.19 0.20 0.09 0.13 0.22
+== t3-b2-20261130T2142-06-cpyb
+t3-cpython-b p2 up0 154.84 run 1179.72 ticks 117956 kernel 126.21s entries 169,949 kcyc/entry 18,565 other-traps 0 | first2s kernel 1.19s rest 125.02s
+   kernel s per 1-s bin: 0.79 0.39 0.28 0.20 0.23 0.22 0.22 0.20 0.23 0.29 0.21 0.31 0.27 0.13 0.15 0.19 0.19 0.10 0.13 0.23
+t3-cpython-b u2 up0 1420.84 run 1121.08 ticks 112091 kernel 123.46s entries 164,034 kcyc/entry 18,816 other-traps 0 | first2s kernel 1.19s rest 122.27s
+   kernel s per 1-s bin: 0.79 0.40 0.29 0.20 0.24 0.25 0.19 0.16 0.29 0.22 0.30 0.30 0.21 0.13 0.20 0.18 0.13 0.12 0.22 0.14
+== t3-b2-20261130T2142-07-phpa
+t3-php-a u1 up0 39.76 run 2769.52 ticks 276951 kernel 778.47s entries 783,720 kcyc/entry 24,833 other-traps 0 | first2s kernel 1.06s rest 777.42s
+   kernel s per 1-s bin: 0.66 0.40 0.36 0.11 0.04 0.04 0.04 0.04 0.04 0.04 0.04 0.04 0.04 0.04 0.04 0.04 0.04 0.04 0.04 0.04
+t3-php-a p1 up0 2827.61 run 2806.10 ticks 280608 kernel 764.77s entries 789,344 kcyc/entry 24,222 other-traps 0 | first2s kernel 1.05s rest 763.72s
+   kernel s per 1-s bin: 0.65 0.40 0.36 0.10 0.04 0.04 0.04 0.04 0.04 0.04 0.04 0.04 0.04 0.04 0.04 0.04 0.04 0.04 0.04 0.04
+== t3-b2-20261130T2142-08-phpb
+t3-php-b p2 up0 39.81 run 2824.13 ticks 282411 kernel 779.75s entries 789,474 kcyc/entry 24,692 other-traps 0 | first2s kernel 1.05s rest 778.70s
+   kernel s per 1-s bin: 0.66 0.40 0.36 0.11 0.04 0.04 0.04 0.04 0.04 0.04 0.04 0.04 0.04 0.04 0.04 0.04 0.04 0.04 0.04 0.04
+t3-php-b u2 up0 2882.25 run 2750.57 ticks 275055 kernel 761.36s entries 783,847 kcyc/entry 24,283 other-traps 0 | first2s kernel 1.05s rest 760.31s
+   kernel s per 1-s bin: 0.65 0.40 0.36 0.10 0.04 0.04 0.04 0.04 0.04 0.04 0.04 0.04 0.04 0.04 0.04 0.04 0.04 0.04 0.04 0.04
+== t3pl-b2-20261201T0421-01-pl
+t3-perl u1 up0 46.51 run 276.77 ticks 27676 kernel 11.34s entries 28,523 kcyc/entry 9,938 other-traps 0 | first2s kernel 0.48s rest 10.86s
+   kernel s per 1-s bin: 0.44 0.04 0.04 0.04 0.04 0.04 0.04 0.04 0.04 0.04 0.04 0.04 0.04 0.04 0.04 0.04 0.04 0.04 0.04 0.04
+t3-perl p1 up0 347.35 run 281.00 ticks 28099 kernel 12.08s entries 29,139 kcyc/entry 10,361 other-traps 0 | first2s kernel 0.51s rest 11.56s
+   kernel s per 1-s bin: 0.47 0.04 0.04 0.04 0.04 0.04 0.04 0.04 0.04 0.04 0.04 0.04 0.04 0.04 0.04 0.04 0.04 0.04 0.04 0.04
+t3-perl p2 up0 652.41 run 280.41 ticks 28040 kernel 11.85s entries 28,957 kcyc/entry 10,234 other-traps 0 | first2s kernel 0.51s rest 11.34s
+   kernel s per 1-s bin: 0.47 0.04 0.04 0.04 0.04 0.04 0.04 0.04 0.04 0.04 0.04 0.04 0.04 0.04 0.04 0.04 0.04 0.04 0.04 0.04
+t3-perl u2 up0 956.81 run 278.20 ticks 27819 kernel 11.60s entries 28,801 kcyc/entry 10,069 other-traps 0 | first2s kernel 0.48s rest 11.12s
+   kernel s per 1-s bin: 0.44 0.04 0.04 0.04 0.04 0.04 0.04 0.04 0.04 0.04 0.04 0.04 0.04 0.04 0.04 0.04 0.04 0.04 0.04 0.04

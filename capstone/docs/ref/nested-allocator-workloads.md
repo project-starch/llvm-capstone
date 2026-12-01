@@ -11253,6 +11253,55 @@ here: build-virtual.sh should emit `.capstone_domreq` on the trap route.
 the Full seal. They are not cost estimates. They stand beside the twin's (the table's parentheses) and beside P1's
 Table 3 row, which they do not replace.
 
+#### SQLite's run-time sign: the stock u1's first three seconds in the kernel (written 2026-12-01 23:56 host time (+08), 15:56Z, after the Result; asked by the runtime lane)
+
+**The question.** SQLite's run time reads -1.379 % against +2.795 % in cycles outside the kernel. Is the protected arm
+really spending less time in the kernel, or is this the harness?
+
+**The instrument.** `tests/table3-twin/kernel-profile.py` reads the same tick table over the same windows as the
+reader. Per command it gives:
+- kernel cycles;
+- kernel entries from U;
+- kernel cycles per entry;
+- kernel seconds in each 1-s bin from the command's start.
+
+Its lines for all nine boots are in `results-board-kernel.txt`.
+
+**The reading.** The flip is one command, the stock u1, which runs first in the boot.
+- **Kernel time per command:**
+
+  | command | kernel time | kernel entries |
+  |---|---|---|
+  | u1 (stock) | 11.31 s | 18,192 |
+  | p1 | 8.80 s | 18,273 |
+  | p2 | 9.04 s | 18,438 |
+  | u2 (stock) | 8.73 s | 18,178 |
+
+  The entries are equal within 1.4 %. In u1 each entry costs 1.29 times as many cycles as in u2 (15,536 against
+  12,002).
+- **Where the excess sits.** u1 spends 2.88 s in the kernel in its first 3 s, against 0.55 s for each of the other
+  three. After that its bins match theirs. That is 2.33 s of u1's 2.58 s excess over u2.
+- **Cycles outside the kernel are unaffected:** u1 22.98 s, u2 22.96 s. That is why the Result reads that column.
+- **Without u1** the run time reads +2.67 % (u2 31.70 s against p1 and p2's mean 32.545 s). The protected arm's kernel
+  time is 8.92 s against u2's 8.73 s (+2.2 %). So the protected arm is not faster.
+- **The same effect, smaller, in PostgreSQL.** Its u1 is also its boot's first command. It spends 2.91 s in the kernel
+  in its first 3 s, against u2's 1.85 s. Its run-time change reads +9.298 %, or +9.52 % against u2 alone. Its
+  cycles change is unaffected.
+- **Not in the other boots.** FFmpeg, memcached, CPython, PHP and perl show no first-command excess (their first bins
+  agree within 0.15 s). mruby is not its boot's first stage and shows none either.
+
+**What it is.** It is a first-run cost of the boot's first command, seen only in the two database workloads. It falls
+on the stock arm because the order is u1 p1 p2 u2. It is a harness/placement effect, not a protection effect.
+
+**What the table cannot say.** It cannot name the kernel work. The table keeps scause counts only for the whole boot.
+Entry counts are equal, so it is costlier work per entry, not more entries. First use of page-cache or tmpfs pages for
+the database files is a candidate, untested.
+
+**No reading changes.** SQLite's run time was already not read (stock spread 7.879 %). The cycles column stands for
+every row.
+
+**For a rerun or a later board kit:** a warm-up command before u1, discarded, removes this term from the stock arm.
+
 ## perlbench's full test on Line B: CF, CS and Plain with the pselect6 loader (2026-12-01; instruments in `tests/perl-fulltest/`)
 
 ### Pre-registration: the perl full test on the board, CF, CS and Plain (written 2026-12-01 17:11 host time (+08), 09:11Z, before any boot)
