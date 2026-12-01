@@ -60,6 +60,14 @@ The board readings to match (place3-b2-20261126T2207, b42c8c644):
 PL1 and PL2 failed the twin instruction rule on perlbench, and PL2 resizes 894 functions. So perlbench's ρ is also
 reported over the four clean images (LSHOFFL, PL3-PL5), as a sensitivity, not as the rule.
 
+**Amendment 1 (2026-12-01, before any calibration boot).** The sentence above misstates the twin rule's outcome.
+Per stage2-placement-b42 RESULTS:
+- PL1 failed the instruction rule on perlbench (it passes only nab);
+- PL2 passed perlbench, but resizes 894 of its functions through linker relaxation, so its board reading may carry
+  code effects.
+
+The sensitivity set is unchanged (LSHOFFL, PL3-PL5), and so is the rule.
+
 ## What follows
 
 - **If the proxy holds on a stage:** step 2 builds the candidate policy and grades it on the twin by the misses' spread
