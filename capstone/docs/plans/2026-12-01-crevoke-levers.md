@@ -639,3 +639,36 @@ any case)".
   - The 34 tests whose source has no CREVOKE are identical in exceptions, readings, retired counts and RVFI traces.
   - The other 23 (b5b2-crevint x3, crevsv x2, ctxport x5, nsedge, sbdrain x2; csmint, sublet-life, sublet-ns x8) have
     no identity prediction. Each difference is read, and one not caused by release order or chunk size is a miss.
+
+## Addendum 9, part 4 (2026-12-01 ~10:15Z): the K64 baseline at 100k read; the candidate and L2's real test at 100k, predictions before they run
+
+**Baseline base100** (lev4-wt, 2a2e2f246 with no defines = b42c8c644's tokens, plus the 100k testlist entries):
+- s100k: 228.6 cycles/n, walks 3.031/n, accesses 4.078/n, L1D 2.995/n, ids 0x80000100 0x800128ff 0x800127ff, checksum
+  0xfc5c662df0cc30ef.
+- c100k: 175.5 cycles/n, walks 0.008/n, accesses 4.078/n, L1D 1.978/n, ids 0x80000007 0x800186a7 0x800186a6, checksum
+  0x55f621f537fddaed.
+- The ids are exactly the crevcost-bare PREREG's formula for 100k.
+- Per node, cost grows from 10k: contiguous 161.3 -> 175.5, scattered 206.8 -> 228.6.
+- Instrument note: the harness's SUCCESS line cut into the last CAPPRINT's commit line, this time at its head. simvec
+  and winvec now accept a commit line cut at either end.
+
+**The 100k arms**, branch crevoke-cand100 = 54eb2c202 (L3 with failure A's fix) merged with ae87ebca1 (the
+SL_SIM_PWTLBN knob in ex_stage), plus the 100k testlist entries as verif-only dirt. Sstc is not in this tree. Its
+regression is identical, and it does not touch the CREVOKE path.
+- cand-c and cand-s: +SL_FWD1 +SL_SIM_KCHUNK=16, c100k and s100k.
+- cand-s64: the same + SL_SIM_PWTLBN=64, s100k. This is L2's real test: 391 tags against 64 entries.
+
+**Predictions:**
+- p1 0x0, p13 0x19, p15 0x1.
+- ids: c 0x80000007 0x80000008 0x80000009, s 0x80000100 0x80000200 0x80000300 (list-order release, as at 10k:
+  f(1) = 0x200, f(2) = 0x300 for any P).
+- Record accesses: 2.251 n (+-0.5 %), that is 225,100 +- 1,100. This is 10k's predicted K16 rate with fix A
+  (22,510 / 10,001), which lane K measures. If lane K reads otherwise, this key scales with it.
+- Walks: c at most 0.01 n; s (16 entries) in [0.95 n, 1.10 n].
+- Cycles: c in [109, 137] per node, s in [110, 146] per node. That is L3's 10k ratio to the base (0.70 contiguous, 0.56
+  scattered) +-0.08, applied to base100.
+- cand-s64 against cand-s (L2 on top of L3): walks within +-5 %, cycles within +-2 %, checksum equal. L2 is predicted
+  to be a null under L3 at 100k:
+  - consecutive scattered members sit on different tags, and 391 tags cycle through any table up to 64;
+  - each member's tag is compulsory once per pass;
+  - the release pass revisits only the chunk's 16 tags, which are resident in 16 entries already.
