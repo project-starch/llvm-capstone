@@ -12,6 +12,8 @@ their result lines.
 | ctrgate.py | the ctrprobe2 counter gate (its docstring is the rule) |
 | make-ctr-synth.py | the gate's two synthetic reader tests, built from a real capture |
 | suite-twin-read.py | the twin-replay verdict for both arms |
+| ctrgate2.py | the counter gate, v2 (Amendment 2), which replaces ctrgate.py on the board |
+| make-ctrgate2-controls.py | ctrgate2's controls, built from a real capture |
 
 ## The kit and the payloads
 
@@ -62,7 +64,9 @@ The recipe is trapk/camp-twin.sh's exactly:
 
 ## The ctrprobe2 gate
 
-**The rule.** ctrprobe2 brackets a 2-instruction loop of n = 1M, 2M, 4M and 8M iterations with rdinstret and rdcycle,
+**v1 below is superseded by v2 (next section).** Its constant, 421 per tick, failed on the board's first suites boot.
+
+**The rule (v1).** ctrprobe2 brackets a 2-instruction loop of n = 1M, 2M, 4M and 8M iterations with rdinstret and rdcycle,
 two repeats per run.
 - **Per repeat:** D = d(4M) − d(1M) = 6,000,000 + (k4 − k1).
   - The bracket's own fixed cost cancels in the difference.
@@ -89,3 +93,60 @@ n=4M instret, so each tolerance comes from real cycle counts.
 - Under `-icount shift=0`, and with `sleep=off`, the 2M region reads about 2n.
 - But 4M reads 16,015,425, about 4n: 8.0M too many.
 - So no twin capture is exact over a 4M region, and the gate does not depend on one.
+
+## The ctrprobe2 gate, v2 (2026-12-01)
+
+**Why v1 failed.** The board's first suites boot (su-b3-20261201T0344-01, CF on b42c8c644, uart sha256
+158da378526da130) stopped on ctrgate:
+- all 8 repeats fell outside tolerance, with residuals +70,934 to +89,050 against 18,945;
+- the programs themselves read PASS.
+
+Over the boot's 28 complete rows, the excess fits E = 6,166 + 0.01267 × cycles, which is **3,169 instructions per
+100 Hz tick, against v1's 421**:
+- 421 was ticklog v3's kernel entry (170) plus M-mode MTI path (251), read on the qualification kernel;
+- it leaves out the tick handler's body, which the U-mode instret counter also counts.
+
+The boot's second-repeat 1M brackets also carry about 8,000 to 10,000 more than the first-repeat ones, consistent
+with interrupts draining the previous line's output. So the excess is not ticks alone. **That boot does not count:**
+v2 was written after it, and the session reruns under Amendment 2.
+
+**The rule (v2).** ctrgate2.py bounds every complete bracket on its own, with a **rate calibrated on boot 01 only**:
+- 2n < instret < cycles (the core retires at most one instruction per cycle);
+- E / cycles ≤ 0.025.
+  - Boot 01's highest bracket reads 0.01819, so 0.025 clears it by 37 %.
+  - An instret that reads the cycle counter reads E / cycles = 1 − 2n / cycles, which is 0.0436 to 0.0651 on boot
+    01's brackets, so 0.025 separates the two.
+- Each run needs two repeats with complete 1M, 2M and 4M rows (the console may splice a run's last row), and must
+  end in SIGILL with no "NO TRAP" line.
+
+**A free fitted slope was rejected.** It would pass that aliased counter too, which is also linear in cycles.
+
+**On +Spatial (CS) the rate is assumed:** the same firmware path on a different kernel. A CS boot whose tick path
+costs more than 37 % above CF's highest bracket fails this gate, and stops the session.
+
+**Resolution.** A wrong bracket is caught only when it pushes that bracket's rate past 0.025. On boot 01's rows
+(0.025 × cycles − E, computed per row), the smallest excess error caught is:
+- 14,569 to 26,397 on a 1M bracket;
+- 43,824 to 47,903 on 2M;
+- 92,732 to 99,464 on 4M;
+- 200,370 to 202,208 on 8M.
+
+An error of the other sign is caught once instret falls to 2n. Smaller per-bracket errors pass.
+
+**Controls** (make-ctrgate2-controls.py from boot 01's uart; each FAIL prints the bracket or run that failed and why):
+
+| copy | change | ctrgate2 |
+|---|---|---|
+| real | none | exit 0, PASS (highest rate 0.01819) |
+| linear | every row: instret = 2n + 0.01267 × cycles | exit 0, PASS |
+| edge-under | one bracket at rate 0.0249 | exit 0, PASS |
+| edge-over | the same bracket just above 0.025 | exit 1, FAIL on that bracket |
+| corrupt1 | one bracket +100,000 instret (a 4M row) | exit 1, FAIL on that bracket (rate 0.0254) |
+| zero-instret | instret 0 | exit 1, FAIL (instret ≤ 2n) |
+| zero-cycles | cycles 0 | exit 1, FAIL (instret ≥ cycles) |
+| alias | instret = cycles | exit 1, FAIL (rate 0.049 to 0.051) |
+| undercount | one bracket counts 1 per iteration | exit 1, FAIL on that bracket |
+| notrap | one run prints NO TRAP, rc 0 | exit 1, FAIL (did not trap) |
+| missing2m | the first run's 2M rows removed | exit 1, FAIL (0 complete repeats) |
+| empty | no probe output | exit 1, ERROR (no run) |
+
