@@ -13660,10 +13660,19 @@ x264b), and board 1 in general (its 9-hour x264b boots on 14f2ef81a and b42c8c64
   request timed out (ConnectTimeoutError on the host's API port), both for the flash and for the flash-back after the
   stop (13:28Z). Nothing was uploaded or programmed; board 1's last readback is 14f2ef81a (2026-11-29). With no boot
   and no rvbase, this instance is the console host's alone, which favours the console path for the three stops above
-  without excluding a board-side cause there. The board lane probes the host read-only every 30 min.
+  without excluding a board-side cause there.
+- **Board 1's console host off the tailnet (2026-12-01, board lane):** the host's tailnet peer reads Online=False with
+  LastSeen 2026-11-29T21:36:16Z; its node key is valid to 2027-02-03, and no replacement node has joined. Ping loses every
+  packet, and TCP 22/80/443/5000 time out, while board 2's host answers on the same route. It left about 11 h after the
+  Plain A2 session ended (10:25Z, 14f2ef81a restored) with no session running, and was still offline at 2026-12-01T03:50Z.
+  This favours the console-host path for this instance; it does not prove the three earlier silences share the cause.
+  Recovery needs the board owner at the host. The board lane's return session (pw-state every 10 min, then a flash to
+  b42c8c644 with readback and one short canary boot, K0 on b42c8c644) waits for it; the runtime lane assigns the board after.
 
 **A grading defect found beside it:** the session's orchestrator reported "four boots read" while the grader read NO
-READING for three of them; the board lane has been asked to fix that gate and negative-test it on these captures.
+READING for three of them. **Fixed 2026-11-30 (board lane):** from orch-plm4.sh on, a boot is READ only when its RUN END
+is rc=0 with "TRAPTEST: done seen" AND its grade says done=yes. Applied to the captures (2026-12-01), the rule reads
+plm3's 01 READ and 02-04 NO READING (RUN END rc=3, done=NO), and plm4's 01-04 READ.
 
 ## Compiler / toolchain (ours)
 
