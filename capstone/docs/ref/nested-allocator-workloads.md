@@ -11384,6 +11384,56 @@ capture. Control: an `@@T3-WARMUP-END` line spliced into sm's SQLite stage with 
 **Budget.** About 1.2 h: SQLite's five commands of about 33 s, PostgreSQL's five of about 725 s, the upload and a table
 of about 380,000 records.
 
+#### Result: Amendment 4, the tenth boot wq1. Every prediction held. The warm-up carries the first-command kernel excess, so u1 reads like u2. SQLite's run time is now read, +2.745 %; PostgreSQL's is +9.739 %. PostgreSQL's warm-up, the boot's second stage, shows no excess, so the term is not each application's first run: it goes with the boot's first command, or its early uptime (board 1, b42c8c644, 2026-12-01 18:32-20:25Z, read against 82f008f73b6a; result lines in `tests/table3-twin/results-wq1-board.txt`)
+
+**The boot.** The board lane's runner ran it on board 1, after the corpus session.
+- The image is Amendment 4's fw_payload.bin (`0101a4e99ceb0ecf`, by the runner's hash line).
+- preflight-board-run.sh read GO.
+- b42c8c644 was read back by name before and after the boot.
+- The control is `smoke.dom rc=7`. Every stage ended rc 0, the dump is complete and `TRAPTEST: done` is present.
+- The table is clean: 460,636 records, lost 0, fw_ok 1, f = 25,000,000 Hz.
+
+The grades are this lane's own: t3-read-board.py v2 against twin-wq1 (rc 0) and kernel-profile.py v2, each rerun on
+the capture. They equal the board lane's relay.
+
+**The predictions.**
+
+| prediction | reading | |
+|---|---|---|
+| every output SAME as the twin's, rc as the twin's | all 8 commands SAME (SQLite 32 graded lines, PostgreSQL 18), rc 0 each | held |
+| each warm-up rc 0, graded lines equal to its u1's | rc 0 both; `warmup-compare.py`: 32 and 18 lines EQUAL | held |
+| SQLite: u1's first-3-s kernel within 0.30 s of u2's | 0.55 s against 0.55 s (the nine boots: 2.88 against 0.55) | held |
+| PostgreSQL: the same | 1.84 s against 1.84 s (the nine boots: 2.91 against 1.85) | held |
+| SQLite stock run-time spread under 2 %, change positive (about +2.7 %) | spread 0.032 %; **+2.745 %** | held |
+| SQLite cycles outside the kernel within ±1 point of +2.795 % | +2.822 % | held |
+| PostgreSQL cycles outside the kernel within ±1 point of +8.483 % | +8.562 % | held |
+| PostgreSQL run time between +9.0 and +10.0 % (about +9.5 %) | **+9.739 %** | held |
+
+- Program instructions read +0.888 % and +3.799 %, against the nine boots' +0.886 % and +3.809 %.
+- Every repeat spread is at most 0.706 % (SQLite protected run time). Each stock spread is at most 0.033 %.
+
+**Readings, not predicted.**
+- **SQLite's warm-up** is the boot's first command. It carries the excess the nine boots' u1 carried, unchanged: 11.31 s
+  in the kernel, 2.88 s of it in its first 3 s, 18,179 entries at 15,559 kcyc each. The nine boots' u1 read 11.31 s,
+  2.88 s and 15,536. Its run time is 34.32 s, against 31.70 s for u1 and u2.
+- **PostgreSQL's warm-up** is the boot's second stage. It carries no excess: 1.85 s in its first 3 s, against u2's 1.84.
+  Its kernel time is 206.80 s against u2's 206.85, and it runs 691.54 s against 691.43.
+- So the term is not each application's first run. It goes with the boot's first command. PostgreSQL showed it in the
+  nine boots only because there its u1 was its boot's first command.
+- This boot cannot separate "the boot's first command" from "a command early in the boot's uptime". SQLite's warm-up
+  began at 39.9 s of uptime, PostgreSQL's at 399.5 s.
+- Nor can it say what in the first command pays the extra kernel cost per entry: the same entry count, at about 30 %
+  more cycles per entry. That is left as a reading.
+
+**What it changes in the nine boots' Result.**
+- SQLite's run-time row, "not read" there, reads **+2.745 %** from this boot.
+- PostgreSQL's run time reads +9.739 % here, against +9.298 % there, where u1's excess sat inside the stock arm.
+- The cycles readings stand: +2.822 % and +8.562 % here, against +2.795 % and +8.483 % there.
+- For later boots that read run time against a stock u1 first, put a discarded command first.
+
+These are readings at N=1 per arm pair, beside the nine boots'. They are not cost estimates. The boot took 1.88 h of
+board time, upload to end, against the 1.2 h budgeted.
+
 ## perlbench's full test on Line B: CF, CS and Plain with the pselect6 loader (2026-12-01; instruments in `tests/perl-fulltest/`)
 
 ### Pre-registration: the perl full test on the board, CF, CS and Plain (written 2026-12-01 17:11 host time (+08), 09:11Z, before any boot)

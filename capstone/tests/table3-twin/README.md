@@ -117,3 +117,8 @@ The lane doc's "Pre-registration: Table 3 on the board" names the eight boots. T
 ## Not here
 
 The board captures and their readings, until the boots run.
+- `warmup-compare.py CAPTURE` (Amendment 4): per stage, the warm-up's graded lines (`@@T3W-ORACLE`; `@@T3W-CHECK`
+  and `@@T3W-OUT`) against u1's, after t3-read-board.py's own splice cut (T3DIR as for kernel-profile.py). Exit 0
+  when both stages are EQUAL. Negative control: one altered warm-up ORACLE line reads DIFFER and exits 1.
+- `results-wq1-board.txt`: the tenth boot wq1 on board 1 (2026-12-01 18:32-20:25Z): the gate lines, t3-read-board.py
+  v2 against twin-wq1, kernel-profile.py v2 per command with its first-3-s kernel seconds, and warmup-compare.py.

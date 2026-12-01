@@ -1,0 +1,45 @@
+# Table 3 Amendment 4 (82f008f73b6a): the tenth boot, wq1, on the board. Result lines only (nested lane, 2026-12-02).
+== wq1, board 1, session b5b2linux/t3wq-b1-20261201T1636-01-wq1; fw_payload 0101a4e99ceb0ecf (25,856,520 B, = board-SHA256.txt "== wq1"); boot 18:32:39-20:25:31Z
+preflight: GO; b42c8c644 read back by name before and after (the console exposes no sha256)
+board grade: C AS PREDICTED: ok (TRAPTEST: control smoke.dom rc=7); stage ends: T1-sqlite=0, T2-postgres=0, ZZ-TICK-dump=0; dump ok; TRAPTEST: done
+== t3-read-board.py v2 read-ticklog.py --fw-fixed 251 --k-entry 170 <capture>:twin-wq1/boot.log (twin capture sha16 8468a685), rc=0
+CAPTURE <hdd>/capstone/b5b2linux/t3wq-b1-20261201T1636-01-wq1/uart.txt TABLE sha256 77e5c86fb947e4defbe02fa50d1094d0c6ccdc95bfaa72696cdd75298c6d5259 n=460636 lost=0 fw_ok=1 f=25,000,000 last-interrupt 4617.57 s
+OUTPUT t3-sqlite u1 SAME as the twin (32 graded lines)
+CMD t3-sqlite u1 rc=0 run 31.70 s (board/twin 1.009) ticks 3169 cycles 792,242,771 outside-kernel 574,336,886 program 183,605,376
+OUTPUT t3-sqlite p1 SAME as the twin (32 graded lines)
+CMD t3-sqlite p1 rc=0 run 32.68 s (board/twin 1.034) ticks 3267 cycles 816,748,995 outside-kernel 591,015,166 program 185,552,251
+OUTPUT t3-sqlite p2 SAME as the twin (32 graded lines)
+CMD t3-sqlite p2 rc=0 run 32.45 s (board/twin 1.027) ticks 3243 cycles 810,999,242 outside-kernel 590,272,117 program 184,924,247
+OUTPUT t3-sqlite u2 SAME as the twin (32 graded lines)
+CMD t3-sqlite u2 rc=0 run 31.69 s (board/twin 1.002) ticks 3168 cycles 791,999,283 outside-kernel 574,524,347 program 183,610,181
+OUTPUT t3-postgres u1 SAME as the twin (18 graded lines)
+CMD t3-postgres u1 rc=0 run 691.60 s (board/twin 1.476) ticks 69155 cycles 17,289,749,768 outside-kernel 12,117,297,773 program 2,752,750,338
+OUTPUT t3-postgres p1 SAME as the twin (18 graded lines)
+CMD t3-postgres p1 rc=0 run 759.28 s (board/twin 1.533) ticks 75914 cycles 18,981,749,116 outside-kernel 13,164,437,321 program 2,857,413,518
+OUTPUT t3-postgres p2 SAME as the twin (18 graded lines)
+CMD t3-postgres p2 rc=0 run 758.45 s (board/twin 1.531) ticks 75832 cycles 18,960,999,667 outside-kernel 13,141,795,963 program 2,857,292,968
+OUTPUT t3-postgres u2 SAME as the twin (18 graded lines)
+CMD t3-postgres u2 rc=0 run 691.43 s (board/twin 1.476) ticks 69139 cycles 17,285,499,889 outside-kernel 12,114,310,186 program 2,752,815,901
+PAIR t3-sqlite run time: stock 31.70 protected 32.56 change +2.745 % (repeat spread stock 0.032 %, protected 0.706 %)
+PAIR t3-sqlite cycles outside the kernel: stock 574,430,616.50 protected 590,643,641.50 change +2.822 % (repeat spread stock 0.033 %, protected 0.126 %)
+PAIR t3-sqlite program instructions: stock 183,607,778.50 protected 185,238,249.00 change +0.888 % (repeat spread stock 0.003 %, protected 0.339 %)
+PAIR t3-postgres run time: stock 691.52 protected 758.87 change +9.739 % (repeat spread stock 0.025 %, protected 0.109 %)
+PAIR t3-postgres cycles outside the kernel: stock 12,115,803,979.50 protected 13,153,116,642.00 change +8.562 % (repeat spread stock 0.025 %, protected 0.172 %)
+PAIR t3-postgres program instructions: stock 2,752,783,119.50 protected 2,857,353,243.00 change +3.799 % (repeat spread stock 0.002 %, protected 0.004 %)
+END ok
+== kernel-profile.py v2 <capture> t3- (per command; kernel seconds in the first three 1-s bins computed from its bins line)
+t3-sqlite w0 up0 39.90 run 34.32 ticks 3430 kernel 11.31s entries 18,179 kcyc/entry 15,559 other-traps 0 | first3s kernel 2.88s
+t3-sqlite u1 up0 87.31 run 31.70 ticks 3169 kernel 8.72s entries 18,194 kcyc/entry 11,977 other-traps 0 | first3s kernel 0.55s
+t3-sqlite p1 up0 132.10 run 32.68 ticks 3267 kernel 9.03s entries 18,426 kcyc/entry 12,251 other-traps 0 | first3s kernel 0.55s
+t3-sqlite p2 up0 177.86 run 32.45 ticks 3243 kernel 8.83s entries 18,264 kcyc/entry 12,085 other-traps 0 | first3s kernel 0.55s
+t3-sqlite u2 up0 223.39 run 31.69 ticks 3168 kernel 8.70s entries 18,201 kcyc/entry 11,949 other-traps 0 | first3s kernel 0.55s
+t3-postgres w0 up0 399.48 run 691.54 ticks 69150 kernel 206.80s entries 176,542 kcyc/entry 29,284 other-traps 0 | first3s kernel 1.85s
+t3-postgres u1 up0 1243.37 run 691.60 ticks 69155 kernel 206.90s entries 176,558 kcyc/entry 29,296 other-traps 0 | first3s kernel 1.84s
+t3-postgres p1 up0 2087.56 run 759.28 ticks 75914 kernel 232.69s entries 194,448 kcyc/entry 29,917 other-traps 0 | first3s kernel 1.85s
+t3-postgres p2 up0 2999.13 run 758.45 ticks 75832 kernel 232.77s entries 194,522 kcyc/entry 29,915 other-traps 0 | first3s kernel 1.84s
+t3-postgres u2 up0 3909.88 run 691.43 ticks 69139 kernel 206.85s entries 176,499 kcyc/entry 29,299 other-traps 0 | first3s kernel 1.84s
+== warmup-compare.py <capture>, rc=0 (negative control: one warm-up ORACLE line altered -> DIFFER, rc 1)
+WARMUP t3-sqlite w0 32 graded lines, u1 32: EQUAL
+WARMUP t3-postgres w0 18 graded lines, u1 18: EQUAL
+@@T3-WARMUP-END w0 rc=0 up0=39.90 up1=74.22
+@@T3-WARMUP-END w0 rc=0 up0=399.48 up1=1091.02
