@@ -490,3 +490,51 @@ seal without a further ruling.
     traps (p16 in w0 nonzero), and equal otherwise.
 - **The property the ruling names** is the conjunction of: p12-p18 dead wherever the capability was made; p8 and p9
   equal to wbase's; p10 = p11 = 1. A miss on any of these in a wl3 arm with p3 = 1 takes L3 out.
+
+## Addendum 9 (2026-12-01 ~09:00Z): the corrupt-pointer arms and the L3 regression graded, Sstc's Line B regression, the window arms' first run VOID and the test fixed; the re-run's predictions before it runs
+
+**Corrupt-pointer arms** (lev5-wt; Addendum 7's predictions):
+- xbase (5788730f5, the old path), x1-x4: p1 0x1d, p13 0x0, p15 0x1, as predicted.
+  - **MISS (my derivation):** p10-p12 read 0xd0 0xd1 0xd2, not 0x800000d0... The slots are the predicted ones (the
+    never-used slots after 207). Those slots were never released, so their generation is 0 and bit 31 is clear. An id
+    reads 0x8000xxxx only once its slot has been released.
+- xunfix (5788730f5 + SL_FWD1), as predicted:
+  - x1 p1 0x0: failure A, the corrupted boundary record spliced unread and the CREVOKE succeeding.
+  - x2 p1 0x1d, checksum 0xd40bc9e83112ac97 (xbase 0x915a34c62b5fffbc), M traps 7.
+  - x3 p1 0x1d, checksum 0x3525c9b859d2ac97 (xbase 0x915a34c62b5fd8a2), M traps 2.
+  - x4 equals xbase at p1 and p10-p15.
+- xfix (54eb2c202 + SL_FWD1): x1-x4 equal xbase at p1 and p10-p15, checksums included, as predicted. Failure A is fixed.
+- l3fix (54eb2c202 + SL_FWD1, K64) against l3k64, as predicted:
+  - ids and checksums equal on all six arms, and each timer arm's checksum equals its twin's;
+  - record accesses +15 at 1k (2,073) and +156 at 10k (20,637), one per full chunk;
+  - cycles -0.02 % to +0.21 %.
+- Lint on 54eb2c202, without and with SL_FWD1: errors 0, LATCH 44, UNOPTFLAT 39, UNDRIVEN 24. Names are identical
+  without and with the define and against the b42c8c644 base, so no name is new, as predicted.
+
+**Sstc's Line B regression (Full):** the 2026-11-26 crvcreg list, 40 B5b-2 tests + 17 Sublet tests.
+- Base lev2-wt ae87ebca1 with no defines (b42c8c644's tokens) against sstc-wt 383e1c620.
+- 57/57 identical in exceptions, readings and retired counts.
+- 57/57 identical in their RVFI traces (sweep-tools 48969d26a), 0 parked.
+- The trace comparator fires on a one-character change to one line of one trace (b5b2-mwrite).
+
+**The window arms' first run is VOID** (crevoke-win e2919fccd; wbase and wl3, all five arms):
+- Every arm ran to the 3,000,013-cycle limit with no print.
+- In each, 24,873 timer traps were taken at the site, and m_irq found mhpmcounter5 equal to its snapshot every time.
+  The test re-armed the timer a fixed 16 ticks ahead, and MTIP was pending again at every mret, so each trap was taken
+  before the CREVOKE issued.
+- No window ran. Those runs say nothing about the property.
+- **The fix**, b67748915 (crevoke-win, test only):
+  - A trap that finds no PARTIAL re-arms CW_TICK ticks later than the previous one.
+  - capstone_sublet_life.sv's header :40-51 states that the unit stops only at a chunk boundary. So the first delay that
+    lets the CREVOKE issue gives a PARTIAL that has released at least one chunk, and with a linear step the stop is the
+    first boundary after MTIP rises.
+  - Prints, positions and the window's code are unchanged.
+
+**Re-run predictions:** Addendum 8's, unchanged, for b67748915, wbase and wl3 as defined there. One dependence was not
+written in Addendum 8:
+- wl3's p6 = 0x0 in w2 and w7 (B live in the window) holds only if the stop is the FIRST chunk boundary. A later stop
+  has released B, and p6 then reads 0x19.
+- A p6 of 0x19 on wl3 is therefore a stop-position reading, not a property miss. B's liveness in the window is not
+  part of the property. If it happens, the arm is re-run with the stop pinned before p6 is graded.
+- The p6 key is graded together with the stop's position: which records are released when the window opens, read
+  from the trace's record writes.
