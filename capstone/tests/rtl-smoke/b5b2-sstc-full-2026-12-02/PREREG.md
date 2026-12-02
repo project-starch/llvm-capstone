@@ -143,3 +143,43 @@ sleep, the loop and the stage, and likewise intr/s and ctxt/s.
   count question is closed.
 - **Q3.** perlbench repeats its (b) and (c) values within 0.5 %, so the probe lines do not perturb the stage.
 - A rate between 2 % and 10 % above is reported as read, attributed to neither.
+
+## Amendment 3 (runtime lane, 2026-12-02): the probe's rc defect fixed, new images, the twin read; before any boot
+
+**Defect in Amendment 2's /init, found by the board lane before the twin read.** In Amendment 2's irqprobe-init, the
+`irqsnap stage1-$n` line came between `bounded … run.sh` and `rc=$?`. So `@@QSTEP-END … rc=` read irqsnap's status,
+always 0, and grade v2's QSTEP rc term could not fire.
+- **Fix.** `rc=$?` now comes straight after `bounded`, and irqsnap follows it (irqprobe-init in this commit).
+- **Both images were rebuilt.** Amendment 2's two sha256s are withdrawn and must not be booted.
+- **The v1 twin is also withdrawn.** It ran the defective init and was stopped part-way.
+
+| image | sha256 | bytes |
+|---|---|---|
+| IRQb-g4mk | 5941596861fb1e91acf73e16a59a444e3c286cbe4b254032205cb6099b5025c2 | 19,565,064 |
+| IRQc-g4mk | 08ddf5cad29d55650fc384dbb6f18714df3356e49e129d49d65161eccdac9ac7 | 19,565,064 |
+
+Each image's embedded overlay carries the fixed init. This was checked by extracting init from IRQc-g4mk/overlay.cpio.
+
+**Twin: PASS, as required.** sstcexp/irq/twin-irq.sh ran IRQc (sstc on) and IRQb (sstc off) on the fixed images.
+
+| | IRQc (sstc on) | IRQb (sstc off) |
+|---|---|---|
+| QSTEP-END | rc=0 | rc=0 |
+| grade-spec-chain-v2, g4mkroot | PASS, done=yes | PASS, done=yes |
+| @@IRQ / @@IRQSTAT lines | 5 / 5 | 5 / 5 |
+| OpenSBI extension line | time,sstc | time |
+| kernel Sstc timer line | present | absent |
+| twin timer interrupts/s: sleep, loop, stage | 0.6, 99.9, 100.0 | 0.4, 100.0, 100.0 |
+
+The twin's rates are equal. So on the twin the kernel takes no extra timer interrupts with Sstc. That is evidence about the
+kernel's software only. It says nothing about the silicon's interrupt behaviour.
+
+**Added READ condition for the probe boots.** Each boot must carry exactly 5 `@@IRQ` and 5 `@@IRQSTAT` lines. A boot
+without them answers nothing, and is NO READING.
+
+**Rules out, from the rtl lane's simulation (its sstc-lag.S, with the predictions written before the run).** A spurious
+S-timer interrupt from STIP's ~3-cycle lag after a stimecmp write does not occur:
+- 14 arms (csrsi SIE or sret, k = 0-8 instructions after csrs sie.STIE + csrw stimecmp) took 0 interrupts, on both
+  eb0eed044 and c2733742c.
+- The controls fired.
+- The lag affects only a wfi that comes straight after the write, and Linux 6.1's idle path does not do that.

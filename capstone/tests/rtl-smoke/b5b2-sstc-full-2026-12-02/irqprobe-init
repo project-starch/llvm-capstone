@@ -30,8 +30,8 @@ for s in /stages/*; do
   echo "@@QSTEP-BEGIN $n"
   irqsnap stage0-$n
   bounded 3600 sh $s/stage/run.sh
-  irqsnap stage1-$n
   rc=$?
+  irqsnap stage1-$n
   echo "@@QSTEP-END $n rc=$rc"
   echo "TRAPTEST: stage $n rc=$rc"
   busybox dmesg -c | grep -E "sublet|captag|Out of memory|oom" | sed 's/^/TRAPTEST: dmesg /'
