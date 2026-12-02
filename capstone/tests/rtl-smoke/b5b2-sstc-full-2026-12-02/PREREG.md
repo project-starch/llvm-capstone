@@ -183,3 +183,86 @@ S-timer interrupt from STIP's ~3-cycle lag after a stimecmp write does not occur
   eb0eed044 and c2733742c.
 - The controls fired.
 - The lag affects only a wfi that comes straight after the write, and Linux 6.1's idle path does not do that.
+
+## Amendment 4 (runtime lane, 2026-12-02): the sstcf and IRQ readings; an HPM probe of the TWC, before its twin read and any boot
+
+**sstcf, read in full** (all 6 boots READ, grade PASS, config checks held). On g1b, (c) against (b):
+
+| stage | (b), s | (c), s | (c)/(b) − 1 |
+|---|---|---|---|
+| lbm | 1,005.05 | 991.61 | −1.34 % |
+| nab | 721.16 | 711.46 | −1.35 % |
+| xz | 4,648.29 | 4,584.03 | −1.38 % |
+| mcf | 6,297.11 | 6,199.39 | −1.55 % |
+
+Captures: 05 (b) CF-B5TL1-g1b 9f72dd010ddafbcb; 06 (c) CFs-g1b 77bf09eb814e714e.
+
+- **F2 holds on the four g1b stages,** each faster by more than its upper bound. It misses on perlbench (+3.0 %, Amendment 2).
+
+**The IRQ session irq-b3-20261202T0633** (board 3, eb0eed044): both boots READ with 5+5 probe lines.
+
+| | IRQb (b), 7cd8077ba1c05ff6 | IRQc (c), 44df21d0c67160ad |
+|---|---|---|
+| perlbench, s | 276.29 | 283.02 (+2.44 %) |
+| timer interrupts/s during the stage | 99.58 | 99.58 |
+| all interrupts/s, stage | 108.97 | 108.92 |
+| context switches/s, stage | 18.29 | 18.10 |
+| shell loop (200,000 iterations), s | 431.7 | 425.6 (−1.4 %) |
+
+- **Q1 does not hold and Q2 does:** the interrupt count is equal, so the perlbench cost is not extra interrupts.
+- **Q3 holds:** perlbench repeats within 0.31 % in (b) and 0.24 % in (c).
+- **The slowdown is perlbench-only.** The shell loop and the four g1b stages are faster in (c).
+
+**The candidate (rtl lane), not a finding.** On Full only, the tag-word cache (TWC, wt_axi_adapter.sv:175-189) is
+physically indexed: direct mapped, 256 entries of 128 B of data, on pages marked in the tag-page bitmap. L1 I$/D$ (4 KiB
+per way), BTB and BHT see only VAs, and VAs are identical in (b) and (c). If perl's physical pages land differently,
+Full can pay and Plain cannot.
+
+**The probe.** It is built by sstcexp/hpm/build-hpm.sh.
+- **Firmware.** A clone of sbi-keep 25b14da6 plus sbi-hpm-apply.py (in this kit). On the cold boot path after
+  sbi_pmu_init it sets:
+  - mhpmevent3..8 = 24, 25, 26, 27, 28, 2: tag read issued, marked-page load freed by the TWC, tag write issued, page
+    fill started, cycles in a tag phase, L1D miss. These are eb0eed044 perf_counters.sv codes, as quoted by the rtl
+    lane.
+  - mcountinhibit[3..8] cleared, and scounteren[3..8] set.
+
+  One console line, `HPMFW ev=… inh=… scen=… trap=…`, reads them back.
+- **Reader.** /hpmread (hpmread.c in this kit) is a static U-mode program that prints
+  `@@HPM <label> cycle instret h3..h8`.
+- **Overlay.** The IRQ probe's, with /hpmread snapshots:
+  - around a 280 s sleep, as background: the counters count in every mode, so (b)'s M-mode set_timer path adds to them;
+  - after a 50,000-iteration shell loop;
+  - around the perlbench stage.
+- **Three images, differing only in the DTB:**
+
+| image | DTB riscv,isa | the kernel's timer |
+|---|---|---|
+| HPMb | rv64imafdc (3,518 B) | SBI set_timer |
+| HPMc | rv64imafdc_sstc (3,522 B) | csrw stimecmp |
+| HPMx | rv64imafdc_xpad (3,522 B; 4 bytes differ from HPMc's DTB, the letters) | SBI set_timer |
+
+HPMx keeps (b)'s timer path in a DTB of (c)'s length and layout. If physical placement follows the DTB's length, HPMx
+places like HPMc and times like (b)'s timer.
+
+**Twin (before any boot).** HPMc with sstc on and HPMb with sstc off, on a generic build of the same firmware clone.
+Required:
+- QSTEP-END rc=0 and grade v2 PASS;
+- 5 `@@HPM` lines and the HPMFW line present.
+
+On QEMU the counter values carry no meaning. This is read into the next amendment, with the image hashes.
+
+**The boots (proposed):** on eb0eed044 in one session: HPMb, HPMc, HPMx, then the flash back to b42c8c644. HPMx goes
+last, because its DTB has not booted on silicon. The read gate is the IRQ session's, with 5 `@@HPM` lines and the
+HPMFW line in place of the IRQ line counts.
+
+**Reading.** For each image, take the perlbench stage's counter deltas minus the 280 s sleep's deltas scaled to the
+stage's cycles. Compare HPMc with HPMb, and HPMx with both.
+
+**Predictions (before any reading), no band:**
+- **H1, TWC.** If perl's tag counts (24-28) or L1D misses differ between HPMb and HPMc by at least 5 % after
+  background, the slowdown runs through the tag path.
+  - If HPMx's counts and time then match HPMc's, it follows the DTB's layout (physical placement).
+  - If they match HPMb's, it follows the timer path.
+- **H2, not the tag path.** If the counts agree within 2 %, the TWC is ruled out. The cost is then elsewhere: a stall
+  these events do not count.
+- **H3.** perlbench repeats HPMb ≈ (b) and HPMc ≈ (c) within 0.5 %, so the probe does not perturb the stage.
