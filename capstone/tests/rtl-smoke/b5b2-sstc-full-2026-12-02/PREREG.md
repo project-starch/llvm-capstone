@@ -358,3 +358,46 @@ in the firmware line.
   walks are the named candidate. If L1I misses (ev1) grow by at least 3 M, at about 25-50 cycles each, the I-cache is.
 - **B3.** If ev23 grows by at least 3 M, replays are the named candidate.
 - **B4.** If none of B1-B3 fires, the gap stays unattributed by the 11 events tried, and is reported as that.
+
+## Amendment 7 (runtime lane, 2026-12-02): the heartbeat split (pass C), splitting the stage window at perl; before any boot
+
+The claim-auditor pass on the RESULTS (453053ac1d77) found that pass B's counter window is the whole perlbench stage:
+setup, perl, and ~180 s of run.sh's per-file `sha256sum` loop. So its +12.7 % ITLB/L1I is not attributed to perl. This
+pass splits that window without touching run.sh.
+
+- **Overlay.** Pass A/B's, with one change in /init (hbprobe-init in this kit). The 120 s heartbeat loop also runs
+  `/hpmread hb-<uptime>`.
+  - On silicon its ticks fall at about 155 + 120 k s. So about two fall inside perl ([~447, ~727]) and two inside the
+    hash loop ([~727, ~906]).
+  - The 5 named snapshots are unchanged.
+- **Firmware.** Pass B's (sbi-hpmB: events 23, 29, 30, 1, 3, 4).
+- **Images,** differing only in the DTB:
+
+| image | sha256 | bytes |
+|---|---|---|
+| HPMCb-g4mk | 58650ddedddc1e54f7de364e9203cadbde28dc9128571ba32b1d70afbf779f93 | 19,565,064 |
+| HPMCc-g4mk | f1b53a858731d7a7a4cb6dff1496bd7184c96e0523e73277990cf53b5a6ccdac | 19,565,064 |
+
+**Twin: PASS.** It ran sstcexp/hpm/twin-hpmC.sh with INIT pointed at this overlay's init. A first twin run had pointed
+INIT at pass B's init and showed 0 heartbeat lines; it is void, and it was caught by that count.
+- Both images: `HPMFW ev=23,29,30,1,3,4 … trap=0`, 5 named `@@HPM` lines, 2 `@@HPM hb-` lines (QEMU's run is short),
+  QSTEP-END rc=0, grade v2 PASS.
+- The Sstc line appears in HPMCc only.
+
+**Reader.** hb-split.py (in this kit). A window between consecutive heartbeats reads as PERL if both lie in perl's
+[up0, up1], and as HASH if both lie in [up1, the stage's end]. It exits 1 without a PERL and a HASH window. On pass B's
+captures, which have no heartbeat lines, it exits 1 (the negative control).
+
+**The boots (proposed):** on eb0eed044, HPMCb, HPMCc, HPMCb, HPMCc, then the flash back. That gives N = 2 per
+configuration and the same-configuration noise.
+- The gate is pass B's: the firmware line with trap=0 and bits 3-8; exactly 5 named `@@HPM` lines; at least 5
+  `@@HPM hb-` lines.
+- A boot whose reader finds no PERL or no HASH window is NO READING.
+
+**Predictions (before any reading):**
+- **C1.** If ITLB misses per second in the PERL window are higher in (c) on both pairs, and the b-to-c difference
+  exceeds both same-configuration differences, the stage's ITLB rise is perl's. Likewise for L1I.
+- **C2.** Read with C1: if the HASH window reads (c) ≤ (b), the hash loop does not carry the rise.
+- **C3.** If the PERL-window differences lie within the same-configuration noise, the rise is not shown to be perl's,
+  and perl's slowdown stays unattributed by every event tried.
+- No band on the size.
