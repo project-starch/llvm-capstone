@@ -8368,3 +8368,29 @@ The counter gate ctrgate2 passed on every boot (highest excess rate 0.0199, boun
 - **Comparison with P1.** P1 read +4.65 % [+4.40, +4.90] through malloc, with software arms on one core, so it is a
   reference only.
 - **Not here:** any number against Plain (not an arm of this kit), and the mechanism of the list and tree costs.
+
+## Line B's timer-tick shares, measured on both arms: Plain 3.2-4.2 %, Full 4.3-5.7 %; ticks removed, Line B matches P1 (2026-12-01/02)
+
+Kit b5b2-tickshare-2026-12-01 (runtime/b5b2-linux: PREREG 175509343fb8, correction ac81c65724e9, Amendment 1
+6697c25ed10c, RESULTS 452e907f104e).
+- **Method.** The campaign images with only the kernel's HZ changed, 100 -> 250: Plain on board 2 (rvbase), Full on
+  board 1 (b42c8c644). 6 of 6 boots READ, every stage PASS. The share is s = (r - 1)/(2.5 r - 1), the paper's formula.
+  perlbench is makerand.
+
+| stage | s_PLM | s_CF | Full/Plain as measured | Full/Plain, ticks removed | P1, ticks removed (the paper's estimate) |
+|---|---|---|---|---|---|
+| perlbench | 3.20 % | 4.69 % | 1.2047 | 1.1863 | (full test; not comparable) |
+| lbm | 3.61 % | 4.74 % | 1.0578 | 1.0454 | 1.0624 |
+| nab | 3.41 % | 4.34 % | 1.1577 | 1.1464 | 1.1314 |
+| xz | 3.45 % | 4.37 % | 1.0633 | 1.0532 | 1.1411 |
+| mcf | 4.24 % | 5.70 % | 1.3718 | 1.3508 | 1.3248 |
+
+- **Line B's arms take ticks at nearly equal cost.** Full pays 0.9-1.5 pp more than Plain. On P1, Plain paid 7.4-11.0 %
+  and Full 0.455 %.
+- **This settles the open item of the entry "Line B's 1.146 against the paper's 1.087".** With ticks removed on both
+  lines, the four shared stages read 1.143 on Line B and 1.161 on P1. Per stage they range from −7.7 % (xz) to +2.0 %
+  (mcf).
+- **Line B's Plain pays about half of P1's Plain share.** That accounts for much of Line B Plain's ~5 % speed-up over
+  P1's. Which of the firmware, kernel and natives makes the tick cheaper is not attributed.
+- **Ceiling for Sstc or a hardware time CSR:** about 3-6 % of a busy stage, per arm. The b5b2-sstc kits measure the
+  M-mode path's part.
