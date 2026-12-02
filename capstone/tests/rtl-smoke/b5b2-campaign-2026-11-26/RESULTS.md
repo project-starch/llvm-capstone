@@ -137,3 +137,19 @@ board at N = 3: 1.81 s of the 11.02 s.
   6daffca3824c) read only the first of a payload's two concatenated cpio archives; the board lane found it on
   2026-11-27 and fixed it on preflight-declared-multi aca4580de705 (7/7 tests, rerun by this lane). It gated no row
   here.
+
+## Amendment 4 read: CF-g1b at N = 3 on board 3 (runtime lane, 2026-12-02)
+
+Session campA4-b3-20261201T1211 ran on board 3 with b42c8c644 resident and read back, and no flash. Boot 02,
+CF-B5TL1-g1b, READ at 17:54:22Z with grade PASS on all four stages (uart 8d663691).
+
+| stage | this boot | board 3's earlier two | board 3, N = 3 mean (range) | within ±0.1 % of the earlier two |
+|---|---|---|---|---|
+| lbm | 1,015.29 | 1,015.56, 1,015.78 | 1,015.54 (0.49) | yes |
+| nab | 727.43 | 727.44, 727.44 | 727.44 (0.01) | yes |
+| xz | 4,694.49 | 4,695.80, 4,694.66 | 4,694.98 (1.31) | yes |
+| mcf | 6,368.17 | 6,366.06, 6,367.81 | 6,367.35 (2.11) | yes |
+
+- **The prediction holds on every stage.**
+- **The CF means above are left as they are** (boards 2-3, three boots). Adding this boot moves them by at most
+  0.007 % (lbm 1,015.57 → 1,015.50), below every ratio's third decimal.
