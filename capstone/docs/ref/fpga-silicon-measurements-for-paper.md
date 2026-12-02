@@ -8466,3 +8466,43 @@ Kit b5b2-sstc-plain-2026-12-01 (runtime/b5b2-linux: PREREG f394ce194340, Amendme
   - An interrupt-count probe is pre-registered (Amendment 3, c3c03678f061).
 - **Applying Sstc to Plain alone would move Full/Plain against Full,** so the change is the lead's call, and only for
   both arms.
+
+## Sstc with a hardware time CSR on Full: four of five stages 1.3-1.6 % faster, perlbench 2.3-3.0 % slower (experiment seal eb0eed044, boards 3 and 1, 2026-12-02)
+
+Kit b5b2-sstc-full-2026-12-02 (runtime/b5b2-linux: PREREG 32babc3c6665, Amendments 1-6 up to 6cc3a77f1b59, RESULTS
+453053ac1d77).
+- **Seal.** The rtl lane's named experiment seal. It carries the time CSR and Sstc, and also the one-pass CREVOKE, so
+  only the DTB step (b)→(c) isolates Sstc.
+- **Configurations.** (b) runs the campaign's CF payloads unchanged, so OpenSBI programs stimecmp. (c) changes only
+  the DTB (isa "_sstc"), so the kernel writes stimecmp itself.
+- **Run.** 13 boots over four sessions, all READ and PASS, with every configuration check held.
+
+| stage | (b)/(a) − 1 | (c)/(a) − 1 | (c)/(b) − 1 |
+|---|---|---|---|
+| perlbench (N = 2) | −0.78 % | +2.20 % | **+3.00 %** |
+| lbm | −1.04 % | −2.36 % | −1.34 % |
+| nab | −0.86 % | −2.20 % | −1.35 % |
+| xz | −0.99 % | −2.36 % | −1.38 % |
+| mcf | −1.10 % | −2.64 % | −1.55 % |
+| **geomean** | **−0.96 %** | **−1.49 %** | **−0.54 %** |
+
+(a) is the b5b2-campaign CF means on b42c8c644. (b)/(a) mixes the time CSR, OpenSBI's stimecmp and the one-pass
+CREVOKE.
+
+**perlbench's slowdown repeats in every pair** (+2.27 to +3.00 % over five pairs on two boards). It follows the timer
+path, not the DTB: an equal-length DTB keeping the SBI path times like (b).
+
+**Ruled out:**
+- interrupt count (timer 99.58/s in both);
+- a spurious interrupt from STIP's lag (the rtl lane's simulation, 0 of 14 arms);
+- a clock artefact;
+- the TWC as the main carrier (+1.37 % tag-phase cycles);
+- CREVOKE restarts (they resume at the next chunk, bounded near 750 cycles).
+
+**Seen over the perlbench stage window:** +12.7 % ITLB and +12.6 % L1I misses in (c), N = 1 per configuration. The
+window also holds setup and the per-file sha256 loop, so **these are not attributed to perl**. A heartbeat-loop split
+is named in the RESULTS and has not been run.
+
+**Status.** An experiment, not a campaign row. Adopting Sstc is the lead's call, for both arms, together with the
+one-pass CREVOKE on the same seal. With b5b2-sstc-plain (−1.34 %), Sstc does not move Full/Plain against Full on these
+five stages.
