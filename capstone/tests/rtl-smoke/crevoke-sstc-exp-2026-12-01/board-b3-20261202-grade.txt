@@ -1,0 +1,28 @@
+FUNCTIONAL GATES: all read (window arms VOID by p3 are listed below and do not count as misses)
+PASS  pre-flash sstc-board on b42c8c644 (functional gate): 0xbad 0x9
+EXACT sublet-life (control)
+PASS  sstc-board (functional gate): time - mtime = 2 (sim 2)
+PASS  crevx1 (functional gate): cycles 1241 (sim 4049) walks 1 (sim 1) l1d 1 (sim 1)
+PASS  crevx2 (functional gate): cycles 1241 (sim 4049) walks 1 (sim 1) l1d 1 (sim 1)
+PASS  crevx3 (functional gate): cycles 1266 (sim 4210) walks 2 (sim 2) l1d 2 (sim 2)
+PASS  crevx4 (functional gate): cycles 237 (sim 284) walks 1 (sim 1) l1d 1 (sim 1)
+PASS  crevwin-w0 (functional gate): stop-dependent positions = sim
+PASS  crevwin-w1 (functional gate): stop-dependent positions = sim
+PASS  crevwin-w2 (functional gate): stop-dependent positions = sim
+PASS  crevwin-w4 (functional gate): stop-dependent positions = sim
+PASS  crevwin-w7 (functional gate): stop-dependent positions = sim
+PASS  crevcost-c1k: cycles 17117 per-node 17.1 walks 0 (0.000/n) acc 2277 (2.275/n) l1d 1
+PASS  crevcost-s1k: cycles 43397 per-node 43.4 walks 1059 (1.058/n) acc 2277 (2.275/n) l1d 847
+PASS  crevcost-c100k: cycles 4078982 per-node 40.8 walks 399 (0.004/n) acc 226677 (2.267/n) l1d 98849 | b42c8c644 70.4 -> ratio 0.579 (sim 0.686)
+PASS  crevcost-s100k: cycles 4713950 per-node 47.1 walks 112795 (1.128/n) acc 226677 (2.267/n) l1d 99031 | b42c8c644 107.5 -> ratio 0.439 (sim 0.548)
+PASS  crevcost-c100k-t: cycles 4085345 per-node 40.8 walks 424 (0.004/n) acc 226741 (2.267/n) l1d 98976 | b42c8c644 70.4 -> ratio 0.580 (sim 0.686) replays 16 traps 30 at-site 30 handler 3082
+PASS  crevcost-s100k-t: cycles 4725341 per-node 47.2 walks 112865 (1.129/n) acc 226749 (2.267/n) l1d 99018 | b42c8c644 107.5 -> ratio 0.439 (sim 0.548) replays 18 traps 35 at-site 35 handler 2663
+PASS  crevcost-c450k: cycles 18531105 per-node 41.2 walks 1852 (0.004/n) acc 1020009 (2.267/n) l1d 450216 | b42c8c644 71.0 -> ratio 0.580 (sim 0.686)
+PASS  crevcost-s450k: cycles 21428172 per-node 47.6 walks 509429 (1.132/n) acc 1020009 (2.267/n) l1d 451967 | b42c8c644 108.2 -> ratio 0.440 (sim 0.548)
+PASS  crevcost-c450k-t: cycles 18505909 per-node 41.1 walks 1963 (0.004/n) acc 1020301 (2.267/n) l1d 450861 | b42c8c644 71.0 -> ratio 0.579 (sim 0.686) replays 73 traps 144 at-site 144 handler 14610
+PASS  crevcost-s450k-t: cycles 21457031 per-node 47.7 walks 509768 (1.133/n) acc 1020349 (2.267/n) l1d 452039 | b42c8c644 108.2 -> ratio 0.440 (sim 0.548) replays 85 traps 169 at-site 169 handler 12074
+PAIR  p14 crevcost-c100k-t == crevcost-c100k (0xc88f880d32cb97b5 / 0xc88f880d32cb97b5)
+PAIR  p14 crevcost-c450k-t == crevcost-c450k (0xa3ad50b06e70469a / 0xa3ad50b06e70469a)
+PAIR  p14 crevcost-s100k-t == crevcost-s100k (0x1c53590c08cecfb6 / 0x1c53590c08cecfb6)
+PAIR  p14 crevcost-s450k-t == crevcost-s450k (0xdc01753bbfd369ea / 0xdc01753bbfd369ea)
+CREVX-GRADE: ALL PASS over 21 images

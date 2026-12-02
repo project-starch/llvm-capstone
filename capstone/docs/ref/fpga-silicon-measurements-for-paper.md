@@ -8404,3 +8404,31 @@ Kit b5b2-tickshare-2026-12-01 (runtime/b5b2-linux: PREREG 175509343fb8, correcti
   P1's. Which of the firmware, kernel and natives makes the tick cheaper is not attributed.
 - **Ceiling for Sstc or a hardware time CSR:** about 3-6 % of a busy stage, per arm. The b5b2-sstc kits measure the
   M-mode path's part.
+
+## CREVOKE's one-pass release (L3, chunk 15) on silicon: 41 cycles per node contiguous and 47 scattered, 0.58x and 0.44x of Line B's final core (named experiment seal eb0eed044, 2026-12-02)
+
+The run:
+- The seal is `caplifive_…-r80-r77-crevx-sstc_eb0eed044.bit`, sha256 3e1a57b06efd52cd…07ba. It is a NAMED experiment
+  seal; the registry's default b42c8c644 is unchanged.
+- The kit is crevoke-sstc-exp-2026-12-01 (rtl lane; PREREG land/rtl-crevoke-levers 240fc0d787e2). The cost images are
+  crevcost-bare-2026-11-28's, byte-identical, so the base column is that kit's b42c8c644 session above.
+- Session cx-b3-20261201T1830, board 3, 2026-12-02. All 21 images read, and the grader reports ALL PASS. The
+  functional gates read: corrupt-pointer detection, the window property, and Sstc pass on this seal, and fail at check 9
+  on b42c8c644.
+
+| run | image (sha16) | cycles | per node | time at 25 MHz | b42c8c644 per node | ratio |
+|---|---|---:|---:|---:|---:|---:|
+| contiguous 100,000 | cde30a06ba7ccff7 | 4,078,982 | 40.8 | 0.163 s | 70.4 | 0.579 |
+| scattered 100,000 | 3c4c04f643e90165 | 4,713,950 | 47.1 | 0.189 s | 107.5 | 0.439 |
+| contiguous 450,000 | 965b14471205b82b | 18,531,105 | 41.2 | 0.741 s | 71.0 | 0.580 |
+| scattered 450,000 | 66b2009b89507e05 | 21,428,172 | 47.6 | 0.857 s | 108.2 | 0.440 |
+
+- **Mechanism:** one pass, releasing in list order, in chunks of 15 records.
+  - The grader's `acc` reads 2.267 record accesses per node on every run, against 4.08 on b42c8c644.
+  - Record-TLB walks are 1.13 per node scattered (b42c8c644: 3.03) and 0.004 contiguous.
+- **Flat in N**, as before.
+- **Interruptible:** with the 100 Hz M timer, every twin leaves the same table as its uninterrupted run (the p14
+  checksums pair, 4 of 4). Each costs -0.14 % to +0.24 % of its pair.
+- **Against sim:** sim predicted 0.686 and 0.548, and silicon reads about 0.8x of that. The gap is not attributed.
+- **For the paper (the lead's call):** these figures belong to an experiment seal, not to the campaign's seal. Whether
+  L3 goes into a campaign seal is the lead's decision.
