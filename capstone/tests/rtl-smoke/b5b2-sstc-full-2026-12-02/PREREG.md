@@ -266,3 +266,38 @@ stage's cycles. Compare HPMc with HPMb, and HPMx with both.
 - **H2, not the tag path.** If the counts agree within 2 %, the TWC is ruled out. The cost is then elsewhere: a stall
   these events do not count.
 - **H3.** perlbench repeats HPMb ≈ (b) and HPMc ≈ (c) within 0.5 %, so the probe does not perturb the stage.
+
+## Amendment 5 (runtime lane, 2026-12-02): the HPM probe's images and twin read; before any boot
+
+| image | sha256 | bytes |
+|---|---|---|
+| HPMb-g4mk | ec12b7dda8e0e4a3184193fcc905ae22e6fbfdebd8cd610cf0692b838900b946 | 19,565,064 |
+| HPMc-g4mk | 632e2cfae7c20f5600df7226607496679095c46ab7f1d41427ca36b67f582365 | 19,565,064 |
+| HPMx-g4mk | 3ea4fb4ffd53867cc124ba4a85b0882591f3b734141a2a2c7981247832535e16 | 19,565,064 |
+
+Each payload carries one HPMFW string and its own isa string: rv64imafdc, rv64imafdc_sstc or rv64imafdc_xpad.
+
+**Twin: PASS, as required.** sstcexp/hpm/twin-hpm.sh ran HPMc (sstc on) and HPMb (sstc off) on a generic build of the
+same firmware clone, without FW_FAST_RDTIME as the campaign twin's firmware.
+
+| | HPMc (sstc on) | HPMb (sstc off) |
+|---|---|---|
+| firmware line | `HPMFW ev=24,25,26,27,28,2 inh=0xfffffe00 scen=0x1ff trap=0` | the same |
+| OpenSBI extension line | time,sstc | time |
+| kernel Sstc timer line | present | absent |
+| QSTEP-END | rc=0 | rc=0 |
+| grade-spec-chain-v2, g4mkroot | PASS, done=yes | PASS, done=yes |
+| `@@HPM` lines | 5 | 5 |
+
+- **The read-back is as intended.** inh = 0xfffffe00 is stock's 0xfffffff8 with bits 3-8 cleared; scen = 0x1ff is stock's
+  7 with bits 3-8 set.
+- **U-mode reads of hpmcounter3..8 do not trap.**
+- **QEMU's counter values carry no meaning** (h3 reads all ones and h4-h7 read 0), as Amendment 4 said.
+- **HPMx's DTB cannot be twinned:** the twin uses QEMU's own device tree. It boots last on silicon for that reason.
+
+**Read gate additions (board lane's orch-hpm.sh):**
+- the firmware line exactly as above, with trap=0;
+- exactly 5 `@@HPM` lines.
+
+ADV/FROZEN per counter is logged for information and does not gate. HPMx gets one re-run on an infrastructure VOID; any
+other non-READ is kept as a reading.
