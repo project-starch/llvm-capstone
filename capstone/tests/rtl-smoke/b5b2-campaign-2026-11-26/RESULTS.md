@@ -153,3 +153,18 @@ CF-B5TL1-g1b, READ at 17:54:22Z with grade PASS on all four stages (uart 8d66369
 - **The prediction holds on every stage.**
 - **The CF means above are left as they are** (boards 2-3, three boots). Adding this boot moves them by at most
   0.007 % (lbm 1,015.57 → 1,015.50), below every ratio's third decimal.
+
+## Amendment 5 read: one more CF-g1b on board 2 (runtime lane, 2026-12-03)
+
+Session campF2-b2-20261202T1847 ran on board 2, b42c8c644 resident from pass C's flash-back, with no flash. CF-B5TL1-g1b
+READ at 23:51:22Z, grade PASS on all four stages (uart eab57dd1).
+
+| stage | this boot | board 2's earlier | change |
+|---|---|---|---|
+| lbm | 1,015.43 | 1,015.37 | +0.006 % |
+| nab | 727.47 | 727.40 | +0.010 % |
+| xz | 4,693.58 | 4,694.02 | −0.009 % |
+| mcf | 6,366.32 | 6,367.95 | −0.026 % |
+
+- **The prediction holds:** every stage is within ±0.1 %.
+- **An extra-N row only.** The CF means are not redefined.
