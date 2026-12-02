@@ -86,3 +86,60 @@ A configuration-check failure stops the session. The read gate and grading are t
 - On any functional-gate miss there, this session does not run; the board lane reports the miss here first, and the
   board returns to b42c8c644 at the rtl session's end.
 - This session ends with the flash back to b42c8c644.
+
+## Amendment 2 (runtime lane, 2026-12-02): F2 misses on perlbench; an interrupt-count probe, before its twin read and any boot
+
+**The perlbench readings so far** (sstcf-b3-20261201T1830, board 3, eb0eed044 resident). Each is makerand's
+`@@SPEC-END up1 − up0`:
+
+| boot | config | uart sha256 (first 16) | perlbench, s |
+|---|---|---|---|
+| 01 | (b) CF-B5TL1-g4mk | effa8c72354e40d9 | 275.56 |
+| 02 | (c) CFs-g4mk | a66dec31adf7f5fb | 283.60 |
+| 03 | (b) CF-B5TL1-g4mk | 3883dbf149bc2dd6 | 275.32 |
+| 04 | (c) CFs-g4mk | 1ac7baf9c01eb65a | 283.81 |
+
+- **The config checks passed on every boot.** Every boot names sstc in OpenSBI's extension line. The kernel's Sstc
+  timer line is present in (c) and absent in (b).
+- **(c) reads 3.0 % slower than (b),** with each pair within 0.1 %.
+- **F2 (c faster by 0.0-1.0 %) MISSES on perlbench.** On Plain the same step reads −0.34 % (b5b2-sstc-plain).
+- **The two DTBs differ ONLY in riscv,isa.** dtc of caplifive-b5b2.dtb against caplifive-b5b2-sstc.dtb gives a one-line
+  diff.
+- **In (b) OpenSBI takes its Sstc branch** (extension line "time,sstc"). So the only difference is who writes stimecmp:
+  - (b): the kernel's SBI set_timer → M → csrw stimecmp → mret;
+  - (c): the kernel's direct csrw (linux-6.1 timer-riscv.c:32-46).
+
+**The probe.** IRQb-g4mk and IRQc-g4mk are built by sstcexp/irq/build-irq.sh. They take the CFs-g4mk overlay, and its
+/init adds two lines (`@@IRQ`, the numeric rows of /proc/interrupts; `@@IRQSTAT`, /proc/stat intr and ctxt) at five
+points:
+- before and after a 30 s sleep;
+- after a 200,000-iteration shell loop;
+- before and after the perl makerand stage, which is unchanged.
+
+The two images differ only in the DTB, as (b) and (c) do. FW_FAST_RDTIME is on, and the images are 19,565,064 B:
+
+| image | sha256 |
+|---|---|
+| IRQb-g4mk | 0ddd1b03288a5012a5e3bc1e26e736de1aa81e70ef9a5620320cda65cecf3339 |
+| IRQc-g4mk | 856d53c6c2bef83db9d6504662c86db2cb536531f5e555955ab8d878bb3adeb2 |
+
+**Twin.** sstcexp/irq/twin-irq.sh runs IRQc with sstc on and IRQb with sstc off. Required before any boot:
+- QSTEP-END rc=0;
+- grade-spec-chain-v2 PASS;
+- every `@@IRQ` and `@@IRQSTAT` line present at all five points.
+
+This is read into the next amendment.
+
+**The boots (proposed):** on eb0eed044 in one session, IRQb-g4mk, then IRQc-g4mk, then the flash back to b42c8c644. The
+read gate and grading are the campaign's.
+
+**Reading.** The timer-interrupt rate is the riscv-timer row's delta over the uptime delta, read separately for the
+sleep, the loop and the stage, and likewise intr/s and ctxt/s.
+
+**Predictions (before any reading), no band:**
+- **Q1, count.** If (c)'s timer-interrupt rate during the stage is at least 10 % above (b)'s, the 3.0 % is an
+  interrupt-count effect: spurious or extra timer interrupts.
+- **Q2, cost.** If the rates agree within 2 %, the 3.0 % is a per-interrupt cost on the direct-csrw path, and the
+  count question is closed.
+- **Q3.** perlbench repeats its (b) and (c) values within 0.5 %, so the probe lines do not perturb the stage.
+- A rate between 2 % and 10 % above is reported as read, attributed to neither.
