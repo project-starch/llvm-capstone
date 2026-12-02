@@ -1,0 +1,131 @@
+# withdrawn while waiting, before any booking (queue order changed; the reason is its WITHDRAWN line)
+# cut at 2026-12-02T17:58:33Z; session attrA2-b1-20261201T1242-w1
+
+## every boot's binding grade line (its .grade.txt, last line)
+(no graded boot)
+
+## orchestrator log
+2026-12-01T12:42:56Z armed dry=0; candidates (board:previous .done): 1:<path>/b5b2linux/tsCF-b1-20261201T1242.done
+2026-12-01T12:42:57Z Amendment 1 99b8206cbfda on origin/runtime/b5b2-linux
+2026-12-01T12:42:57Z gates PASS (pre-board): Amendment 2 0708e9914bfa (A3-g1b then A2-g1b); A2/A3 payloads by the kit's SHA256SUMS and disk; Plain grader 15847123c9ca5236; seal b42c8c644; preflight 6daffca3824c
+2026-12-01T21:12:07Z WITHDRAWN before any booking: the compiler's placement-policy session (place4-b1-20261201T2115, a real kit; runtime's order) goes first on board 1 after tsCF; re-armed under the same OB to wait on place4's .done (SIGKILL, no .done, so ftCF2's wait is untouched)
+
+## .done
+(no .done: the session is still running)
+
+# withdrawn while waiting, before any booking (queue order changed; the reason is its WITHDRAWN line)
+# cut at 2026-12-02T17:58:33Z; session campA4-b3-20261201T1211-w1
+
+## every boot's binding grade line (its .grade.txt, last line)
+(no graded boot)
+
+## orchestrator log
+2026-12-01T18:28:10Z armed dry=0 board 3 plan <path>/b5b2linux/campA4-b3.src.plan; waits for <path>/b5b2linux/sstcf-b3-20261201T1830.done
+2026-12-02T06:32:18Z WITHDRAWN before any booking: re-armed behind the runtime lane's Sstc interrupt probe (irq-b3-20261202T0633, PREREG Amendment 3 c3c03678f061), same OB
+
+## .done
+(no .done: the session is still running)
+
+# withdrawn while waiting, before any booking (queue order changed; the reason is its WITHDRAWN line)
+# cut at 2026-12-02T17:58:33Z; session ftCF3-b1-20261201T1613-w1
+
+## every boot's binding grade line (its .grade.txt, last line)
+(no graded boot)
+
+## orchestrator log
+2026-12-01T16:13:39Z armed dry=0 board 1 arm CF run 3 (Amendment 1, flash back: 1); waits for <path>/b5b2linux/xwCS2-b1-20261201T1242.done and <path>/b5b2linux/ftCF2-b1-20261201T1242.done, then not before 00:00Z of the day after <path>/b5b2linux/ftCF2-b1-20261201T1242.done
+2026-12-02T15:52:48Z WITHDRAWN by the board lane: CF run 3 moves to board 2 behind ftPLM3 (runtime's critical path, nested OK under Amendment 1); re-armed as ftCF3-b2-20261202T1553
+
+## .done
+(no .done: the session is still running)
+
+# withdrawn while waiting, before any booking (queue order changed; the reason is its WITHDRAWN line)
+# cut at 2026-12-02T17:58:33Z; session ftPLM2-b2-20261201T1242
+
+## every boot's binding grade line (its .grade.txt, last line)
+(no graded boot)
+
+## orchestrator log
+2026-12-01T12:42:56Z armed dry=0 board 2 arm PLM run 2 (Amendment 1); waits for <path>/b5b2linux/tsPLM-b2-20261201T1242.done, then not before 2026-12-01T00:00:00Z
+2026-12-01T16:13:02Z WITHDRAWN before any booking by the board lane: re-armed under orch-ft3.sh with FLASH_BACK=0, so it hands board 2 to the Sstc Plain experiment on rvbase (the runtime lane's order); re-armed under a new OB
+
+## .done
+(no .done: the session is still running)
+
+# withdrawn while waiting, before any booking (queue order changed; the reason is its WITHDRAWN line)
+# cut at 2026-12-02T17:58:33Z; session hpm-b1-20261202T1431-w1
+
+## every boot's binding grade line (its .grade.txt, last line)
+(no graded boot)
+
+## orchestrator log
+2026-12-02T14:30:16Z armed dry=0 board 1 Sstc HPM probe (A5 f8397ed8fe62, HPM_SZ 19565064); waits for <path>/b5b2linux/ftCF2-b1-20261201T1242.done
+2026-12-02T14:31:09Z WITHDRAWN before any booking: re-armed under orch-hpm2.sh (the HPMFW inh/scen bit gate, runtime 2 Dec), same OB
+
+## .done
+(no .done: the session is still running)
+
+# withdrawn while waiting, before any booking (queue order changed; the reason is its WITHDRAWN line)
+# cut at 2026-12-02T17:58:33Z; session tsCF-b1-20261201T1242-w1
+
+## every boot's binding grade line (its .grade.txt, last line)
+(no graded boot)
+
+## orchestrator log
+2026-12-01T12:42:56Z armed dry=0 board 1 tickshare CF (flash back: 1); waits for <path>/b5b2linux/cb-b1-20261201T1055.done
+2026-12-01T16:34:29Z WITHDRAWN before any booking by the board lane: nested's Table 3 Amendment 4 boot wq1 (82f008f73b6a) goes on board 1 after the corpus and before this session (the runtime lane's order); stopped with SIGKILL so that no .done is written (attrA2 waits on this OB's .done), and re-armed under the SAME OB behind wq1; this log is kept as tsCF-b1-20261201T1242-w1.orch.txt
+
+## .done
+(no .done: the session is still running)
+
+# withdrawn while waiting, before any booking (queue order changed; the reason is its WITHDRAWN line)
+# cut at 2026-12-02T17:58:33Z; session xwCF2-b2-20261201T1242
+
+## every boot's binding grade line (its .grade.txt, last line)
+(no graded boot)
+
+## orchestrator log
+2026-12-01T12:42:56Z armed dry=0 board 2 x264w CF run 2 (flash back: 1); waits for <path>/b5b2linux/ftPLM2-b2-20261201T1242.done
+2026-12-01T16:13:02Z WITHDRAWN before any booking by the board lane: the Sstc Plain experiment (runtime/b5b2-linux f394ce194340) goes ahead of it on board 2 (the runtime lane's order); re-armed under a new OB, waiting for the Sstc session
+
+## .done
+(no .done: the session is still running)
+
+# withdrawn while waiting, before any booking (queue order changed; the reason is its WITHDRAWN line)
+# cut at 2026-12-02T17:58:33Z; session xwCF3-b1-20261201T1613-w1
+
+## every boot's binding grade line (its .grade.txt, last line)
+(no graded boot)
+
+## orchestrator log
+2026-12-01T16:13:39Z armed dry=0 board 1 x264w CF run 3 (flash back: 1); waits for <path>/b5b2linux/ftCF3-b1-20261201T1613.done
+2026-12-02T15:52:47Z WITHDRAWN by the board lane: ftCF3 moves to board 2 (runtime's critical path, nested OK under Amendment 1); re-armed under the same OB behind xwCS2
+
+## .done
+(no .done: the session is still running)
+
+# withdrawn while waiting, before any booking (queue order changed; the reason is its WITHDRAWN line)
+# cut at 2026-12-02T17:58:33Z; session xwCS2-b1-20261201T1242-w1
+
+## every boot's binding grade line (its .grade.txt, last line)
+(no graded boot)
+
+## orchestrator log
+2026-12-01T12:42:56Z armed dry=0 board 1 x264w CS run 2 (flash back: 1); waits for <path>/b5b2linux/ftCF2-b1-20261201T1242.done
+2026-12-02T14:30:18Z WITHDRAWN before any booking: re-armed behind the runtime lane's Sstc HPM probe (hpm-b1-20261202T1431, PREREG Amendment 5 f8397ed8fe62), same OB
+
+## .done
+(no .done: the session is still running)
+
+# withdrawn while waiting, before any booking (queue order changed; the reason is its WITHDRAWN line)
+# cut at 2026-12-02T17:58:33Z; session xwCS2-b1-20261201T1242-w2
+
+## every boot's binding grade line (its .grade.txt, last line)
+(no graded boot)
+
+## orchestrator log
+2026-12-02T14:30:19Z armed dry=0 board 1 x264w CS run 2 (flash back: 1); waits for <path>/b5b2linux/hpm-b1-20261202T1431.done
+2026-12-02T15:43:29Z WITHDRAWN by the board lane (runtime's HPM pass B goes first on board 1); re-armed under the same OB
+
+## .done
+(no .done: the session is still running)

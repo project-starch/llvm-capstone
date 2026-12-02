@@ -1,0 +1,122 @@
+# board 1, b42c8c644, no flash: the nested lane's Table 3 boot wq1 (Amendment 4 82f008f73b6a)
+# cut at 2026-12-02T17:58:33Z; session t3wq-b1-20261201T1636
+
+## every boot's binding grade line (its .grade.txt, last line)
+01-wq1: B5B2-T3 done=yes ctl=ok dump=ok stages=T1-sqlite=0,T2-postgres=0,ZZ-TICK-dump=0 cut=no reader=0
+
+## orchestrator log
+2026-12-01T16:34:36Z armed dry=0 board 1; waits for <path>/b5b2linux/cb-b1-20261201T1055.done
+2026-12-01T18:32:36Z the previous session ended: 'DONE rc=0 at 2026-12-01T18:31:38Z | last: 2026-12-01T18:31:38Z CORPUS SESSION END: board 1, all 6 boots READ, b42c8c644 resident throughout; reading and grading are nested's'
+2026-12-01T18:32:37Z gates PASS: PREREG ad79305f6fdb + Amendments 359a38933eee, 76e3c468ae23, 3b561ac5dea4, 82f008f73b6a on origin/nested-workloads, boot 'wq1'; manifest = Amendment 4's; the payload by manifest, Amendment 4's payload bullet and disk; reader v2 49a75ffd = A2's; grader b0d6043d9368a05e, content 7596d1a0b3713a77; seal b42c8c644 sha 6a09f34d50842e01; preflight dev 18a42a151b49 (DECLARED); resident b42c8c644 (<path>/b5b2linux/cb-b1-20261201T1055-06-CB6/chain.log)
+2026-12-01T18:32:37Z 01 wq1: T3-CONTENT OK: initramfs c5f57b6b2db5420e; 2 segments; 105 files in segment 1 against 105 in the clean base, 13 in segment 2 against 13 in overlay-files.sha256; 0 offending
+2026-12-01T18:32:37Z 01 wq1: PREFLIGHT exit 0 GO at 18:32:37Z; C10 a DECLARED bake within 26,000,000: 2 archive(s) of [105, 13] regular files
+2026-12-01T18:32:37Z IDLE: board free after 0 s
+2026-12-01T20:25:33Z 01 wq1: 39 READBACK before = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16k-merge-f2-hpmtag-lrscfix-tagoverlap6c-pagedtbl-r76-r75d-b5b2n-crev4b-wa 32 RUN END rc=0 [lx 04:25:31] end: TRAPTEST: done seen; 10011473 chars 32 READBACK after = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16k-merge-f2-hpmtag-lrscfix-tagoverlap6c-pagedtbl-r76-r75d-b5b2n-crev4b-wap 33 GRADE rc=0 B5B2-T3 done=yes ctl=ok dump=ok stages=T1-sqlite=0,T2-postgres=0,ZZ-TICK-dump=0 cut=no reader=0 
+2026-12-01T20:25:33Z 01 wq1: capture: 9883004 chars; OpenSBI banners 1; Run /init present; 9105 chars of splices cut C AS PREDICTED: ok (TRAPTEST: control smoke.dom rc=7) stage ends: T1-sqlite=0, T2-postgres=0, ZZ-TICK-dump=0 dump: ok (SHA, BEGIN, END, ZZ rc=0, done each once and in that order); table sha256 77e5c86fb947e4de bytes 20268608 t3-read-board.py rc=0 (<path>/b5b2linux/t3wq-b1-20261201T1636-01-wq1/uart.txt:<path>/b5b2linux/t3-kit/tw 
+2026-12-01T20:25:33Z 01 wq1: READ: RUN END rc=0, TRAPTEST: done seen, grade done=yes; capture <path>/b5b2linux/t3wq-b1-20261201T1636-01-wq1/uart.txt (sha16 5992d19b93871cb4); B5B2-T3 done=yes ctl=ok dump=ok stages=T1-sqlite=0,T2-postgres=0,ZZ-TICK-dump=0 cut=no reader=0
+2026-12-01T20:25:33Z TABLE 3 WQ1 SESSION END: board 1, all 1 boots READ, b42c8c644 resident throughout; reading and grading are nested's
+
+## .done
+DONE rc=0 at 2026-12-01T20:25:33Z | last: 2026-12-01T20:25:33Z TABLE 3 WQ1 SESSION END: board 1, all 1 boots READ, b42c8c644 resident throughout; reading and grading are nested's
+
+### boot 01-wq1
+#### chain.log
+LX 2026-12-01 18:32:37 START dry=0 board 1 image 0101a4e99ceb0ecf
+LX 2026-12-01 18:32:37 PREFLIGHT exit 0 GO at 18:32:37Z; C10 a DECLARED bake within 26,000,000: 2 archive(s) of [105, 13] regular files
+FREE board 1
+LX 2026-12-01 18:32:38 holder started
+LX 2026-12-01 18:32:39 BOOKED 1795
+[fpga-board] 1
+[fpga-lease] board 1: held, until 1796150453.3081183, purpose 'nv-readback.py pid 3953699'
+[fpga-lease] board 1: released (HTTP 200)
+NVRB name 'caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77_b42c8c644.bit' sha256 NOT EXPOSED
+LX 2026-12-01 18:32:39 READBACK before = caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77_b42c8c644.bit rc=3
+LX 2026-12-01 20:25:32 RUN END rc=0 [lx 04:25:31] end: TRAPTEST: done seen; 10011473 chars
+[fpga-board] 1
+[fpga-lease] board 1: held, until 1796157226.4803102, purpose 'nv-readback.py pid 4063984'
+[fpga-lease] board 1: released (HTTP 200)
+NVRB name 'caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77_b42c8c644.bit' sha256 NOT EXPOSED
+LX 2026-12-01 20:25:32 READBACK after = caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77_b42c8c644.bit rc=3 (0: name and sha256 match; 3: name matches, the console exposes no sha256)
+LX 2026-12-01 20:25:33 GRADE rc=0 B5B2-T3 done=yes ctl=ok dump=ok stages=T1-sqlite=0,T2-postgres=0,ZZ-TICK-dump=0 cut=no reader=0
+UNBOOK 1795: 200
+LX 2026-12-01 20:25:33 UNBOOKED 1795
+LX 2026-12-01 20:25:33 END
+#### grade (binding)
+capture: 9883004 chars; OpenSBI banners 1; Run /init present; 9105 chars of splices cut
+C AS PREDICTED: ok (TRAPTEST: control smoke.dom rc=7)
+stages begun: ['T1-sqlite', 'T2-postgres', 'ZZ-TICK-dump']; expected ['T1-sqlite', 'T2-postgres', 'ZZ-TICK-dump']: equal
+stage ends: T1-sqlite=0, T2-postgres=0, ZZ-TICK-dump=0
+@@TICKLOG-SHA: 1 occurrence(s) at 25214
+@@TICKLOG-BEGIN: 1 occurrence(s) at 25308
+@@TICKLOG-END: 1 occurrence(s) at 9873722
+@@QSTEP-END ZZ-TICK-dump rc=0: 1 occurrence(s) at 9873820
+TRAPTEST: done: 1 occurrence(s) at 9873884
+dump: ok (SHA, BEGIN, END, ZZ rc=0, done each once and in that order); table sha256 77e5c86fb947e4de bytes 20268608
+  t3-read-board.py: CAPTURE <path>/b5b2linux/t3wq-b1-20261201T1636-01-wq1/uart.txt TABLE sha256 77e5c86fb947e4defbe02fa50d1094d0c6ccdc95bfaa72696cdd75298c6d5259 n=460636 lost=0 fw_ok=1 f=25,000,000 last-interrupt 4617.57 s
+  t3-read-board.py: OUTPUT t3-sqlite u1 SAME as the twin (32 graded lines)
+  t3-read-board.py: CMD t3-sqlite u1 rc=0 run 31.70 s (board/twin 1.009) ticks 3169 cycles 792,242,771 outside-kernel 574,336,886 program 183,605,376
+  t3-read-board.py: OUTPUT t3-sqlite p1 SAME as the twin (32 graded lines)
+  t3-read-board.py: CMD t3-sqlite p1 rc=0 run 32.68 s (board/twin 1.034) ticks 3267 cycles 816,748,995 outside-kernel 591,015,166 program 185,552,251
+  t3-read-board.py: OUTPUT t3-sqlite p2 SAME as the twin (32 graded lines)
+  t3-read-board.py: CMD t3-sqlite p2 rc=0 run 32.45 s (board/twin 1.027) ticks 3243 cycles 810,999,242 outside-kernel 590,272,117 program 184,924,247
+  t3-read-board.py: OUTPUT t3-sqlite u2 SAME as the twin (32 graded lines)
+  t3-read-board.py: CMD t3-sqlite u2 rc=0 run 31.69 s (board/twin 1.002) ticks 3168 cycles 791,999,283 outside-kernel 574,524,347 program 183,610,181
+  t3-read-board.py: OUTPUT t3-postgres u1 SAME as the twin (18 graded lines)
+  t3-read-board.py: CMD t3-postgres u1 rc=0 run 691.60 s (board/twin 1.476) ticks 69155 cycles 17,289,749,768 outside-kernel 12,117,297,773 program 2,752,750,338
+  t3-read-board.py: OUTPUT t3-postgres p1 SAME as the twin (18 graded lines)
+  t3-read-board.py: CMD t3-postgres p1 rc=0 run 759.28 s (board/twin 1.533) ticks 75914 cycles 18,981,749,116 outside-kernel 13,164,437,321 program 2,857,413,518
+  t3-read-board.py: OUTPUT t3-postgres p2 SAME as the twin (18 graded lines)
+  t3-read-board.py: CMD t3-postgres p2 rc=0 run 758.45 s (board/twin 1.531) ticks 75832 cycles 18,960,999,667 outside-kernel 13,141,795,963 program 2,857,292,968
+  t3-read-board.py: OUTPUT t3-postgres u2 SAME as the twin (18 graded lines)
+  t3-read-board.py: CMD t3-postgres u2 rc=0 run 691.43 s (board/twin 1.476) ticks 69139 cycles 17,285,499,889 outside-kernel 12,114,310,186 program 2,752,815,901
+  t3-read-board.py: PAIR t3-sqlite run time: stock 31.70 protected 32.56 change +2.745 % (repeat spread stock 0.032 %, protected 0.706 %)
+  t3-read-board.py: PAIR t3-sqlite cycles outside the kernel: stock 574,430,616.50 protected 590,643,641.50 change +2.822 % (repeat spread stock 0.033 %, protected 0.126 %)
+  t3-read-board.py: PAIR t3-sqlite program instructions: stock 183,607,778.50 protected 185,238,249.00 change +0.888 % (repeat spread stock 0.003 %, protected 0.339 %)
+  t3-read-board.py: PAIR t3-postgres run time: stock 691.52 protected 758.87 change +9.739 % (repeat spread stock 0.025 %, protected 0.109 %)
+  t3-read-board.py: PAIR t3-postgres cycles outside the kernel: stock 12,115,803,979.50 protected 13,153,116,642.00 change +8.562 % (repeat spread stock 0.025 %, protected 0.172 %)
+  t3-read-board.py: PAIR t3-postgres program instructions: stock 2,752,783,119.50 protected 2,857,353,243.00 change +3.799 % (repeat spread stock 0.002 %, protected 0.004 %)
+  t3-read-board.py: END ok
+t3-read-board.py rc=0 (<path>/b5b2linux/t3wq-b1-20261201T1636-01-wq1/uart.txt:<path>/b5b2linux/t3-kit/twins/wq1.log)
+B5B2-T3 done=yes ctl=ok dump=ok stages=T1-sqlite=0,T2-postgres=0,ZZ-TICK-dump=0 cut=no reader=0
+#### capture stage/SPEC lines
+TICKFW mhpmevent3=2 mcountinhibit=0x1f0 trap=0,0
+Boot HART ISA Extensions  : none
+[    9.751693] riscv-timer: ticklog: firmware M-path counters on (error 0 value 0x544b)
+[   10.290598] riscv-timer: ticklog: 1048576 records of 44 bytes (version 3)
+TRAPTEST: stage T1-sqlite begin
+@@QSTEP-BEGIN T1-sqlite
+@@SPEC-STAGE t3-sqlite arms=u1,p1,p2,u2 commands=4 validations=0
+@@SPEC-BEGIN 0 run u1 0
+@@SPEC-END 0 run u1 0 rc=0 up0=87.31 up1=119.01
+@@SPEC-BEGIN 1 run p1 0
+@@SPEC-END 1 run p1 0 rc=0 up0=132.10 up1=164.78
+@@SPEC-BEGIN 2 run p2 0
+@@SPEC-END 2 run p2 0 rc=0 up0=177.86 up1=210.31
+@@SPEC-BEGIN 3 run u2 0
+@@SPEC-END 3 run u2 0 rc=0 up0=223.39 up1=255.08
+@@SPEC-DONE t3-sqlite
+TRAPTEST: stage T1-sqlite mem MemTotal-kB 955184 min-MemAvailable-kB not-sampled
+@@QSTEP-END T1-sqlite rc=0
+TRAPTEST: stage T1-sqlite rc=0
+TRAPTEST: stage T2-postgres begin
+@@QSTEP-BEGIN T2-postgres
+@@SPEC-STAGE t3-postgres arms=u1,p1,p2,u2 commands=4 validations=0
+@@SPEC-BEGIN 0 run u1 0
+@@SPEC-END 0 run u1 0 rc=0 up0=1243.37 up1=1934.97
+@@SPEC-BEGIN 1 run p1 0
+@@SPEC-END 1 run p1 0 rc=0 up0=2087.56 up1=2846.84
+@@SPEC-BEGIN 2 run p2 0
+@@SPEC-END 2 run p2 0 rc=0 up0=2999.13 up1=3757.58
+@@SPEC-BEGIN 3 run u2 0
+@@SPEC-END 3 run u2 0 rc=0 up0=3909.88 up1=4601.31
+@@SPEC-DONE t3-postgres
+TRAPTEST: stage T2-postgres mem MemTotal-kB 955184 min-MemAvailable-kB not-sampled
+@@QSTEP-END T2-postgres rc=0
+TRAPTEST: stage T2-postgres rc=0
+TRAPTEST: stage ZZ-TICK-dump begin
+@@QSTEP-BEGIN ZZ-TICK-dump
+[ 4617.777648] riscv-timer: ticklog: frozen n=460636 lost=0
+TRAPTEST: stage ZZ-TICK-dump mem MemTotal-kB 955184 min-MemAvailable-kB not-sampled
+@@QSTEP-END ZZ-TICK-dump rc=0
+TRAPTEST: stage ZZ-TICK-dump rc=0
+TRAPTEST: done

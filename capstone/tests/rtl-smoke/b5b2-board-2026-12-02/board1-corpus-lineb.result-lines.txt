@@ -1,0 +1,381 @@
+# board 1, b42c8c644, no flash: the nested lane's Line B corpus (PREREG 3abcc7bcfd6a), six boots CB1..CB6
+# cut at 2026-12-02T17:58:33Z; session cb-b1-20261201T1055
+
+## every boot's binding grade line (its .grade.txt, last line)
+01-CB1: B5B2-CB done=yes ctl=ok lineb=0
+02-CB2: B5B2-CB done=yes ctl=ok lineb=0
+03-CB3: B5B2-CB done=yes ctl=ok lineb=0
+04-CB4: B5B2-CB done=yes ctl=ok lineb=1
+05-CB5: B5B2-CB done=yes ctl=ok lineb=0
+06-CB6: B5B2-CB done=yes ctl=ok lineb=0
+
+## orchestrator log
+2026-12-01T10:55:32Z armed dry=0 board 1; waits for <path>/b5b2linux/ftCF-b1-20261201T0919.done
+2026-12-01T15:10:32Z the previous session ended: 'DONE rc=0 at 2026-12-01T15:09:35Z | last: 2026-12-01T15:09:35Z PERL-FT SESSION END: board 1, CF READ, b42c8c644 resident; reading and grading are nested's'
+2026-12-01T15:10:33Z gates PASS: PREREG 3abcc7bcfd6a (heading) on origin/nested-workloads; 6 payloads, predictions and stage bounds by its SHA256.txt, its payload table and disk; declared dirs = the payloads' overlay lists; grade-cb.py cccd7f8e26a62b51; seal b42c8c644 sha 6a09f34d50842e01; preflight dev 18a42a151b49 (DECLARED); resident b42c8c644 (<path>/b5b2linux/ftCF-b1-20261201T0919-01-CF-ft/chain.log)
+2026-12-01T15:10:34Z 01 CB1: PREFLIGHT exit 0 GO at 15:10:34Z; C10 a DECLARED bake within 26,000,000: 2 archive(s) of [105, 19] regular files; bound 9300 s
+2026-12-01T15:10:34Z IDLE: board free after 0 s
+2026-12-01T15:26:38Z 01 CB1: 35 READBACK before = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16k-merge-f2-hpmtag-lrscfix-tagoverlap6c-pagedtbl-r76-r75d-b5b2n-crev4b-wa 37 RUN END rc=0 [lx 23:26:36] end: TRAPTEST: done seen; 134146 chars 38 READBACK after = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16k-merge-f2-hpmtag-lrscfix-tagoverlap6c-pagedtbl-r76-r75d-b5b2n-crev4b-wap 38 GRADE rc=0 B5B2-CB done=yes ctl=ok lineb=0 
+2026-12-01T15:26:38Z 01 CB1: capture: 132423 chars; OpenSBI banners 1; Run /init present; 54077 chars of splices cut C AS PREDICTED: ok (TRAPTEST: control smoke.dom rc=7) TRAPTEST: done present   grade-lineb.py: CELLS predicted 72 read 72 equal 72 differ 0 extra 0 missing 0   grade-lineb.py: GRADE 0 grade-lineb.py rc=0 (out <path>/b5b2linux/cb-b1-20261201T1055-01-CB1.lineb) 
+2026-12-01T15:26:38Z 01 CB1: READ: RUN END rc=0, TRAPTEST: done seen, grade done=yes; capture <path>/b5b2linux/cb-b1-20261201T1055-01-CB1/uart.txt (sha16 0028236e78699549); B5B2-CB done=yes ctl=ok lineb=0
+2026-12-01T15:26:38Z 02 CB2: PREFLIGHT exit 0 GO at 15:26:38Z; C10 a DECLARED bake within 26,000,000: 2 archive(s) of [105, 16] regular files; bound 7800 s
+2026-12-01T15:26:44Z IDLE: board free after 5 s
+2026-12-01T15:36:09Z 02 CB2: 45 READBACK before = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16k-merge-f2-hpmtag-lrscfix-tagoverlap6c-pagedtbl-r76-r75d-b5b2n-crev4b-wa 09 RUN END rc=0 [lx 23:36:08] end: TRAPTEST: done seen; 58910 chars 09 READBACK after = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16k-merge-f2-hpmtag-lrscfix-tagoverlap6c-pagedtbl-r76-r75d-b5b2n-crev4b-wap 09 GRADE rc=0 B5B2-CB done=yes ctl=ok lineb=0 
+2026-12-01T15:36:09Z 02 CB2: capture: 58105 chars; OpenSBI banners 1; Run /init present; 25971 chars of splices cut C AS PREDICTED: ok (TRAPTEST: control smoke.dom rc=7) TRAPTEST: done present   grade-lineb.py: CELLS predicted 26 read 26 equal 26 differ 0 extra 0 missing 0   grade-lineb.py: GRADE 0 grade-lineb.py rc=0 (out <path>/b5b2linux/cb-b1-20261201T1055-02-CB2.lineb) 
+2026-12-01T15:36:09Z 02 CB2: READ: RUN END rc=0, TRAPTEST: done seen, grade done=yes; capture <path>/b5b2linux/cb-b1-20261201T1055-02-CB2/uart.txt (sha16 f535ecb5a731535a); B5B2-CB done=yes ctl=ok lineb=0
+2026-12-01T15:36:10Z 03 CB3: PREFLIGHT exit 0 GO at 15:36:10Z; C10 a DECLARED bake within 26,000,000: 2 archive(s) of [105, 16] regular files; bound 7800 s
+2026-12-01T15:36:15Z IDLE: board free after 5 s
+2026-12-01T15:42:45Z 03 CB3: 16 READBACK before = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16k-merge-f2-hpmtag-lrscfix-tagoverlap6c-pagedtbl-r76-r75d-b5b2n-crev4b-wa 44 RUN END rc=0 [lx 23:42:43] end: TRAPTEST: done seen; 23723 chars 45 READBACK after = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16k-merge-f2-hpmtag-lrscfix-tagoverlap6c-pagedtbl-r76-r75d-b5b2n-crev4b-wap 45 GRADE rc=0 B5B2-CB done=yes ctl=ok lineb=0 
+2026-12-01T15:42:45Z 03 CB3: capture: 23350 chars; OpenSBI banners 1; Run /init present; 12031 chars of splices cut C AS PREDICTED: ok (TRAPTEST: control smoke.dom rc=7) TRAPTEST: done present   grade-lineb.py: CELLS predicted 10 read 10 equal 10 differ 0 extra 0 missing 0   grade-lineb.py: GRADE 0 grade-lineb.py rc=0 (out <path>/b5b2linux/cb-b1-20261201T1055-03-CB3.lineb) 
+2026-12-01T15:42:45Z 03 CB3: READ: RUN END rc=0, TRAPTEST: done seen, grade done=yes; capture <path>/b5b2linux/cb-b1-20261201T1055-03-CB3/uart.txt (sha16 2f49948610324ba4); B5B2-CB done=yes ctl=ok lineb=0
+2026-12-01T15:42:45Z 04 CB4: PREFLIGHT exit 0 GO at 15:42:45Z; C10 a DECLARED bake within 26,000,000: 2 archive(s) of [105, 19] regular files; bound 10800 s
+2026-12-01T15:42:50Z IDLE: board free after 5 s
+2026-12-01T16:44:54Z 04 CB4: 52 READBACK before = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16k-merge-f2-hpmtag-lrscfix-tagoverlap6c-pagedtbl-r76-r75d-b5b2n-crev4b-wa 51 RUN END rc=0 [lx 00:44:50] end: TRAPTEST: done seen; 144846 chars 52 READBACK after = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16k-merge-f2-hpmtag-lrscfix-tagoverlap6c-pagedtbl-r76-r75d-b5b2n-crev4b-wap 54 GRADE rc=0 B5B2-CB done=yes ctl=ok lineb=1 
+2026-12-01T16:44:54Z 04 CB4: capture: 142696 chars; OpenSBI banners 1; Run /init present; 62411 chars of splices cut C AS PREDICTED: ok (TRAPTEST: control smoke.dom rc=7) TRAPTEST: done present   grade-lineb.py: CELLS predicted 139 read 139 equal 138 differ 1 extra 0 missing 0   grade-lineb.py: GRADE 1 grade-lineb.py rc=1 (out <path>/b5b2linux/cb-b1-20261201T1055-04-CB4.lineb) 
+2026-12-01T16:44:54Z 04 CB4: READ: RUN END rc=0, TRAPTEST: done seen, grade done=yes; capture <path>/b5b2linux/cb-b1-20261201T1055-04-CB4/uart.txt (sha16 3304770d7ea90bfb); B5B2-CB done=yes ctl=ok lineb=1
+2026-12-01T16:44:54Z 05 CB5: PREFLIGHT exit 0 GO at 16:44:54Z; C10 a DECLARED bake within 26,000,000: 2 archive(s) of [105, 7] regular files; bound 13200 s
+2026-12-01T16:44:59Z IDLE: board free after 5 s
+2026-12-01T17:54:01Z 05 CB5: 01 READBACK before = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16k-merge-f2-hpmtag-lrscfix-tagoverlap6c-pagedtbl-r76-r75d-b5b2n-crev4b-wa 00 RUN END rc=0 [lx 01:53:59] end: TRAPTEST: done seen; 17556 chars 01 READBACK after = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16k-merge-f2-hpmtag-lrscfix-tagoverlap6c-pagedtbl-r76-r75d-b5b2n-crev4b-wap 01 GRADE rc=0 B5B2-CB done=yes ctl=ok lineb=0 
+2026-12-01T17:54:01Z 05 CB5: capture: 17267 chars; OpenSBI banners 1; Run /init present; 9710 chars of splices cut C AS PREDICTED: ok (TRAPTEST: control smoke.dom rc=7) TRAPTEST: done present   grade-lineb.py: CELLS predicted 3 read 3 equal 3 differ 0 extra 0 missing 0   grade-lineb.py: GRADE 0 grade-lineb.py rc=0 (out <path>/b5b2linux/cb-b1-20261201T1055-05-CB5.lineb) 
+2026-12-01T17:54:01Z 05 CB5: READ: RUN END rc=0, TRAPTEST: done seen, grade done=yes; capture <path>/b5b2linux/cb-b1-20261201T1055-05-CB5/uart.txt (sha16 3163afa7ad9df230); B5B2-CB done=yes ctl=ok lineb=0
+2026-12-01T17:54:01Z 06 CB6: PREFLIGHT exit 0 GO at 17:54:01Z; C10 a DECLARED bake within 26,000,000: 2 archive(s) of [105, 16] regular files; bound 8520 s
+2026-12-01T17:54:06Z IDLE: board free after 5 s
+2026-12-01T18:31:38Z 06 CB6: 08 READBACK before = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16k-merge-f2-hpmtag-lrscfix-tagoverlap6c-pagedtbl-r76-r75d-b5b2n-crev4b-wa 36 RUN END rc=0 [lx 02:31:35] end: TRAPTEST: done seen; 51398 chars 36 READBACK after = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16k-merge-f2-hpmtag-lrscfix-tagoverlap6c-pagedtbl-r76-r75d-b5b2n-crev4b-wap 38 GRADE rc=0 B5B2-CB done=yes ctl=ok lineb=0 
+2026-12-01T18:31:38Z 06 CB6: capture: 50698 chars; OpenSBI banners 1; Run /init present; 27119 chars of splices cut C AS PREDICTED: ok (TRAPTEST: control smoke.dom rc=7) TRAPTEST: done present   grade-lineb.py: CELLS predicted 16 read 16 equal 16 differ 0 extra 0 missing 0   grade-lineb.py: GRADE 0 grade-lineb.py rc=0 (out <path>/b5b2linux/cb-b1-20261201T1055-06-CB6.lineb) 
+2026-12-01T18:31:38Z 06 CB6: READ: RUN END rc=0, TRAPTEST: done seen, grade done=yes; capture <path>/b5b2linux/cb-b1-20261201T1055-06-CB6/uart.txt (sha16 f99e2339db7e9290); B5B2-CB done=yes ctl=ok lineb=0
+2026-12-01T18:31:38Z CORPUS SESSION END: board 1, all 6 boots READ, b42c8c644 resident throughout; reading and grading are nested's
+
+## .done
+DONE rc=0 at 2026-12-01T18:31:38Z | last: 2026-12-01T18:31:38Z CORPUS SESSION END: board 1, all 6 boots READ, b42c8c644 resident throughout; reading and grading are nested's
+
+### boot 01-CB1
+#### chain.log
+LX 2026-12-01 15:10:34 START dry=0 board 1 image 6aa9eea2d15e19ea
+LX 2026-12-01 15:10:34 PREFLIGHT exit 0 GO at 15:10:34Z; C10 a DECLARED bake within 26,000,000: 2 archive(s) of [105, 19] regular files
+FREE board 1
+LX 2026-12-01 15:10:35 holder started
+LX 2026-12-01 15:10:35 BOOKED 1786
+[fpga-board] 1
+[fpga-lease] board 1: held, until 1796138329.5879393, purpose 'nv-readback.py pid 3598893'
+[fpga-lease] board 1: released (HTTP 200)
+NVRB name 'caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77_b42c8c644.bit' sha256 NOT EXPOSED
+LX 2026-12-01 15:10:35 READBACK before = caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77_b42c8c644.bit rc=3
+LX 2026-12-01 15:26:37 RUN END rc=0 [lx 23:26:36] end: TRAPTEST: done seen; 134146 chars
+[fpga-board] 1
+[fpga-lease] board 1: held, until 1796139292.2379396, purpose 'nv-readback.py pid 3624002'
+[fpga-lease] board 1: released (HTTP 200)
+NVRB name 'caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77_b42c8c644.bit' sha256 NOT EXPOSED
+LX 2026-12-01 15:26:38 READBACK after = caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77_b42c8c644.bit rc=3 (0: name and sha256 match; 3: name matches, the console exposes no sha256)
+LX 2026-12-01 15:26:38 GRADE rc=0 B5B2-CB done=yes ctl=ok lineb=0
+UNBOOK 1786: 200
+LX 2026-12-01 15:26:38 UNBOOKED 1786
+LX 2026-12-01 15:26:38 END
+#### grade (binding)
+capture: 132423 chars; OpenSBI banners 1; Run /init present; 54077 chars of splices cut
+C AS PREDICTED: ok (TRAPTEST: control smoke.dom rc=7)
+TRAPTEST: done present
+  grade-lineb.py: CAPTURE <path>/b5b2linux/cb-b1-20261201T1055-01-CB1/uart.txt sha256 0028236e786995498ad15551b7dbb1aa7ca5606dbc268de02d0ccf9f06c69e25 reader rc=0
+  grade-lineb.py: TALLY ffmpeg-plain:CAUGHT=13 memcached-plain:CAUGHT=3 wireshark-plain:CAUGHT=10 wmem-malloc:MISSED=23 wmem-pools:CAUGHT=23
+  grade-lineb.py: CELLS predicted 72 read 72 equal 72 differ 0 extra 0 missing 0
+  grade-lineb.py: GRADE 0
+grade-lineb.py rc=0 (out <path>/b5b2linux/cb-b1-20261201T1055-01-CB1.lineb)
+B5B2-CB done=yes ctl=ok lineb=0
+#### capture stage/SPEC lines
+Boot HART ISA Extensions  : none
+TRAPTEST: stage L00 begin
+@@QSTEP-BEGIN L00
+TRAPTEST: stage L00 bound 1500s
+@@QSTEP-END L00 rc=0
+TRAPTEST: stage L00 rc=0
+TRAPTEST: stage L01 begin
+@@QSTEP-BEGIN L01
+TRAPTEST: stage L01 bound 1500s
+@@QSTEP-END L01 rc=0
+TRAPTEST: stage L01 rc=0
+TRAPTEST: stage L02 begin
+@@QSTEP-BEGIN L02
+TRAPTEST: stage L02 bound 1500s
+@@QSTEP-END L02 rc=0
+TRAPTEST: stage L02 rc=0
+TRAPTEST: stage L03 begin
+@@QSTEP-BEGIN L03
+TRAPTEST: stage L03 bound 1500s
+@@QSTEP-END L03 rc=0
+TRAPTEST: stage L03 rc=0
+TRAPTEST: stage L04 begin
+@@QSTEP-BEGIN L04
+TRAPTEST: stage L04 bound 1500s
+@@QSTEP-END L04 rc=0
+TRAPTEST: stage L04 rc=0
+TRAPTEST: done
+
+### boot 02-CB2
+#### chain.log
+LX 2026-12-01 15:26:44 START dry=0 board 1 image 01471487dd91a79b
+LX 2026-12-01 15:26:44 PREFLIGHT exit 0 GO at 15:26:38Z; C10 a DECLARED bake within 26,000,000: 2 archive(s) of [105, 16] regular files
+FREE board 1
+LX 2026-12-01 15:26:45 holder started
+LX 2026-12-01 15:26:45 BOOKED 1788
+[fpga-board] 1
+[fpga-lease] board 1: held, until 1796139299.5938373, purpose 'nv-readback.py pid 3624368'
+[fpga-lease] board 1: released (HTTP 200)
+NVRB name 'caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77_b42c8c644.bit' sha256 NOT EXPOSED
+LX 2026-12-01 15:26:45 READBACK before = caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77_b42c8c644.bit rc=3
+LX 2026-12-01 15:36:09 RUN END rc=0 [lx 23:36:08] end: TRAPTEST: done seen; 58910 chars
+[fpga-board] 1
+[fpga-lease] board 1: held, until 1796139863.4418032, purpose 'nv-readback.py pid 3632901'
+[fpga-lease] board 1: released (HTTP 200)
+NVRB name 'caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77_b42c8c644.bit' sha256 NOT EXPOSED
+LX 2026-12-01 15:36:09 READBACK after = caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77_b42c8c644.bit rc=3 (0: name and sha256 match; 3: name matches, the console exposes no sha256)
+LX 2026-12-01 15:36:09 GRADE rc=0 B5B2-CB done=yes ctl=ok lineb=0
+UNBOOK 1788: 200
+LX 2026-12-01 15:36:09 UNBOOKED 1788
+LX 2026-12-01 15:36:09 END
+#### grade (binding)
+capture: 58105 chars; OpenSBI banners 1; Run /init present; 25971 chars of splices cut
+C AS PREDICTED: ok (TRAPTEST: control smoke.dom rc=7)
+TRAPTEST: done present
+  grade-lineb.py: CAPTURE <path>/b5b2linux/cb-b1-20261201T1055-02-CB2/uart.txt sha256 f535ecb5a731535ae522848e01391bffac6f6edc258716585783839538229333 reader rc=0
+  grade-lineb.py: TALLY mc-malloc:CAUGHT=1 mc-malloc:MISSED=8 mc-pools:CAUGHT=8 mc-pools:NO-READING=1 pool-malloc:MISSED=4 pool-pools:CAUGHT=4
+  grade-lineb.py: CELLS predicted 26 read 26 equal 26 differ 0 extra 0 missing 0
+  grade-lineb.py: GRADE 0
+grade-lineb.py rc=0 (out <path>/b5b2linux/cb-b1-20261201T1055-02-CB2.lineb)
+B5B2-CB done=yes ctl=ok lineb=0
+#### capture stage/SPEC lines
+Boot HART ISA Extensions  : none
+TRAPTEST: stage L00 begin
+@@QSTEP-BEGIN L00
+TRAPTEST: stage L00 bound 1500s
+@@QSTEP-END L00 rc=0
+TRAPTEST: stage L00 rc=0
+TRAPTEST: stage L01 begin
+@@QSTEP-BEGIN L01
+TRAPTEST: stage L01 bound 1500s
+@@QSTEP-END L01 rc=0
+TRAPTEST: stage L01 rc=0
+TRAPTEST: stage L02 begin
+@@QSTEP-BEGIN L02
+TRAPTEST: stage L02 bound 1500s
+@@QSTEP-END L02 rc=0
+TRAPTEST: stage L02 rc=0
+TRAPTEST: stage L03 begin
+@@QSTEP-BEGIN L03
+TRAPTEST: stage L03 bound 1500s
+@@QSTEP-END L03 rc=0
+TRAPTEST: stage L03 rc=0
+TRAPTEST: done
+
+### boot 03-CB3
+#### chain.log
+LX 2026-12-01 15:36:15 START dry=0 board 1 image 5d202568047d71a2
+LX 2026-12-01 15:36:15 PREFLIGHT exit 0 GO at 15:36:10Z; C10 a DECLARED bake within 26,000,000: 2 archive(s) of [105, 16] regular files
+FREE board 1
+LX 2026-12-01 15:36:16 holder started
+LX 2026-12-01 15:36:16 BOOKED 1789
+[fpga-board] 1
+[fpga-lease] board 1: held, until 1796139870.6559606, purpose 'nv-readback.py pid 3633140'
+[fpga-lease] board 1: released (HTTP 200)
+NVRB name 'caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77_b42c8c644.bit' sha256 NOT EXPOSED
+LX 2026-12-01 15:36:16 READBACK before = caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77_b42c8c644.bit rc=3
+LX 2026-12-01 15:42:44 RUN END rc=0 [lx 23:42:43] end: TRAPTEST: done seen; 23723 chars
+[fpga-board] 1
+[fpga-lease] board 1: held, until 1796140258.9454987, purpose 'nv-readback.py pid 3639108'
+[fpga-lease] board 1: released (HTTP 200)
+NVRB name 'caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77_b42c8c644.bit' sha256 NOT EXPOSED
+LX 2026-12-01 15:42:45 READBACK after = caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77_b42c8c644.bit rc=3 (0: name and sha256 match; 3: name matches, the console exposes no sha256)
+LX 2026-12-01 15:42:45 GRADE rc=0 B5B2-CB done=yes ctl=ok lineb=0
+UNBOOK 1789: 200
+LX 2026-12-01 15:42:45 UNBOOKED 1789
+LX 2026-12-01 15:42:45 END
+#### grade (binding)
+capture: 23350 chars; OpenSBI banners 1; Run /init present; 12031 chars of splices cut
+C AS PREDICTED: ok (TRAPTEST: control smoke.dom rc=7)
+TRAPTEST: done present
+  grade-lineb.py: CAPTURE <path>/b5b2linux/cb-b1-20261201T1055-03-CB3/uart.txt sha256 2f49948610324ba432d6450c144d9e131ef397e6c865e301c002f5e9c9262420 reader rc=0
+  grade-lineb.py: TALLY malloc:MISSED=5 pools:CAUGHT=5
+  grade-lineb.py: CELLS predicted 10 read 10 equal 10 differ 0 extra 0 missing 0
+  grade-lineb.py: GRADE 0
+grade-lineb.py rc=0 (out <path>/b5b2linux/cb-b1-20261201T1055-03-CB3.lineb)
+B5B2-CB done=yes ctl=ok lineb=0
+#### capture stage/SPEC lines
+Boot HART ISA Extensions  : none
+TRAPTEST: stage G0 begin
+@@QSTEP-BEGIN G0
+TRAPTEST: stage G0 bound 1500s
+@@QSTEP-END G0 rc=0
+TRAPTEST: stage G0 rc=0
+TRAPTEST: stage G1 begin
+@@QSTEP-BEGIN G1
+TRAPTEST: stage G1 bound 1500s
+@@QSTEP-END G1 rc=0
+TRAPTEST: stage G1 rc=0
+TRAPTEST: stage G2 begin
+@@QSTEP-BEGIN G2
+TRAPTEST: stage G2 bound 1500s
+@@QSTEP-END G2 rc=0
+TRAPTEST: stage G2 rc=0
+TRAPTEST: stage G3 begin
+@@QSTEP-BEGIN G3
+TRAPTEST: stage G3 bound 1500s
+@@QSTEP-END G3 rc=0
+TRAPTEST: stage G3 rc=0
+TRAPTEST: done
+
+### boot 04-CB4
+#### chain.log
+LX 2026-12-01 15:42:50 START dry=0 board 1 image 06ff2f3d43ed652f
+LX 2026-12-01 15:42:50 PREFLIGHT exit 0 GO at 15:42:45Z; C10 a DECLARED bake within 26,000,000: 2 archive(s) of [105, 19] regular files
+FREE board 1
+LX 2026-12-01 15:42:51 holder started
+LX 2026-12-01 15:42:51 BOOKED 1790
+[fpga-board] 1
+[fpga-lease] board 1: held, until 1796140266.3623447, purpose 'nv-readback.py pid 3639316'
+[fpga-lease] board 1: released (HTTP 200)
+NVRB name 'caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77_b42c8c644.bit' sha256 NOT EXPOSED
+LX 2026-12-01 15:42:52 READBACK before = caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77_b42c8c644.bit rc=3
+LX 2026-12-01 16:44:51 RUN END rc=0 [lx 00:44:50] end: TRAPTEST: done seen; 144846 chars
+[fpga-board] 1
+[fpga-lease] board 1: held, until 1796143986.2304523, purpose 'nv-readback.py pid 3741848'
+[fpga-lease] board 1: released (HTTP 200)
+NVRB name 'caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77_b42c8c644.bit' sha256 NOT EXPOSED
+LX 2026-12-01 16:44:52 READBACK after = caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77_b42c8c644.bit rc=3 (0: name and sha256 match; 3: name matches, the console exposes no sha256)
+LX 2026-12-01 16:44:54 GRADE rc=0 B5B2-CB done=yes ctl=ok lineb=1
+UNBOOK 1790: 200
+LX 2026-12-01 16:44:54 UNBOOKED 1790
+LX 2026-12-01 16:44:54 END
+#### grade (binding)
+capture: 142696 chars; OpenSBI banners 1; Run /init present; 62411 chars of splices cut
+C AS PREDICTED: ok (TRAPTEST: control smoke.dom rc=7)
+TRAPTEST: done present
+  grade-lineb.py: CAPTURE <path>/b5b2linux/cb-b1-20261201T1055-04-CB4/uart.txt sha256 3304770d7ea90bfbd38da6065623ff03f59bfc224be955dfdacf4b84a67e833e reader rc=0
+  grade-lineb.py: DIFF sq-malloc|virtual-malloc|11_dee0359ddb_fts3_zterm_stale_buffer|: twin ['NO-READING', 'inconclusive'] board ['NO-READING', 'infra'] (runner timeout)
+  grade-lineb.py: TALLY pym-malloc:MISSED=20 pym-pools:CAUGHT=20 sq-malloc:MISSED=29 sq-malloc:NO-READING=4 sq-platform:CAUGHT=26 sq-platform:MISSED=5 sq-platform:NO-READING=2 sq-pools:CAUGHT=27 sq-pools:MISSED=6
+  grade-lineb.py: CELLS predicted 139 read 139 equal 138 differ 1 extra 0 missing 0
+  grade-lineb.py: GRADE 1
+grade-lineb.py rc=1 (out <path>/b5b2linux/cb-b1-20261201T1055-04-CB4.lineb)
+B5B2-CB done=yes ctl=ok lineb=1
+#### capture stage/SPEC lines
+Boot HART ISA Extensions  : none
+TRAPTEST: stage L00 begin
+@@QSTEP-BEGIN L00
+TRAPTEST: stage L00 bound 1500s
+@@QSTEP-END L00 rc=0
+TRAPTEST: stage L00 rc=0
+TRAPTEST: stage L01 begin
+@@QSTEP-BEGIN L01
+TRAPTEST: stage L01 bound 1500s
+@@QSTEP-END L01 rc=0
+TRAPTEST: stage L01 rc=0
+TRAPTEST: stage L02 begin
+@@QSTEP-BEGIN L02
+TRAPTEST: stage L02 bound 1500s
+@@QSTEP-END L02 rc=0
+TRAPTEST: stage L02 rc=0
+TRAPTEST: stage L03 begin
+@@QSTEP-BEGIN L03
+TRAPTEST: stage L03 bound 1800s
+@@QSTEP-END L03 rc=0
+TRAPTEST: stage L03 rc=0
+TRAPTEST: stage L04 begin
+@@QSTEP-BEGIN L04
+TRAPTEST: stage L04 bound 2700s
+@@QSTEP-END L04 rc=0
+TRAPTEST: stage L04 rc=0
+TRAPTEST: done
+
+### boot 05-CB5
+#### chain.log
+LX 2026-12-01 16:44:59 START dry=0 board 1 image beda221195d2fd18
+LX 2026-12-01 16:44:59 PREFLIGHT exit 0 GO at 16:44:54Z; C10 a DECLARED bake within 26,000,000: 2 archive(s) of [105, 7] regular files
+FREE board 1
+LX 2026-12-01 16:45:00 holder started
+LX 2026-12-01 16:45:00 BOOKED 1793
+[fpga-board] 1
+[fpga-lease] board 1: held, until 1796143995.3396816, purpose 'nv-readback.py pid 3742352'
+[fpga-lease] board 1: released (HTTP 200)
+NVRB name 'caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77_b42c8c644.bit' sha256 NOT EXPOSED
+LX 2026-12-01 16:45:01 READBACK before = caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77_b42c8c644.bit rc=3
+LX 2026-12-01 17:54:00 RUN END rc=0 [lx 01:53:59] end: TRAPTEST: done seen; 17556 chars
+[fpga-board] 1
+[fpga-lease] board 1: held, until 1796148135.0211022, purpose 'nv-readback.py pid 3913550'
+[fpga-lease] board 1: released (HTTP 200)
+NVRB name 'caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77_b42c8c644.bit' sha256 NOT EXPOSED
+LX 2026-12-01 17:54:01 READBACK after = caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77_b42c8c644.bit rc=3 (0: name and sha256 match; 3: name matches, the console exposes no sha256)
+LX 2026-12-01 17:54:01 GRADE rc=0 B5B2-CB done=yes ctl=ok lineb=0
+UNBOOK 1793: 200
+LX 2026-12-01 17:54:01 UNBOOKED 1793
+LX 2026-12-01 17:54:01 END
+#### grade (binding)
+capture: 17267 chars; OpenSBI banners 1; Run /init present; 9710 chars of splices cut
+C AS PREDICTED: ok (TRAPTEST: control smoke.dom rc=7)
+TRAPTEST: done present
+  grade-lineb.py: CAPTURE <path>/b5b2linux/cb-b1-20261201T1055-05-CB5/uart.txt sha256 3163afa7ad9df230331f30a739d714c197350c5c9054a927588d4728dc68798d reader rc=0
+  grade-lineb.py: TALLY abrs-malloc:CAUGHT=3
+  grade-lineb.py: CELLS predicted 3 read 3 equal 3 differ 0 extra 0 missing 0
+  grade-lineb.py: GRADE 0
+grade-lineb.py rc=0 (out <path>/b5b2linux/cb-b1-20261201T1055-05-CB5.lineb)
+B5B2-CB done=yes ctl=ok lineb=0
+#### capture stage/SPEC lines
+Boot HART ISA Extensions  : none
+TRAPTEST: stage L00 begin
+@@QSTEP-BEGIN L00
+TRAPTEST: stage L00 bound 11400s
+@@QSTEP-END L00 rc=0
+TRAPTEST: stage L00 rc=0
+TRAPTEST: done
+
+### boot 06-CB6
+#### chain.log
+LX 2026-12-01 17:54:06 START dry=0 board 1 image 5ba8d8a239368492
+LX 2026-12-01 17:54:06 PREFLIGHT exit 0 GO at 17:54:01Z; C10 a DECLARED bake within 26,000,000: 2 archive(s) of [105, 16] regular files
+FREE board 1
+LX 2026-12-01 17:54:07 holder started
+LX 2026-12-01 17:54:07 BOOKED 1794
+[fpga-board] 1
+[fpga-lease] board 1: held, until 1796148142.293852, purpose 'nv-readback.py pid 3913731'
+[fpga-lease] board 1: released (HTTP 200)
+NVRB name 'caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77_b42c8c644.bit' sha256 NOT EXPOSED
+LX 2026-12-01 17:54:08 READBACK before = caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77_b42c8c644.bit rc=3
+LX 2026-12-01 18:31:36 RUN END rc=0 [lx 02:31:35] end: TRAPTEST: done seen; 51398 chars
+[fpga-board] 1
+[fpga-lease] board 1: held, until 1796150390.919428, purpose 'nv-readback.py pid 3952233'
+[fpga-lease] board 1: released (HTTP 200)
+NVRB name 'caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77_b42c8c644.bit' sha256 NOT EXPOSED
+LX 2026-12-01 18:31:36 READBACK after = caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77_b42c8c644.bit rc=3 (0: name and sha256 match; 3: name matches, the console exposes no sha256)
+LX 2026-12-01 18:31:38 GRADE rc=0 B5B2-CB done=yes ctl=ok lineb=0
+UNBOOK 1794: 200
+LX 2026-12-01 18:31:38 UNBOOKED 1794
+LX 2026-12-01 18:31:38 END
+#### grade (binding)
+capture: 50698 chars; OpenSBI banners 1; Run /init present; 27119 chars of splices cut
+C AS PREDICTED: ok (TRAPTEST: control smoke.dom rc=7)
+TRAPTEST: done present
+  grade-lineb.py: CAPTURE <path>/b5b2linux/cb-b1-20261201T1055-06-CB6/uart.txt sha256 f99e2339db7e9290dab0a4e10c9152fb15cf110d6f9925c8ca58eefb7146ae85 reader rc=0
+  grade-lineb.py: TALLY mruby:CAUGHT=11 perl:CAUGHT=5
+  grade-lineb.py: CELLS predicted 16 read 16 equal 16 differ 0 extra 0 missing 0
+  grade-lineb.py: GRADE 0
+grade-lineb.py rc=0 (out <path>/b5b2linux/cb-b1-20261201T1055-06-CB6.lineb)
+B5B2-CB done=yes ctl=ok lineb=0
+#### capture stage/SPEC lines
+Boot HART ISA Extensions  : none
+TRAPTEST: stage L00 begin
+@@QSTEP-BEGIN L00
+TRAPTEST: stage L00 bound 960s
+@@QSTEP-END L00 rc=0
+TRAPTEST: stage L00 rc=0
+TRAPTEST: stage L01 begin
+@@QSTEP-BEGIN L01
+TRAPTEST: stage L01 bound 960s
+@@QSTEP-END L01 rc=0
+TRAPTEST: stage L01 rc=0
+TRAPTEST: stage L02 begin
+@@QSTEP-BEGIN L02
+TRAPTEST: stage L02 bound 2400s
+@@QSTEP-END L02 rc=0
+TRAPTEST: stage L02 rc=0
+TRAPTEST: stage L03 begin
+@@QSTEP-BEGIN L03
+TRAPTEST: stage L03 bound 2400s
+@@QSTEP-END L03 rc=0
+TRAPTEST: stage L03 rc=0
+TRAPTEST: done
