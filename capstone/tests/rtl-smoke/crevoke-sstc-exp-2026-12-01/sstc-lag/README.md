@@ -60,3 +60,10 @@ The runtime lane's mechanism is not in the RTL, on either core:
 
 The +3.0 % therefore needs another explanation. The runtime lane is measuring interrupt and context-switch rates in
 (b) and (c) on the board.
+
+## The board side
+
+The runtime lane's record is llvm-capstone 204c90d8b94e, capstone/tests/rtl-smoke/b5b2-sstc-full-2026-12-02/RESULTS.md.
+It lists this test as exclusion 2. On the board, lbm, nab, xz and mcf run 1.3-1.6 % faster in (c), so the direct write
+has no general cost per tick. perlbench's 2.3-3.0 % slowdown in (c) stays unattributed there, after the interrupt
+rate, the clock, the TWC, the DTB's length and CREVOKE restarts were also excluded.
