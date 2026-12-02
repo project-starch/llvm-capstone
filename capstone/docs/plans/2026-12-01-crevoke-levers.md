@@ -1019,3 +1019,30 @@ single-process alarm). The base gate ran on apollo (b42c8c644, 2026-11-25), so t
     and stem.py now prints every moved stem. The earlier tables are unaffected: the synthesis-stage diff came from
     tabdiff.py over synth's full tables, and the base table from stem.py's single-dump mode, which never truncated.
   So the -729 is the same re-homing after routing; no logic was pruned between synthesis and route.
+
+## Addendum 9, part 9 (2026-12-02 ~05:20Z): the crevoke-sstc-exp board session read: ALL PASS, and the cost on silicon
+
+The session ran on board 3 at 05:00-05:19Z on 2 Dec, ahead of the 5 Dec slot. It is cx-b3-20261201T1830, from the kit's
+PREREG at 240fc0d787e2. The kit README's board record has the full table, and `board-b3-20261202-grade.txt` the grader's
+output.
+
+- **Every functional gate read** (the session checks):
+  - the pre-flash control on b42c8c644 fails at check 9 (`0xbad 0x9`);
+  - Sstc on eb0eed044 passes (`0x600d 0xd 0x2`);
+  - crevx1-4 equal the sim at every E position: the corrupt-pointer arms detect, with ids and checksums exact;
+  - crevwin-w0/1/2/4/7 hold the window property at every stop-dependent position;
+  - the control is exact.
+  - The rtl lane graded from the raw captures, and the board lane's orchestrator ran the same grader with the same
+    output. The 21 image hashes equal the kits'. The resident name was read back after the flash and after the loads.
+- **The cost transfers better than sim predicted.**
+  - Per node, CREVOKE costs 40.8 / 41.2 cycles contiguous (100k / 450k) against b42c8c644's 70.4 / 71.0. That is a
+    ratio of 0.58; sim's was 0.686.
+  - Scattered it costs 47.1 / 47.6 against 107.5 / 108.2. That is a ratio of 0.44; sim's was 0.548.
+  - Accesses are 2.267 n, against 4.08 n on b42c8c644. Scattered walks are 1.13 n, against 3.03 n.
+  - The checksums are exact, and the timer twins pair 4 of 4 at -0.14 % to +0.24 %.
+  - Both ratios lie inside the PREREG's 0.5x-1.5x of sim, so no out-of-band report is owed.
+  - Not attributed: why silicon's ratio is about 0.8x of sim's. One candidate is sim's memory delay, which overweights
+    the old path's extra accesses; it is untested here.
+- **Chaining:** eb0eed044 stayed resident for the runtime lane's b5b2-sstc-full, which the PREREG chained on the first line.
+- **Status:** eb0eed044 remains a NAMED experiment seal. The registry's default and fallbacks are unchanged. Making L3
+  part of a campaign seal is the lead's decision, and these readings are the input to it.

@@ -84,4 +84,44 @@ census are in Addendum 9 part 8.
 - Authority: the runtime lane, 2026-12-01. The bitstream for a pre-registered measurement session is delegated;
   only a campaign seal needs the lead. Default and fallbacks are unchanged.
 
-**Board record:** filled after the 5 Dec session (PREREG.md).
+**Board record (2026-12-02, board 3, session cx-b3-20261201T1830, ahead of the 5 Dec slot):** ALL PASS over 21
+images; every functional gate read.
+
+The session's handling:
+- The board lane armed the session from this kit's PREREG at 240fc0d787e2 and drove it with orch-cx.sh and its driver
+  at ceae409cfe8b.
+- The flash used the seal above, checked by local sha256. The resident name was read back as `…-crevx-sstc_eb0eed044.bit`
+  after the flash and again after the 21 loads.
+- The optional pre-flash run went on b42c8c644 first, which the predecessor left resident.
+
+Grading:
+- `crevx-grade.py` was run by the rtl lane on the raw captures, and by the board lane's orchestrator. The two outputs
+  are identical: rc 0, first line `FUNCTIONAL GATES: all read`.
+- The full output is in `board-b3-20261202-grade.txt`. The raw captures stay off the repo, in
+  `/mnt/hdd/<user>/capstone/b5b2linux/cx-b3-20261201T1830-{pre,cx}/`.
+- The 21 image sha256 prefixes in the run log equal the SHA256SUMS: this kit's 10 images, and crevcost-bare-2026-11-28's
+  11 including the control.
+
+The functional gates:
+- The pre-flash sstc-board on b42c8c644 reads `0xbad 0x9`: the old seal fails at check 9.
+- sstc-board on eb0eed044 reads `0x600d 0xd 0x2`: time - mtime = 2, as in sim.
+- crevx1-4 equal the image sims at every E position, ids and checksums included.
+- crevwin-w0/1/2/4/7 equal the image sims at every stop-dependent position.
+- The control sublet-life is EXACT.
+
+The cost on silicon, in cycles per node:
+
+| run | eb0eed044 | b42c8c644 (crevcost-bare-2026-11-28) | ratio | sim ratio |
+|---|---:|---:|---:|---:|
+| contiguous 100,000 | 40.8 | 70.4 | 0.579 | 0.686 |
+| scattered 100,000 | 47.1 | 107.5 | 0.439 | 0.548 |
+| contiguous 450,000 | 41.2 | 71.0 | 0.580 | (none) |
+| scattered 450,000 | 47.6 | 108.2 | 0.440 | (none) |
+
+- Accesses are 2.267 n on every run (b42c8c644: 4.08 n). Walks are 0.004 n contiguous and 1.13 n scattered
+  (b42c8c644: 0.008 n and 3.03 n).
+- The checksums are exact at 1k and 100k. Each timer twin's checksum equals its pair's (4 of 4), and the timer moves
+  the cost by -0.14 % to +0.24 %.
+- Silicon's ratio is 0.84x (contiguous) and 0.80x (scattered) of the sim's. Both lie inside the pre-registered
+  0.5x-1.5x, so the per-node estimates of about 48.5 and 59.1 were conservative.
+- The runtime lane's chained b5b2-sstc-full followed on the same seal, with no flash-back between.
