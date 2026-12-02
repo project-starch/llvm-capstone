@@ -42,11 +42,11 @@ Each cell gives the mean in seconds, then (range, N).
 |---|---|---|---|---|---|---|---|---|
 | imagick | 9.72 (0.01, 4) | 9.82 (0.01, 3) | 9.89 (0.02, 3) | 11.21 | 1.010 | 1.006 | 1.134 | 1.153 |
 | perlbench (makerand) | 230.43 (0.29, 3) | 233.63 (0.61, 3) | 231.92 (1.56, 3) | 277.61 | 1.014 | 0.993 | 1.197 | 1.205 |
-| lbm | 960.09 (0.23, 3) | 973.82 (0.20, 2) | 979.98 (0.01, 2) | 1,015.57 | 1.014 | 1.006 | 1.036 | 1.058 |
-| nab | 628.35 (0.16, 3) | 633.75 (0.02, 2) | 634.77 (0.01, 2) | 727.43 | 1.009 | 1.002 | 1.146 | 1.158 |
-| xz | 4,415.44 (0.98, 3) | 4,464.29 (1.35, 2) | 4,517.86 (2.03, 2) | 4,694.83 | 1.011 | 1.012 | 1.039 | 1.063 |
-| mcf | 4,641.52 (1.40, 3) | 4,774.14 (1.30, 2) | 4,790.23 (3.79, 2) | 6,367.27 | 1.029 | 1.003 | 1.329 | 1.372 |
-| **geomean, the six** | | | | | **1.0144** | **1.0037** | **1.1428** | **1.1635** |
+| lbm | 960.09 (0.23, 3) | 973.94 (0.46, 3) | 980.06 (0.24, 3) | 1,015.57 | 1.014 | 1.006 | 1.036 | 1.058 |
+| nab | 628.35 (0.16, 3) | 633.74 (0.04, 3) | 634.87 (0.28, 3) | 727.43 | 1.009 | 1.002 | 1.146 | 1.158 |
+| xz | 4,415.44 (0.98, 3) | 4,464.26 (1.35, 3) | 4,518.10 (2.03, 3) | 4,694.83 | 1.011 | 1.012 | 1.039 | 1.063 |
+| mcf | 4,641.52 (1.40, 3) | 4,774.11 (1.30, 3) | 4,790.48 (3.79, 3) | 6,367.27 | 1.029 | 1.003 | 1.329 | 1.372 |
+| **geomean, the six** | | | | | **1.0144** | **1.0039** | **1.1426** | **1.1636** |
 
 - **gcc is a record, not a reading.** Under the lead's rule gcc is read on train01 only. The test row reads 3.33 /
   3.38 / 3.43 / 5.55 s, factors 1.013 / 1.017 / 1.616 / 1.664.
@@ -88,3 +88,18 @@ Of the registered outcomes, the third one happened.
 - Any x264 factor, or gcc on its train input.
 - The split inside step (4)/(3).
 - N is 2 for g1b's configurations (2) and (3).
+
+## Amendment 2 read: g1b at N = 3 (runtime lane, 2026-12-02)
+
+Session attrA2-b1-20261201T1242 ran on board 1 (b42c8c644, no flash), with both boots READ and graded PASS:
+
+| boot | image | uart sha256 (first 8) | lbm | nab | xz | mcf |
+|---|---|---|---|---|---|---|
+| 01 | A3-g1b | 3157f6d6 | 980.22 | 635.05 | 4,518.58 | 4,790.99 |
+| 02 | A2-g1b | 97da9982 | 974.18 | 633.72 | 4,464.18 | 4,774.04 |
+
+- **The table above now carries them.** The lbm, nab, xz and mcf cells are N = 3, and the geomean row moves by at most
+  0.0002.
+- **Every factor's third decimal is unchanged.** 3/2 goes 1.0037 → 1.0039 and 4/3 goes 1.1428 → 1.1426.
+- **The third repeats came from a different board** (board 1 against board 3 for the first two). They lie inside or
+  within 0.3 s of the board-3 ranges.
