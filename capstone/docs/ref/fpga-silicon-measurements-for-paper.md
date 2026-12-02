@@ -8266,15 +8266,17 @@ Each cell gives the mean in seconds, then (range, N).
 |---|---|---|---|---|---|---|---|---|
 | imagick | 9.72 (0.01, 4) | 9.82 (0.01, 3) | 9.89 (0.02, 3) | 11.21 | 1.010 | 1.006 | 1.134 | 1.153 |
 | perlbench (makerand) | 230.43 (0.29, 3) | 233.63 (0.61, 3) | 231.92 (1.56, 3) | 277.61 | 1.014 | 0.993 | 1.197 | 1.205 |
-| lbm | 960.09 (0.23, 3) | 973.82 (0.20, 2) | 979.98 (0.01, 2) | 1,015.57 | 1.014 | 1.006 | 1.036 | 1.058 |
-| nab | 628.35 (0.16, 3) | 633.75 (0.02, 2) | 634.77 (0.01, 2) | 727.43 | 1.009 | 1.002 | 1.146 | 1.158 |
-| xz | 4,415.44 (0.98, 3) | 4,464.29 (1.35, 2) | 4,517.86 (2.03, 2) | 4,694.83 | 1.011 | 1.012 | 1.039 | 1.063 |
-| mcf | 4,641.52 (1.40, 3) | 4,774.14 (1.30, 2) | 4,790.23 (3.79, 2) | 6,367.27 | 1.029 | 1.003 | 1.329 | 1.372 |
-| **geomean, the six** | | | | | **1.0144** | **1.0037** | **1.1428** | **1.1635** |
+| lbm | 960.09 (0.23, 3) | 973.94 (0.46, 3) | 980.06 (0.24, 3) | 1,015.57 | 1.014 | 1.006 | 1.036 | 1.058 |
+| nab | 628.35 (0.16, 3) | 633.74 (0.04, 3) | 634.87 (0.28, 3) | 727.43 | 1.009 | 1.002 | 1.146 | 1.158 |
+| xz | 4,415.44 (0.98, 3) | 4,464.26 (1.35, 3) | 4,518.10 (2.03, 3) | 4,694.83 | 1.011 | 1.012 | 1.039 | 1.063 |
+| mcf | 4,641.52 (1.40, 3) | 4,774.11 (1.30, 3) | 4,790.48 (3.79, 3) | 6,367.27 | 1.029 | 1.003 | 1.329 | 1.372 |
+| **geomean, the six** | | | | | **1.0144** | **1.0039** | **1.1426** | **1.1636** |
 
 - gcc test is a record only, under the lead's rule: 1.013 / 1.017 / 1.616 / 1.664.
 - The product equals CF/Plain by construction, so it is not an independent check.
-- (1) ran on board 2, the rest on board 3. The campaign measured the offset at about 0.06 %.
+- (1) ran on board 2, the rest on board 3, except the third g1b repeats of (2) and (3), which ran on board 1 (Amendment 2
+  0708e9914bfa, RESULTS e7edc8346617). They lie within 0.3 s of the board-3 ranges. The campaign measured the offset
+  at about 0.06 %.
 - **Does not establish** any per-tick or per-fault cost of a protected task. That sits inside (4)/(3); b5b2-tickshare
   (175509343fb8) measures it.
 
