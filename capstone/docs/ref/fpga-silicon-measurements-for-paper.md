@@ -8327,6 +8327,16 @@ The rest is not attributed.
 
 N = 1 per arm. Compiler lane, tests/stage2-placement-b42 RESULTS (dev 8a229f971b0b). The LSHOFFL image's own objects were relinked five ways with no object recompiled: two object-order shuffles (PL1, PL2) and three pad shifts (PL3-PL5). Each relink's twin instruction count equals LSHOFFL's within ±0.001 % per stage (PL1 passes the rule only on nab, and PL2 only on nab and perlbench; an arm is not read on a stage it fails. PL2 resizes 894 of perlbench's functions through linker relaxation, so its perlbench reading may carry code effects as well as placement.). Placement alone moves: **perlbench 11.38 s (4.08 % of 279.16 s)**, boot-to-boot 1.58 s; over the pure pad arms only, 3.47 s (1.24 %). **nab 2.21 s (0.30 %)**, boot-to-boot 0.45 s. **imagick 0.05 s (0.44 %)**, one 0.01 s tick. **gcc test 0.00 s.** **Not measured: lbm, mcf, xz, x264** (not relinked): there the size is unknown, not zero. LSRH's board failure (perlbench +3.55 s, nab +2.24 s) and the ZCB pair's (+1.15 s, +1.00 s) lie within this band. Use (the lead, 2026-12-01): every Line B row whose arms differ in code layout carries this band beside it as an uncertainty where it was measured; one placement policy for all arms is prepared (compiler/stage2-trap-spec d285d0c4b085) and applies at the next full re-run, not to campaign images. Mechanism not established: the I$ (32 KiB, 8-way, 16 B lines) and the PC-indexed branch predictors are candidates.
 
+**The candidate placement policy fails its test (2026-12-02, board 1, b42c8c644; compiler/stage2-trap-spec, tests/placement-policy/RESULTS-step2.md, lane f0ba1a7ab557).** The candidate was chosen after step 1 (the I$ model, which could not see the band) in place of that PREREG's proposal: 256 B section alignment and --no-relax, aimed at the untagged BHT (256 B period) and BTB (64 B). Eight boots ran with no reflash, all READ, and every output equalled LSHOFFL's. The rule was a policied spread of at most half the unpoliced band, on both stages:
+- **nab: 1.58 s, FAIL** (rule ≤ 1.10 s; boot-to-boot 0.16 s).
+- **perlbench: 3.81 s, passes** (rule ≤ 5.69 s; boot-to-boot 0.39 s).
+
+So this policy does not enter the re-run, and the band above stays the reported uncertainty. No tested policy passes.
+- **The policy did shrink the object-order shuffles' spread** (perlbench 9.37 → 1.48 s, nab 2.14 → 0.61 s; cross-session, like the next line). This session cannot split that between the alignment and --no-relax.
+- **It did not shrink the pad shifts' spread** (perlbench 3.47 → 3.81 s, nab 0.49 → 1.54 s). Those are cross-session readings. Under the policy each pad moves every instruction by a multiple of 256 B, so nab's sensitivity lies above 256 B (I$ way, D$/rodata or TLB). It is not attributed further.
+- **Cost, no band:** time (mean policied against mean unpoliced) perlbench −1.92 %, nab +0.37 %; instructions +0.32 to +0.92 %. Both timed changes lie inside the band, so neither is attributed to the policy.
+- **Not tested:** a 4 KiB (I$ way) policy.
+
 ## gcc on train01, the paper's gcc footing: Full/Plain 1.393, +Spatial/Plain 1.363 on Line B (board 3, 2026-12-01; N = 3 per arm)
 
 Kit b5b2-gcctrain-2026-12-01 (runtime/b5b2-linux: PREREG 903690978afb, Amendments 1-2 8a399a760631 and af3e7d8d2575,
