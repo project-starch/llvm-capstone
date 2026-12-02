@@ -1,0 +1,10 @@
+sstc-lag predictions, written 2026-12-02T06:16:21Z before any run (rtl lane, from csr_regfile.sv at eb0eed044 / c2733742c):
+- The Sstc STIP path is the same RTL in Full and Plain (stimecmp_q -> stip_q -> mip_q), so every bit reads the SAME on both cores.
+- bit 0 (P) = 1; bit 1 (N) = 0; bit 19 = 0. Anything else voids the run.
+- bits 2-8 (csrsi SIE, k=0..8) = 0 and bits 9-15 (sret, k=0..8) = 0: a write to sstatus and an sret both flush and
+  refetch, which takes longer than the 2-3 cycles STIP stays stale. Least sure at k=0.
+- bit 16 (wfi right after the write) = 1 is possible: wfi's wake test reads mip_q & mie_q in the cycle it commits,
+  and that can be inside the stale window. bit 17 = 0, bit 18 = 1.
+- So the prediction is that runtime's mechanism (a spurious S-timer interrupt per tick on Linux 6.4.14's path, where
+  next_event runs with SIE clear and the sret comes hundreds of instructions later) is NOT reproduced.
+Expected gp = 0xA<<20 | 0x1 | 0x10000 | 0x40000 = 0xA50001 (tohost 0x14A0003 = 21626883), or 0xA40001 if bit 16 is 0.
