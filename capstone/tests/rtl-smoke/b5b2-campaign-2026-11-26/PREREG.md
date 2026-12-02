@@ -218,3 +218,15 @@ The lead's rule is that the boards stay loaded 24/7. CF's long stages have never
 - **Prediction.** Each stage's time lies within board 3's two earlier readings ± 0.1 %, and every hash equals the
   twin's.
 - **Priority.** A filler: a registered kit (perl full test, the corpus, x264w, tickshare) takes board 3 first.
+
+## Amendment 5 (runtime lane, 2026-12-02): one CF-g1b on board 2 as an extra-N filler; before its boot
+
+Board 2 is idle from 18:30Z until perl Plain run 3, which nested's day rule holds to 2026-12-03T00:00Z. After the
+b5b2-sstc-full pass C session, one more CF-B5TL1-g1b runs there under the boards-24/7 rule.
+- **Image.** The campaign's own CF-B5TL1-g1b, fw_payload.bin sha256 592d6e9bef95d83c… (SHA256SUMS.camp), unchanged.
+- **Board.** Board 2 with b42c8c644 resident and read back before and after. No flash after pass C's own flash-back.
+- **Rules.** As this PREREG and Amendment 4.
+- **Prediction.** Each stage lies within ±0.1 % of board 2's earlier CF-g1b (lbm 1,015.37, nab 727.40, xz 4,694.02,
+  mcf 6,367.95), and every hash equals the twin's.
+- **Use.** An extra-N row reported beside the per-board table. The campaign's CF means (boards 2-3, three boots) are
+  not redefined.
