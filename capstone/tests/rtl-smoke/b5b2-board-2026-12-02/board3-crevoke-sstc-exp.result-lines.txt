@@ -1,0 +1,143 @@
+# board 3: the rtl lane's crevoke-sstc-exp-2026-12-01 kit (240fc0d787e2), 21 loads on eb0eed044, left resident for the chained b5b2-sstc-full
+# cut at 2026-12-02T17:58:33Z; session cx-b3-20261201T1830
+# NOTE: the rtl lane's kit; its grade and reading are on dev at 13a79408ab5e (crevoke-sstc-exp-2026-12-01/board-b3-20261202-grade.txt).
+# These are the board lane's session lines for the same 21 loads.
+
+## every boot's binding grade line (its .grade.txt, last line)
+(no graded boot)
+
+## orchestrator log
+2026-12-01T18:28:10Z armed dry=0 board 3 crevoke-sstc-exp (chained: b5b2-sstc-full next on success); waits for <path>/b5b2linux/ftCS2-b3-20261201T1211.done
+2026-12-02T05:00:12Z the previous session ended: 'DONE rc=0 at 2026-12-02T04:59:55Z | last: 2026-12-02T04:59:55Z PERL-FT SESSION END: board 3, CS run 2 READ, b42c8c644 resident; reading and grading are nested's'
+2026-12-02T05:00:12Z the predecessor's newest readback: b42c8c644 (<path>/b5b2linux/ftCS2-b3-20261201T1211-FLASH-BACK/chain.log)
+2026-12-02T05:00:13Z gates PASS: kit 240fc0d787e290ee384db4a61f04e7fa4e916350 on origin/land/rtl-crevoke-levers (PREREG with the chaining to 32babc3c6665); seals eb0eed044 3e1a57b06efd52cda16fbd28f0e26caa57d0faddf515c17519eae3c0ac5b07ba and b42c8c644 6a09f34d50842e01deff19296c79c5e06021730ce0da37ec01d0fd86270b190a (local sha256); driver ceae409cfe8b
+2026-12-02T05:00:58Z PRE-FLASH sstc-board on b42c8c644: runner rc=0: PRECHECKS OK (kit at 240fc0d787e2, 1 images and recs equal to the PREREG table, the seal's sha) BOOKED 1824 READBACK resident = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16k-merge-f2-hpmtag-lr READBACK after loads = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16k-merge-f2-hpmtag ALL RUNS DONE; b42c8c644 left resident (default and fallback unchanged); loads attempted 1, reached the console 1, with an SR line 1 UNBOOKED 1824 
+2026-12-02T05:00:58Z PRE-FLASH capture: <path>/b5b2linux/cx-b3-20261201T1830-pre/00-sstc-board/uart.txt
+2026-12-02T05:18:52Z kit runner rc=0: PRECHECKS OK (kit at 240fc0d787e2, 21 images and recs equal to the PREREG table, the seal's sha) BOOKED 1825 FLASH BEGIN caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16k-merge-f2-hpmtag-lrscfix-ta FLASH END caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16k-merge-f2-hpmtag-lrscfix-tago READBACK after flash = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16k-merge-f2-hpmtag READBACK after loads = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16k-merge-f2-hpmtag ALL RUNS DONE; eb0eed044 left resident (default and fallback unchanged); loads attempted 21, reached the console 21, with an SR line 21 UNBOOKED 1825 
+2026-12-02T05:18:52Z loads: 21 attempted, 21 with an SR line; eb0eed044 read back after the loads: yes
+2026-12-02T05:18:52Z crevx-grade.py rc=0 (the rtl lane's grade): first line 'FUNCTIONAL GATES: all read (window arms VOID by p3 are listed below and do not count as misses)'; last 'CREVX-GRADE: ALL PASS over 21 images'
+2026-12-02T05:18:52Z CREVX SESSION END: board 3, 21 loads (21 with SR), crevx-grade first line 'FUNCTIONAL GATES: all read'; eb0eed044 LEFT RESIDENT for the chained b5b2-sstc-full (no flash-back here); the grade is the rtl lane's
+
+## .done
+DONE rc=0 at 2026-12-02T05:18:52Z | last: 2026-12-02T05:18:52Z CREVX SESSION END: board 3, 21 loads (21 with SR), crevx-grade first line 'FUNCTIONAL GATES: all read'; eb0eed044 LEFT RESIDENT for the chained b5b2-sstc-full (no flash-back here); the grade is the rtl lane's
+
+### boot cx
+#### chain.log
+RK 2026-12-02 05:00:58 START dry=0 board 3 seal eb0eed044 kit 240fc0d787e2
+RK 2026-12-02 05:00:58 driver tree <path>/wt-b5b2drv2 at ceae409cfe8b
+RK 2026-12-02 05:00:58 PRECHECKS OK (kit at 240fc0d787e2, 21 images and recs equal to the PREREG table, the seal's sha)
+RK 2026-12-02 05:01:02 HOLDER pid 263855 FPGA_BOARD=3
+RK 2026-12-02 05:01:02 BOOKED 1825
+[fpga-board] 3
+[fpga-lease] board 3: held, until 1796188155.9082499, purpose 'nv-readback.py pid 263866'
+[fpga-users] board 3 start 1
+[fpga-users] board 3 start 1 max 1 end 1; samples (count@seconds): 1@0s
+[fpga-lease] board 3: released (HTTP 200)
+NVRB name 'caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77_b42c8c644.bit' sha256 NOT EXPOSED
+NVRB MISMATCH
+RK 2026-12-02 05:01:02 FLASH BEGIN caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77-crevx-sstc_eb0eed044.bit (resident readback rc=1)
+[flash 13:01:02] local sha256 matches the synth lane's sealed hash
+[fpga-board] 3
+[fpga-lease] board 3: held, until 1796188156.2769508, purpose 'flash-bitstream.py pid 263910'
+[fpga-users] board 3 start 1
+[flash 13:01:02] resident before: 'caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77_b42c8c644.bit'
+[flash 13:01:02] not in the server store -- uploading via API
+[flash 13:01:07] upload HTTP 201
+[flash 13:01:07] present in the server store
+[flash 13:01:22] flashing caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77-crevx-sstc_eb0eed044.bit (~90 s)
+[flash 13:02:54] MANDATORY power cycle: off 8 s, on 15 s
+[flash 13:03:17] resident AFTER power cycle: 'caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77-crevx-sstc_eb0eed044.bit'
+[flash 13:03:17] powered off
+[flash 13:03:17] unlocked
+[fpga-users] board 3 start 1 max 2 end 1; samples (count@seconds): 1@0s 2@38s 1@40s 2@40s 1@42s 2@42s 1@44s 2@44s 1@46s 2@46s 1@46s
+[fpga-lease] board 3: released (HTTP 200)
+rc=0
+RK 2026-12-02 05:03:18 FLASH END caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77-crevx-sstc_eb0eed044.bit rc=0
+[fpga-board] 3
+[fpga-lease] board 3: held, until 1796188291.93964, purpose 'nv-readback.py pid 265474'
+[fpga-users] board 3 start 1
+[fpga-users] board 3 start 1 max 1 end 1; samples (count@seconds): 1@0s
+[fpga-lease] board 3: released (HTTP 200)
+NVRB name 'caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77-crevx-sstc_eb0eed044.bit' sha256 NOT EXPOSED
+RK 2026-12-02 05:03:19 READBACK after flash = caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77-crevx-sstc_eb0eed044.bit rc=3
+RK 2026-12-02 05:03:19 RUN 01-sublet-life BEGIN image sublet-life sha ecbfe9171c0dbbbf rec 80003200 on eb0eed044
+RK 2026-12-02 05:04:02 RUN 01-sublet-life END rc=0
+RK 2026-12-02 05:04:02 RUN 02-sstc-board BEGIN image sstc-board sha b91a982d912c1458 rec 80003000 on eb0eed044
+RK 2026-12-02 05:04:44 RUN 02-sstc-board END rc=0
+RK 2026-12-02 05:04:44 RUN 03-crevx1 BEGIN image crevx1 sha ba33d6fcb8884b82 rec 80007000 on eb0eed044
+RK 2026-12-02 05:05:26 RUN 03-crevx1 END rc=0
+RK 2026-12-02 05:05:26 RUN 04-crevx2 BEGIN image crevx2 sha 4ee5fda99421710f rec 80007000 on eb0eed044
+RK 2026-12-02 05:06:08 RUN 04-crevx2 END rc=0
+RK 2026-12-02 05:06:08 RUN 05-crevx3 BEGIN image crevx3 sha 5a067d55e0176e5e rec 80007000 on eb0eed044
+RK 2026-12-02 05:06:50 RUN 05-crevx3 END rc=0
+RK 2026-12-02 05:06:50 RUN 06-crevx4 BEGIN image crevx4 sha afae103d43ad3170 rec 80007000 on eb0eed044
+RK 2026-12-02 05:07:33 RUN 06-crevx4 END rc=0
+RK 2026-12-02 05:07:33 RUN 07-crevwin-w0 BEGIN image crevwin-w0 sha 14c9deb2217adf23 rec 80008000 on eb0eed044
+RK 2026-12-02 05:08:15 RUN 07-crevwin-w0 END rc=0
+RK 2026-12-02 05:08:15 RUN 08-crevwin-w1 BEGIN image crevwin-w1 sha cec36f7dd8f741f4 rec 80008000 on eb0eed044
+RK 2026-12-02 05:08:58 RUN 08-crevwin-w1 END rc=0
+RK 2026-12-02 05:08:58 RUN 09-crevwin-w2 BEGIN image crevwin-w2 sha d77773bee984e45a rec 80008000 on eb0eed044
+RK 2026-12-02 05:09:41 RUN 09-crevwin-w2 END rc=0
+RK 2026-12-02 05:09:41 RUN 10-crevwin-w4 BEGIN image crevwin-w4 sha a499d5c31dff1f6b rec 80008000 on eb0eed044
+RK 2026-12-02 05:10:28 RUN 10-crevwin-w4 END rc=0
+RK 2026-12-02 05:10:28 RUN 11-crevwin-w7 BEGIN image crevwin-w7 sha 3c46481729c3b674 rec 80008000 on eb0eed044
+RK 2026-12-02 05:11:11 RUN 11-crevwin-w7 END rc=0
+RK 2026-12-02 05:11:11 RUN 12-crevcost-c1k BEGIN image crevcost-c1k sha a3a6b926942bcc48 rec 80007000 on eb0eed044
+RK 2026-12-02 05:11:57 RUN 12-crevcost-c1k END rc=0
+RK 2026-12-02 05:11:57 RUN 13-crevcost-s1k BEGIN image crevcost-s1k sha d665deadb8f293d4 rec 80008000 on eb0eed044
+RK 2026-12-02 05:12:39 RUN 13-crevcost-s1k END rc=0
+RK 2026-12-02 05:12:39 RUN 14-crevcost-c100k BEGIN image crevcost-c100k sha cde30a06ba7ccff7 rec 80007000 on eb0eed044
+RK 2026-12-02 05:13:22 RUN 14-crevcost-c100k END rc=0
+RK 2026-12-02 05:13:22 RUN 15-crevcost-s100k BEGIN image crevcost-s100k sha 3c4c04f643e90165 rec 80008000 on eb0eed044
+RK 2026-12-02 05:14:13 RUN 15-crevcost-s100k END rc=0
+RK 2026-12-02 05:14:13 RUN 16-crevcost-c100k-t BEGIN image crevcost-c100k-t sha 72212dd74e8c5980 rec 80007000 on eb0eed044
+RK 2026-12-02 05:14:56 RUN 16-crevcost-c100k-t END rc=0
+RK 2026-12-02 05:14:56 RUN 17-crevcost-s100k-t BEGIN image crevcost-s100k-t sha 7559c964c3914fea rec 80008000 on eb0eed044
+RK 2026-12-02 05:15:39 RUN 17-crevcost-s100k-t END rc=0
+RK 2026-12-02 05:15:39 RUN 18-crevcost-c450k BEGIN image crevcost-c450k sha 965b14471205b82b rec 80007000 on eb0eed044
+RK 2026-12-02 05:16:26 RUN 18-crevcost-c450k END rc=0
+RK 2026-12-02 05:16:26 RUN 19-crevcost-s450k BEGIN image crevcost-s450k sha 66b2009b89507e05 rec 80008000 on eb0eed044
+RK 2026-12-02 05:17:14 RUN 19-crevcost-s450k END rc=0
+RK 2026-12-02 05:17:14 RUN 20-crevcost-c450k-t BEGIN image crevcost-c450k-t sha d688bc1be083885a rec 80007000 on eb0eed044
+RK 2026-12-02 05:18:04 RUN 20-crevcost-c450k-t END rc=0
+RK 2026-12-02 05:18:04 RUN 21-crevcost-s450k-t BEGIN image crevcost-s450k-t sha 4d9f12343308b62e rec 80008000 on eb0eed044
+RK 2026-12-02 05:18:52 RUN 21-crevcost-s450k-t END rc=0
+[fpga-board] 3
+[fpga-lease] board 3: held, until 1796189226.1370156, purpose 'nv-readback.py pid 278413'
+[fpga-users] board 3 start 1
+[fpga-users] board 3 start 1 max 1 end 1; samples (count@seconds): 1@0s
+[fpga-lease] board 3: released (HTTP 200)
+NVRB name 'caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77-crevx-sstc_eb0eed044.bit' sha256 NOT EXPOSED
+RK 2026-12-02 05:18:52 READBACK after loads = caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77-crevx-sstc_eb0eed044.bit rc=3 (the seal stayed resident)
+RK 2026-12-02 05:18:52 ALL RUNS DONE; eb0eed044 left resident (default and fallback unchanged); loads attempted 21, reached the console 21, with an SR line 21
+UNBOOK 1825: 200
+RK 2026-12-02 05:18:52 UNBOOKED 1825
+RK 2026-12-02 05:18:52 END
+
+### boot pre
+#### chain.log
+RK 2026-12-02 05:00:13 START dry=0 board 3 seal b42c8c644 kit 240fc0d787e2
+RK 2026-12-02 05:00:13 driver tree <path>/wt-b5b2drv2 at ceae409cfe8b
+RK 2026-12-02 05:00:13 PRECHECKS OK (kit at 240fc0d787e2, 1 images and recs equal to the PREREG table, the seal's sha)
+RK 2026-12-02 05:00:14 HOLDER pid 262304 FPGA_BOARD=3
+RK 2026-12-02 05:00:14 BOOKED 1824
+[fpga-board] 3
+[fpga-lease] board 3: held, until 1796188108.416852, purpose 'nv-readback.py pid 262329'
+[fpga-users] board 3 start 1
+[fpga-users] board 3 start 1 max 1 end 1; samples (count@seconds): 1@0s
+[fpga-lease] board 3: released (HTTP 200)
+NVRB name 'caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77_b42c8c644.bit' sha256 NOT EXPOSED
+RK 2026-12-02 05:00:15 READBACK resident = caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77_b42c8c644.bit rc=3 (no flash)
+RK 2026-12-02 05:00:15 RUN 00-sstc-board BEGIN image sstc-board sha b91a982d912c1458 rec 80003000 on b42c8c644
+RK 2026-12-02 05:00:58 RUN 00-sstc-board END rc=0
+[fpga-board] 3
+[fpga-lease] board 3: held, until 1796188152.1449137, purpose 'nv-readback.py pid 263533'
+[fpga-users] board 3 start 1
+[fpga-users] board 3 start 1 max 1 end 1; samples (count@seconds): 1@0s
+[fpga-lease] board 3: released (HTTP 200)
+NVRB name 'caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77_b42c8c644.bit' sha256 NOT EXPOSED
+RK 2026-12-02 05:00:58 READBACK after loads = caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77_b42c8c644.bit rc=3 (the seal stayed resident)
+RK 2026-12-02 05:00:58 ALL RUNS DONE; b42c8c644 left resident (default and fallback unchanged); loads attempted 1, reached the console 1, with an SR line 1
+UNBOOK 1824: 200
+RK 2026-12-02 05:00:58 UNBOOKED 1824
+RK 2026-12-02 05:00:58 END
