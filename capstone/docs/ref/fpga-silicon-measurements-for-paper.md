@@ -8432,3 +8432,35 @@ The run:
 - **Against sim:** sim predicted 0.686 and 0.548, and silicon reads about 0.8x of that. The gap is not attributed.
 - **For the paper (the lead's call):** these figures belong to an experiment seal, not to the campaign's seal. Whether
   L3 goes into a campaign seal is the lead's decision.
+
+## Sstc with a hardware time CSR on Plain: 1.07-1.58 % faster, geomean −1.34 % (experiment bitstream c2733742c, board 2, 2026-12-02)
+
+Kit b5b2-sstc-plain-2026-12-01 (runtime/b5b2-linux: PREREG f394ce194340, Amendment 1 259d699df9b4, RESULTS
+0e13577e18af).
+- **Bitstream.** The rtl lane's named experiment seal on rvbase 8db8f9cda, sha256 da682bcd…a157f. It adds the time CSR
+  read in hardware, stimecmp, menvcfg.STCE and STIP from a registered compare.
+- **Images.** The Plain campaign's payloads.
+  - **(b)** runs them unchanged: OpenSBI probes Sstc and serves the kernel's set_timer with stimecmp.
+  - **(c)** changes only the DTB, to riscv,isa "rv64imafdc_sstc", so the kernel writes stimecmp itself.
+  - **(a)** is the Plain campaign's means on rvbase.
+- **Run.** Session sstc-b2-20261201T1613: 6 of 6 boots READ and graded PASS. Every configuration check held: sstc in
+  OpenSBI's extension line, and the kernel's Sstc timer line in (c) only. perlbench is makerand, N = 2; the g1b stages
+  are N = 1.
+
+| stage | (a), s | (b)/(a) − 1 | (c)/(a) − 1 |
+|---|---|---|---|
+| perlbench | 230.43 | −0.74 % | −1.07 % |
+| lbm | 960.09 | −0.68 % | −1.44 % |
+| nab | 628.35 | −0.61 % | −1.20 % |
+| xz | 4,415.44 | −0.69 % | −1.40 % |
+| mcf | 4,641.52 | −0.69 % | −1.58 % |
+| **geomean** | | **−0.68 %** | **−1.34 %** |
+
+- **About a third of Plain's tick share (3.2-4.2 %) is the M-mode timer path,** and this removes it.
+- **Not a campaign row, and not yet a candidate.** On Full (eb0eed044) the kernel-side step (b)→(c) reads perlbench
+  3.0 % SLOWER, not faster.
+  - This is b5b2-sstc-full Amendment 2 (e318ac91320f), whose prediction F2 missed.
+  - The rtl lane's simulation rules out a spurious S-timer interrupt from STIP's lag.
+  - An interrupt-count probe is pre-registered (Amendment 3, c3c03678f061).
+- **Applying Sstc to Plain alone would move Full/Plain against Full,** so the change is the lead's call, and only for
+  both arms.
