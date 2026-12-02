@@ -8,6 +8,9 @@ Every write goes through csr_*_allowed; one console line reads everything back:
 "HPMFW ev=a,b,c,d,e,f inh=0x... scen=0x... trap=n". Refused if already applied."""
 import sys
 root = sys.argv[1]
+# optional second argument (Amendment 6): six comma-separated event codes; default pass A
+EV = sys.argv[2] if len(sys.argv) > 2 else '24,25,26,27,28,2'
+assert len(EV.split(',')) == 6 and all(x.isdigit() for x in EV.split(','))
 f = f'{root}/lib/sbi/sbi_init.c'
 t = open(f).read()
 if 'HPMFW' in t:
@@ -18,7 +21,7 @@ FN = r'''
 /* Full Sstc HPM probe (runtime lane, 2026-12-02): hpmcounter3..8 count TWC events 24-28 and L1D misses, U may read */
 static void hpm_probe_init(void)
 {
-	static const unsigned long evs[6] = {24, 25, 26, 27, 28, 2};
+	static const unsigned long evs[6] = {@EVS@};
 	struct sbi_trap_info t = {0};
 	unsigned long r[6] = {0}, inh = 0, scen = 0, ntrap = 0;
 	int i;
@@ -45,6 +48,7 @@ static void hpm_probe_init(void)
 		   r[0], r[1], r[2], r[3], r[4], r[5], inh, scen, ntrap);
 }
 '''
+FN = FN.replace('@EVS@', EV.replace(',', ', '))
 OLD = '''	rc = sbi_pmu_init(scratch, true);
 	if (rc) {
 		sbi_printf("%s: pmu init failed (error %d)\\n",

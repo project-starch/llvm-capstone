@@ -301,3 +301,60 @@ same firmware clone, without FW_FAST_RDTIME as the campaign twin's firmware.
 
 ADV/FROZEN per counter is logged for information and does not gate. HPMx gets one re-run on an infrastructure VOID; any
 other non-READ is kept as a reading.
+
+## Amendment 6 (runtime lane, 2026-12-02): HPM pass A read on HPMb and HPMc (H2); pass B pre-registered, its images and twin read; before any pass-B boot
+
+**Pass A** ran as session hpm-b1-20261202T1431 on board 1, eb0eed044. HPMb and HPMc both READ, with the gate's
+inh/scen bits correct. HPMx was still running when this was written and goes into the RESULTS.
+
+| perl stage, net of the sleep background | HPMb (0d2f2587cc0f0692) | HPMc (3b212c0a646b7dde) | (c)/(b) − 1 |
+|---|---|---|---|
+| perlbench (uptime), s | 276.10 | 282.37 | +2.27 % |
+| stage cycles | 11,793,831,609 | 11,857,870,232 | +0.54 % |
+| instret | 4,828,963,981 | 4,809,227,189 | −0.41 % |
+| ev28 cycles in a tag phase | 536,935,231 | 544,285,323 | +1.37 % |
+| ev26 tag writes | 49,753,463 | 49,788,245 | +0.07 % |
+| ev25 TWC-freed loads | 456,786 | 551,139 | +20.66 % |
+| ev24 tag reads | 2,324 | 2,514 | +8.18 % |
+| ev27 page fills | 144 | 146 | +1.39 % |
+| ev2 L1D misses | 27,353,541 | 26,371,011 | −3.59 % |
+
+- **Cycles track uptime in both images** (24.89 MHz over the stage, 24.82 over the sleep), so the uptime slowdown is
+  not a clock artefact.
+- **The post-perl part of the stage** (the output dump) is 3.4 s faster in (c), so perl itself pays about +150 M
+  cycles.
+- **H2 holds for the tag path.** ev28 grows by 7.4 M cycles, about 5 % of that, and the tag counts agree within 1.4 %.
+  ev24 and ev25 move more, but they are small absolute counts.
+- **Ruled out by arithmetic, from the rtl lane's source reading.** An interrupted L3 CREVOKE resumes at its next chunk
+  (capstone_sublet_life.sv:785-860), so a restart costs ≤ ~750 cycles. Covering +150 M over ~27,600 perl ticks would
+  need ~5,400 cycles per tick.
+
+**Pass B: the same overlay and DTBs.**
+- **Firmware.** sbi-hpm-apply.py now takes the event list as an optional second argument; with none it applies pass A's
+  list unchanged (a diff against pass A's patched file is empty). Pass B is applied on a fresh clone of sbi-keep
+  25b14da6, sbi-hpmB, with mhpmevent3..8 = 23, 29, 30, 1, 3, 4:
+  - 23: R-43 replays, which include PARTIAL CREVOKE restarts;
+  - 29: lifetime-table walk started (record-TLB miss);
+  - 30: cycles in a lifetime-table walk;
+  - 1, 3, 4: L1I, ITLB and DTLB misses.
+
+| image | sha256 | bytes |
+|---|---|---|
+| HPMBb-g4mk | c960f73a05f38794547de93add62bb878a90c9869a31c0efa99967f177bf12a9 | 19,565,064 |
+| HPMBc-g4mk | af66da5b00681a34aed06b03efed64e5e4b3c380772ab845192ae6548348df63 | 19,565,064 |
+
+**Twin: PASS.** HPMBc (sstc on) and HPMBb (sstc off) on a generic build of sbi-hpmB:
+- `HPMFW ev=23,29,30,1,3,4 inh=0xfffffe00 scen=0x1ff trap=0`;
+- 5 `@@HPM` lines;
+- QSTEP-END rc=0 and grade v2 PASS on both;
+- the kernel Sstc line in HPMBc only.
+
+**The boots (proposed):** on eb0eed044, HPMBb then HPMBc, then the flash back. The gate is pass A's, with ev=23,29,30,1,3,4
+in the firmware line.
+
+**Predictions, no band.** The target is the +150 M cycles perl pays in (c):
+- **B1.** If ev30 (walk cycles) grows by at least 75 M, half the gap, record-TLB walks are the named candidate.
+- **B2.** If ITLB plus DTLB misses (ev3 + ev4) grow by at least 0.5 M, at the order of 100+ cycles per walk, page-table
+  walks are the named candidate. If L1I misses (ev1) grow by at least 3 M, at about 25-50 cycles each, the I-cache is.
+- **B3.** If ev23 grows by at least 3 M, replays are the named candidate.
+- **B4.** If none of B1-B3 fires, the gap stays unattributed by the 11 events tried, and is reported as that.
