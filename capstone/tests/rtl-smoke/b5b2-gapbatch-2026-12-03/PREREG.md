@@ -99,3 +99,46 @@ campaign's measured board offset (0.06-0.9 %) stated beside it.
   Plain campaign's means, cross-session.
 - x264 and gcc test. gcc is read on train01 only, as the lead directed.
 - The +Spatial arm's software, which is the same as Full's.
+
+## Amendment 1 (runtime lane, 2026-12-03): the seals, the first-boot kit, and one band revised; before any boot
+
+**The seals.** Graded PASS on every pre-registered key by the rtl lane. The record is llvm-capstone
+land/rtl-gap-batch 9217d737554d (plans/2026-12-03-gap-batch.md), and the board lane holds the full names.
+
+| arm | tag | source tree (GB_TAG) | bitstream sha256 | WNS clk_out1 | placed LUT / FF | fallback |
+|---|---|---|---|---|---|---|
+| Full | 8cce17865 | capstone-ariane gap-batch 8cce17865 | b5ed8a1c619f8f6a106656204e2042bb22815a3aff69e0657924d01adc0f2e4b | +0.804 (band [−3.135, +4.345]) | 149,222 / 68,826 | b42c8c644 |
+| +Spatial | 56a2b305f | capstone-ariane gap-batch-spatial 56a2b305f | ac8a61d887f0d17b59323daed66dd233dc31e74a424f21dc17aedf30e358f31c | +1.190 (band [−1.382, +6.098]) | 140,760 / 63,640 | 14f2ef81a |
+
+- Both are 11,443,722 B, with congestion 4 and 3, and 0 loops.
+- The names end `…-r80-r77-gap_8cce17865.bit` and `…-r80-r77-spatial-gap_56a2b305f.bit`. Each tag is its seal's
+  source-tree commit, so the first-boot kit's vector columns are keyed by those tags directly.
+
+**First boot on each seal: gap-batch-bare-2026-12-03.** This is the rtl lane's kit (land/rtl-gap-batch e6d0a397ffca,
+capstone/tests/rtl-smoke/gap-batch-bare-2026-12-03; images from capstone-ariane gap-kit fd8b41648). It runs right
+after the flash and before any Linux image, in order:
+- sublet-life (the control);
+- b5b2-f1hazard;
+- b5b2-f2ldc;
+- b5b2-auipcgp-smoke.
+
+It is graded against that kit's vectors for this seal's column.
+- **Anything other than AS PREDICTED is STOP:** a VOID boot, a FAIL, a wedge, or a seal that does not read back after
+  the loads. Then flash back, and no SPEC boot follows.
+- **No re-run,** except for a load that never starts, which is re-run once (the bare runner's rule since 11-26).
+- **auipcgp-smoke's AS PREDICTED is required.** It is the one image that tells the new Full seal from b42c8c644, which
+  traps twice. sublet-life alone matches both.
+
+**The gtr size proof.** The first gtr boot on each seal (21,662,216 B, never run on these seals) must reach /init. A
+failure gets one re-run, then STOP and flash back, as the campaign did for 14f2ef81a.
+
+**H2's band for perlbench makerand is revised before any boot.** The compiler lane's twin count (lane cc189b066610,
+tests/auipcgp-lineb/RESULTS.md) reads makerand at −7.495 % instructions under auipcgp. The band in this PREREG
+(0.5-2.5 %) came from P1's full-test prior (2.14 %), attached to an input the prior never measured; the compiler lane's
+own pre-registration made the same mistake. The other stages' counts held their priors:
+- gcc train01 −1.355 %;
+- xz −0.12 %;
+- the rest ≤ 0.04 %.
+
+**New H2 band for g4mk:** faster by 2.0-7.5 %. The time share sits below the instruction share, because each auipcgp
+replaces a cheap integer sequence. The other H2 bands are unchanged.
