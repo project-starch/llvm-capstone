@@ -1,18 +1,35 @@
-/* twcensus: the tag-word census of U-mode stores for lever 1, tag-write coalescing (compiler lane, 2026-12-03).
- * Needs the census QEMU (capstone-qemu compiler/twc-census): it publishes &env->priv in $CAPSTONE_TWC_PRIV, calls
- * the function whose address this plugin puts in $CAPSTONE_TWC_HOOK for each 16-byte capability store (STC, CSTRAW),
- * which no plugin memory callback sees, and carries the nested lane's cputlb fix so memory callbacks boot.
+/* twcensus (v2): the tag-write census for lever 1, tag-write coalescing (compiler lane, 2026-12-03).
+ * Needs the census QEMU (capstone-qemu compiler/twc-census). It publishes:
+ *   - &env->priv in $CAPSTONE_TWC_PRIV;
+ *   - the page-mark and granule-tag queries in $CAPSTONE_TWC_MARKED and $CAPSTONE_TWC_TAG;
+ *   - a call, for each 16-byte capability access (STC, CSTRAW, LDC, CLDRAW), to the function this plugin puts in
+ *     $CAPSTONE_TWC_HOOK. No plugin memory callback sees those accesses.
+ * It also carries the nested lane's cputlb fix, so memory callbacks boot.
  *
- * Stream: every U-mode (priv 0) data store to RAM, in execution order. TCG stores come from the write memory
- * callbacks; capability stores from the hook. Each store's TAG WORD is its physical address >> 7 (a 64-bit tag word
- * covers 8 granules of 16 B = 128 B). A store is counted at its first byte.
- * Per stream position, with a ring of the last 32 tag words:
- *   - a sliding window of N = 8 and of N = 32 consecutive stores: the number of distinct tag words in it, histogrammed
- *     (one sample per store once N stores have been seen);
- *   - run lengths: consecutive stores to the same tag word, histogrammed when a run ends (runs >= RUNMAX in the last bin).
- * The window does not reset at a mark: a window straddling a mark is counted on the side where it ends.
- * Control counters: U-mode executed store-class instructions by class (exec callbacks reading priv), U-mode TCG writes,
- * hook stores by privilege, I/O and no-hwaddr writes.
+ * The silicon's rule (rtl lane, 2026-12-03, from capstone-ariane b42c8c644 wt_axi_adapter.sv; config CAPSTONE_TWC_LOG2 14):
+ *   - Scope: D$ loads and stores with a physical address in [0x8000_0000, CAP_TAG_MEM_BASE = 0xBC2D_2D2D), any
+ *     privilege. AMOs (and LR/SC) are out of scope.
+ *   - The page bitmap: one bit per 4 KiB physical page. It is SET by the first tagged store to the page, and that store
+ *     pays TAG_FILL then its own TAG_WR. It is CLEARED by a CPTAG acknowledge that finds the page empty. QEMU's
+ *     may_hold_tags is that bit and is read live.
+ *   - A store to an UNMARKED page pays nothing, and a load from one skips the tag read.
+ *   - A store to a MARKED page pays one TAG_WR unless the tag-word cache (TWC) FREES it. A TWC hit whose byte for the
+ *     store's granule already equals the store's tag frees it: 0 for a plain store, the stored tag for a capability
+ *     store.
+ *   - The TWC is direct-mapped with 2^14 entries, indexed by the tag word's address bits [16:3]. A tag byte's address
+ *     is CAP_TAG_MEM_BASE + (paddr >> 4), and a tag word is the 8-byte word holding it. With the base 5 mod 8, tag
+ *     words are not aligned to 128 B of data.
+ *   - The TWC is filled only by loads on marked pages that miss it, with the word's 8 current tag bytes. A TAG_WR on a
+ *     hit rewrites that byte (merge). A TAG_WR on a miss installs nothing.
+ *   - TAG_FILL invalidates the page's two boundary tag words.
+ *
+ * Two streams:
+ *   - TAG_WR: every tag write, in execution order, any privilege. It feeds the coalescing count and the windows below.
+ *   - USTORE: every U-mode in-scope store, the v1 upper bound.
+ * Per stream: sliding windows of N = 8 and N = 32 consecutive members, recording the distinct tag words in each, and
+ * the run lengths of consecutive members to one tag word (64 or more in the last bin).
+ * Coalescing: for each TAG_WR, is there an earlier TAG_WR to the same tag word among the previous 7 / 31 in-scope
+ * stores (of any page)? N is a write-buffer depth counted in stores.
  * A HINT "addi x0,x0,0x700+n" (capmix3's mark1/mark2) writes SNAP n with every counter; the reader subtracts.
  * args: out=<file> */
 #include <glib.h>
@@ -24,39 +41,23 @@
 
 QEMU_PLUGIN_EXPORT int qemu_plugin_version = QEMU_PLUGIN_VERSION;
 
+#define MEMBASE 0x80000000ULL
+#define TAGBASE 0xBC2D2D2DULL   /* CAP_TAG_MEM_BASE, also the top of the scope */
+#define TWC_N (1u << 14)
 #define RUNMAX 64
-enum { K_STORE, K_AMO, K_LR, K_SC, K_STC, K_CSTRAW, K_N };
-static const char *kname[K_N] = { "store", "amo", "lr", "sc", "stc", "cstraw" };
-static uint64_t kexec[K_N];                   /* U-mode executions by class */
-static uint64_t tcg_w, cap_w, io_w, nohw_w;   /* U-mode writes: TCG (RAM), hook; I/O and no-hwaddr (any privilege) */
-static uint64_t cap_other;                    /* hook stores in S or M mode */
-static uint64_t ring[32], seen;               /* last 32 tag words; stores seen */
-static uint64_t h8[9], h32[33];               /* distinct-word histograms */
-static uint64_t runh[RUNMAX + 1], runlen;
-static FILE *out;
-static const volatile uint64_t *privp;
 
-static inline int user_mode(void)
-{
-    if (!privp) {
-        const char *p = getenv("CAPSTONE_TWC_PRIV");
-        if (!p) {
-            fprintf(stderr, "twcensus: $CAPSTONE_TWC_PRIV unset: not the census QEMU\n");
-            abort();
-        }
-        privp = (const volatile uint64_t *)(uintptr_t)strtoull(p, NULL, 16);
-    }
-    return *privp == 0;
-}
+typedef struct {
+    uint64_t ring[32], seen, h8[9], h32[33], runh[RUNMAX + 1], runlen;
+} Census;
 
-static unsigned distinct(unsigned n)
+static unsigned distinct(const Census *c, unsigned n)
 {
     unsigned d = 0;
     for (unsigned i = 0; i < n; i++) {
-        uint64_t w = ring[(seen - 1 - i) & 31];
+        uint64_t w = c->ring[(c->seen - 1 - i) & 31];
         unsigned j;
         for (j = 0; j < i; j++) {
-            if (ring[(seen - 1 - j) & 31] == w) {
+            if (c->ring[(c->seen - 1 - j) & 31] == w) {
                 break;
             }
         }
@@ -65,67 +66,187 @@ static unsigned distinct(unsigned n)
     return d;
 }
 
-static void census(uint64_t pa)
+static void census(Census *c, uint64_t w)
 {
-    uint64_t w = pa >> 7;
-    if (seen && ring[(seen - 1) & 31] == w) {
-        runlen++;
+    if (c->seen && c->ring[(c->seen - 1) & 31] == w) {
+        c->runlen++;
     } else {
-        if (seen) {
-            runh[runlen < RUNMAX ? runlen : RUNMAX]++;
+        if (c->seen) {
+            c->runh[c->runlen < RUNMAX ? c->runlen : RUNMAX]++;
         }
-        runlen = 1;
+        c->runlen = 1;
     }
-    ring[seen & 31] = w;
-    seen++;
-    if (seen >= 8) {
-        h8[distinct(8)]++;
+    c->ring[c->seen & 31] = w;
+    c->seen++;
+    if (c->seen >= 8) {
+        c->h8[distinct(c, 8)]++;
     }
-    if (seen >= 32) {
-        h32[distinct(32)]++;
+    if (c->seen >= 32) {
+        c->h32[distinct(c, 32)]++;
     }
 }
 
-/* Called by the census QEMU for each 16-byte capability store, before its bytes are written. */
-static void cap_hook(uint64_t paddr, uint64_t vaddr, int priv)
+static inline uint64_t tagword(uint64_t pa) { return (TAGBASE + (pa >> 4)) >> 3; }
+static inline unsigned tagpos(uint64_t pa) { return (TAGBASE + (pa >> 4)) & 7; }
+
+static struct { uint64_t tw; uint8_t valid, b[8]; } twc[TWC_N];
+
+/* Counters. Index p: 0 U, 1 S, 2 M (priv 3), 3 other. */
+enum { K_LOAD, K_STORE, K_AMO, K_LDC, K_STC, K_CLDRAW, K_CSTRAW, K_N };
+static const char *kname[K_N] = { "load", "store", "amo", "ldc", "stc", "cldraw", "cstraw" };
+static uint64_t kexec[K_N];                     /* U-mode executions by class */
+static uint64_t tcg_ld[4], tcg_st[4], cap_ld[4], cap_st[4];   /* accesses seen, by privilege */
+static uint64_t out_scope, io_acc, nohw_acc;
+static uint64_t ld_marked, twc_fill, st_marked, freed[4], tagwr[4], tagfill, twc_inval, co8, co32;
+static Census cw, cu;                           /* TAG_WR stream; U-mode store stream */
+static uint64_t sring[32], sseen;               /* last 32 in-scope stores: tag word << 1 | is TAG_WR */
+static FILE *out;
+static const volatile uint64_t *privp;
+static int (*q_marked)(uint64_t);
+static int (*q_tag)(uint64_t);
+
+static void bind(void)
 {
-    (void)vaddr;
-    if (priv == 0) {
-        cap_w++;
-        census(paddr);
-    } else {
-        cap_other++;
+    const char *p = getenv("CAPSTONE_TWC_PRIV"), *m = getenv("CAPSTONE_TWC_MARKED"), *t = getenv("CAPSTONE_TWC_TAG");
+    if (!p || !m || !t) {
+        fprintf(stderr, "twcensus: $CAPSTONE_TWC_PRIV/MARKED/TAG unset: not the census QEMU\n");
+        abort();
     }
+    privp = (const volatile uint64_t *)(uintptr_t)strtoull(p, NULL, 16);
+    q_marked = (int (*)(uint64_t))(uintptr_t)strtoull(m, NULL, 16);
+    q_tag = (int (*)(uint64_t))(uintptr_t)strtoull(t, NULL, 16);
+}
+
+static inline int pidx(int priv) { return priv == 0 ? 0 : priv == 1 ? 1 : priv == 3 ? 2 : 3; }
+
+static void store_ring(uint64_t w, int is_wr)
+{
+    if (is_wr) {
+        for (unsigned i = 0; i < 31 && i < sseen; i++) {
+            uint64_t e = sring[(sseen - 1 - i) & 31];
+            if ((e & 1) && (e >> 1) == w) {
+                if (i < 7) {
+                    co8++;
+                }
+                co32++;
+                break;
+            }
+        }
+    }
+    sring[sseen & 31] = w << 1 | (uint64_t)is_wr;
+    sseen++;
+}
+
+static void twc_invalidate(uint64_t w)
+{
+    unsigned i = w & (TWC_N - 1);
+    if (twc[i].valid && twc[i].tw == w) {
+        twc[i].valid = 0;
+        twc_inval++;
+    }
+}
+
+/* One in-scope access. tag: the tag a store writes (0 for a plain store). */
+static void access(int is_store, uint64_t pa, int priv, int tag)
+{
+    int pi = pidx(priv);
+    uint64_t w = tagword(pa);
+    unsigned i = w & (TWC_N - 1), pos = tagpos(pa);
+    int marked = q_marked(pa) > 0;
+    if (!is_store) {
+        if (!marked) {
+            return;
+        }
+        ld_marked++;
+        if (!(twc[i].valid && twc[i].tw == w)) {
+            twc[i].valid = 1;
+            twc[i].tw = w;
+            uint64_t g0 = ((w << 3) - TAGBASE) << 4;   /* the granule whose tag byte opens the word */
+            for (unsigned j = 0; j < 8; j++) {
+                twc[i].b[j] = q_tag(g0 + 16 * j) > 0;
+            }
+            twc_fill++;
+        }
+        return;
+    }
+    if (pi == 0) {
+        census(&cu, w);
+    }
+    if (!marked) {
+        if (!tag) {
+            store_ring(w, 0);
+            return;
+        }
+        uint64_t page = pa & ~4095ULL;   /* the first tagged store marks the page: TAG_FILL, then its TAG_WR */
+        tagfill++;
+        twc_invalidate(tagword(page));
+        twc_invalidate(tagword(page + 4095));
+    } else {
+        st_marked++;
+        if (twc[i].valid && twc[i].tw == w) {
+            if (twc[i].b[pos] == tag) {
+                freed[pi]++;
+                store_ring(w, 0);
+                return;
+            }
+            twc[i].b[pos] = tag;   /* merge */
+        }
+    }
+    tagwr[pi]++;
+    census(&cw, w);
+    store_ring(w, 1);
+}
+
+static void cap_hook(int kind, uint64_t paddr, int priv, int tag)
+{
+    if (!privp) {
+        bind();
+    }
+    (kind == 0 ? cap_st : cap_ld)[pidx(priv)]++;   /* kind 0 store, 1 load */
+    if (paddr < MEMBASE || paddr >= TAGBASE) {
+        out_scope++;
+        return;
+    }
+    access(kind == 0, paddr, priv, tag ? 1 : 0);
 }
 
 static void mem_cb(unsigned int vcpu, qemu_plugin_meminfo_t info, uint64_t vaddr, void *udata)
 {
     (void)vcpu; (void)udata;
+    if (!privp) {
+        bind();
+    }
     struct qemu_plugin_hwaddr *hw = qemu_plugin_get_hwaddr(info, vaddr);
     if (!hw) {
-        nohw_w++;
+        nohw_acc++;
         return;
     }
     if (qemu_plugin_hwaddr_is_io(hw)) {
-        io_w++;
+        io_acc++;
         return;
     }
-    if (!user_mode()) {
+    int st = qemu_plugin_mem_is_store(info), priv = (int)*privp;
+    (st ? tcg_st : tcg_ld)[pidx(priv)]++;
+    uint64_t pa = qemu_plugin_hwaddr_phys_addr(hw);
+    if (pa < MEMBASE || pa >= TAGBASE) {
+        out_scope++;
         return;
     }
-    tcg_w++;
-    census(qemu_plugin_hwaddr_phys_addr(hw));
+    access(st, pa, priv, 0);
 }
 
 static void on_class(unsigned int vcpu, void *ud)
 {
     (void)vcpu;
-    if (user_mode()) {
+    if (!privp) {
+        bind();
+    }
+    if (*privp == 0) {
         kexec[(uintptr_t)ud]++;
     }
 }
 
-static void put_hist(const char *name, const uint64_t *h, int n)
+static void put(const char *name, const uint64_t *h, int n)
 {
     fprintf(out, " %s", name);
     for (int i = 0; i < n; i++) {
@@ -133,17 +254,36 @@ static void put_hist(const char *name, const uint64_t *h, int n)
     }
 }
 
+static void put_census(const char *name, const Census *c)
+{
+    fprintf(out, " %s.seen %" PRIu64, name, c->seen);
+    char b[32];
+    snprintf(b, sizeof(b), "%s.h8", name);
+    put(b, c->h8, 9);
+    snprintf(b, sizeof(b), "%s.h32", name);
+    put(b, c->h32, 33);
+    snprintf(b, sizeof(b), "%s.run", name);
+    put(b, c->runh, RUNMAX + 1);
+}
+
 static void snap(const char *label)
 {
     fprintf(out, "%s", label);
     for (int k = 0; k < K_N; k++) {
-        fprintf(out, " %s %" PRIu64, kname[k], kexec[k]);
+        fprintf(out, " x.%s %" PRIu64, kname[k], kexec[k]);
     }
-    fprintf(out, " tcg_w %" PRIu64 " cap_w %" PRIu64 " cap_other %" PRIu64 " io_w %" PRIu64 " nohw_w %" PRIu64
-            " seen %" PRIu64, tcg_w, cap_w, cap_other, io_w, nohw_w, seen);
-    put_hist("h8", h8, 9);
-    put_hist("h32", h32, 33);
-    put_hist("run", runh, RUNMAX + 1);
+    put("tcg_ld", tcg_ld, 4);
+    put("tcg_st", tcg_st, 4);
+    put("cap_ld", cap_ld, 4);
+    put("cap_st", cap_st, 4);
+    fprintf(out, " out_scope %" PRIu64 " io %" PRIu64 " nohw %" PRIu64 " ld_marked %" PRIu64 " twc_fill %" PRIu64
+            " st_marked %" PRIu64 " tagfill %" PRIu64 " twc_inval %" PRIu64 " co8 %" PRIu64 " co32 %" PRIu64
+            " stores %" PRIu64, out_scope, io_acc, nohw_acc, ld_marked, twc_fill, st_marked, tagfill, twc_inval,
+            co8, co32, sseen);
+    put("freed", freed, 4);
+    put("tagwr", tagwr, 4);
+    put_census("tw", &cw);
+    put_census("us", &cu);
     fprintf(out, "\n");
     fflush(out);
 }
@@ -160,29 +300,26 @@ static int insn_class(const uint8_t *b, size_t n)
 {
     if (n == 2) {
         unsigned h = b[0] | b[1] << 8, q = h & 3, f3 = h >> 13;
-        /* c.fsd/c.sw/c.sd (q0 f3 5-7), Zcb's c.sb/c.sh (q0 f3 4), c.fsdsp/c.swsp/c.sdsp (q2 f3 5-7) */
-        if ((q == 0 && f3 >= 4) || (q == 2 && f3 >= 5)) {
-            return K_STORE;
-        }
+        /* q0: c.fld/c.lw/c.ld (1-3), Zcb c.lbu/c.lhu/c.lh (4: loads and stores share f3 4; bit 11 picks) and
+         * c.fsd/c.sw/c.sd (5-7); q2: c.fldsp/c.lwsp/c.ldsp (1-3) and c.fsdsp/c.swsp/c.sdsp (5-7) */
+        if (q == 0 && f3 >= 1 && f3 <= 3) return K_LOAD;
+        if (q == 0 && f3 == 4) return (h >> 11) & 1 ? K_STORE : K_LOAD;
+        if (q == 0 && f3 >= 5) return K_STORE;
+        if (q == 2 && f3 >= 1 && f3 <= 3) return K_LOAD;
+        if (q == 2 && f3 >= 5) return K_STORE;
         return -1;
     }
     if (n != 4) {
         return -1;
     }
-    unsigned w = b[0] | b[1] << 8 | b[2] << 16 | (unsigned)b[3] << 24, op = w & 0x7f, f3 = (w >> 12) & 7,
-             f5 = w >> 27;
-    if (op == 0x23 || op == 0x27) {
-        return K_STORE;
-    }
-    if (op == 0x2f) {
-        return f5 == 2 ? K_LR : f5 == 3 ? K_SC : K_AMO;
-    }
-    if (op == 0x5b && f3 == 4) {
-        return K_STC;
-    }
-    if (op == 0x0b && f3 == 5) {
-        return K_CSTRAW;
-    }
+    unsigned w = b[0] | b[1] << 8 | b[2] << 16 | (unsigned)b[3] << 24, op = w & 0x7f, f3 = (w >> 12) & 7;
+    if (op == 0x03 || op == 0x07) return K_LOAD;
+    if (op == 0x23 || op == 0x27) return K_STORE;
+    if (op == 0x2f) return K_AMO;
+    if (op == 0x5b && f3 == 3) return K_LDC;
+    if (op == 0x5b && f3 == 4) return K_STC;
+    if (op == 0x0b && f3 == 4) return K_CLDRAW;
+    if (op == 0x0b && f3 == 5) return K_CSTRAW;
     return -1;
 }
 
@@ -198,8 +335,8 @@ static void tb_trans(qemu_plugin_id_t id, struct qemu_plugin_tb *tb)
         if (k >= 0) {
             qemu_plugin_register_vcpu_insn_exec_cb(in, on_class, QEMU_PLUGIN_CB_NO_REGS, (void *)(uintptr_t)k);
         }
-        if (k == K_STORE || k == K_AMO || k == K_SC) {
-            qemu_plugin_register_vcpu_mem_cb(in, mem_cb, QEMU_PLUGIN_CB_NO_REGS, QEMU_PLUGIN_MEM_W, NULL);
+        if (k == K_LOAD || k == K_STORE) {   /* AMOs and LR/SC are out of the silicon's scope */
+            qemu_plugin_register_vcpu_mem_cb(in, mem_cb, QEMU_PLUGIN_CB_NO_REGS, QEMU_PLUGIN_MEM_RW, NULL);
         }
         if (len == 4) {
             uint32_t w = d[0] | d[1] << 8 | d[2] << 16 | (uint32_t)d[3] << 24;
@@ -239,11 +376,8 @@ QEMU_PLUGIN_EXPORT int qemu_plugin_install(qemu_plugin_id_t id, const qemu_info_
     char hook[32];
     snprintf(hook, sizeof(hook), "%" PRIxPTR, (uintptr_t)cap_hook);
     setenv("CAPSTONE_TWC_HOOK", hook, 1);
-    fprintf(out, "TWCENSUS tagword=pa>>7 windows=8,32 runmax=%d user=priv0 classes", RUNMAX);
-    for (int k = 0; k < K_N; k++) {
-        fprintf(out, " %s", kname[k]);
-    }
-    fprintf(out, "\n");
+    fprintf(out, "TWCENSUS v2 tagbyte=0x%llx+(pa>>4) tagword=tagbyte>>3 twc=%u direct runmax=%d scope=[0x%llx,0x%llx)\n",
+            TAGBASE, TWC_N, RUNMAX, MEMBASE, TAGBASE);
     qemu_plugin_register_vcpu_tb_trans_cb(id, tb_trans);
     qemu_plugin_register_atexit_cb(id, at_exit, NULL);
     return 0;

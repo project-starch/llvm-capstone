@@ -1,5 +1,21 @@
-A same-word x100 (expect h8[1]=93 h32[1]=69, no closed run, open=100) seen=100 h8: [1]=93 h32: [1]=69 run: open=100
-B alternate 2 words x100 (expect h8[2]=93 h32[2]=69 run[1]=99) seen=100 h8: [2]=93 h32: [2]=69 run: [1]=99 open=1
-C cycle 32 words x100 (expect h8[8]=93 h32[32]=69 run[1]=99) seen=100 h8: [8]=93 h32: [32]=69 run: [1]=99 open=1
-D sequential 8-byte x160 (expect run[16]=9 open=16; h8 [1]=90 [2]=63 (window start mod 16 <= 8 for 1 word); h32 [2]=9 [3]=120 (start mod 16 == 0 for 2)) seen=160 h8: [1]=90 [2]=63 h32: [2]=9 [3]=120 run: [16]=9 open=16
-E run 100 then 100 distinct (expect run[64]=1 i.e. >=RUNMAX, run[1]=99) seen=200 h8: [1]=93 [2]=1 [3]=1 [4]=1 [5]=1 [6]=1 [7]=1 [8]=94 h32: [1]=69 [2]=1 [3]=1 [4]=1 [5]=1 [6]=1 [7]=1 [8]=1 [9]=1 [10]=1 [11]=1 [12]=1 [13]=1 [14]=1 [15]=1 [16]=1 [17]=1 [18]=1 [19]=1 [20]=1 [21]=1 [22]=1 [23]=1 [24]=1 [25]=1 [26]=1 [27]=1 [28]=1 [29]=1 [30]=1 [31]=1 [32]=70 run: [1]=99 [64]=1 open=1
+tag-word alignment: tagpos(P)                                  got 5 want 5 ok
+P, P+32 share a word (pos 5..7)                                got 1 want 1 ok
+P+48 opens the next word                                       got 1 want 1 ok
+1 unmarked page: plain stores pay no TAG_WR                    got 0 want 0 ok
+1 unmarked page: a load fills nothing                          got 0 want 0 ok
+2 first tagged store: TAG_FILL                                 got 1 want 1 ok
+2 first tagged store: its own TAG_WR                           got 1 want 1 ok
+3 marked, no load: two plain stores both pay (no install)      got 2 want 2 ok
+3 no fill                                                      got 0 want 0 ok
+4 a load fills the word                                        got 1 want 1 ok
+4 plain store to an untagged granule: freed                    got 1 want 1 ok
+4 plain store over the tagged granule: TAG_WR                  got 1 want 1 ok
+4 the same again after the merge: freed                        got 2 want 2 ok
+4 a tagged store over it: TAG_WR                               got 2 want 2 ok
+4 a second load hits: no refill                                got 1 want 1 ok
+5 two TAG_WRs to one word 6 stores apart: co8                  got 1 want 1 ok
+5 co32                                                         got 1 want 1 ok
+5 the same 11 stores apart: co8                                got 0 want 0 ok
+5 co32                                                         got 1 want 1 ok
+6 TAG_FILL of the next page invalidates its first word only if shared got 1 want 1 ok
+PASS: 0 failure(s)
