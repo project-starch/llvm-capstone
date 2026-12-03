@@ -1,0 +1,277 @@
+# perl full test on the board, result lines only (nested lane). results-ft.py on each capture, regraded by this lane; CF/CS by grade-spec-chain-v2.py, Plain by its Plain copy. Paths omitted; captures stay on <hdd>.
+## CF run 1: board 1, seal b42c8c644, READ 2026-12-01 15:09:35Z
+capture sha256 2315ae53bba4385f
+okTRAPTEST: control smoke.dom rc=7
+@@PSEL native PSEL select 1 errno=0 isset=1
+@@PSEL native PSEL pselect-timeout 0 errno=0 mask-kept=1
+@@PSEL native PSEL pselect-masked 0 errno=0
+@@PSEL native PSEL before-unmask fails=0
+@@PSEL native User defined signal 1
+@@PSEL native rc=138
+@@PSEL protected PSEL select 1 errno=0 isset=1
+@@PSEL protected PSEL pselect-timeout 0 errno=0 mask-kept=1
+@@PSEL protected PSEL pselect-masked 0 errno=0
+@@PSEL protected PSEL before-unmask fails=0
+@@PSEL protected User defined signal 1
+@@PSEL protected rc=138
+TRAPTEST: stage B5TL1-500.perlbench_r bound 21600s
+@@SPEC-END 0 run capstone-lifetimes 0 rc=0 up0=60.95 up1=340.85 sys=0,0,0 nbench=0  ::
+@@SPEC-END 1 run capstone-lifetimes 1 rc=0 up0=346.95 up1=13742.54 sys=0,0,0 nbench=0  ::
+TRAPTEST: stage B5TL1-500.perlbench_r rc=0
+TRAPTEST: done
+grade: C AS PREDICTED: okTRAPTEST: control smoke.dom rc=7
+grade: S B5TL1-500.perlbench_r MISS: QSTEP rc=0; read rc=1
+grade: READ 500.perlbench_r test capstone-lifetimes: 2/2 commands ended, rc!=0: 0, hashes 560, in-band 4, specdiff 1/2 PASS
+grade: run0: rc 0 279.9 s instret None cycles None entries None peak_pages None nodes None collections None (bench line NOT fresh)
+grade: run1: rc 0 13395.59 s instret None cycles None entries None peak_pages None nodes None collections None (bench line NOT fresh)
+grade: specdiff FAIL: SPEC/benchspec/CPU/500.perlbench_r/data/test/output/test.out test.out :: '--no leader found\n                                                     ^\n0318:  All tests successful.\n
+sublet: fault lines 2, distinct pids 1
+  fault pid 256 cause=28 pc 0x3ff7c01498 comm .perl-native
+makerand.out 539d02dc10fabf70 43841 B; SPEC 539d02dc10fabf70 43841 B; EQUALS SPEC's
+test.out d9e88cdc9c12ac02 15572 B; SPEC b41ee90a9ea04241 15555 B; DIFFERS from SPEC's
+  diff: --- SPEC
+  diff: +++ B5TL1-500.perlbench_r
+  diff: @@ -130 +130 @@
+  diff: -t/op/leaky-magic ............................ ok
+  diff: +t/op/leaky-magic ............................ FAILED--no leader found
+  diff: @@ -318 +318 @@
+  diff: -All tests successful.
+  diff: +	op/leaky-magic.t
+## CF run 2: board 1, seal b42c8c644, READ 2026-12-02 14:44:52Z
+capture sha256 77cef6676c8948c7
+okTRAPTEST: control smoke.dom rc=7
+@@PSEL native PSEL select 1 errno=0 isset=1
+@@PSEL native PSEL pselect-timeout 0 errno=0 mask-kept=1
+@@PSEL native PSEL pselect-masked 0 errno=0
+@@PSEL native PSEL before-unmask fails=0
+@@PSEL native User defined signal 1
+@@PSEL native rc=138
+@@PSEL protected PSEL select 1 errno=0 isset=1
+@@PSEL protected PSEL pselect-timeout 0 errno=0 mask-kept=1
+@@PSEL protected PSEL pselect-masked 0 errno=0
+@@PSEL protected PSEL before-unmask fails=0
+@@PSEL protected User defined signal 1
+@@PSEL protected rc=138
+TRAPTEST: stage B5TL1-500.perlbench_r bound 21600s
+@@SPEC-END 0 run capstone-lifetimes 0 rc=0 up0=61.06 up1=341.43 sys=0,0,0 nbench=0  ::
+@@SPEC-END 1 run capstone-lifetimes 1 rc=0 up0=347.50 up1=13769.31 sys=0,0,0 nbench=0  ::
+TRAPTEST: stage B5TL1-500.perlbench_r rc=0
+TRAPTEST: done
+grade: C AS PREDICTED: okTRAPTEST: control smoke.dom rc=7
+grade: S B5TL1-500.perlbench_r MISS: QSTEP rc=0; read rc=1
+grade: READ 500.perlbench_r test capstone-lifetimes: 2/2 commands ended, rc!=0: 0, hashes 560, in-band 4, specdiff 1/2 PASS
+grade: run0: rc 0 280.37 s instret None cycles None entries None peak_pages None nodes None collections None (bench line NOT fresh)
+grade: run1: rc 0 13421.81 s instret None cycles None entries None peak_pages None nodes None collections None (bench line NOT fresh)
+grade: specdiff FAIL: SPEC/benchspec/CPU/500.perlbench_r/data/test/output/test.out test.out :: '--no leader found\n                                                     ^\n0318:  All tests successful.\n
+sublet: fault lines 2, distinct pids 1
+  fault pid 256 cause=28 pc 0x3ff7c01498 comm .perl-native
+makerand.out 539d02dc10fabf70 43841 B; SPEC 539d02dc10fabf70 43841 B; EQUALS SPEC's
+test.out d9e88cdc9c12ac02 15572 B; SPEC b41ee90a9ea04241 15555 B; DIFFERS from SPEC's
+  diff: --- SPEC
+  diff: +++ B5TL1-500.perlbench_r
+  diff: @@ -130 +130 @@
+  diff: -t/op/leaky-magic ............................ ok
+  diff: +t/op/leaky-magic ............................ FAILED--no leader found
+  diff: @@ -318 +318 @@
+  diff: -All tests successful.
+  diff: +	op/leaky-magic.t
+## CF run 3: board 2, seal b42c8c644, READ 2026-12-03 06:57:05Z
+capture sha256 c576ce792131bb4d
+okTRAPTEST: control smoke.dom rc=7
+@@PSEL native PSEL select 1 errno=0 isset=1
+@@PSEL native PSEL pselect-timeout 0 errno=0 mask-kept=1
+@@PSEL native PSEL pselect-masked 0 errno=0
+@@PSEL native PSEL before-unmask fails=0
+@@PSEL native User defined signal 1
+@@PSEL native rc=138
+@@PSEL protected PSEL select 1 errno=0 isset=1
+@@PSEL protected PSEL pselect-timeout 0 errno=0 mask-kept=1
+@@PSEL protected PSEL pselect-masked 0 errno=0
+@@PSEL protected PSEL before-unmask fails=0
+@@PSEL protected User defined signal 1
+@@PSEL protected rc=138
+TRAPTEST: stage B5TL1-500.perlbench_r bound 21600s
+@@SPEC-END 0 run capstone-lifetimes 0 rc=0 up0=60.98 up1=339.54 sys=0,0,0 nbench=0  ::
+@@SPEC-END 1 run capstone-lifetimes 1 rc=0 up0=345.65 up1=13757.63 sys=0,0,0 nbench=0  ::
+TRAPTEST: stage B5TL1-500.perlbench_r rc=0
+TRAPTEST: done
+grade: C AS PREDICTED: okTRAPTEST: control smoke.dom rc=7
+grade: S B5TL1-500.perlbench_r MISS: QSTEP rc=0; read rc=1
+grade: READ 500.perlbench_r test capstone-lifetimes: 2/2 commands ended, rc!=0: 0, hashes 560, in-band 4, specdiff 1/2 PASS
+grade: run0: rc 0 278.56 s instret None cycles None entries None peak_pages None nodes None collections None (bench line NOT fresh)
+grade: run1: rc 0 13411.98 s instret None cycles None entries None peak_pages None nodes None collections None (bench line NOT fresh)
+grade: specdiff FAIL: SPEC/benchspec/CPU/500.perlbench_r/data/test/output/test.out test.out :: '--no leader found\n                                                     ^\n0318:  All tests successful.\n
+sublet: fault lines 2, distinct pids 1
+  fault pid 256 cause=28 pc 0x3ff7c01498 comm .perl-native
+makerand.out 539d02dc10fabf70 43841 B; SPEC 539d02dc10fabf70 43841 B; EQUALS SPEC's
+test.out d9e88cdc9c12ac02 15572 B; SPEC b41ee90a9ea04241 15555 B; DIFFERS from SPEC's
+  diff: --- SPEC
+  diff: +++ B5TL1-500.perlbench_r
+  diff: @@ -130 +130 @@
+  diff: -t/op/leaky-magic ............................ ok
+  diff: +t/op/leaky-magic ............................ FAILED--no leader found
+  diff: @@ -318 +318 @@
+  diff: -All tests successful.
+  diff: +	op/leaky-magic.t
+## CS run 1: board 3, seal 14f2ef81a, READ 2026-12-01 15:00:40Z
+capture sha256 265571382ccccba9
+okTRAPTEST: control smoke.dom rc=7
+@@PSEL native PSEL select 1 errno=0 isset=1
+@@PSEL native PSEL pselect-timeout 0 errno=0 mask-kept=1
+@@PSEL native PSEL pselect-masked 0 errno=0
+@@PSEL native PSEL before-unmask fails=0
+@@PSEL native User defined signal 1
+@@PSEL native rc=138
+@@PSEL protected PSEL select 1 errno=0 isset=1
+@@PSEL protected PSEL pselect-timeout 0 errno=0 mask-kept=1
+@@PSEL protected PSEL pselect-masked 0 errno=0
+@@PSEL protected PSEL before-unmask fails=0
+@@PSEL protected User defined signal 1
+@@PSEL protected rc=138
+TRAPTEST: stage B5TL1-500.perlbench_r bound 21600s
+@@SPEC-END 0 run capstone-lifetimes 0 rc=0 up0=61.06 up1=342.79 sys=0,0,0 nbench=0  ::
+@@SPEC-END 1 run capstone-lifetimes 1 rc=0 up0=348.91 up1=13297.90 sys=0,0,0 nbench=0  ::
+TRAPTEST: stage B5TL1-500.perlbench_r rc=0
+TRAPTEST: done
+grade: C AS PREDICTED: okTRAPTEST: control smoke.dom rc=7
+grade: S B5TL1-500.perlbench_r MISS: QSTEP rc=0; read rc=1
+grade: READ 500.perlbench_r test capstone-lifetimes: 2/2 commands ended, rc!=0: 0, hashes 560, in-band 4, specdiff 1/2 PASS
+grade: run0: rc 0 281.73 s instret None cycles None entries None peak_pages None nodes None collections None (bench line NOT fresh)
+grade: run1: rc 0 12948.99 s instret None cycles None entries None peak_pages None nodes None collections None (bench line NOT fresh)
+grade: specdiff FAIL: SPEC/benchspec/CPU/500.perlbench_r/data/test/output/test.out test.out :: '--no leader found\n                                                     ^\n0318:  All tests successful.\n
+sublet: fault lines 2, distinct pids 1
+  fault pid 256 cause=28 pc 0x3ff7c01498 comm .perl-native
+makerand.out 539d02dc10fabf70 43841 B; SPEC 539d02dc10fabf70 43841 B; EQUALS SPEC's
+test.out d9e88cdc9c12ac02 15572 B; SPEC b41ee90a9ea04241 15555 B; DIFFERS from SPEC's
+  diff: --- SPEC
+  diff: +++ B5TL1-500.perlbench_r
+  diff: @@ -130 +130 @@
+  diff: -t/op/leaky-magic ............................ ok
+  diff: +t/op/leaky-magic ............................ FAILED--no leader found
+  diff: @@ -318 +318 @@
+  diff: -All tests successful.
+  diff: +	op/leaky-magic.t
+## CS run 2: board 3, seal 14f2ef81a, READ 2026-12-02 04:59:55Z
+capture sha256 754ce425c219d87b
+okTRAPTEST: control smoke.dom rc=7
+@@PSEL native PSEL select 1 errno=0 isset=1
+@@PSEL native PSEL pselect-timeout 0 errno=0 mask-kept=1
+@@PSEL native PSEL pselect-masked 0 errno=0
+@@PSEL native PSEL before-unmask fails=0
+@@PSEL native User defined signal 1
+@@PSEL native rc=138
+@@PSEL protected PSEL select 1 errno=0 isset=1
+@@PSEL protected PSEL pselect-timeout 0 errno=0 mask-kept=1
+@@PSEL protected PSEL pselect-masked 0 errno=0
+@@PSEL protected PSEL before-unmask fails=0
+@@PSEL protected User defined signal 1
+@@PSEL protected rc=138
+TRAPTEST: stage B5TL1-500.perlbench_r bound 21600s
+@@SPEC-END 0 run capstone-lifetimes 0 rc=0 up0=61.08 up1=343.26 sys=0,0,0 nbench=0  ::
+@@SPEC-END 1 run capstone-lifetimes 1 rc=0 up0=349.32 up1=13294.85 sys=0,0,0 nbench=0  ::
+TRAPTEST: stage B5TL1-500.perlbench_r rc=0
+TRAPTEST: done
+grade: C AS PREDICTED: okTRAPTEST: control smoke.dom rc=7
+grade: S B5TL1-500.perlbench_r MISS: QSTEP rc=0; read rc=1
+grade: READ 500.perlbench_r test capstone-lifetimes: 2/2 commands ended, rc!=0: 0, hashes 560, in-band 4, specdiff 1/2 PASS
+grade: run0: rc 0 282.18 s instret None cycles None entries None peak_pages None nodes None collections None (bench line NOT fresh)
+grade: run1: rc 0 12945.53 s instret None cycles None entries None peak_pages None nodes None collections None (bench line NOT fresh)
+grade: specdiff FAIL: SPEC/benchspec/CPU/500.perlbench_r/data/test/output/test.out test.out :: '--no leader found\n                                                     ^\n0318:  All tests successful.\n
+sublet: fault lines 2, distinct pids 1
+  fault pid 256 cause=28 pc 0x3ff7c01498 comm .perl-native
+makerand.out 539d02dc10fabf70 43841 B; SPEC 539d02dc10fabf70 43841 B; EQUALS SPEC's
+test.out d9e88cdc9c12ac02 15572 B; SPEC b41ee90a9ea04241 15555 B; DIFFERS from SPEC's
+  diff: --- SPEC
+  diff: +++ B5TL1-500.perlbench_r
+  diff: @@ -130 +130 @@
+  diff: -t/op/leaky-magic ............................ ok
+  diff: +t/op/leaky-magic ............................ FAILED--no leader found
+  diff: @@ -318 +318 @@
+  diff: -All tests successful.
+  diff: +	op/leaky-magic.t
+## CS run 3: board 2, seal 14f2ef81a, READ 2026-12-03 12:12:39Z
+capture sha256 08cfc1f8dde07d95
+okTRAPTEST: control smoke.dom rc=7
+@@PSEL native PSEL select 1 errno=0 isset=1
+@@PSEL native PSEL pselect-timeout 0 errno=0 mask-kept=1
+@@PSEL native PSEL pselect-masked 0 errno=0
+@@PSEL native PSEL before-unmask fails=0
+@@PSEL native User defined signal 1
+@@PSEL native rc=138
+@@PSEL protected PSEL select 1 errno=0 isset=1
+@@PSEL protected PSEL pselect-timeout 0 errno=0 mask-kept=1
+@@PSEL protected PSEL pselect-masked 0 errno=0
+@@PSEL protected PSEL before-unmask fails=0
+@@PSEL protected User defined signal 1
+@@PSEL protected rc=138
+TRAPTEST: stage B5TL1-500.perlbench_r bound 21600s
+@@SPEC-END 0 run capstone-lifetimes 0 rc=0 up0=61.13 up1=344.47 sys=0,0,0 nbench=0  ::
+@@SPEC-END 1 run capstone-lifetimes 1 rc=0 up0=350.61 up1=13300.09 sys=0,0,0 nbench=0  ::
+TRAPTEST: stage B5TL1-500.perlbench_r rc=0
+TRAPTEST: done
+grade: C AS PREDICTED: okTRAPTEST: control smoke.dom rc=7
+grade: S B5TL1-500.perlbench_r MISS: QSTEP rc=0; read rc=1
+grade: READ 500.perlbench_r test capstone-lifetimes: 2/2 commands ended, rc!=0: 0, hashes 560, in-band 4, specdiff 1/2 PASS
+grade: run0: rc 0 283.34 s instret None cycles None entries None peak_pages None nodes None collections None (bench line NOT fresh)
+grade: run1: rc 0 12949.48 s instret None cycles None entries None peak_pages None nodes None collections None (bench line NOT fresh)
+grade: specdiff FAIL: SPEC/benchspec/CPU/500.perlbench_r/data/test/output/test.out test.out :: '--no leader found\n                                                     ^\n0318:  All tests successful.\n
+sublet: fault lines 2, distinct pids 1
+  fault pid 256 cause=28 pc 0x3ff7c01498 comm .perl-native
+makerand.out 539d02dc10fabf70 43841 B; SPEC 539d02dc10fabf70 43841 B; EQUALS SPEC's
+test.out d9e88cdc9c12ac02 15572 B; SPEC b41ee90a9ea04241 15555 B; DIFFERS from SPEC's
+  diff: --- SPEC
+  diff: +++ B5TL1-500.perlbench_r
+  diff: @@ -130 +130 @@
+  diff: -t/op/leaky-magic ............................ ok
+  diff: +t/op/leaky-magic ............................ FAILED--no leader found
+  diff: @@ -318 +318 @@
+  diff: -All tests successful.
+  diff: +	op/leaky-magic.t
+## Plain run 1: board 2, seal 8db8f9cda, READ 2026-12-01 18:49:25Z
+capture sha256 3dcb72e31eed41e9
+TRAPTEST: control plain-smoke rc=7
+TRAPTEST: stage PLM-500.perlbench_r bound 21600s
+@@SPEC-END 0 run capstone-lifetimes 0 rc=0 up0=55.63 up1=286.06 sys=0,0,0 nbench=0  ::
+@@SPEC-END 1 run capstone-lifetimes 1 rc=0 up0=291.91 up1=10053.65 sys=0,0,0 nbench=0  ::
+TRAPTEST: stage PLM-500.perlbench_r rc=0
+TRAPTEST: done
+grade: C AS PREDICTED: ok
+grade: S PLM-500.perlbench_r PASS: QSTEP rc=0; read rc=0
+grade: READ 500.perlbench_r test capstone-lifetimes: 2/2 commands ended, rc!=0: 0, hashes 560, in-band 4, specdiff 2/2 PASS
+grade: run0: rc 0 230.43 s instret None cycles None entries None peak_pages None nodes None collections None (bench line NOT fresh)
+grade: run1: rc 0 9761.74 s instret None cycles None entries None peak_pages None nodes None collections None (bench line NOT fresh)
+sublet: fault lines 0, distinct pids 0
+makerand.out 539d02dc10fabf70 43841 B; SPEC 539d02dc10fabf70 43841 B; EQUALS SPEC's
+test.out b41ee90a9ea04241 15555 B; SPEC b41ee90a9ea04241 15555 B; EQUALS SPEC's
+## Plain run 2: board 2, seal 8db8f9cda, READ 2026-12-02 01:26:54Z
+capture sha256 de0f73fda1c3721f
+TRAPTEST: control plain-smoke rc=7
+TRAPTEST: stage PLM-500.perlbench_r bound 21600s
+@@SPEC-END 0 run capstone-lifetimes 0 rc=0 up0=55.54 up1=285.89 sys=0,0,0 nbench=0  ::
+@@SPEC-END 1 run capstone-lifetimes 1 rc=0 up0=291.71 up1=10051.74 sys=0,0,0 nbench=0  ::
+TRAPTEST: stage PLM-500.perlbench_r rc=0
+TRAPTEST: done
+grade: C AS PREDICTED: ok
+grade: S PLM-500.perlbench_r PASS: QSTEP rc=0; read rc=0
+grade: READ 500.perlbench_r test capstone-lifetimes: 2/2 commands ended, rc!=0: 0, hashes 560, in-band 4, specdiff 2/2 PASS
+grade: run0: rc 0 230.35 s instret None cycles None entries None peak_pages None nodes None collections None (bench line NOT fresh)
+grade: run1: rc 0 9760.03 s instret None cycles None entries None peak_pages None nodes None collections None (bench line NOT fresh)
+sublet: fault lines 0, distinct pids 0
+makerand.out 539d02dc10fabf70 43841 B; SPEC 539d02dc10fabf70 43841 B; EQUALS SPEC's
+test.out b41ee90a9ea04241 15555 B; SPEC b41ee90a9ea04241 15555 B; EQUALS SPEC's
+## Plain run 3: board 2, seal 8db8f9cda, READ 2026-12-03 02:57:29Z
+capture sha256 1a8a9e1e31c509f4
+TRAPTEST: control plain-smoke rc=7
+TRAPTEST: stage PLM-500.perlbench_r bound 21600s
+@@SPEC-END 0 run capstone-lifetimes 0 rc=0 up0=55.49 up1=286.15 sys=0,0,0 nbench=0  ::
+@@SPEC-END 1 run capstone-lifetimes 1 rc=0 up0=291.98 up1=10040.77 sys=0,0,0 nbench=0  ::
+TRAPTEST: stage PLM-500.perlbench_r rc=0
+TRAPTEST: done
+grade: C AS PREDICTED: ok
+grade: S PLM-500.perlbench_r PASS: QSTEP rc=0; read rc=0
+grade: READ 500.perlbench_r test capstone-lifetimes: 2/2 commands ended, rc!=0: 0, hashes 560, in-band 4, specdiff 2/2 PASS
+grade: run0: rc 0 230.66 s instret None cycles None entries None peak_pages None nodes None collections None (bench line NOT fresh)
+grade: run1: rc 0 9748.79 s instret None cycles None entries None peak_pages None nodes None collections None (bench line NOT fresh)
+sublet: fault lines 0, distinct pids 0
+makerand.out 539d02dc10fabf70 43841 B; SPEC 539d02dc10fabf70 43841 B; EQUALS SPEC's
+test.out b41ee90a9ea04241 15555 B; SPEC b41ee90a9ea04241 15555 B; EQUALS SPEC's

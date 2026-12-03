@@ -30,6 +30,10 @@ Line B" gives the decisions, the twin readings and the board pre-registration. P
   Perl_pp_sselect). `B5TLP-sel0` runs a 50-call program under the same harness (the control: it must read 50);
   `B5TLP-sel` runs test.pl natively.
 - `results-twin.txt`: the three twins' result lines and the select count. `RAN-SHA256.txt`: what ran.
+- `results-board.txt`: the nine board runs' result lines (N=3 per arm, Amendment 1), each regraded by this lane
+  from its capture with results-ft.py and the campaign's grader. `ft-board.py FULLTESTDIR OUT SUMMARY` assembles it
+  from the regrade directories and prints each run's seconds, each arm's mean and spread, and the ratios. It states
+  the ratios only when every arm has three counted runs, and exits 2 while any registered run is absent.
 
 **Twin times are not cost readings.** These twins run without -icount, so their seconds follow the host's load (CF's
 test.pl 1,602 s and CS's 1,231 s on one kernel family). The board's seconds are predicted from silicon, not from them.

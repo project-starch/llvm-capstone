@@ -11565,6 +11565,72 @@ reported beside that statement and never read as the same measurement.
 
 **Budget:** about 4 h per run, nine runs, about 36 board-hours across three boards.
 
+### Result: the perl full test on the board, N=3 per arm. Every prediction held; whole-stage means CF 13,689.40 s, CS 13,230.42 s, Plain 9,987.33 s, spreads 0.04-0.20 % (2026-12-01 to 2026-12-03 UTC; written 2026-12-03 20:17 host time (+08), 12:17Z)
+
+The board lane ran and read every boot. This lane regraded each capture with the registered reader (results-ft.py plus
+grade-spec-chain-v2.py, or its Plain copy for Plain). Result lines: `tests/perl-fulltest/results-board.txt`, assembled
+by `ft-board.py` from the nine regrades. The captures stay on `<hdd>`.
+
+| arm | run | board | UTC window | makerand s | test.pl s | stage s | x P1 |
+|---|---|---|---|---:|---:|---:|---:|
+| CF | 1 | 1 | 12-01 11:13-15:09 | 279.90 | 13,395.59 | 13,675.49 | 1.046 |
+| CF | 2 | 1 | 12-02 10:48-14:44 | 280.37 | 13,421.81 | 13,702.18 | 1.048 |
+| CF | 3 | 2 | 12-03 02:59-06:57 | 278.56 | 13,411.98 | 13,690.54 | 1.047 |
+| CS | 1 | 3 | 12-01 11:11-15:00 | 281.73 | 12,948.99 | 13,230.72 | 1.012 |
+| CS | 2 | 3 | 12-02 01:08-04:57 | 282.18 | 12,945.53 | 13,227.71 | 1.012 |
+| CS | 3 | 2 | 12-03 08:23-12:12 | 283.34 | 12,949.48 | 13,232.82 | 1.012 |
+| Plain | 1 | 2 | 12-01 15:54-18:49 | 230.43 | 9,761.74 | 9,992.17 | 0.925 |
+| Plain | 2 | 2 | 12-01 22:31-12-02 01:26 | 230.35 | 9,760.03 | 9,990.38 | 0.925 |
+| Plain | 3 | 2 | 12-03 00:02-02:57 | 230.66 | 9,748.79 | 9,979.45 | 0.924 |
+
+The seals were read back by name before and after every boot: CF b42c8c644, CS 14f2ef81a, Plain rvbase 8db8f9cda.
+Each run used its arm's registered payload (CF `d21ba0b53db1224a`, CS `c690e2a849dadc30`, Plain `1714dba039b721bd`).
+Every preflight was BLOCKED by C10's 20 MB working budget only. The board lane proceeded under the size rule, since each
+payload is under the 26,000,000-byte cap.
+
+**Per arm** (mean; spread = max-min over mean):
+
+| arm | makerand | test.pl | stage |
+|---|---|---|---|
+| CF | 279.61 s, 0.647 % | 13,409.79 s, 0.196 % | 13,689.40 s, 0.195 % |
+| CS | 282.42 s, 0.570 % | 12,948.00 s, 0.031 % | 13,230.42 s, 0.039 % |
+| Plain | 230.48 s, 0.135 % | 9,756.85 s, 0.133 % | 9,987.33 s, 0.127 % |
+
+**Ratios of mean stage** (three counted runs per arm, as Amendment 1 requires): CF/Plain **1.3707**, CS/Plain **1.3247**,
+CF/CS 1.0347.
+
+**Against the predictions.**
+- **Outputs, identical in all three runs of each arm.** The prediction-bearing lines are identical across each arm's
+  three regrades: control, psel, stage bound and rc, grade, fault lines, and both outputs against SPEC's.
+  - CF and CS: control rc 7; @@PSEL protected = native, `before-unmask fails=0`, rc 138 / 138; makerand.out = SPEC's
+    (`539d02dc`). test.out is `d9e88cdc`, differing from SPEC's at lines 130 and 318 only (op/leaky-magic.t FAILED).
+    One fault line per boot: pid 256, cause 28, pc 0x3ff7c01498, `.perl-native`.
+  - Plain: plain-smoke rc 7; makerand.out and test.out = SPEC's; no fault line; the grader reads PASS (specdiff 2/2).
+- **Times.** makerand read 278.56-283.34 s on CF and CS and 230.35-230.66 s on Plain, inside 200-400 s. Every stage
+  read 0.924-1.048 x its P1 arm, inside 0.5-1.5. Every command ended inside its 21,600 s bound (stage rc 0).
+- **Spread under 2 %.** CF 0.195 %, CS 0.039 %, Plain 0.127 %. P1's three Full runs spanned 0.40 %.
+- **No run went uncounted**, and no replacement was used.
+
+**The board moves (Amendment 1).** CF run 3 and CS run 3 ran on board 2. Each move was decided and recorded before its
+run, in the lane's fulltest notes on `<hdd>`. The conditions were the same payload, the seal read back before and after,
+and a new UTC day. CF run 3 lies between CF's two board-1 runs. CS run 3 is +0.016 % and +0.039 % over CS's two board-3
+runs. So the board change does not show above each arm's spread.
+
+**Drift balance.**
+- No arm's three runs fall on one day.
+  - CF and CS have one run starting on each of 12-01, 12-02 and 12-03 UTC.
+  - Plain's runs started on 12-01, 12-01 (ending 12-02 01:26) and 12-03.
+- Each UTC day holds running time of all three arms.
+
+**What these numbers are not.**
+- **Not like-for-like with P1.** P1 Full deferred its timer ticks (runtime's statement in Amendment 1) and Line B's
+  kernels do not. The x P1 column was the plausibility band of the prediction only.
+- **CF against CS is not attributed.** The two arms differ in seal (Full against +Spatial) and in kernel (kcf against
+  kcs). makerand reads 1.0 % higher on CS, test.pl 3.4 % lower, and this reading does not say which difference does
+  which.
+- **CF and CS ran the leaky-magic.t child's fault path, and Plain did not.** The Capstone arms' test.out keeps that
+  registered one-test difference from SPEC's.
+
 ## The security corpus on Line B (2026-12-01; instruments and result lines in `tests/corpus-lineb/`)
 
 The paper's security corpus is 159 cases in 9 applications (`\qeSecurityCases`). Per application, nested-allocator
