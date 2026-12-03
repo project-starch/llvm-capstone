@@ -136,3 +136,5 @@ waiting for the QEMU lock, was stopped before it took it, and wrote no capture.
   - every leaf base maps every PC to one ELF offset.
   If any fails, the F1 rows are not read. The instruction-count rows stand on their own.
 - **No values are predicted.** It is a census. rtl's per-op costs turn it into a ceiling afterwards.
+
+**The driver bound** is 43,200 s, not 36,000 s, for the two added stages and the finer capture. It was set at launch and is recorded here before the boot takes the lock.
