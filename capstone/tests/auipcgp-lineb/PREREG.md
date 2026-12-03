@@ -58,3 +58,29 @@ auipcgp's instruction saving on the images Line B measures, which goes beside rt
 - Time or CPI.
 - x264, which is not in this boot.
 - The RTL's decode, which rtl's directed test covers.
+
+## Amendment 1 (2026-12-03, before any run): the RTL directed test and its predictions
+
+rtl's decode is capstone-ariane gap-auipcgp 25d01362b, on gap-batch 1002951fd = b42c8c644 + F1-A + F2 + b5b2-optab.
+- custom-1 is emitted as SCC with rs1 = x3 and rs2 = x0, and the cursor pc + sext(imm20 << 12) is formed in decode.
+- +define+CAPSTONE_NO_AUIPCGP makes custom-1 illegal again.
+
+**The directed test:** branch compiler/auipcgp-directed, 5206d5adb, `b5b2-auipcgp.S`, in testlist_capstone.yaml.
+- Setup: M mode, the debug-mint scaffold, gp NONLIN over [buf, buf + 4096).
+- **Decoded from the assembled bytes before the run:**
+  - every `.insn u 0x2b`'s rd and imm20;
+  - each %pcrel_hi/%pcrel_lo pair lands exactly on its symbol: (a) xword = buf + 0x128, (c) buf, (e) far = buf + 8192;
+  - the three sign-extension immediates 0x80000, 0xfffff and 0x7ffff.
+
+| arm | what it does | predicted |
+|---|---|---|
+| (a) | auipcgp + cincoffsetimm %pcrel_lo (the compiler's shape) against lla + scc | cursor, start and end differences 0, 0, 0; type 2 (NONLIN); ld through each 0x5a5a, 0x5a5a |
+| (b) | auipcgp against auipc one instruction earlier, same immediate | 4, 4, 4 |
+| (c) | LINEAR gp | gp's cursor after the move 0; rd's type 1 (LINEAR); rd − buf 0 |
+| (c) | SEALED gp, UNINIT gp | one trap each, mcause 0x1a |
+| (d) | 128 × 8 back-to-back auipcgp, against addi and scc gp (optab's two-pass, 64-byte-aligned window) | auipcgp within 1 % of addi, and scc within 1 % of addi: F1-A on a NONLIN rs1 claims nothing. Without F1-A both would read about +1.63 cycles/op (b5b2-optab). |
+| (e) | auipcgp outside gp's window, then ld | 0 traps across the auipcgp; 1 across the ld, mcause 0x1c (28, as b5b2-uprot reads a tagged out-of-bounds ld). If M mode checks no bounds, the ld reads 0 traps: reported, not a decode failure. |
+| — | the trap count at the end | 3 |
+
+**Control:** with +define+CAPSTONE_NO_AUIPCGP every auipcgp traps (illegal instruction), and the count rises by the
+number executed: 16 in this test.
