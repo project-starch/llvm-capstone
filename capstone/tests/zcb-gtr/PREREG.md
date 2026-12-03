@@ -74,3 +74,33 @@ band was 0.00 s (stage2-placement-b42), but gcc was never relinked on train01. A
 - Any stage other than gcc on train01.
 - The +Spatial seal.
 - Placement's share (above).
+
+## Amendment 1 (2026-12-03, before any board boot): the twin replays; BTZ-ON reruns with zcb=true
+
+Both images' own initramfs were booted by ktest/board-twin2.py under the QEMU lock, on qemu-crvc-trap with the
+image's own Image and fw-y, -m 963M, TWBOUND 10,800 s.
+
+| replay | -cpu extra | log (c4/kernels/ktest) | sha256 (first 16) | result |
+|---|---|---|---|---|
+| BTZ-OFF (Z-LSHOFFL) | none | BTZ-OFF.log | c7fc4a652a9c9b95 | PASS |
+| BTZ-ON (Z-ZCBB) | none | BTZ-ON.log | 7855c0ee43446d2e | gcc and imagick rc=132 (SIGILL) within 3 s |
+| BTZ-ON-zcb (Z-ZCBB) | `,zcb=true` | BTZ-ON-zcb.log | e82843abdeb869cd | PASS |
+
+**The first BTZ-ON failed on the twin's configuration, not the image.**
+- qemu-crvc-trap defaults Zcb off. stage2-lineb-step4 (PREREG:40) ran its ZCBB image with zcb=true for that reason,
+  and the step registered above omitted it.
+- The kernel's lines read `unhandled signal 4 code 0x1`, 2 of them, in gcc and imagick.
+- So the ON image executes Zcb instructions, which is a positive check that the arm differs.
+- b42c8c644 decodes Zcb (stage2-zcb-b42 PREREG, compressed_decoder.sv:152-153, CVA6ConfigZcbExtEn = 1). The board
+  images are unchanged.
+
+**BTZ-OFF and BTZ-ON-zcb each meet every requirement registered above:**
+- "TRAPTEST: done", with smoke.dom rc=7;
+- gcc and imagick rc 0, and imagick's val phase rc 0;
+- 0 "sublet: fault" lines and 0 unhandled-signal lines;
+- gcc's .s equal to c786c07f51d56232.
+
+The twin times are host times and are not compared.
+
+**The board lane's dry run uses BTZ-OFF.log and BTZ-ON-zcb.log,** never BTZ-ON.log. The images, the boots and the rule
+are unchanged. The kit may be armed.
