@@ -88,3 +88,51 @@ its band is reported with its sign and size, as instructions Line B executes bey
 - Kernel cost on the board: twin kernel instructions follow host time through the tick, and Plain runs on the CF kernel.
 - +Spatial: Line B's CS images carry the same program binaries as CF (trapk/build-campaign.sh builds both from one
   overlay), so their user counts are B5TL1's.
+
+## Amendment 1 (2026-12-03, before the boot): capmix3 at shift 1, B5TL1's mcf and nab added, and the F1 dynamic census
+
+The runtime lane asked for dynamic counts of the F1 shapes. rtl's optab preview, labelled not a reading, prices a load
+that reads a just-issued capability FLU op's rs1 at about +2.3 cycles. The boot had not started: the driver was still
+waiting for the QEMU lock, was stopped before it took it, and wrote no capture.
+
+**Changes:**
+- **capmix3 runs at shift 1,** so every instruction has its own bucket. The image counts are range sums and do not
+  depend on the shift. lbcount2.py now reads the shift from LBC_SHIFT (default 1). At LBC_SHIFT=4 it still reproduces
+  the first count boot's output byte for byte.
+- **Two stages added,** B5TL1's own board stages after the gcc pair:
+  - B5-505.mcf_r, native a1daec395a9e7260;
+  - B5-544.nab_r, native da57e5473a33e6fd.
+  Both are equal to perf/cclever/arms/B5TL1's strip.dom.
+- **New hashes.** The order is now imagick (control), gcc B5, gcc PLM, mcf B5, nab B5, perl B5, perl PLM.
+
+  | file | sha256 (first 16) |
+  |---|---|
+  | initramfs | 8e6ecd8cb3e87a1e |
+  | make.sh | a30c719994dc81c2 |
+  | drive.py | 979f39efbe9c591d |
+  | lbcount2.py | 3bd10fb7e3167c38 |
+
+**The F1 census: f1count.py (c714232e5ea1e003, c4/lbcount2).**
+- **Which ops.** A FLU op is scc, cincoffset, cincoffsetimm, shrink, shrinkto, movc, lcc, seal, init or cderive. Its
+  register is the encoded rs1 field, as rtl read issue_read_operands.sv:641-661 and ariane_pkg.sv:1215 at b42c8c644.
+- **Static shapes,** in address order:
+  - **(a)** rd ≠ rs1, and one of the next 4 instructions reads rs1 before anything writes it. The scan stops after a
+    branch or jump.
+  - **(b)** the previous instruction is a FLU op with the same rs1.
+  - **(b4)** the previous FLU op within 4 instructions, with no branch between, has the same rs1.
+  - **(c)** ldc and stc.
+- **Dynamic counts.** A site's count is its PC's bucket delta over the command's window. A .dom's PCs map to its ELF
+  by its enters base; test.pl's leaves map through each .perl-native base. Only the B5 stages are read.
+- **Static control (f1ctl.s, 295e700cd6479af7, assembled by llvm-c9's llvm-mc).** Each shape is planted with its near
+  misses: rd = rs1; rs1 redefined before the read; the read 5 instructions later; a branch between two same-rs1 ops.
+  It reads exactly as planted: FLU 10, (a) 3, (b) 1, (b4) 2, ldc 1, stc 1. Two of the (a) hits are the back-to-back
+  same-rs1 pairs, whose second op is itself a reader.
+- **Static census of the B5TL1 images** ((a) as a share of FLU sites): gcc 8.2 %, perlbench 10.5 %, mcf 13.1 %, nab
+  10.5 %, lbm 12.4 %, xz 11.6 %, imagick 9.1 %, x264 10.3 %. The runtime lane's own census reads 12-17 % under its
+  definition.
+- **Checks:**
+  - every B5 command's per-PC sum over its image equals lbcount2.py's image count for that command, exactly;
+  - the shift is 1;
+  - every leaf base maps every PC to one ELF offset.
+  If any fails, the F1 rows are not read. The instruction-count rows stand on their own.
+- **No values are predicted.** It is a census. rtl's per-op costs turn it into a ceiling afterwards.
