@@ -128,6 +128,20 @@ captures before landing. Its corrections are included here.
    - **The cause is still open.** HPMx (the (c) kernel with Sstc off) times like (b), so the misses follow the timer
      path and not the kernel image. At 100 Hz, the extra ~38,000 misses/s are ~380 per tick if they are tick-bound.
      Whether they are tick-bound, or bound to perl's own native time reads, is not measured.
+   - **Not a core mechanism (the rtl lane, sim, capstone-ariane sstci 4a07156ae, pre-registered at cafdac8e6).**
+     - The setup: eb0eed044, with U running straight-line code of 24 or 40 KiB, and S re-arming the timer (B) by ecall to
+       M or (C) by csrw stimecmp. Arm (F) is C plus B's two namespace-key edges, done from S.
+     - Per tick above no timer, at 40 KiB: B 1.14, C 0.94, F 1.03 L1I misses. At 24 KiB every arm is under 0.2.
+     - Silicon's difference is about 380 per tick, two orders of magnitude more. So the timer re-arm path does not by
+       itself evict or invalidate the I$.
+     - From source: I$ invalidation comes only from fence.i or the I$ enable's rising edge, and ITLB flushes only from
+       sfence.vma. None is on either timer path.
+   - **Not the kernel's tick path either.** Over pass D's busy1 window (the 113 s shell loop before perl, ~11,350
+     ticks), (c) takes FEWER L1I misses than (b): 14.78 M and 14.80 M against 15.93 M and 15.93 M. The hash loop after
+     perl is also lower in (c). If the tick path itself added ~380 misses per tick, that loop would show +4.3 M. The
+     extra misses are perl's alone.
+   - **Still open, two branches:** the tick evicts perl's near-capacity working set differently, or perl itself
+     executes differently under (c). A kernel-side bracket (L1I misses at IRQ entry and exit) separates them.
 
 ## What it means
 
