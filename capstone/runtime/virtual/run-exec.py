@@ -20,6 +20,7 @@ from pathlib import Path
 import re
 import shutil
 import subprocess
+import trap_platform
 
 HERE = Path(__file__).resolve().parent
 SCRIPT = r'''#!/bin/sh
@@ -125,6 +126,7 @@ def main():
     p.add_argument('--work', type=Path, required=True)
     p.add_argument('--timeout', type=int, default=600)
     a = p.parse_args()
+    trap_platform.refuse_trap_kit(a.images, p, "not migrated: not one of the landing gates; the module launcher's exec contract")
     a.work.mkdir(parents=True, exist_ok=False)
     stage = a.work / 'stage'; stage.mkdir()
     inputs = {'qemu': a.qemu, 'application': a.application, 'helper': a.helper,

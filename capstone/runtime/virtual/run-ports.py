@@ -8,6 +8,7 @@ import re
 import shutil
 import subprocess
 import sys
+import trap_platform
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[2]
@@ -80,6 +81,7 @@ def main():
                    help='Use the source recipe M5 image, whose successful exit status is 5')
     p.add_argument('--omit-application', choices=('cpython', 'postgres', 'ffmpeg', 'tshark'))
     a = p.parse_args()
+    trap_platform.refuse_trap_kit(a.images, p, 'not migrated: not one of the landing gates')
     a.work.mkdir(parents=True, exist_ok=False)
     stage = a.work/'stage'
     stage.mkdir()

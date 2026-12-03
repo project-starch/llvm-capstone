@@ -1,25 +1,16 @@
-"""The platform words the runners read, now those of the trap route (trap_platform.py).
+"""The names the trap-route runner forms of runtime/trap-route-tools (ed8cc375c2b1) import, answered by
+trap_platform.py, so that a runner or tool written against them keeps working on this tree.
 
-The kernel runs a protected program as an ordinary Linux task through its .dom
-loader (sublet.dom_binfmt=1). A runner loads no module, passes no supervisor
-slot count and starts every image through the kit's `adapter/capstone-vexec`,
-which is now the shell script trap-vexec.sh. It prints the launcher's
-`domain fault` line from the kernel's fault line.
-
-This module keeps the names the runners import, so they need no change:
-
-  kernel_arguments()   the words for the kernel command line
-  cpu_properties()     the words for QEMU's -cpu string, without the model
-  GUEST_MEMORY         QEMU's -m value
-  admit()              fails the gate script unless the kernel runs protected programs
-  leave()              reports that no loadable Capstone module is present
-
-The supervisor slot count of the deleted route is gone. The functions still
-take it, so old callers work, and ignore it.
+The gate runners here import trap_platform directly and select the route with --route; this module only keeps the
+older names alive. Unlike those forms it never maps a capstone_vm.X kernel word onto the trap route silently:
+trap_platform.kernel_arguments refuses one, because the trap route has no module parameters (the node quotas are
+sublet.node_* words, see run-nodes.py). admit() checks that the kernel runs protected programs, but it cannot print
+the TRAP_ROUTE line run-arm.sh ROUTE=trap reads back (that needs the booted Image's hash, trap_platform.admit), so a
+gate that uses it is refused by that readback rather than passed.
 """
 import trap_platform
 
-KERNEL_PARAMETERS = trap_platform.KERNEL_PARAMETERS
+KERNEL_PARAMETERS = (trap_platform.LOADER_WORD,)
 DEFAULT_SUPERVISOR_SLOTS = 1
 CPU_PROPERTIES = trap_platform.CPU_PROPERTIES
 GUEST_MEMORY = trap_platform.GUEST_MEMORY
@@ -29,7 +20,7 @@ ADAPTER_FILES = (LAUNCHER,)
 
 
 def kernel_arguments(supervisor_slots=DEFAULT_SUPERVISOR_SLOTS, extra=()):
-    """The trap route's kernel words. capstone_vm.X words in EXTRA become sublet.X or drop out."""
+    """The trap route's kernel words (the slot count of the module route is ignored)."""
     return trap_platform.kernel_arguments(extra)
 
 
@@ -39,20 +30,16 @@ def cpu_properties(supervisor_slots=DEFAULT_SUPERVISOR_SLOTS):
 
 
 def supervisor_slots_from_environment():
-    """The deleted route's slot count. The trap route has none; the default keeps old callers working."""
+    """The module route's slot count; the trap route has none."""
     return DEFAULT_SUPERVISOR_SLOTS
 
 
 def admit():
-    """The guest shell line that stands where `insmod capstone_vm.ko` stood."""
+    """The guest line that stands where `insmod capstone_vm.ko` stood: the kernel must run protected programs."""
     return f'./{LAUNCHER} --platform || exit 1'
 
 
 def leave(prefix=''):
-    """The guest shell lines that stand where `rmmod capstone_vm` stood.
-
-    Nothing is unloaded. The line `<PREFIX>CLEANUP:0` says that no loadable Capstone module is
-    present, which is what a trap-route kit requires.
-    """
-    return ("! grep -q '^capstone_vm ' /proc/modules\n"
-            f'echo {prefix}CLEANUP:$?')
+    """The guest lines that stand where `rmmod capstone_vm; echo <PREFIX>CLEANUP:$?` stood: no protected context
+    is left (trap_platform.leave)."""
+    return trap_platform.leave(prefix)

@@ -1,22 +1,5 @@
 # Virtual C applications on Linux
 
-On `native/linux-task-integration`, the adapter is now **built-in and native-only**.
-Use [install-native-task.sh](install-native-task.sh) with the matching patched
-Linux tree and the [native task guide](tests/native-task/README.md). The device
-ioctl entry, control descriptor and scalar userspace trampoline have been removed.
-An external module build is rejected. For the rebased checkout and processor
-contract, start with the [RTL handoff](../../docs/plans/native-task-rtl-handoff.md). Required native admission options must all
-be enabled; disabling one cannot select an older execution path. Native exchange
-and direct-I/O ABIs remain supported. Required Linux helpers now use direct,
-typed internal calls; the installer installs their common header and applies
-the final helper-internalization patch.
-
-The loadable-module, ownership and pthread descriptions below document the
-historical dev profile and its archived evidence. They are not build or execution
-instructions for this native-only branch. The pre-cleanup ten-entry SPEC result
-remains pinned to its original kernel; the cleanup requires its own qualification.
-
-
 The virtual stack, node growth and local mallocng are merged on `dev`.
 The managed lifetime ISA is pinned at QEMU `ea57497908` (dev's capstone-qemu
 pin since 57ce67cf6258: CREVOKE takes the object alone, CRENEW is added; the
@@ -678,6 +661,19 @@ INCOMPLETE, never IDENTICAL. Prebuilt application images from an older image ABI
 the launcher in both arms, and their rows used to compare as a match while neither had run.
 `gates/test_compare.py` is the comparator's host test: it plants each such omission and requires
 INCOMPLETE.
+
+On the trap route (Line B), `ROUTE=trap gates/run-arm.sh --mode off OUT` runs seven of the gates on a trap kit
+(`trap_platform.py make-kit`: QEMU, a kernel with the trap route and its .dom loader, keep-tags firmware, a busybox
+`rootfs.cpio`, and `adapter/capstone-vexec` = `trap-vexec.sh`). The kernel runs every image as an ordinary process, so
+no module is loaded: each runner takes `--route trap`, its guest checks that the kernel admits protected programs and
+prints `TRAP_ROUTE:<sha256 of the booted Image>` where the module route logged its mode lines, and `rmmod`'s place is
+taken by `sublet.live_contexts` reading 0. run-arm.sh and `compare.py` (which reads `OUT/route`) check those lines
+the way they check the mode lines. pin-ahead and step-hooks are retired on that route, and so are the checks that read
+module records (the launcher's `CAPSTONE_VM_STATS`, `fault_ahead_max`, the launcher trace, the CV_TOUCH census, the
+FOLL_PIN and service-11 counts) and the contract modes that call the module's services: those are compiled out under
+`CAPSTONE_RUNTIME_TRAP`, which the trap SDK defines, and a module build of the same contract source is byte-identical.
+The node quotas are kernel parameters (`sublet.node_*`), so the nodes gate boots once per set. The trap kernel of the
+gates has no ext4: `trap_platform.py` stages each boot in the initramfs and copies it into a tmpfs at `/mnt/vm`.
 
 The runtime gate runs with the module's shipped defaults, adaptive window on,
 except for the three `contract.dom ok argument` launches (normal, parallel_one,

@@ -124,6 +124,8 @@ static void check_file(int fd, char *buffer, char value)
     assert(read(fd, buffer, 1) == 0);
 }
 
+#ifndef CAPSTONE_RUNTIME_TRAP /* the module launcher's exit-word, transport and fallback services: not on the trap route */
+#line 127
 /* A worker's exit word in a page of the MAIN stack that nothing has touched (exit_word_worker):
  * the launcher stores 0 into it through Linux when the worker exits, and the main thread then
  * stores a pointer -- a capability, with its tag -- next to it. The module must admit the page
@@ -202,6 +204,8 @@ static void *identity_second(void *arg)
     while (identity_state < 4) { }
     return arg;
 }
+#endif
+#line 205
 static void *allocator_worker(void *arg)
 {
     for (unsigned i=0; i<8; ++i) {
@@ -217,6 +221,8 @@ static void *allocator_worker(void *arg)
     return arg;
 }
 
+#ifndef CAPSTONE_RUNTIME_TRAP
+#line 220
 /* Raw exits deliberately keep their slots. Exhaust all 63, then four raw
  * contexts sharing the main TLS and default transport write checked records.
  * Join before reading: all 4096 bytes fit even the minimum Linux pipe size,
@@ -321,6 +327,8 @@ static int fallback_contract(void)
     return !(fallback == FALLBACK_THREADS && !bad && gp_slot() == 0 &&
              pthread_slots == FALLBACK_THREADS && !pthread_bad);
 }
+#endif
+#line 324
 
 /* Abandon a default-transport round from its signal handler. The observer
  * has a private transport so it can report without touching the stranded
@@ -431,7 +439,11 @@ static void *private_tls_other(void *arg)
 
 int main(int argc, char **argv)
 {
+#ifndef CAPSTONE_RUNTIME_TRAP
+#line 434
     if (argc == 2 && !strcmp(argv[1], "fallback")) return fallback_contract();
+#endif
+#line 435
     if (argc == 2 && !strcmp(argv[1], "identity-exit")) return abandoned_contract(0);
     if (argc == 2 && !strcmp(argv[1], "identity-jump")) return abandoned_contract(1);
     if (argc == 2 && !strcmp(argv[1], "private-tls")) {
@@ -570,6 +582,8 @@ int main(int argc, char **argv)
     assert(!pthread_join(b, &result) && result == &values[1]);
     puts("VIRTUAL_PTHREAD_OK concurrent_allocator_remap");
 
+#ifndef CAPSTONE_RUNTIME_TRAP /* transport_identity, transport_lifetime */
+#line 573
     {
         assert(!pipe(identity_pipe));
         assert(!pthread_create(&a, NULL, identity_first, &values[0]));
@@ -615,6 +629,8 @@ int main(int argc, char **argv)
             printf("VIRTUAL_PTHREAD_TRANSPORT_OWNER_ERRNO:%d\n", transport_own_unmap);
         else puts("VIRTUAL_PTHREAD_OK transport_lifetime");
     }
+#endif
+#line 618
 
     /* Before the exit-word case, whose check reads its page's touch line from the kernel log:
      * the threads below admit ~70 MiB of transports, one diag_admit line per page, and would roll
@@ -662,6 +678,8 @@ int main(int argc, char **argv)
             reused_max && reused_max < 64 * 16 && handler_slot == main_slot && handler_wrote == 1)
             puts("VIRTUAL_PTHREAD_OK context_identity");
     }
+#ifndef CAPSTONE_RUNTIME_TRAP /* the exit word */
+#line 665
     {
         volatile char slab[64 * 4096];   /* 64 pages of the main stack nothing writes */
         /* Pointer arithmetic, never an integer cast back to a pointer: the word's pointer must
@@ -684,5 +702,7 @@ int main(int argc, char **argv)
         *(void *volatile *)((char *)exit_word + 16) = &values[0];
         puts("VIRTUAL_PTHREAD_OK exit_word_untouched_stack");
     }
+#endif
+#line 687
     return 0;
 }
