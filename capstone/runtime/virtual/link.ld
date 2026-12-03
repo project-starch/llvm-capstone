@@ -205,7 +205,6 @@ SECTIONS {
   ASSERT(ADDR(.text) == 0x10000 && SIZEOF(.text) >= 2048,
          "gp's front margin: .text must open the image and be at least 2 KiB")
 
-  .capstone_virtual 0 : { KEEP(*(.capstone_virtual)) }
 
   /DISCARD/ : {
     *(.comment)

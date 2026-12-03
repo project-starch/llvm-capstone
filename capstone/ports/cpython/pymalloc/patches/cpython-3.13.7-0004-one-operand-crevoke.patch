@@ -1,4 +1,4 @@
-Subject: [PATCH 4/4] End a block's lifetime with the one-operand CREVOKE
+Subject: [PATCH 4/4] End a block's lifetime with the one-operand CREVOKE, and take obmalloc's own path when CDERIVE fails
 Upstream: CPython 3.13.7
 Upstream-Archive: https://www.python.org/ftp/python/3.13.7/Python-3.13.7.tgz
 Upstream-SHA256: 6c9d80839cfa20024f34d9a6dd31ae2a9cd97ff5e980e969209746037a5153b2
@@ -15,12 +15,26 @@ revocations by capstone_cap_release, as the interpreter's patch 0014 does:
 
 - pymalloc_free ends the block through the client's reference. CREVOKE
   faults when that reference is stale, so a double free stops there.
-- pymalloc_realloc ends the client's child the same way before it issues
+- pymalloc_realloc ends the client's child the same way, after it has issued
   one of the new length for a block that stays.
+
+It also gives the protection obmalloc's own failure paths, as 0014 does. When
+the lifetime table has no slot left and cannot grow, CDERIVE returns an
+untagged 0:
+
+- new_arena gives the arena back and fails;
+- pymalloc_alloc gives the block back to its pool (pymalloc_give_back) and
+  returns NULL, and a NULL block is never passed to block_issue;
+- the in-place realloc derives the new child before it ends the old one, and
+  returns NULL with the old block intact.
+
+And the arena release in insert_to_freepool ends arena_life (CREVOKE) before
+it gives the arena back, so every block still issued from the arena ends with
+it: the port's arena allocator hands the same memory out again.
 
 arena_life stays the parent every block is derived from. It is no longer an
 operand of the revocation. Patch 0003 alone remains the bitstream's variant
-(--variant protected).
+(--variant protected), with its original failure behaviour.
 
 --- a/Include/internal/pycore_obmalloc.h
 +++ b/Include/internal/pycore_obmalloc.h
@@ -31,34 +45,125 @@ operand of the revocation. Patch 0003 alone remains the bitstream's variant
 -    /* Sublet: the arena's child lifetime (CDERIVE), which carries MANAGE.
 -     * Every block handed out is derived from it and revoked through it. */
 +    /* Sublet: the arena's child lifetime (CDERIVE). Every block handed out
-+     * is derived from it. A block ends through its own reference. */
++     * is derived from it, so every block lies below it. */
      void *arena_life;
  
      /* Pool-aligned pointer to the next pool to be carved off. */
 --- a/Objects/obmalloc.c
 +++ b/Objects/obmalloc.c
-@@ -2506,11 +2506,11 @@
-     if (UNLIKELY(!address_in_range(state, p, pool))) {
+@@ -1904,15 +1904,25 @@
+         unused_arena_objects = arenaobj;
+         return NULL;
+     }
+-    arenaobj->address = (uintptr_t)address;
+     {
+         /* The arena's child, at its own address within whatever capability
+-           the arena allocator returned. */
++           the arena allocator returned. Without a lifetime left (CDERIVE's
++           untagged 0) the arena goes back as when the allocation fails. */
+         capstone_cap_slot slot;
+         capstone_cap_store(&slot, address);
+         arenaobj->arena_life = capstone_cap_derive(
+             address, (uintptr_t)address - capstone_cap_base(&slot), ARENA_SIZE);
+     }
++    if (arenaobj->arena_life == NULL) {
++#if WITH_PYMALLOC_RADIX_TREE
++        arena_map_mark_used(state, (uintptr_t)address, 0);
++#endif
++        _PyObject_Arena.free(_PyObject_Arena.ctx, address, ARENA_SIZE);
++        arenaobj->nextarena = unused_arena_objects;
++        unused_arena_objects = arenaobj;
++        return NULL;
++    }
++    arenaobj->address = (uintptr_t)address;
+ 
+     ++narenas_currently_allocated;
+     ++ntimes_arena_allocated;
+@@ -2202,6 +2212,10 @@
+                                nbytes ? nbytes : 1);
+ }
+ 
++/* Sublet: link obmalloc's own pointer P back into its pool, as pymalloc_free
++ * does once the client's lifetime of the block has ended. */
++static int pymalloc_give_back(OMState *state, pymem_block *p);
++
+ /* Sublet: the length a client's block was issued with. */
+ static size_t
+ block_requested(void *p)
+@@ -2263,7 +2277,18 @@
+         bp = allocate_from_new_pool(state, size);
+     }
+ 
+-    return block_issue(state, bp, nbytes);
++    /* No arena could be had: NULL, as upstream. */
++    if (UNLIKELY(bp == NULL)) {
++        return NULL;
++    }
++    void *issued = block_issue(state, bp, nbytes);
++    if (UNLIKELY(issued == NULL)) {
++        /* The table has no lifetime left (CDERIVE's untagged 0): the block
++           goes back to its pool, and the request fails as when no arena can
++           be had. */
++        pymalloc_give_back(state, bp);
++    }
++    return issued;
+ }
+ 
+ 
+@@ -2408,7 +2433,10 @@
+         arena_map_mark_used(state, ao->address, 0);
+ #endif
+ 
+-        /* Free the entire arena. */
++        /* Free the entire arena. Sublet: end arena_life first, and with it
++           every block still issued from this arena: the arena allocator may
++           hand the same memory out again. */
++        capstone_cap_release(ao->arena_life);
+         _PyObject_Arena.free(_PyObject_Arena.ctx,
+                              pym_arena_pointer(ao->address), ARENA_SIZE);
+         ao->address = 0;                        /* mark unassociated */
+@@ -2507,11 +2535,18 @@
          return 0;
      }
--    /* We allocated this address. End the client's lifetime of the block;
+     /* We allocated this address. End the client's lifetime of the block;
 -       CREVOKE faults on a reference that is not a live block of this arena,
 -       so a double or foreign free stops here. POOL_ADDR resolved the pool by
-+    /* We allocated this address. End the client's lifetime of the block.
-+       The client's reference is the only operand, and CREVOKE faults when it
-+       is stale, so a double free stops here. POOL_ADDR resolved the pool by
-        address, so obmalloc continues with its own pointer. */
+-       address, so obmalloc continues with its own pointer. */
 -    capstone_cap_revoke_child(allarenas[pool->arenaindex].arena_life, p);
+-    p = (pymem_block *)pool + ((uintptr_t)p - (uintptr_t)pool);
++       CREVOKE faults on a stale reference, so a double free stops here.
++       POOL_ADDR resolved the pool by address, so obmalloc continues with its
++       own pointer. */
 +    capstone_cap_release(p);
-     p = (pymem_block *)pool + ((uintptr_t)p - (uintptr_t)pool);
++    return pymalloc_give_back(
++        state, (pymem_block *)pool + ((uintptr_t)p - (uintptr_t)pool));
++}
++
++static int
++pymalloc_give_back(OMState *state, pymem_block *p)
++{
++    poolp pool = POOL_ADDR(p);
  
      /* Link p to the start of the pool's freeblock list.  Since
-@@ -2627,7 +2627,7 @@
+      * the pool had at least the p block outstanding, the pool
+@@ -2626,10 +2661,17 @@
+            size can be shaved off. */
          if (4 * nbytes > 3 * size) {
              /* It's the same, or shrinking and new/old > 3/4. The block stays;
-                its client lifetime is replaced by one of the new length. */
+-               its client lifetime is replaced by one of the new length. */
 -            capstone_cap_revoke_child(allarenas[pool->arenaindex].arena_life, p);
-+            capstone_cap_release(p);
-             *newptr_p = block_issue(
+-            *newptr_p = block_issue(
++               its client lifetime is replaced by one of the new length. The
++               new one begins before the old one ends, so that without a
++               lifetime left the realloc fails with the old block intact. */
++            void *issued = block_issue(
                  state, (pymem_block *)pool + ((uintptr_t)p - (uintptr_t)pool), nbytes);
++            if (UNLIKELY(issued == NULL)) {
++                *newptr_p = NULL;
++                return 1;
++            }
++            capstone_cap_release(p);
++            *newptr_p = issued;
              return 1;
+         }
+         size = nbytes;
