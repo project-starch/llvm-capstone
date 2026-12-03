@@ -30,6 +30,9 @@
  * the run lengths of consecutive members to one tag word (64 or more in the last bin).
  * Coalescing: for each TAG_WR, is there an earlier TAG_WR to the same tag word among the previous 7 / 31 in-scope
  * stores (of any page)? N is a write-buffer depth counted in stores.
+ * Also, for splitting silicon's ev28 (Amendment 2): every executed instruction (any privilege, counted per
+ * translation block, so an exception's partial block over-counts slightly), and executed CPTAG (custom-0 0x0b funct3 6;
+ * imm 0 query, 1 acknowledge), any privilege.
  * A HINT "addi x0,x0,0x700+n" (capmix3's mark1/mark2) writes SNAP n with every counter; the reader subtracts.
  * args: out=<file> */
 #include <glib.h>
@@ -97,6 +100,7 @@ static const char *kname[K_N] = { "load", "store", "amo", "ldc", "stc", "cldraw"
 static uint64_t kexec[K_N];                     /* U-mode executions by class */
 static uint64_t tcg_ld[4], tcg_st[4], cap_ld[4], cap_st[4];   /* accesses seen, by privilege */
 static uint64_t out_scope, io_acc, nohw_acc;
+static uint64_t insns, cptag_q, cptag_a, cptag_other;
 static uint64_t ld_marked, twc_fill, st_marked, freed[4], tagwr[4], tagfill, twc_inval, co8, co32;
 static Census cw, cu;                           /* TAG_WR stream; U-mode store stream */
 static uint64_t sring[32], sseen;               /* last 32 in-scope stores: tag word << 1 | is TAG_WR */
@@ -246,6 +250,19 @@ static void on_class(unsigned int vcpu, void *ud)
     }
 }
 
+static void on_cptag(unsigned int vcpu, void *ud)
+{
+    (void)vcpu;
+    uintptr_t imm = (uintptr_t)ud;
+    if (imm == 0) {
+        cptag_q++;
+    } else if (imm == 1) {
+        cptag_a++;
+    } else {
+        cptag_other++;
+    }
+}
+
 static void put(const char *name, const uint64_t *h, int n)
 {
     fprintf(out, " %s", name);
@@ -276,6 +293,8 @@ static void snap(const char *label)
     put("tcg_st", tcg_st, 4);
     put("cap_ld", cap_ld, 4);
     put("cap_st", cap_st, 4);
+    fprintf(out, " insns %" PRIu64 " cptag_q %" PRIu64 " cptag_a %" PRIu64 " cptag_other %" PRIu64, insns, cptag_q,
+            cptag_a, cptag_other);
     fprintf(out, " out_scope %" PRIu64 " io %" PRIu64 " nohw %" PRIu64 " ld_marked %" PRIu64 " twc_fill %" PRIu64
             " st_marked %" PRIu64 " tagfill %" PRIu64 " twc_inval %" PRIu64 " co8 %" PRIu64 " co32 %" PRIu64
             " stores %" PRIu64, out_scope, io_acc, nohw_acc, ld_marked, twc_fill, st_marked, tagfill, twc_inval,
@@ -327,11 +346,19 @@ static void tb_trans(qemu_plugin_id_t id, struct qemu_plugin_tb *tb)
 {
     (void)id;
     size_t n = qemu_plugin_tb_n_insns(tb);
+    qemu_plugin_register_vcpu_tb_exec_inline(tb, QEMU_PLUGIN_INLINE_ADD_U64, &insns, n);
     for (size_t i = 0; i < n; i++) {
         struct qemu_plugin_insn *in = qemu_plugin_tb_get_insn(tb, i);
         const uint8_t *d = qemu_plugin_insn_data(in);
         size_t len = qemu_plugin_insn_size(in);
         int k = insn_class(d, len);
+        if (len == 4) {
+            uint32_t w = d[0] | d[1] << 8 | d[2] << 16 | (uint32_t)d[3] << 24;
+            if ((w & 0x7f) == 0x0b && ((w >> 12) & 7) == 6) {
+                qemu_plugin_register_vcpu_insn_exec_cb(in, on_cptag, QEMU_PLUGIN_CB_NO_REGS,
+                                                       (void *)(uintptr_t)(w >> 20));
+            }
+        }
         if (k >= 0) {
             qemu_plugin_register_vcpu_insn_exec_cb(in, on_class, QEMU_PLUGIN_CB_NO_REGS, (void *)(uintptr_t)k);
         }
@@ -376,7 +403,7 @@ QEMU_PLUGIN_EXPORT int qemu_plugin_install(qemu_plugin_id_t id, const qemu_info_
     char hook[32];
     snprintf(hook, sizeof(hook), "%" PRIxPTR, (uintptr_t)cap_hook);
     setenv("CAPSTONE_TWC_HOOK", hook, 1);
-    fprintf(out, "TWCENSUS v2 tagbyte=0x%llx+(pa>>4) tagword=tagbyte>>3 twc=%u direct runmax=%d scope=[0x%llx,0x%llx)\n",
+    fprintf(out, "TWCENSUS v2 insns cptag tagbyte=0x%llx+(pa>>4) tagword=tagbyte>>3 twc=%u direct runmax=%d scope=[0x%llx,0x%llx)\n",
             TAGBASE, TWC_N, RUNMAX, MEMBASE, TAGBASE);
     qemu_plugin_register_vcpu_tb_trans_cb(id, tb_trans);
     qemu_plugin_register_atexit_cb(id, at_exit, NULL);

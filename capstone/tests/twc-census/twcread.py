@@ -11,7 +11,7 @@ Missing data, a SNAP count other than 2, or a missing hash is an ERROR (exit 1).
 import re, sys
 def die(m): print('ERROR', m); sys.exit(1)
 L = open(sys.argv[1]).read().splitlines()
-if not L or not L[0].startswith('TWCENSUS v2 '): die('no TWCENSUS v2 header in ' + sys.argv[1])
+if not L or not L[0].startswith('TWCENSUS v2 insns cptag '): die('no TWCENSUS v2 (insns, cptag) header in ' + sys.argv[1])
 snaps = [l for l in L if l.startswith('SNAP ')]
 if [s.split()[1] for s in snaps] != ['1', '2']: die(f'SNAP labels {[s.split()[1] for s in snaps]}, want [1, 2]')
 W = {'tcg_ld': 4, 'tcg_st': 4, 'cap_ld': 4, 'cap_st': 4, 'freed': 4, 'tagwr': 4}
@@ -60,7 +60,20 @@ for s, name in (('tw', 'TAG_WR stream'), ('us', 'U-mode store stream (v1 upper b
     if nr <= 0: die(f'{s}: no closed runs')
     print(f'  runs: {nr:,} closed; mean length {sum(i * c for i, c in enumerate(r)) / nr:.3f} (>= 64 as 64)')
     print('    run lengths (share of runs): ' + ' '.join(f'{i}:{100 * c / nr:.3f}%' for i, c in enumerate(r) if c and (i <= 16 or i == 64)))
+ins = D['insns']
+if ins <= 0: die('no instructions in the window')
+k = 1000 / ins
+print(f'per 1,000 instructions ({ins:,} executed in the window, any privilege), beside silicon TAGF-gtr:')
+print(f'  ev24 tag reads (TWC fills)          {D["twc_fill"] * k:8.3f}   silicon 4.137')
+print(f'  ev25 marked-page loads freed        {(D["ld_marked"] - D["twc_fill"]) * k:8.3f}   silicon 22.454')
+print(f'  ev26 tag writes (per store, unmerged) {wr * k:6.3f}   silicon 26.782 (per D$ write request)')
+print(f'  ev27 page fills                     {D["tagfill"] * k:8.3f}')
+print(f'  ev6-like: TCG stores, any privilege (no AMOs) {sum(D["tcg_st"]) * k:.3f}   silicon 47.127')
+print(f'CPTAG executed: query {D["cptag_q"]:,}, acknowledge {D["cptag_a"]:,}, other immediates {D["cptag_other"]:,}')
 t = open(sys.argv[2], 'rb').read().decode(errors='replace')
+pg = re.findall(r'@@PGFREE-(BEGIN|END) pgfree (\d+)', t)
+if [x[0] for x in pg] != ['BEGIN', 'END']: die(f'pgfree lines {pg}')
+print(f'pgfree across the window: {int(pg[1][1]) - int(pg[0][1]):,} (begin {int(pg[0][1]):,}, end {int(pg[1][1]):,})')
 m = re.search(r'([0-9a-f]{64})  \./train01\.opts-O3_-finline-limit_50000\.s', t)
 if not m: die('no gcc .s hash in ' + sys.argv[2])
 print('gcc .s', m[1][:16], 'REFERENCE' if m[1].startswith('c786c07f51d56232') else 'NOT THE REFERENCE')

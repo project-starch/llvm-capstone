@@ -166,3 +166,35 @@ beside the result, and not a bar. It assumes "tag operations" means marked-page 
 - 8 / mean(distinct) on the TAG_WR stream lies in [1.5, 3.0]: neither verdict. It sits at or below the U-store stream's,
   because the TWC frees exactly the repeats that follow a load.
 - The model reproduces silicon within the bands above.
+
+## Amendment 2 (2026-12-03 14:40Z, before any boot): counters to split silicon's ev28, and per-1,000-instruction rates
+
+At the runtime lane's request, the v2 boot was stopped while waiting for the QEMU lock. The rtl lane's event
+definitions (b42c8c644 wt_axi_adapter.sv:505-515) show that ev28, the tag FSM's busy cycles, also carries page fills
+and the trap kernel's CPTAG walks. Those walks read up to 33 tag words per query or acknowledge, and arch_free_page
+issues one per freed page. Added, all over the gcc bracket:
+- **Every executed instruction,** any privilege, counted per translation block. That gives per-1,000-instruction
+  rates beside silicon's.
+- **Executed CPTAG,** any privilege (custom-0 0x0b funct3 6), split into query (imm 0) and acknowledge (imm 1).
+- **pgfree from /proc/vmstat,** printed by the stage script right before mark1 and right after mark2, as a check on
+  the CPTAG count.
+- **Page fills** were already counted, as tagfill.
+
+**The model against silicon, re-mapped** to the rtl lane's definitions in place of Amendment 1's assumption. Per 1,000
+instructions:
+- TWC fills against ev24 (tag reads: marked-page loads that missed);
+- marked-page loads freed against ev25 (loads only);
+- TAG_WR against ev26 (tag writes);
+- tagfill against ev27.
+ev26 counts D$ write requests after the write buffer merges stores, while the model counts store instructions, so the
+model's TAG_WR can only read at or above ev26 for the same stream. The bands for "reproduces silicon": ev24 and ev25
+within ±25 %, and TAG_WR between 1.0× and 1.6× ev26. These are reported beside the result, not bars.
+
+**Files:**
+- twcensus.c 7946b0703565a969 (.so 0f09ecfb16dbc148);
+- twcread.py ff3e877124c2a38c;
+- ctlread.c bd093fc6d9aad68a, whose planted 40 TAG_WR in 10,000 instructions reads 4.000 per 1,000;
+- make.sh 714b5aae84abec6d, image initramfs 3c918798f1f2adca;
+- ctl.c is unchanged, still 20/20.
+
+The QEMU, the rule and its prediction are unchanged.
