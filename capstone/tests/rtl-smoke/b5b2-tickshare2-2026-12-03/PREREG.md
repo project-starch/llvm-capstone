@@ -80,3 +80,20 @@ The twin read goes into Amendment 1, before any boot.
 
 - Where the per-instruction residual goes.
 - Anything about the +Spatial arm. It is not run here, and CS shares are assumed to be CF's.
+
+## Amendment 1 (runtime lane, 2026-12-03): the twin read; before any boot
+
+**CF250-ft** ran by nested's twin-ft recipe (twin-ft250.sh: the payload's own Image, fw-y, 962M, qemu-crv). It matches
+nested's CF twin (fulltest/twin-ft1cf) exactly:
+- test.out sha16 d9e88cdc9c12ac02 (leaky-magic.t only, as nested's CF), and makerand.out 539d02dc10fabf70;
+- grade v2 reads the same MISS as nested's CF twin, and their grade texts are identical apart from times and addresses.
+
+So the patched HZ=250 kernel does the same work as nested's loader kernel kcf, which was the matching condition.
+
+**CF250-gtr** ran by camp-twin's recipe and graded PASS: `B5B2-SPECCHAIN C=ok B5TL1-502.gcc_r=PASS done=yes`.
+
+The other images use kernels and overlays already twinned in b5b2-tickshare (Amendment 1) and in their own kits.
+- **Read gate.** Each stage's own kit's, with the board lane's bounds. CF ft's grade is the full test's MISS by
+  design; it reads as nested's kit reads it (results-ft.py).
+- **Size proofs.** Boot 01 (gtr) on each arm is that arm's size proof: 1,024 B above the largest plain bake on its seal.
+- **Tier 1.** CF250-ft (boot 05) is the new patched kernel's Tier 1.
