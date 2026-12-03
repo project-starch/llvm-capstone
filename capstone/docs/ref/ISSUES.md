@@ -12291,9 +12291,13 @@ Read the `scc` target (0xf1b90 = net, 720 B) and the object at 0xf1e60 (`opt`).
 ### C-88 — the measured trap runtime (sdk-traplean1, alloc-lean) is not on dev: dev cannot rebuild the SDK the Line B campaign's Full and +Spatial rows ran on `OPEN — recorded 2026-12-03 at the runtime lane's request; landing is the lead's decision (plans/2026-11-25-line-b-final-campaign.md, audit of 2026-11-28)`
 
 **What happens.**
-- B5TL1's SDK, `c4/b5b2spec/sdk-traplean1`, was built from llvm-capstone tree ba87c530a8f6. This comes from the BEGIN
-  line of `sdk-build-traplean1.log`, 2026-11-25.
-- That commit is on `origin/runtime/trap-alloc-lean` only. `git merge-base --is-ancestor ba87c530a8f6 origin/dev`
+- B5TL1's SDK, `c4/b5b2spec/sdk-traplean1`, is the source of `afeace3b2e0d` ("HEAP_MAPPING_REUSE ported"). The entry
+  first said ba87c530a8f6, from the BEGIN line of `sdk-build-traplean1.log` (2026-11-25), which records the worktree's
+  HEAD. **Corrected 2026-12-03:** that worktree carried the uncommitted mapping-reuse port. Rebuilt by the same
+  script, ba87c530a8f6 gives a different application runtime: mapping.c.obj and malloc-mapping.c.obj lack
+  `__heap_protected` and the reuse counters. afeace3b2e0d reproduces all three measured archives byte for byte: libc
+  2a42a0cb7351e36e, runtime e1a30f9bd74f6120, builtins 70a54a204073e021.
+- That commit is on `origin/runtime/trap-alloc-lean` only. `git merge-base --is-ancestor afeace3b2e0d origin/dev`
   fails, and `branch -r --contains` lists only that branch.
 - The branch is 154 commits ahead of dev; `origin/trap/eval`, its base, is 144 ahead.
 - It carries the trap runtime with alloc-lean's mallocng series, the memset capability-zero path and the CRENEW
