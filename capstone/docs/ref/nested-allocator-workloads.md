@@ -9703,6 +9703,130 @@ and the fixtures' protection, including on the forced-failure path. But it does 
 against 104 renewals, and the added work outweighs that: 1,171 more 16-byte capability loads and stores, 1,137 more
 funct7=0x04 ops and 2,071 more base-ISA instructions. Not read: which site costs, and cycles.
 
+### Pre-registration: perl-fullren against perl-full on suns.pl and test.pl on the trap-route twin (written 2026-12-03 21:46 host time (+08), 13:46Z, before the variant's runs; asked by the runtime lane)
+
+**Why.**
+- An independent audit of the dropped levers, asked for by runtime, rated "CRENEW for perl on Line B does not pay" as
+  WEAK. That reading (the result above) was makerand.pl only:
+  - 104 renewals;
+  - 38 removed CDERIVEs;
+  - +4,250 image instructions.
+- makerand frees almost nothing, so the fixed costs of the variant can dominate there.
+- oneop read the lever paying on suns.pl, on the 5.22 port with the one-operand shim:
+  - heads: 13.51 per removed CDERIVE (5.36);
+  - bodies: 10.04 per removed CDERIVE, 837,769 removed;
+  - hash entries: +5.06 per issue over 52,391 issues.
+- runtime asks for the same arms on suns.pl and on test.pl, the paper's footing.
+
+**Arms.** perl-full (`b4eb3e6f…`) and perl-fullren (`d5cb32d6…`), both unchanged from the makerand pre-registration
+above. perl-stock (`f3c8c80d…`, B5TL1's own image) is used for calibration only.
+
+**Stages** (`<hdd>/nested/b5b2/ports/renew2/make-renew2.py` `04d2d2a5…`; per-arm sha256 manifests beside each stage):
+- **suns.pl** (`B5TL1T-500.perlbench_r`): the port's makerand stage, with these changes:
+  - its command is SPEC's train `-I. -I./lib suns.pl > suns.out`, as the FRCDKMSa3 train stage runs it;
+  - its inputs are that stage's `suns.pl`, `WORDS` and `lib/`;
+  - plan.json is cut to that command and its specdiff against `data/train/output/suns.out` (`01688ea0…`).
+  - It boots as the makerand reading did: Image.twin `749fed26`, wide grants, init-twin. The stage bound is 3,600 s
+    (init-twin) and the boot's silence limit 21,600 s.
+- **test.pl** (`B5TL1Q-500.perlbench_r`): the perl full test's CF overlay (`fulltest/ovl1/cf`):
+  - its stage is renamed, `/stages.order` and `/stages.bound` name only that stage, and the image is replaced;
+  - it runs makerand.pl, then test.pl;
+  - the stage bound is 21,600 s (`/stages.bound`) and the boot's silence limit 7,200 s.
+  - It boots as `fulltest/twin-ft.sh` replays CF:
+    - the CF payload's Image (`pay-kcf-1`, `743df740`), which has the pselect6 loader and its own overlay built in;
+    - the base rootfs plus the overlay as -initrd;
+    - no wide grants.
+  - The built-in overlay's stage never runs. The calibration's t-stock boot is the check of that: its log must name
+    B5TL1Q only.
+- Neither stage has an env seed: SPEC's build fixes PERL_HASH_SEED at compile time (`spec_config.h:1037`).
+- Instruments:
+  - the opcount plugin (`1144e04f…`), qemu-crv and `renew/boot-plugin.py` (`1d6c39c7…`) are the makerand reading's;
+  - the grader is grade-spec-chain-v2.py (`b976d288…`) against per-arm roots;
+  - the runner is `renew2/twin-renew2.sh` (`3c6282c7…`).
+- The runner refuses a stage that differs from its manifest, or whose image is not its plan's. That check was shown
+  to fire with a mismatched plan.
+
+**Calibration, before this pre-registration** (one boot each; image region, opcount):
+
+| boot | image | answers | image instructions | CDERIVE | CREVOKE | CRENEW | vmlinux | twin run (s) |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| s-stock | perl-stock | PASS | 2,042,044,454 | 985,567 | 819,493 | 258 | 1,064,219,337 | 51.13 |
+| s-full | perl-full | PASS | 2,249,316,107 | 3,166,905 | 2,575,605 | 281 | 1,147,666,687 | 74.03 |
+| t-stock, t-full | | | entered by amendment before the test.pl runs | | | | | |
+
+- On suns.pl the port costs **207,271,653 image instructions (+10.15 %)**. It adds 2,181,338 CDERIVEs and 1,756,112
+  CREVOKEs.
+- CRENEW is 258 and 281 without any variant; those are the runtime's. "CRENEW rises" below means fullren − full.
+- **How many renewals to expect.**
+  - Line B's counts line up with oneop's per-site counts:
+    - perl-full's 3,166,905 CDERIVEs and 2,575,605 CREVOKEs equal oneop's heads + bodies + hash entries (3,166,982
+      and 2,574,847) to within 77 and 758.
+    - stock's own (985,567 and 819,493) are within 2 % of oneop's bodies share (995,030 and 837,753).
+  - Read that way, stock's lifetimes are body mallocs, which the port moves into body arenas. Then fullren can renew
+    nearly all of perl-full's frees: about 1.74 M heads, 0.84 M bodies and 8 hash entries.
+  - The expectation is **1,756,112-2,575,605 renewals**. CRENEW's rise reads the actual count.
+- The test.pl calibration boots (t-stock, then t-full) were queued before this was written and have not been read.
+  Their rows, and t-stock's check that only B5TL1Q ran, come by amendment. The amendment is pushed before the test.pl
+  runs, which wait for its marker.
+
+**Runs** (`renew2/run-chain.sh` `103aafc7…`, after this pre-registration):
+- `s-fullren-r1`, `s-fullren-r2`, `s-full-r2`;
+- then, after the amendment, `t-fullren-r1`, `t-fullren-r2`, `t-full-r2`.
+- The calibration's s-full and t-full are r1 of perl-full.
+- Dry runs:
+  - all six went through the real runner with `TR_DRY`, which builds and checks each initramfs and stops before the
+    lock;
+  - a copy of the chain with the runner stubbed reached its last line;
+  - with the marker absent, that copy stopped at its wait.
+
+**Predictions.**
+1. **Answers.**
+   - suns.pl: every boot PASSes (`suns.out` = SPEC's).
+   - test.pl: makerand.out equals SPEC's in every boot. test.out equals t-full's, which is the reference. On CF's
+     loader kernel that differs from SPEC's at the leaky-magic.t lines, as in the board runs.
+   - A test.pl boot whose test.out differs from t-full's is not compared.
+2. **Lifetime instructions** (image region; fullren against full, same workload):
+   - CRENEW's rise equals CREVOKE's fall to within 0.1 % of the rise;
+   - CDERIVE falls by at most that rise.
+3. **Image instructions. Two models are on the table, and the sign of ren − full separates them.**
+   - **Model A, oneop's reading (the registered prediction):**
+     - ren − full = R × [−13.51, −10.04] + about 0.27 M, where R is the number of removed CDERIVEs;
+     - the 0.27 M is oneop's hash-entry bounds test (52,391 issues × 5.06), carried over and not a Line B number.
+     - **Prediction: ren − full < 0 on suns.pl, between −2 and −14 per removed CDERIVE.** With R anywhere in
+       1.76-2.58 M, that is about −17 M to −35 M. For R ≥ 35,000 the hash-entry term moves the rate by under 0.3 per
+       removed CDERIVE.
+   - **Model B, makerand's reading on Line B:**
+     - makerand's +4,250 at 104 renewals and 38 removed CDERIVEs is a gross cost of 44.5-45.8 instructions per renewal,
+       before the saving. If that cost scales with renewals (or with issues, which are more), then on suns.pl
+       ren − full = renewals × ~45 − R × [10.04, 13.51].
+     - That is positive for any R up to the number of renewals: about +54 M to +118 M.
+     - Under B, the added opcodes scale as on makerand. Per renewal that is about 7.4 csldc, 3.9 csstc, 10.9 custom-2
+       funct7=0x04 and 19.9 base-ISA instructions.
+   - **How each outcome reads.**
+     - A negative ren − full inside the band supports A.
+     - A positive ren − full supports B. It is reported with its by-opcode split per renewal against B's.
+     - A negative value outside the band is reported as it reads.
+     - opcount cannot split the three sites in either case.
+   - **test.pl:** the same band and the same two models. test.pl frees hash entries far more often: they cost
+     +97.2 M on the twin, and oneop could not run test.pl. So the hash-entry term may differ in size and sign there.
+     The calibration amendment sets no new band.
+4. **Repeats.**
+   - Readability rule: the saving is read only if |ren1 − ren2| and |full r1 − full r2| are both under a tenth of
+     |ren − full|. Otherwise prediction 3 is reported as not resolved, and only prediction 2 is read.
+   - suns.pl is expected to repeat exactly, as makerand did.
+   - test.pl may not: its timed tests, sselect's waits among them, can change the paths taken from run to run.
+5. **Recorded, not predicted:**
+   - the share of the port's own image instructions that renewing removes: on suns.pl that is 207,271,653 (full −
+     stock);
+   - kernel and firmware instructions, which did not repeat on makerand (10.7 M apart on one image);
+   - the stage's lowest MemAvailable (s-stock 852,856 kB, s-full 841,512 kB);
+   - the twin's run times.
+
+**Limits.**
+- Twin instructions only, not cycles.
+- opcount counts by region and opcode, not by site, so the three sites' shares are not separated.
+- The arms are experiments, not port scripts.
+
 ## mcf's record-cache population depends on the emulator's speed: the v3 trace under QEMU -icount (2026-11-27)
 
 ### Pre-registration: the mcf v3 trace at -icount shift 7 and shift 8 (written 2026-11-27 05:53 host time (+08), 21:53Z on Nov 26, before either run)
