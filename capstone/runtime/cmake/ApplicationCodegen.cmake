@@ -7,15 +7,15 @@
 # every record against the image's definitions (compiler.py check_size_assumptions). An object linked by ld.lld
 # directly skips that check, so a declared size that disagrees with the definition would go unnoticed there.
 #
-# CAPSTONE_APPLICATION_MEASURED_CODEGEN (default OFF): the rest of the paper's Full arm (FRCDKMSa3) application
-# flags, for SPEC and kit builds. With it, a compile with no codegen flags of its own is the Full arm's compile.
-# Making it every port's default is the lead's decision (ports/common/application/build-sdk.sh).
+# CAPSTONE_APPLICATION_MEASURED_CODEGEN (default ON since 2026-12-03, the lead's decision): the rest of the Line B Full
+# arm's (B5TL1, and P1's FRCDKMSa3) application flags. With it, a compile with no codegen flags of its own is the
+# measured arm's compile; OFF gives the plain virtual profile plus the redundant-bounds pair.
 #   SHRINKTO's end adjustment is 0 here (ISSUES C-89): every Line B seal, and P1 from d83d3a633, carries R-32's fix
 #   (capstone-ariane 0ab365c26), under which SHRINKTO gives exactly imm bytes; the measured images were built with 1,
 #   which grants each narrowed global one byte more. The two builds differ only in SHRINKTO immediates, each one lower
 #   (all 11 B5TL1 executables, c4/c89/stodiff.py), so no instruction, address or data byte moves.
 option(CAPSTONE_APPLICATION_REDUNDANT_BOUNDS "Applications drop provably redundant global narrowing (C5)" ON)
-option(CAPSTONE_APPLICATION_MEASURED_CODEGEN "Applications compile with the Full arm's flags" OFF)
+option(CAPSTONE_APPLICATION_MEASURED_CODEGEN "Applications compile with the Full arm's flags" ON)
 set(CAPSTONE_APPLICATION_CODEGEN)
 if(CAPSTONE_APPLICATION_MEASURED_CODEGEN)
   list(APPEND CAPSTONE_APPLICATION_CODEGEN
