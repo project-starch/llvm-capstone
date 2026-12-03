@@ -8149,6 +8149,24 @@ alternating, under kernel K and the sbi-crvc firmware:
   and under the lead's rule gcc is read on train01 only. So stage 2 has no positive reading on the paper's footing
   until gcc train01 runs on N.
 
+**gcc train01 on N: GO (board 2, 2026-12-03; compiler lane, tests/stage2-crvc-gtr, PREREG f9b8534e2763, Amendment 1
+c69e5851e053, RESULTS 03f9ceb46c7b; read from the seven captures independently of the board lane's grader).** The same
+arm pair (LSHOFFL against CRVCBN), kernel K and sbi-crvc firmware, with gcc's train01 stage in place of t1.c:
+
+| stage | OFF | ON | Δ |
+|---|---|---|---|
+| gcc train01 | 1,928.42, 1,927.23, 1,927.07 | 1,885.25, 1,885.52, 1,885.01 | **−42.31 s (−2.195 %)**, every ON boot at least 41.5 s below every OFF boot |
+| imagick | 11.23-11.24 | 11.23 | −0.003 s, flat; its val drift control 0.003 s, within 0.040 s |
+
+- Every gcc .s equals SPEC's train01 reference on all seven boots. The prediction was GO, with −Δ / mean(OFF) in
+  [1.0 %, 3.5 %].
+- **The seal control:** mean(OFF on N) is −0.447 s (−0.023 %) against K0, one LSHOFFL boot on b42c8c644 (1,928.02 s).
+- **This replaces the Caveat above:** stage 2's gcc reading now stands on the paper's footing.
+  - It reads "CRVC, its layout included": CRVCB's gcc is a different link from LSHOFFL's, and gcc was never relinked on
+    train01 (on t1.c the placement band on gcc was 0.00 s).
+  - The fetch saving on Line B's train01 was not measured, so the share of it that silicon realises is not computed.
+  - N has still not run the qualification kits.
+
 ## The record cache's last open lever, LB 1024x8 on mcf: NO BUILD on silicon's own tick positions (b42c8c644, board 2, 2026-11-27)
 
 Runtime lane kit b5b2-ticklog-2026-11-27 (runtime/b5b2-linux: PREREG 28cdc156a874, Amendment 1 340a17e4b463,
