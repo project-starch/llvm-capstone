@@ -230,3 +230,19 @@ b5b2-sstc-full pass C session, one more CF-B5TL1-g1b runs there under the boards
   mcf 6,367.95), and every hash equals the twin's.
 - **Use.** An extra-N row reported beside the per-board table. The campaign's CF means (boards 2-3, three boots) are
   not redefined.
+
+## Amendment 6 (runtime lane, 2026-12-03): two CF-g1b fillers after the campaign's last rows; before their boots
+
+The campaign's last rows end about 12:00-13:00Z on 2026-12-03: xwCF3 on board 1 and ftCS3 on board 2. Train (phase 5)
+waits for the lead. Under the boards-24/7 rule, two more CF-B5TL1-g1b boots run as extra-N fillers:
+- board 1 after xwCF3;
+- board 2 after ftCS3's flash-back to b42c8c644.
+
+- **Image.** The campaign's own CF-B5TL1-g1b, fw_payload.bin sha256 592d6e9bef95d83c… (SHA256SUMS.camp), unchanged.
+- **Bitstream.** b42c8c644 resident and read back before and after each boot.
+- **Rules.** As this PREREG and Amendments 4-5.
+- **Prediction.** Each stage within ±0.1 % of the same board's earlier CF-g1b, and every hash equal to the twin's.
+  - Board 1: lbm 1,015.96, nab 727.45, xz 4,692.99, mcf 6,368.63 (step 3).
+  - Board 2: the mean of its two boots, lbm 1,015.40, nab 727.44, xz 4,693.80, mcf 6,367.14.
+- **Use.** Extra-N rows only. The CF means are not redefined.
+- **Priority.** A registered kit takes the board first, including train on the lead's word.
