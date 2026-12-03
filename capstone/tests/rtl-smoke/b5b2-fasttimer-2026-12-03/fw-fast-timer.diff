@@ -1,0 +1,171 @@
+diff --git a/Makefile b/Makefile
+index b67ce97b..0d715cce 100644
+--- a/Makefile
++++ b/Makefile
+@@ -333,6 +333,9 @@ endif
+ ifeq ($(FW_FAST_RDTIME),y)
+ GENFLAGS	+=	-DFW_FAST_RDTIME
+ endif
++ifeq ($(FW_FAST_TIMER),y)
++GENFLAGS	+=	-DFW_FAST_TIMER
++endif
+ GENFLAGS	+=	$(libsbiutils-genflags-y)
+ GENFLAGS	+=	$(platform-genflags-y)
+ GENFLAGS	+=	$(firmware-genflags-y)
+diff --git a/firmware/fw_base.S b/firmware/fw_base.S
+index 466397bd..f5e40c92 100644
+--- a/firmware/fw_base.S
++++ b/firmware/fw_base.S
+@@ -707,6 +707,65 @@ memcmp:
+ .endm
+ #endif
+ 
++
++#ifdef FW_FAST_TIMER
++#ifndef FW_FAST_RDTIME
++#error FW_FAST_TIMER needs FW_FAST_RDTIME (its slots, its store/load macros)
++#endif
++/*
++ * The timer fast path (FW_FAST_TIMER), for a single hart with an ACLINT mtimer and no Sstc (fw_fast_timer_ok, set
++ * at cold init by sbi_timer_init). From S or U it answers two traps here, without the C part:
++ *  - the machine timer interrupt, as sbi_timer_process() does without Sstc: MIE.MTIE cleared, MIP.STIP set;
++ *  - the SBI TIME extension's set_timer call (ecall from S, a7 = SBI_EXT_TIME, a6 = 0), as sbi_timer_event_start()
++ *    does without Sstc: mtimecmp = a0 by one 64-bit MMIO store, MIP.STIP cleared, MIE.MTIE set; then a0 = a1 = 0
++ *    (SBI_SUCCESS, value 0, as sbi_ecall_handler returns them) and mepc + 4. The only difference from the full path
++ *    is that the firmware PMU counter SBI_PMU_FW_SET_TIMER is not incremented.
++ * Same entry contract as FAST_RDTIME: sp = this hart's scratch, MSCRATCH = the interrupted sp, t0 saved in
++ * KT_SLOT(0). On a mismatch it falls through with t0 clobbered and every other register unchanged.
++ */
++/* SBI_EXT_TIME; sbi_ecall_interface.h is not assembler-safe, and sbi_timer.c asserts the value */
++#define FT_SBI_EXT_TIME		0x54494D45
++.macro FAST_TIMER store, load, miss
++	lla	t0, fw_fast_timer_ok
++	REG_L	t0, 0(t0)
++	beqz	t0, \miss
++	csrr	t0, CSR_MCAUSE
++	bltz	t0, 21f
++	addi	t0, t0, -CAUSE_SUPERVISOR_ECALL
++	bnez	t0, \miss
++	li	t0, FT_SBI_EXT_TIME
++	bne	a7, t0, \miss
++	bnez	a6, \miss
++	\store	t1, KT_SLOT(6)
++	lla	t1, fw_fast_mtimecmp_addr
++	REG_L	t1, 0(t1)
++	sd	a0, 0(t1)
++	li	t1, MIP_STIP
++	csrc	CSR_MIP, t1
++	li	t1, MIP_MTIP
++	csrs	CSR_MIE, t1
++	csrr	t1, CSR_MEPC
++	addi	t1, t1, 4
++	csrw	CSR_MEPC, t1
++	li	a0, 0
++	li	a1, 0
++	\load	t1, KT_SLOT(6)
++	\load	t0, KT_SLOT(0)
++	csrrw	sp, CSR_MSCRATCH, sp
++	mret
++21:	slli	t0, t0, 1
++	addi	t0, t0, -(IRQ_M_TIMER << 1)
++	bnez	t0, \miss
++	li	t0, MIP_MTIP
++	csrc	CSR_MIE, t0
++	li	t0, MIP_STIP
++	csrs	CSR_MIP, t0
++	\load	t0, KT_SLOT(0)
++	csrrw	sp, CSR_MSCRATCH, sp
++	mret
++.endm
++#endif
++
+ .macro	TRAP_SAVE_AND_SETUP_SP_T0
+ 	/* Swap TP and MSCRATCH */
+ 	csrrw	tp, CSR_MSCRATCH, tp
+@@ -888,6 +947,10 @@ _trap_handler:
+ 	andi	t0, t0, PRV_M
+ 	addi	t0, t0, -PRV_M
+ 	beqz	t0, _trap_handler_from_m
++#ifdef FW_FAST_TIMER
++	FAST_TIMER kt_stc_sp, kt_ldc_sp, 8f
++8:
++#endif
+ #ifdef FW_FAST_RDTIME
+ 	FAST_RDTIME kt_stc_sp, kt_ldc_sp, 9f
+ 9:
+@@ -945,6 +1008,10 @@ _trap_handler_from_m:
+ 	beqz	t0, 9f
+ 	REG_L	t0, SBI_SCRATCH_TMP0_OFFSET(sp)
+ 	sd	t0, KT_SLOT(0)(sp)
++#ifdef FW_FAST_TIMER
++	FAST_TIMER sd_sp, ld_sp, 8f
++8:
++#endif
+ 	FAST_RDTIME sd_sp, ld_sp, 9f
+ 9:	REG_L	t0, SBI_SCRATCH_TMP0_OFFSET(sp)
+ 	csrrw	sp, CSR_MSCRATCH, sp
+diff --git a/lib/sbi/sbi_timer.c b/lib/sbi/sbi_timer.c
+index 4b24cbeb..414feaed 100644
+--- a/lib/sbi/sbi_timer.c
++++ b/lib/sbi/sbi_timer.c
+@@ -198,9 +198,33 @@ int sbi_timer_init(struct sbi_scratch *scratch, bool cold_boot)
+ 	time_delta = sbi_scratch_offset_ptr(scratch, time_delta_off);
+ 	*time_delta = 0;
+ 
++#ifdef FW_FAST_TIMER
++	{
++		int rc = sbi_platform_timer_init(plat, cold_boot);
++		extern unsigned long fw_fast_mtimecmp_addr, fw_fast_timer_ok;
++
++		if (rc)
++			return rc;
++		/*
++		 * The trap entry's timer fast path (fw_base.S) answers the machine timer interrupt and the SBI TIME
++		 * set_timer call as sbi_timer_process() and sbi_timer_event_start() do without Sstc. It is enabled only
++		 * on a single-hart ACLINT mtimer with 64-bit MMIO and no Sstc; otherwise the full path runs.
++		 */
++		if (cold_boot)
++			fw_fast_timer_ok = fw_fast_mtimecmp_addr && timer_dev && timer_dev->timer_event_start &&
++				!sbi_hart_has_extension(scratch, SBI_HART_EXT_SSTC);
++		return 0;
++	}
++#else
+ 	return sbi_platform_timer_init(plat, cold_boot);
++#endif
+ }
+ 
++#ifdef FW_FAST_TIMER
++unsigned long fw_fast_timer_ok;
++_Static_assert(SBI_EXT_TIME == 0x54494D45, "fw_base.S FT_SBI_EXT_TIME must equal SBI_EXT_TIME");
++#endif
++
+ void sbi_timer_exit(struct sbi_scratch *scratch)
+ {
+ 	if (timer_dev && timer_dev->timer_event_stop)
+diff --git a/lib/utils/timer/aclint_mtimer.c b/lib/utils/timer/aclint_mtimer.c
+index 4890e438..9f5ea752 100644
+--- a/lib/utils/timer/aclint_mtimer.c
++++ b/lib/utils/timer/aclint_mtimer.c
+@@ -28,6 +28,10 @@ static inline struct aclint_mtimer_data *reference_or_self(struct aclint_mtimer_
+ 	return reference ? reference : mt;
+ }
+ #endif
++#ifdef FW_FAST_TIMER
++/* the only hart's mtimecmp, for fw_base.S's timer fast path, or 0 for the full path */
++unsigned long fw_fast_mtimecmp_addr;
++#endif
+ 
+ #define mtimer_get_hart_data_ptr(__scratch)				\
+ 	sbi_scratch_read_type((__scratch), void *, mtimer_ptr_offset)
+@@ -249,6 +253,11 @@ int aclint_mtimer_cold_init(struct aclint_mtimer_data *mt,
+ 	if (mt->mtime_size && mt->has_64bit_mmio && mt == reference_or_self(mt, reference))
+ 		fw_fast_mtime_addr = mt->mtime_addr;
+ #endif
++#ifdef FW_FAST_TIMER
++	/* The trap entry's timer fast path writes mtimecmp here directly, as mtimer_event_start does with 64-bit MMIO. */
++	if (mt->has_64bit_mmio && mt->hart_count == 1 && mt->mtimecmp_size)
++		fw_fast_mtimecmp_addr = mt->mtimecmp_addr;
++#endif
+ 
+ 	/* Add MTIMER regions to the root domain */
+ 	if (mt->mtime_addr == (mt->mtimecmp_addr + mt->mtimecmp_size)) {
