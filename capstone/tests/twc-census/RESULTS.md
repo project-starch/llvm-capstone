@@ -59,10 +59,15 @@ pushed before the boot.
 **By Amendment 1's text the verdict is therefore marked "model not matched to silicon".** What each miss is:
 - **ev25 is a mapping error, not a model error.**
   - The tag FSM sits in the D$'s AXI adapter. A write-through D$ sends every store there, but a load only on a miss.
-  - ev25 therefore counts marked-page D$ REFILLS that the cache frees, while the model compares every load. This
-    reading is the compiler lane's, put to the rtl lane to confirm.
-  - It does not touch the stores: the model's cache state differs from silicon's only where a word leaves the cache
-    while its line stays in the D$.
+  - ev25 therefore counts marked-page D$ REFILLS that the cache frees, while the model compares every load.
+  - Confirmed by the rtl lane (2026-12-03): a load reaches wt_axi_adapter only from the D$ miss unit
+    (wt_dcache_missunit.sv:497, a cacheable refill, and :522, the non-cacheable path). A D$ hit never consults the
+    TWC. So ev25 counts marked-page refills the TWC freed, and ev24 those it did not (wt_axi_adapter.sv:511-513).
+  - A faithful load side would consult the model TWC only on modelled L1D misses: 32 KiB, 8 ways, 16-byte lines,
+    pseudo-random replacement, write-through, no write-allocate. That is not run here.
+  - It does not touch the stores: every store goes out on a write-through D$, so the store-side mapping stands (the
+    rtl lane). The model's cache state differs from silicon's only where a word leaves the cache while its line stays
+    in the D$.
   - The fill count, which is what installs entries, agrees with ev24 to 0.6 %.
 - **TAG_WR reads 1.4 % below ev26.**
   - Amendment 2 expected at or above, because ev26 counts write requests after the write buffer merges stores.

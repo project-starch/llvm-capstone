@@ -88,6 +88,44 @@ window check of a protected context is not exercised by this M-mode test.
 one row that differs: −1.854 % against P1's −2.138 %. Line B's test.pl window is whole-user, P1's row is not
 necessarily the same window, and the binaries differ, so the 0.28 points are not attributed.
 
+## The gap-batch kit's auipcgp images on the twin (harness tests, not measurements)
+
+c4/agpkit/build.sh built the kit's auipcgp images (b):
+- **The natives:** each campaign overlay with only its natives replaced by B5TL1D1G (dev's compiler, B5TL1's flags +
+  `+cap-auipcgp`). The overlays are SP-B5TL1-g4mk, g1b, g2i and the gcc train kit's gtr/ovl/CF.
+- **The payloads:** relinked as build-campaign.sh relinks, fpga-final for CF and fpga-final-spatial for CS.
+- **The overlay check:** every non-native file equals its source and every native equals the arm; 0 mismatches.
+
+| | CF (b42c8c644 kit) fw_payload.bin | CS (14f2ef81a kit) fw_payload.bin |
+|---|---|---|
+| g4mk | 83263fcba6a50e5f | 1ff6f72a3c5a4877 |
+| g1b | 2cc4bc4349928d1e | 60f3f7f66a736f43 |
+| g2i | aa3db6dbf1c6bed8 | c1533d91f7ce987e |
+| gtr | c59c5ac3fcb3704e | 97cbe1069cd79f9b |
+
+**Each was replayed** by c4/agpkit/twin.sh under the QEMU lock: run-trap-q-long.sh, fw-y, 962M, the overlay's own
+init and the payload's Image. The QEMU was the auipcgp twin:
+- CF: qemu-crv-agp;
+- CS: qemu-spatial-agp, with x-capstone-spatial-only=on;
+- both with x-capstone-auipcgp=true, added by the qemu-agp-{cf,cs}.sh wrappers.
+
+**Each was compared** by c4/agpkit/compare.py with the campaign's own twin replay of the same overlay (run-camp-<p>-<g>,
+or run-gtr-<p> for gtr). The comparison covers each stage's @@SPEC-HASH set with tick lines removed, its rc, and
+sublet faults.
+
+**All eight replays: every stage EQUAL, rc 0, "TRAPTEST: done", 0 sublet faults** (compare rc 0):
+- g2i: imagick, 8 lines;
+- g4mk: perlbench, 557;
+- gtr: gcc train01, 5;
+- g1b: mcf 5, lbm 4, nab 5, xz 26.
+
+**Checks behind the EQUAL:**
+- **The comparison can fire:** the CF gtr log with gcc's .s hash replaced reads DIFFERS.
+- **The images carry auipcgp:** B5TL1D1G's cpugcc_r.full holds 75,790 opcode-0x2b instructions, the registered static
+  site count. B5TL1D1's holds 0. Both were counted from llvm-objdump's raw bytes.
+- **The decode was on:** on a twin without it, auipcgp is an illegal instruction. Correct outputs with no trap
+  therefore show it.
+
 ## What this does not show
 
 - The decode on silicon, and its synthesis: rtl's batch, after lint, the sweep and the claim-auditor.
