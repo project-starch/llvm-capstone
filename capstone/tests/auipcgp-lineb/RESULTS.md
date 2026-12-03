@@ -41,9 +41,56 @@ window check of a protected context is not exercised by this M-mode test.
 
 ## The twin instruction count
 
-Pending: the boot is queued on the QEMU lock (PREREG, "The twin").
+**The boot.**
+- QEMU 8fff52dad8e05ed8 (c4/qemu-crv-agp) with `x-capstone-auipcgp=true`, trapk-749fed26, fw-y, -m 963M, capmix3 at
+  shift 4. The initramfs is c8f99abfcfbb2a67, as registered.
+- It waited 10,755 s for the QEMU lock and ran 6,543 s. QEMU exited rc 0; every stage rc 0; no cut.
+
+**The reader, agpcount.py, was repaired after pre-registration and before the boot.**
+- Its registered hash was 389009c1d8ca0a3c. It had libcount.py's malformed header: building it from lbcount2.py dropped
+  the shebang's first three characters (libc-flags RESULTS, "The boot").
+- It ran as 66f82e97804465dc. Its diff against the repaired libcount.py (a0eef542e1575dc2) is the header comment and the
+  arm names, B5TL1DV and B5TL1DVG in place of B5TL1 and B5TL1LC. No other line differs.
+
+### Predictions graded
+
+1. **Reader control: HOLDS.** B5TL1DV-538.imagick_r reads 94,485,956 image instructions, against 94,485,868 ± 3,000
+   (+88).
+2. **Outputs equal between the arms: HOLDS.**
+   - Each stage's @@SPEC-HASH set, tick lines removed, is equal between DV and DVG: perlbench 560 lines, gcc 5, mcf 5,
+     lbm 4, imagick 8, nab 5, xz 26.
+   - gcc's .s is c786c07f51d56232; makerand.out 539d02dc10fabf70; test.out 9d69bc61ad526a1e; imagick's
+     test_output.tga 3f70992184b213de.
+3. **Instructions removed, DVG against DV:** gcc, xz, nab, imagick, mcf and lbm HELD. **perlbench makerand MISSED, high.**
+   None is added on any stage.
+
+| stage | B5TL1DV | B5TL1DVG | delta | band | |
+|---|---:|---:|---:|---|---|
+| gcc train01 (image) | 12,228,672,855 | 12,063,034,821 | −165,638,034 (−1.355 %) | 0.95-1.8 % | HELD |
+| perlbench makerand (image) | 3,094,620,533 | 2,862,671,594 | −231,948,939 (−7.495 %) | 1.5-2.8 % | MISSED, high |
+| perl test.pl, harness window (whole-user; not a registered stage) | 84,386,755,334 | 82,822,082,701 | −1,564,672,633 (−1.854 %) | (see below) | |
+| xz, 12 commands (image) | 49,619,823,268 | 49,559,417,188 | −60,406,080 (−0.122 %) | ≤ 0.2 % | HELD |
+| nab (image) | 7,154,811,027 | 7,152,013,863 | −2,797,164 (−0.039 %) | ≤ 0.06 % | HELD |
+| imagick (image) | 94,485,956 | 94,474,958 | −10,998 (−0.012 %) | ≤ 0.06 % | HELD |
+| mcf (image) | 26,644,261,994 | 26,644,119,888 | −142,106 (−0.0005 %) | ≤ 0.06 % | HELD |
+| lbm (image) | 6,092,401,820 | 6,092,401,769 | −51 | ≤ 0.06 % | HELD |
+
+**The perlbench miss is in the pre-registration, not the decode.**
+- The prior's perl row, 2.138 %, is P1's full test: `500.perlbench_r-test-sw`, 84,271,470,274 instructions
+  (plans/2026-11-21-auipcgp-prototype.md:65).
+- The PREREG attached that band to the makerand stage, an input the prior never measured.
+- On the input the band came from, Line B's test.pl window reads −1.854 %, inside 1.5-2.8 % and 0.28 points under P1's
+  2.138 %.
+- makerand's −7.495 % has no prior. It is not attributed by function here.
+
+**Against P1 row by row:** gcc −1.355 % (P1 −1.356 %), xz −0.122 % (−0.122 %), nab −0.039 % (−0.039 %), imagick
+−0.012 % (−0.011 %), mcf −0.0005 % (−0.001 %), lbm 0 (0): equal to P1 within 0.001 points. perl's test.pl is the
+one row that differs: −1.854 % against P1's −2.138 %. Line B's test.pl window is whole-user, P1's row is not
+necessarily the same window, and the binaries differ, so the 0.28 points are not attributed.
 
 ## What this does not show
 
 - The decode on silicon, and its synthesis: rtl's batch, after lint, the sweep and the claim-auditor.
 - Time.
+- x264, which is not in the count boot (P1: 0.072 %).
+- Where makerand's removals fall, by function.
