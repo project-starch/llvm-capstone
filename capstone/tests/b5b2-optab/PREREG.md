@@ -9,7 +9,7 @@ The rtl lane owns the harness and the calibration. It reviews this, then runs it
 
 ## The test
 
-capstone-ariane branch `compiler/b5b2-optab` at 6a1f7fa4d (rtl's review applied over ac7b28b3c), cut from b42c8c644: `verif/tests/custom/capstone/b5b2-optab.S`, listed in
+capstone-ariane branch `compiler/b5b2-optab` at 6a1f7fa4d (rtl's review applied over ac7b28b3c; SHRINK fixed at 76e172e2c, Amendment 1), cut from b42c8c644: `verif/tests/custom/capstone/b5b2-optab.S`, listed in
 `testlist_b5b2.yaml`.
 - **Skeleton:** b5b2-srvcost.S, as rtl directed.
   - M builds b5b2-mtrap.S's table and a CSMINT root over page_a, then enters S with srevroot set.
@@ -35,7 +35,7 @@ capstone-ariane branch `compiler/b5b2-optab` at 6a1f7fa4d (rtl's review applied 
 | 8/9, 10/11 | movc | mv |
 | 12/13, 14/15 | scc (authority a child capability, integer cursor) | addi |
 | 16/17, 18/19 | shrinkto 64 | addi |
-| 20/21, 22/23 | shrink (length 64) | add |
+| 20/21, 22/23 | shrink (amended: see Amendment 1) | addi rd, rd, 0 / add |
 | 24/25 | ldc, 8 resident granules | ld through the same capability base |
 | 26/27 | stc, 8 granules | sd through the same capability base |
 | 28/29 | stc then ldc of the same granule, ×4 | sd then ld |
@@ -105,3 +105,40 @@ lineb-codegen-count and spec8 LSHOFF.
   reading).
 - Silicon: these are simulation cycles on resident data.
 - The compressed forms: the test is built with norvc, and B5TL1 uses +c and +cap-base-rvc.
+
+## Amendment 1 (2026-12-03, before any reading): the first cut is VOID; SHRINK's operand roles fixed (76e172e2c)
+
+**The void cut.** rtl ran 6a1f7fa4d on both cores: b42c8c644 in comb-wt, and 14f2ef81a plus this branch (8667c9f47),
+both clean, memory delay 12, seed 1. Both runs hit the cycle limit with no CAPPRINT.
+- The first trap was at 0x80001004 in arm 21, `0x031b12db` = `SHRINK(t0, s6, a7)`, mcause 0x18. Arms 0-20 took none.
+- The handler's skip then ran through the remaining arms.
+- By check 2 the run is VOID. Nothing was read from it.
+
+**The cause, the compiler lane's error.** The test passed SHRINK the capability in rs1 and a length in rs2. On this core
+(capstone_flu_unit.anvil func SHRINK at b42c8c644):
+- the capability is **rd**, read and written, and must be tagged;
+- rs1 and rs2 are **integers**, the new start and end, with rs1 < rs2 and both inside rd's bounds;
+- a capability in rs1 or rs2 raises UNEXPECTED_OPERAND.
+
+The compiler's own SHRINK has the same form: `(outs GPCR:$rd), (ins GPCR:$cap_in, GPR:$rs1, GPR:$rs2)`, with
+`$cap_in` tied to `$rd` (CapstoneInstrInfo.td). B5TL1 emits it that way, e.g. mcf `scc a7, gp, a1; shrink a7, a1, a6`.
+So the error was in the test only.
+
+**The fix (capstone-ariane 76e172e2c):**
+- **arm 21:** setup MOVCs child 0 into each of the eight rd registers (non-linear, so movc copies), with
+  a6/a7 = [page_a, page_a + 64), child 0's own bounds. The body is `shrink tN, a6, a7` ×8: legal on every repetition,
+  and it leaves each capability unchanged.
+- **arm 23:** the same with t0 alone, from a fresh LDC.
+- **arm 20, the twin:** reads and writes its own rd, `addi tN, tN, 0` ×8, so its dependency shape matches SHRINK's
+  rd-in/rd-out.
+- arm 22 is unchanged (`add t0, t0, a6`, a serial chain).
+
+**The other ops' roles, checked against the same file** (a role error that does not trap would read validly):
+- MOVC: rd, rs1.
+- CINCOFFSET: rd, rs1 a capability, rs2 an integer.
+- CINCOFFSETIMM: rd, rs1 a capability, imm.
+- SCC: rd, rs1 a capability (the authority), rs2 an integer (the cursor).
+- SHRINKTO: rd, rs1 a capability, imm.
+- **Each matches the test's use.** The assembled SHRINK in arms 21 and 23 decodes as rd x5, rs1 x16, rs2 x17.
+
+The checks, the predictions and the rule are unchanged.
