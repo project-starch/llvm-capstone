@@ -1,0 +1,5 @@
+A same-word x100 (expect h8[1]=93 h32[1]=69, no closed run, open=100) seen=100 h8: [1]=93 h32: [1]=69 run: open=100
+B alternate 2 words x100 (expect h8[2]=93 h32[2]=69 run[1]=99) seen=100 h8: [2]=93 h32: [2]=69 run: [1]=99 open=1
+C cycle 32 words x100 (expect h8[8]=93 h32[32]=69 run[1]=99) seen=100 h8: [8]=93 h32: [32]=69 run: [1]=99 open=1
+D sequential 8-byte x160 (expect run[16]=9 open=16; h8 [1]=90 [2]=63 (window start mod 16 <= 8 for 1 word); h32 [2]=9 [3]=120 (start mod 16 == 0 for 2)) seen=160 h8: [1]=90 [2]=63 h32: [2]=9 [3]=120 run: [16]=9 open=16
+E run 100 then 100 distinct (expect run[64]=1 i.e. >=RUNMAX, run[1]=99) seen=200 h8: [1]=93 [2]=1 [3]=1 [4]=1 [5]=1 [6]=1 [7]=1 [8]=94 h32: [1]=69 [2]=1 [3]=1 [4]=1 [5]=1 [6]=1 [7]=1 [8]=1 [9]=1 [10]=1 [11]=1 [12]=1 [13]=1 [14]=1 [15]=1 [16]=1 [17]=1 [18]=1 [19]=1 [20]=1 [21]=1 [22]=1 [23]=1 [24]=1 [25]=1 [26]=1 [27]=1 [28]=1 [29]=1 [30]=1 [31]=1 [32]=70 run: [1]=99 [64]=1 open=1
