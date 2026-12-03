@@ -203,7 +203,8 @@ rtl relayed from cuts 2 and 3 are not readings.
   The values rtl relayed from it are not readings.
 
 **The metric, from here on** (rtl's proposal, in the test so that the printed values are the reading):
-- The window runs twice over the same loop code: . The stored and printed values are the SECOND pass's.
+- The window runs twice over the same loop code: `li tp, 2; 2: li s8, ITERS; .balign 64; <reads>; loop; <reads>;
+  addi tp, tp, -1; bnez tp, 2b`. The stored and printed values are the SECOND pass's.
 - The first pass warms the loop's own I$ lines, the D$, the TWC and the predictors with the exact code measured, so
   the entry term is common to every arm.
 - tp (x4) is written by nothing else. On the assembled image the only tp writers are each arm's own li and addi, 36
