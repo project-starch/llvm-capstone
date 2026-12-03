@@ -42,12 +42,26 @@ stores + 25 recorder stores) and instret includes the wrapper's record code. Bot
 **The expected vectors** (`expected-vectors-b42c8c644.json`). These come from simulating THESE images through the Anvil
 prologue (gap-wt `.sup/tagkit2`, rtl 7f77b1432 = b42c8c644 + tests, dirty=no, S12_MEM_DELAY 12, time_out 8,000,000; rc=2
 is CAP_PASS's spin to the limit after the report):
-- **sublet-life:** equal to the gap-batch kit's b42c8c644 and 8cce17865 columns. On +Spatial (56a2b305f) the control's
-  column is that kit's 56a2b305f column (`../gap-batch-bare-2026-12-03/expected-vectors-56a2b305f.json`).
+- **sublet-life:** equal to the gap-batch kit's b42c8c644 and 8cce17865 columns, by script. The control's columns for
+  all three seals are copied into `control-columns.json` from that kit (llvm-capstone land/rtl-gap-batch e6d0a397ffca,
+  `expected-vectors-<seal>.json`); on +Spatial (56a2b305f) it differs from Full's in 14 positions.
 - **tag-expose-21:** 0x18118 0xab1c 0x0 0x0 0x0 0x819 0x0 0x0 | 0x1f8a3 0xab1c 0x0 0x800 0x6f4f 0x819 0x0 0x0 | 0x181cc
   0xab1c 0x0 0xd 0x1a4 0x819 0x0 0x0 | 0x1f486 0xad1c 0x100 0x48c 0x2d89 0x819 0x0 0x0 | 0x0
 - **tag-expose-64:** 0x413e3 0x2031c 0x0 0x0 0x0 0x819 0x0 0x0 | 0x413e6 0x2031c 0x0 0x800 0x800 0x819 0x0 0x0 | 0x41424
   0x2031c 0x0 0xd 0xd 0x819 0x0 0x0 | 0x477dc 0x2051c 0x100 0x48c 0x58c 0x819 0x0 0x0 | 0x0
+
+**The grader** is `grade-tag-expose.py <session dir> <seal column>`. It reads `<session>/<image>/uart.txt`, the board
+runners' layout, and takes every expectation from the JSON files, never from this prose. Exit 0 = AS PREDICTED,
+1 = MISS, 2 = VOID or NO DATA. It prints the readings below and GAP 21's regime. `grade-selftest.py` holds its
+controls: 15 cases on board-format captures built from the image sims. As run before any board boot, all 15 read as
+stated:
+- the exact vectors read AS PREDICTED on b42c8c644, 8cce17865 and 56a2b305f (the last with its own control);
+- the b42c8c644 control graded as 56a2b305f reads VOID;
+- one perturbed class-E value, at either GAP, reads MISS, and so does a missed prediction (GAP 64 X = 2, or F 2 % off
+  U);
+- a class-P deviation alone reads AS PREDICTED, printed;
+- each VOID rule fires: U's ev26 nonzero, an ev27, a lost SV, a console splice inside an SV token;
+- missing data reads VOID.
 
 **Classes, per tag-expose position.**
 - **E (exact; any mismatch is FAIL-E, read before anything else):** instret ×4, ev6 ×4, ev27 ×4 (all 0), the trap count
