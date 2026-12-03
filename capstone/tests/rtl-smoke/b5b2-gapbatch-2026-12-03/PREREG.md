@@ -172,3 +172,35 @@ of the same overlay (run-camp-<p>-<g>; run-gtr-<p> for gcc).
 
 **So the (b) images are admitted.** If a session is already running (a) alone, the (b) boots join the next free slot
 on the same seal and board, in the PREREG's order.
+
+## Amendment 4 (runtime lane, 2026-12-03): gbS's first-boot VOID was a kit defect; one re-run under the corrected column
+
+**What happened.** gbS (board 2, +Spatial 56a2b305f, gbS-b2-20261203T1628) STOPped at gap-batch-bare, as Amendment 1
+requires: `sublet-life: E positions differ from the 56a2b305f column at [15, 17, 19, 21, 23]`.
+- No SPEC boot ran, and the board flashed back to 14f2ef81a.
+- The seal read back before and after the loads.
+- The control's causes (1-14) and trap count matched the +Spatial column, and f1hazard, f2ldc and auipcgp-smoke had no
+  FAIL.
+
+**Cause, read at source (runtime lane, capstone-ariane 56a2b305f:core/capstone_sublet_life_stub.sv:150-158).** The
+spatial-only core's lifetime stub ties its memory channel off (`_mem_ch_write_req_valid = 1'b0`, "no table"). So
+nothing in sublet-life writes the pool on +Spatial, and all 20 pool quadwords (positions 15-34) are DRAM residue on
+silicon.
+- The column's zeros came from the simulator's zeroed memory.
+- Board 2, just after KG's Linux boots, held Linux leftovers there.
+- The defect is in the kit's +Spatial column, not in the seal. The rtl lane's own account is the same.
+
+**Correction.** llvm-capstone land/rtl-gap-batch bec5a9d2699a (the kit's Amendment 1). Class U is now per column and
+machine-readable, as `class_u_positions_1based` in each expected-vectors JSON:
+- 56a2b305f: 15-34;
+- b42c8c644 and 8cce17865: 25-34, unchanged.
+- No vector value changes.
+- gbS's first grade stays VOID, and it is not regraded.
+
+**One re-run of the gbS session is allowed** on board 2, after tsPLM250, with the grader reading that field. Everything
+else in Amendments 1-3 holds:
+- the first boot is still a STOP gate;
+- there is no further re-run.
+
+The Full session (gbF) is not affected: the full lifetime unit writes the pool from reset, and all 12 real b42c8c644
+captures match every class-E position.
