@@ -8529,3 +8529,31 @@ Window: the 121 s of heartbeat snapshots that lie wholly inside perl, four boots
 **Status.** An experiment, not a campaign row. Adopting Sstc is the lead's call, for both arms, together with the
 one-pass CREVOKE on the same seal. With b5b2-sstc-plain (−1.34 %), Sstc does not move Full/Plain against Full on these
 five stages.
+
+## x264 with the WORD_SIZE patch (x264w): Full 32,792.56 s and +Spatial 32,675.18 s at N = 3, Plain's valid stream on every boot; these supersede the x264b rows (boards 1-3, 2026-12-01/03)
+
+tests/rtl-smoke/b5b2-x264w-2026-12-01 (dev 38fbe5f5424a; PREREG 2637df8901b4 and Amendment 1 b899647900d2 on
+compiler/stage2-trap-spec, pushed before any reading). This follows the lead's decision to patch the port (the x264
+retraction above).
+- **The images:** the campaign's x264b images with only x264's native replaced by B5TL1's own build with
+  `WORD_SIZE = sizeof(intptr_t)`: CF-B5TL1-x264w c38c9680ed7fdb66 on b42c8c644, CS-B5TL1-x264w dfc7be84f6ad5855 on 14f2ef81a.
+- **What the patch changes:** Plain-matched rebuilt with it is byte-identical, and the patched encode costs −0.0036 %
+  instructions on the twin.
+- **Grading:** every boot passes the x264w grader 7/7 with Plain's stream eddbb331…. That grader is v2 with
+  BuckBunny_New.264's key replaced by Plain's.
+
+| x264 (test), run phase | runs, s (board) | mean, s | / Plain (31,371.50 s) |
+|---|---|---:|---:|
+| Full, b42c8c644 | 32,790.69 (3), 32,782.93 (2), 32,804.05 (1) | 32,792.56 | 1.045 |
+| +Spatial, 14f2ef81a | 32,658.41 (3), 32,676.90 (1), 32,690.24 (3) | 32,675.18 | 1.042 |
+
+- **+Spatial is 117.37 s (−0.358 %) faster than Full, and every +Spatial run is below every Full run.** The same-board
+  pairs read −0.355 % (board 3) and −0.388 % (board 1). x264b read the same sign (−0.282 %). The cause is not
+  attributed.
+- **The drift control** (ldecod's gen, an unchanged binary) holds on all six boots; its seal means differ by 0.73 s.
+- **Against x264b,** every run is within 0.21 % of its seal's reading.
+- **The first-readings table above** still carries x264b's 1.046 and 1.043. With x264w in that row, the seven-stage
+  geometric means move from 1.1461 to 1.1459 (Full) and from 1.1366 to 1.1364 (+Spatial). Both still round to the table's
+  1.146 and 1.137.
+- **Not shown:** why +Spatial is faster on x264; placement's share; anything about x264's protection. Plain's x264 is
+  N = 1.
