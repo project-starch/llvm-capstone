@@ -18,7 +18,8 @@ tables, as the amendments record.
 - **+1.63** for stc against sd;
 - **+0.75** per stc;ldc pair against sd;ld;
 - **+1.0** per global access for the SHRINKTO in B5TL1's global shape.
-- A capability op whose result feeds the next one through rd == rs1 costs nothing extra.
+- A capability op whose result feeds the next one through rd == rs1 costs nothing extra for cincoffset(imm), scc
+  and shrinkto. The exceptions: shrink's rd-in/out chain costs +0.875, and movc's alternating chain +1.63.
 
 ## Provenance (rtl's runs; values re-read here)
 
@@ -70,7 +71,8 @@ Cycles over 1,024 ops, the second pass, identical on both cores.
   the shared rs1, not to the operation. This is F1, the issue-side clobber rtl read in source (issue_read_operands.sv
   :641-661 marks rs1; ariane_pkg.sv:1215 forwards it only for SPLIT, MOVC, CJALR, CCSRRW and STC).
 - A chain through rd == rs1 costs nothing above the integer chain.
-- movc pays even in its chain, where rd and rs1 alternate, through stall_waw_rs1 (rtl).
+- movc pays even in its chain, where rd and rs1 alternate. That is consistent with stall_waw_rs1 (rtl, by source),
+  but no arm isolates it.
 - The load that reads the op's rs1 pays +2.25 per pair.
 
 ## Predictions, graded
@@ -106,6 +108,11 @@ Each costs about 1.6-2.25 cycles. ldc, stc and the stc;ldc pair cost 0.75-1.6 ab
 The stage-level ceiling needs the dynamic counts of those shapes. Those come from the F1 census in
 tests/lineb-codegen-count (PREREG-trainft, Amendment 1), weighted by this table. The ceiling is computed there, not
 here.
+
+## Open
+
+- The tag writes on arms 26 (16) and 27 (26), against the predicted 0-2.
+- The shrink chain's +0.875 per op (rd in and out): no mechanism is stated.
 
 ## What this does not show
 
