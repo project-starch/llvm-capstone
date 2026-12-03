@@ -98,3 +98,21 @@ of cycles, and ev26/ev6 (the unfreed fraction of stores).
 
 - The core factor's mechanism (M2), or the Plain arm. This kit runs Capstone arms only.
 - That a cycles-per-tag-write fit is causal.
+
+## Amendment 1 (runtime lane, 2026-12-03): the twin read; before any boot
+
+TAGF-g4mk and TAGF-g2i ran on qemu-crv, and TAGS-g2i on the spatial-only QEMU, by camp-twin's recipe with the sbi-hpmT
+clone's generic firmware. Each:
+- grades PASS (`B5B2-SPECCHAIN C=ok … =PASS done=yes`; g4mk on g4mkroot, g2i on the board-stages root);
+- prints `HPMFW ev=24,25,26,6,28,2 inh=0xfffffe00 scen=0x1ff trap=0`;
+- carries the 4 named snapshots (sleep0, sleep1, stage0-, stage1-) and 2 `TRAPTEST: @@HPM hb-` lines (QEMU's run is
+  short).
+
+The heartbeat prefix keeps grade v2 reading a SPEC-HASH block with a heartbeat inside it (b5b2-sstc-full Amendment 8,
+checked on silicon pass C's capture).
+
+**Read gate (board lane's orch-tag.sh):**
+- the firmware line with trap=0 and the inh/scen bits;
+- exactly 4 named snapshots for g4mk, g2i and gtr, and 10 for g1b;
+- heartbeat lines counted and logged, with no minimum;
+- then the campaign read gate and grade v2 per stage's own root.
