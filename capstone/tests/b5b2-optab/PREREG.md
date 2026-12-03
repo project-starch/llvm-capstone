@@ -9,7 +9,7 @@ The rtl lane owns the harness and the calibration. It reviews this, then runs it
 
 ## The test
 
-capstone-ariane branch `compiler/b5b2-optab` at ac7b28b3c, cut from b42c8c644: `verif/tests/custom/capstone/b5b2-optab.S`, listed in
+capstone-ariane branch `compiler/b5b2-optab` at 6a1f7fa4d (rtl's review applied over ac7b28b3c), cut from b42c8c644: `verif/tests/custom/capstone/b5b2-optab.S`, listed in
 `testlist_b5b2.yaml`.
 - **Skeleton:** b5b2-srvcost.S, as rtl directed.
   - M builds b5b2-mtrap.S's table and a CSMINT root over page_a, then enters S with srevroot set.
@@ -40,9 +40,9 @@ capstone-ariane branch `compiler/b5b2-optab` at ac7b28b3c, cut from b42c8c644: `
 | 26/27 | stc, 8 granules | sd through the same capability base |
 | 28/29 | stc then ldc of the same granule, ×4 | sd then ld |
 | 30/31 | lla; scc; shrinkto; ld (the global-access shape B5TL1 emits), ×2 | lla; scc; ld; nop |
-| 32 | ld through an INTEGER base, the addresses of 24 | (twin of 24) |
-| 33 | control: arm 13's slot with scc replaced by addi | must read arm 12 |
-| 34 | control: arm 25's slot with ldc replaced by ld | must read arm 24 |
+| 32 | control: arm 13's slot with scc replaced by addi | must read arm 12 |
+| 33 | control: arm 25's slot with ldc replaced by ld | must read arm 24 |
+| 34 / 35 | cincoffsetimm t0, s6 then ld through s6, ×4 / the same with the ld through x27 | rtl's F1 pair, below |
 
 - **Twins of ops riscv-base never executes** (scc, shrink, shrinkto) are one-cycle ALU ops of the same dependency shape.
   The difference is the op's cost above a one-cycle op, and the arm's absolute cycles are its whole cost.
@@ -50,14 +50,27 @@ capstone-ariane branch `compiler/b5b2-optab` at ac7b28b3c, cut from b42c8c644: `
   `scc s7, gp, a6` (0x0b019bdb, authority in rs1). SHRINKTO is `.insn i 0x5b, 0x0`, as in b5b2-r32-shrinkto.S. The test
   assembles and links with riscv64-unknown-elf-gcc and the testlist's options.
 
+**rtl's review (2026-12-03), applied before any run:**
+- **No integer-base load arm.** In the protected U context an untagged base raises 24 (load_store_unit.sv
+  cap_violation_detection at b42c8c644), and B5TL1 never runs that shape in U.
+- **Arms 26-29 load one word of arr2 in their setup.** arr2 is on page_a, which S's stores marked, so the TWC holds the
+  tag word before the window.
+- **A third value per arm: hpmcounter3,** with mhpmevent3 = 26 (tag writes). Each arm prints cycles, instret and tag
+  writes.
+- **The F1 pair (34, 35)** isolates the audit claim rtl confirmed in source at b42c8c644:
+  - capability FLU ops mark rs1 clobbered (issue_read_operands.sv:641-661);
+  - rs1 is forwarded only for SPLIT, MOVC, CJALR, CCSRRW and STC (ariane_pkg.sv:1215);
+  - so a younger reader of rs1 waits for the op's commit.
+  The "ind" arms 1, 5, 13, 17 and 21 read one source eight times, so with F1 they measure F1 as well as the op.
+- **Linearity:** every capability in the arms comes through LDC and decodes NONLIN (rtl, fmt_md_type at b42c8c644), so
+  movc and cincoffset never null their source.
+
 ## Checks (rtl's, held before any figure is read)
 
 1. **instret:** over the window it is equal between each arm and its twin, which have the same op count. An arm that
    differs is VOID.
-2. **Traps: 0.** Arm 32 alone may trap, if an integer base is refused in a protected U context. The handler skips the
-   trap and counts it. If the count is non-zero, rtl's trace attributes each trap. A trap outside arm 32 voids the run;
-   one inside it voids arm 32 only.
-3. **Positive controls:** arm 33 within 1 % of arm 12's cycles, and arm 34 within 1 % of arm 24's. If either fails,
+2. **Traps: 0.** Any trap voids the run.
+3. **Positive controls:** arm 32 within 1 % of arm 12's cycles, and arm 33 within 1 % of arm 24's. If either fails,
    the window does not measure the op, and the table is VOID.
 4. **No dead op:** the consume step after each window (the test's CONS_* and C_* macros), read in the RVFI trace.
 
@@ -67,6 +80,11 @@ capstone-ariane branch `compiler/b5b2-optab` at ac7b28b3c, cut from b42c8c644: `
   1,280 cycles plus a small constant.
 - **ldc, stc and the pair:** within ±25 % of C.5a's readings as rtl relayed them. ldc 2.03 and stc 3.02 cycles per op;
   the stc;ldc pair 8.0 against 5.97 for sd;ld. rtl's sim tracks silicon within 1-9 % on resident loops.
+- **Tag writes (rtl's):** about 0-2 per window on arms 26-29 with the warm load; 0 on every arm without a store.
+- **F1 (rtl's):**
+  - If F1 holds, arm 34 exceeds arm 35 by about the issue-to-commit latency per pair (a few cycles), and arm 1 lies
+    well above arm 0 (several cycles per op, not about 1).
+  - If it does not, 34 ≈ 35, and arms 1 and 0 differ by about 1 cycle per op or less.
 - **cincoffset(imm), movc, scc, shrink, shrinkto:** no value is predicted. These are the readings no one has, and the
   table exists for them. Each is recorded, chain and independent.
 
