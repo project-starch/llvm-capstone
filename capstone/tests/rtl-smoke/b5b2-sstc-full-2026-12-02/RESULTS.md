@@ -99,16 +99,57 @@ captures before landing. Its corrections are included here.
 - **H3's 0.5 % band is missed by HPMBc:** 282.03 s, −0.59 % against the sstcf (c) mean, on a different board. Pass A is
   inside.
 
+9. **Inside perl itself (HPM passes C and D, Amendments 7-8): settled as instruction-side, demand misses.**
+   - Each pass reads (b), (c), (b), (c) on board 2, on eb0eed044. The window is the 121 s of heartbeat snapshots that
+     fall entirely inside perl: 517.5..639.4 s of uptime in all eight boots.
+   - Per 1,000 instructions:
+
+| boot | L1I misses (ev1) | ITLB misses (ev3) | mispredicts (ev10) | fetch-empty cycles (ev15) | I$ accesses (ev16) | IPC |
+|---|---|---|---|---|---|---|
+| C-01 (b) | 6.694 | 7.996 | | | | 0.4606 |
+| C-03 (b) | 5.848 | 7.502 | | | | 0.4616 |
+| D-01 (b) | 6.682 | 7.762 | 36.821 | 404.2 | 1,645.9 | 0.4605 |
+| D-03 (b) | 6.300 | 7.565 | 36.948 | 395.9 | 1,636.3 | 0.4618 |
+| C-02 (c) | 10.428 | 8.533 | | | | 0.4456 |
+| C-04 (c) | 9.152 | 8.935 | | | | 0.4491 |
+| D-02 (c) | 10.614 | 8.583 | 36.259 | 491.4 | 1,752.1 | 0.4454 |
+| D-04 (c) | 9.612 | 8.683 | 36.033 | 473.5 | 1,733.3 | 0.4490 |
+
+   - **The ranges do not overlap in four boots per arm:**
+     - L1I misses 5.85-6.69 in (b) and 9.15-10.61 in (c), +54 % on the means;
+     - ITLB misses 7.50-8.00 against 8.53-8.94, +12 %;
+     - IPC 0.4605-0.4618 against 0.4454-0.4491, −3.0 %.
+   - **Not wrong-path fetch.** Mispredicts are equal: −1.8 % in (c).
+   - **The extra misses carry the slowdown.** Fetch-empty cycles rise by 82 per 1,000 instructions, while total cycles
+     rise by 70 per 1,000 instructions (from the IPCs). That is about 24 cycles for each of the 3.4 extra misses per
+     1,000 instructions.
+   - **perl's own cost.** Lifetime-table walks inside perl are 199/s in (b), about 2 per tick, and 0.8/s in (c). At
+     the 11-15 cycles each that ev30 reads, they are far too small to offset.
+   - **The cause is still open.** HPMx (the (c) kernel with Sstc off) times like (b), so the misses follow the timer
+     path and not the kernel image. At 100 Hz, the extra ~38,000 misses/s are ~380 per tick if they are tick-bound.
+     Whether they are tick-bound, or bound to perl's own native time reads, is not measured.
+   - **Not a core mechanism (the rtl lane, sim, capstone-ariane sstci 4a07156ae, pre-registered at cafdac8e6).**
+     - The setup: eb0eed044, with U running straight-line code of 24 or 40 KiB, and S re-arming the timer (B) by ecall to
+       M or (C) by csrw stimecmp. Arm (F) is C plus B's two namespace-key edges, done from S.
+     - Per tick above no timer, at 40 KiB: B 1.14, C 0.94, F 1.03 L1I misses. At 24 KiB every arm is under 0.2.
+     - Silicon's difference is about 380 per tick, two orders of magnitude more. So the timer re-arm path does not by
+       itself evict or invalidate the I$.
+     - From source: I$ invalidation comes only from fence.i or the I$ enable's rising edge, and ITLB flushes only from
+       sfence.vma. None is on either timer path.
+   - **Not the kernel's tick path either.** Over pass D's busy1 window (the 113 s shell loop before perl, ~11,350
+     ticks), (c) takes FEWER L1I misses than (b): 14.78 M and 14.80 M against 15.93 M and 15.93 M. The hash loop after
+     perl is also lower in (c). If the tick path itself added ~380 misses per tick, that loop would show +4.3 M. The
+     extra misses are perl's alone.
+   - **Still open, two branches:** the tick evicts perl's near-capacity working set differently, or perl itself
+     executes differently under (c). A kernel-side bracket (L1I misses at IRQ entry and exit) separates them.
+
 ## What it means
 
 - **On Full, the kernel writing stimecmp itself makes four of five stages 1.3-1.6 % faster.** perlbench is 2.3-3.0 %
   slower.
 - **The perlbench slowdown follows the timer path, not the DTB.** HPMx times like (b).
-- **The instruction side is the candidate, and it is not established.** Over the perlbench stage window, (c) takes
-  12.7 % more ITLB and L1I misses. Whether they are perl's own, and at what cost each, is not measured.
-  - **The settling experiment:** /hpmread in the init's 120 s heartbeat loop, whose ticks fall entirely inside perl
-    and entirely inside the hash loop, on HPMBb and HPMBc ×2 each. That splits the window without touching run.sh, and
-    gives same-configuration noise.
+- **Inside perl, (c) takes about 54 % more L1I demand misses, and they account for its lower IPC** (item 9, four
+  boots per arm). What raises them under the Sstc timer path is open, and has been handed to the rtl lane.
 - **Not tested: perlbench's 4.1 % placement band** (measurements doc) might share an instruction-side cause. It has
   been attributed only by suspicion to BHT/BTB aliasing.
 - **Geomean over the five stages:** (c)/(b) −0.54 % and (c)/(a) −1.49 % against the campaign's Full. On Plain the same

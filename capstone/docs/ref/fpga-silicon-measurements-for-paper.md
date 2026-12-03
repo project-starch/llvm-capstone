@@ -8480,8 +8480,8 @@ Kit b5b2-sstc-plain-2026-12-01 (runtime/b5b2-linux: PREREG f394ce194340, Amendme
 
 ## Sstc with a hardware time CSR on Full: four of five stages 1.3-1.6 % faster, perlbench 2.3-3.0 % slower (experiment seal eb0eed044, boards 3 and 1, 2026-12-02)
 
-Kit b5b2-sstc-full-2026-12-02 (runtime/b5b2-linux: PREREG 32babc3c6665, Amendments 1-6 up to 6cc3a77f1b59, RESULTS
-453053ac1d77).
+Kit b5b2-sstc-full-2026-12-02 (runtime/b5b2-linux: PREREG 32babc3c6665, Amendments 1-8 up to 1779e95b0dc6, RESULTS
+1dfd0c5728a5).
 - **Seal.** The rtl lane's named experiment seal. It carries the time CSR and Sstc, and also the one-pass CREVOKE, so
   only the DTB step (b)→(c) isolates Sstc.
 - **Configurations.** (b) runs the campaign's CF payloads unchanged, so OpenSBI programs stimecmp. (c) changes only
@@ -8510,9 +8510,21 @@ path, not the DTB: an equal-length DTB keeping the SBI path times like (b).
 - the TWC as the main carrier (+1.37 % tag-phase cycles);
 - CREVOKE restarts (they resume at the next chunk, bounded near 750 cycles).
 
-**Seen over the perlbench stage window:** +12.7 % ITLB and +12.6 % L1I misses in (c), N = 1 per configuration. The
-window also holds setup and the per-file sha256 loop, so **these are not attributed to perl**. A heartbeat-loop split
-is named in the RESULTS and has not been run.
+**Inside perl itself, the extra misses are L1I demand misses** (HPM passes C and D, Amendments 7-8, 1dfd0c5728a5).
+Window: the 121 s of heartbeat snapshots that lie wholly inside perl, four boots per configuration on board 2. The
+(b) and (c) ranges do not overlap:
+- L1I misses per 1,000 instructions: 5.85-6.69 in (b), 9.15-10.61 in (c), +54 %;
+- ITLB misses: +12 %;
+- mispredicts: equal;
+- IPC: 0.4605-0.4618 against 0.4454-0.4491, −3.0 %;
+- fetch-empty cycles: +82 per 1,000 instructions, which covers the whole IPC loss.
+
+**What causes them is open.**
+- Not a core mechanism: the rtl lane's simulation of both re-arm paths gives about 1 miss per tick against silicon's
+  ~380 (sstci 4a07156ae).
+- Not the kernel's tick path itself: over the 113 s shell loop before perl, (c) takes fewer L1I misses than (b).
+- Two branches remain: the tick evicts perl's near-capacity working set differently, or perl executes differently under
+  (c).
 
 **Status.** An experiment, not a campaign row. Adopting Sstc is the lead's call, for both arms, together with the
 one-pass CREVOKE on the same seal. With b5b2-sstc-plain (−1.34 %), Sstc does not move Full/Plain against Full on these
