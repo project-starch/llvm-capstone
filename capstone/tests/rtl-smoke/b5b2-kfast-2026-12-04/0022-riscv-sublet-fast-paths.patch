@@ -1,0 +1,791 @@
+--- a/arch/riscv/include/asm/processor.h
++++ b/arch/riscv/include/asm/processor.h
+@@ -43,6 +43,9 @@
+ 	bool sublet_result_ref;
+ 	/* Kept independently of syscall slots until mm_release. */
+ 	unsigned long sublet_clear_tid[2] __aligned(16);
++	/* The first SUBLET_CALL_REFS_INLINE entries of the current call's list of embedded
++	 * references (asm/sublet-uaccess.h): written during the call, cleared at its end. */
++	unsigned long sublet_call_slots[8][2] __aligned(16);
+ #endif
+ 	/* Callee-saved registers */
+ 	unsigned long ra;
+--- a/arch/riscv/include/asm/sublet-uaccess.h
++++ b/arch/riscv/include/asm/sublet-uaccess.h
+@@ -81,12 +81,26 @@
+ #include <linux/thread_info.h>
+ 
+ /* The per-call list of embedded references: 16-byte slots that the compat-style loader fills
+- * with LDC and STC, numbered from SUBLET_HANDLE_FIRST_LIST, cleared at the end of the call. */
++ * with LDC and STC, numbered from SUBLET_HANDLE_FIRST_LIST, cleared at the end of the call.
++ * The first SUBLET_CALL_REFS_INLINE entries are the task's own (thread_struct's
++ * sublet_call_slots), so the common calls (an iovec or msghdr of a few entries) allocate
++ * nothing; the rest, up to SUBLET_CALL_REFS_MAX in all, are in overflow, allocated when entry
++ * SUBLET_CALL_REFS_INLINE is first needed. An entry is never read before it is written. */
++#define SUBLET_CALL_REFS_INLINE		8
+ struct sublet_call_refs {
+ 	unsigned int count;
+-	unsigned long (*slot)[2];
++	unsigned long (*slot)[2];	/* SUBLET_CALL_REFS_INLINE entries */
++	unsigned long (*overflow)[2];	/* the rest, or NULL */
+ };
+ 
++/* Entry i of the list (the overflow array must exist for i >= SUBLET_CALL_REFS_INLINE). */
++static inline unsigned long *sublet_call_ref(struct sublet_call_refs *refs, unsigned int i)
++{
++	if (i < SUBLET_CALL_REFS_INLINE)
++		return refs->slot[i];
++	return refs->overflow[i - SUBLET_CALL_REFS_INLINE];
++}
++
+ /* Whether the current task's user pointers are handles. Without the trap route never, so the
+  * compiler drops every call below. */
+ static inline bool sublet_uaccess_protected(void)
+@@ -113,6 +127,9 @@
+ unsigned long *sublet_handle_slot(unsigned long handle);
+ /* Whether a kernel slot holds a reference (LDC and LCC in one run with interrupts off). */
+ bool sublet_kslot_tagged(unsigned long *slot);
++/* The same for the n consecutive kernel slots from slot, all in one window with interrupts
++ * off: bit i set when slot i holds a reference. */
++unsigned int sublet_kslots_tagged(unsigned long (*slot)[2], unsigned int n);
+ 
+ /* The compat-style loader. sublet_load_user_pointer reads the 16-byte user pointer at the
+  * handle at through its reference with LDC into the current call's list and returns in *out a
+--- a/arch/riscv/kernel/process.c
++++ b/arch/riscv/kernel/process.c
+@@ -163,6 +163,7 @@
+ #ifdef CONFIG_RISCV_CAPSTONE_TRAP
+ 	dst->thread.sublet_refs = NULL;
+ 	memset(dst->thread.sublet_clear_tid, 0, sizeof(dst->thread.sublet_clear_tid));
++	memset(dst->thread.sublet_call_slots, 0, sizeof(dst->thread.sublet_call_slots));
+ 	memset(dst->thread_info.capstone_slots, 0, sizeof(dst->thread_info.capstone_slots));
+ #endif
+ #ifdef CONFIG_RISCV_CAPSTONE_TASK
+@@ -227,5 +228,6 @@
+ {
+ 	memset(task->thread_info.capstone_slots, 0, sizeof(task->thread_info.capstone_slots));
+ 	memset(task->thread.sublet_clear_tid, 0, sizeof(task->thread.sublet_clear_tid));
++	memset(task->thread.sublet_call_slots, 0, sizeof(task->thread.sublet_call_slots));
+ }
+ #endif
+--- a/arch/riscv/kernel/sublet/bind-core.c
++++ b/arch/riscv/kernel/sublet/bind-core.c
+@@ -20,6 +20,7 @@
+  */
+ #ifdef __KERNEL__
+ #include <linux/kernel.h>
++#include <linux/nospec.h>
+ #include <asm/sublet-test.h>
+ #include <linux/fcntl.h>
+ #include <linux/prctl.h>
+@@ -30,6 +31,7 @@
+ #include <sys/ioctl.h>
+ #include <linux/prctl.h>
+ #define ARRAY_SIZE(a) (sizeof(a) / sizeof((a)[0]))
++#define array_index_nospec(index, size) (index)
+ #endif
+ #include "bind.h"
+ 
+@@ -135,10 +137,12 @@
+ 	}
+ }
+ 
+-#define CALL(name)			{ __NR_##name, 0, 0, NULL }
+-#define CALL_EXTRA(name, extra)		{ __NR_##name, extra, 0, NULL }
+-#define CALL_EMBEDDED(name)		{ __NR_##name, 0, SUBLET_EMBEDDED, NULL }
+-#define CALL_COMMAND(name, fn)		{ __NR_##name, 0, 0, fn }
++/* The allow-list is indexed by call number: each entry sits at its own number with
++ * SUBLET_LISTED set, every other number holds a zero entry. */
++#define CALL(name)			[__NR_##name] = { __NR_##name, 0, SUBLET_LISTED, NULL }
++#define CALL_EXTRA(name, extra)		[__NR_##name] = { __NR_##name, extra, SUBLET_LISTED, NULL }
++#define CALL_EMBEDDED(name)		[__NR_##name] = { __NR_##name, 0, SUBLET_LISTED | SUBLET_EMBEDDED, NULL }
++#define CALL_COMMAND(name, fn)		[__NR_##name] = { __NR_##name, 0, SUBLET_LISTED, fn }
+ 
+ static long thread_futex_command(const struct sublet_bind_args *a, unsigned int *pointers)
+ {
+@@ -157,7 +161,10 @@
+ 	}
+ }
+ 
+-static const struct sublet_allowed allowed[] = {
++/* A number listed twice would leave one entry silently overridden: refuse to build. */
++#pragma GCC diagnostic push
++#pragma GCC diagnostic error "-Woverride-init"
++static const struct sublet_allowed allowed[SUBLET_NR_SYSCALLS] = {
+ 	CALL_EXTRA(clone, 0x1e), CALL(set_tid_address),
+ 	CALL_COMMAND(futex, thread_futex_command),
+ 	/* Files and directories. */
+@@ -196,15 +203,17 @@
+ 	CALL(epoll_create1), CALL(epoll_ctl), CALL(epoll_pwait), CALL(eventfd2),
+ 	CALL(timerfd_create), CALL(timerfd_settime), CALL(timerfd_gettime),
+ };
++#pragma GCC diagnostic pop
+ 
++/* One load: the entry at the call's number, if it is listed. */
+ const struct sublet_allowed *sublet_allowed_call(unsigned long nr)
+ {
+-	size_t i;
+-
+-	for (i = 0; i < ARRAY_SIZE(allowed); ++i)
+-		if (allowed[i].nr == nr)
+-			return &allowed[i];
+-	return NULL;
++	if (nr >= ARRAY_SIZE(allowed))
++		return NULL;
++	nr = array_index_nospec(nr, ARRAY_SIZE(allowed));
++	if (!(allowed[nr].flags & SUBLET_LISTED))
++		return NULL;
++	return &allowed[nr];
+ }
+ 
+ long sublet_pointer_positions(const struct sublet_allowed *e, const struct sublet_bind_args *a)
+@@ -223,11 +232,17 @@
+ long sublet_bind_core(unsigned long nr, struct sublet_bind_args *a)
+ {
+ 	const struct sublet_allowed *e = sublet_allowed_call(nr);
+-	long pointers;
+-	unsigned int i;
+ 
+ 	if (!e)
+ 		return -ENOSYS;
++	return sublet_bind_call(e, a);
++}
++
++long sublet_bind_call(const struct sublet_allowed *e, struct sublet_bind_args *a)
++{
++	long pointers;
++	unsigned int i;
++
+ 	pointers = sublet_pointer_positions(e, a);
+ 	if (pointers < 0)
+ 		return pointers;
+--- a/arch/riscv/kernel/sublet/bind.c
++++ b/arch/riscv/kernel/sublet/bind.c
+@@ -23,14 +23,24 @@
+ typedef long (*sublet_syscall_fn)(unsigned long, unsigned long, unsigned long, unsigned long,
+ 				  unsigned long, unsigned long);
+ 
+-/* Clear the per-call list: plain stores clear each slot's tag. */
++static_assert(ARRAY_SIZE(((struct thread_struct *)0)->sublet_call_slots) == SUBLET_CALL_REFS_INLINE);
++
++/* Clear the per-call list: plain stores clear the tag of each slot the call used, the task's
++ * own and those in overflow, which is then freed. */
+ static void sublet_call_refs_clear(struct sublet_call_refs *refs)
+ {
+-	if (!refs->slot)
+-		return;
+-	memset(refs->slot, 0, refs->count * sizeof(refs->slot[0]));
+-	kvfree(refs->slot);
+-	refs->slot = NULL;
++	unsigned int n = refs->count;
++
++	if (n)
++		memzero_explicit(refs->slot,
++				 min_t(unsigned int, n, SUBLET_CALL_REFS_INLINE) * sizeof(refs->slot[0]));
++	if (refs->overflow) {
++		if (n > SUBLET_CALL_REFS_INLINE)
++			memzero_explicit(refs->overflow,
++					 (n - SUBLET_CALL_REFS_INLINE) * sizeof(refs->overflow[0]));
++		kvfree(refs->overflow);
++		refs->overflow = NULL;
++	}
+ 	refs->count = 0;
+ }
+ 
+@@ -45,16 +55,19 @@
+ 
+ 	if (nr >= __NR_syscalls)
+ 		return -ENOSYS;
+-	for (i = 0; i < SUBLET_HANDLE_ARGS; ++i) {
++	/* One lookup serves the core and the loader's flag. */
++	e = sublet_allowed_call(nr);
++	if (!e)
++		return -ENOSYS;
++	for (i = 0; i < SUBLET_HANDLE_ARGS; ++i)
+ 		a.arg[i] = view[i];
+-		if (sublet_kslot_tagged(sublet_user_slot(current, 10 + i)))
+-			a.tagged |= 1u << i;
+-	}
+-	ret = sublet_bind_core(nr, &a);
++	a.tagged = sublet_kslots_tagged((unsigned long (*)[2])sublet_user_slot(current, 10),
++					SUBLET_HANDLE_ARGS);
++	ret = sublet_bind_call(e, &a);
+ 	if (ret)
+ 		return ret;
+ 
+-	e = sublet_allowed_call(nr);
++	refs.slot = current->thread.sublet_call_slots;
+ 	if (e->flags & SUBLET_EMBEDDED) {
+ 		ret = sublet_load_embedded(nr, &a, &refs);
+ 		if (ret)
+--- a/arch/riscv/kernel/sublet/bind.h
++++ b/arch/riscv/kernel/sublet/bind.h
+@@ -46,6 +46,7 @@
+ 
+ /* What the binder knows about an allowed call. */
+ #define SUBLET_EMBEDDED	0x1	/* a structure behind a pointer holds pointers: the loader */
++#define SUBLET_LISTED	0x2	/* the call is on the allow-list (the list is indexed by number) */
+ struct sublet_allowed {
+ 	u16 nr;
+ 	u8 extra;	/* pointer positions the types miss (the mmap family) */
+@@ -55,13 +56,15 @@
+ 	long (*command)(const struct sublet_bind_args *a, unsigned int *pointers);
+ };
+ 
+-/* The allowed call nr, or NULL. */
++/* The allowed call nr, or NULL: one load from the list, which is indexed by number. */
+ const struct sublet_allowed *sublet_allowed_call(unsigned long nr);
+ /* The pointer positions of an allowed call for these arguments, or a negative error. */
+ long sublet_pointer_positions(const struct sublet_allowed *e, const struct sublet_bind_args *a);
+ /* Bind call nr: 0 and handles in a->arg, or -ENOSYS (not allowed), -EFAULT (an integer with
+  * bits above the address in a pointer position) or the command's error. */
+ long sublet_bind_core(unsigned long nr, struct sublet_bind_args *a);
++/* The same for the entry e of an allowed call, which the caller has already looked up. */
++long sublet_bind_call(const struct sublet_allowed *e, struct sublet_bind_args *a);
+ 
+ #ifdef __KERNEL__
+ /* The compat-style loader (loader.c) for a call with SUBLET_EMBEDDED: 0 if the call's use
+--- a/arch/riscv/kernel/sublet/uaccess-asm.S
++++ b/arch/riscv/kernel/sublet/uaccess-asm.S
+@@ -8,10 +8,14 @@
+  * access runs again. A fault that nothing resolves (no mapping, causes 24 to 30) reaches the
+  * exception table, and the routine returns what it has done so far.
+  *
+- * No routine issues a misaligned access through a reference: doublewords only where the user
+- * address is 8-byte aligned and the kernel address agrees modulo 8, bytes everywhere else. The
+- * string routines read byte by byte, so a string that ends in its object's last byte passes.
+- * No routine moves t6 past the last byte it accesses. Each clears t6 before it returns.
++ * No routine issues a misaligned access through a reference: doublewords only at 8-byte aligned
++ * user addresses, bytes everywhere else. A doubleword where the kernel address does not agree
++ * modulo 8 (the merge of the copy routines) lies below the reference's end, read with LCC
++ * selector 4. The string routines read byte by byte, so a string that ends in its object's
++ * last byte passes. No routine moves t6 past the last byte it accesses; an access at an
++ * immediate offset from t6 lies at or before that byte too. Each clears t6 before it returns.
++ * Each copy routine returns what a byte-by-byte copy that uses doublewords only where both
++ * addresses agree modulo 8 would return, its fault at the same byte or doubleword.
+  *
+  * The code lies in .sublet.uaccess.text, the only code that may hold a reference in t6 across
+  * a trap (assumption A3 of asm/sublet-uaccess.h).
+@@ -63,6 +67,18 @@
+  * unsigned long __sublet_copy_in(void *to, unsigned long *slot, unsigned long from, unsigned long n)
+  * Copy n bytes from user address from through the reference in slot to kernel address to.
+  * Returns the bytes not copied.
++ *
++ * to and from agree modulo 8: bytes up to an aligned from, then rounds of 64 bytes (eight loads
++ * at offsets 0 to 56 from t6, then the eight stores, then one move of t6 when bytes remain),
++ * then doublewords, then bytes. A load of a round that faults goes to a fixup that stores the
++ * round's doublewords loaded before it, so the routine stops where the doubleword loop stops.
++ *
++ * to and from differ modulo 8: bytes up to an aligned from; then, for the bytes below the
++ * reference's end (LCC selector 4) when there are 32 or more, the merge: aligned doublewords
++ * loaded through t6, each split over two aligned kernel doublewords (the first one's leading
++ * bytes and the last carry go a byte at a time); then bytes. A merge load lies below the end,
++ * so it can only fault at its first byte (a page or lifetime fault), as the byte loop would;
++ * its fixup stores the carry first. The routine returns what the byte loop returns.
+  */
+ ENTRY(__sublet_copy_in)
+ 	mv	t5, a3
+@@ -70,7 +86,7 @@
+ 	sublet_enter a1, a2, .Lin_out
+ 	xor	t1, a0, a2
+ 	andi	t1, t1, 7
+-	bnez	t1, .Lin_bytes
++	bnez	t1, .Lin_mis
+ .Lin_head:
+ 	andi	t1, a2, 7
+ 	beqz	t1, .Lin_words
+@@ -84,6 +100,31 @@
+ 2:	INC(t6, t6, t2)
+ 	j	.Lin_head
+ .Lin_words:
++	li	t2, 64
++	bltu	t5, t2, .Lin_dwords
++.Lin_round:
++10:	ld	a4, 0(t6)
++11:	ld	a5, 8(t6)
++12:	ld	a6, 16(t6)
++13:	ld	a7, 24(t6)
++14:	ld	t0, 32(t6)
++15:	ld	t1, 40(t6)
++16:	ld	t3, 48(t6)
++17:	ld	t4, 56(t6)
++	sd	a4, 0(a0)
++	sd	a5, 8(a0)
++	sd	a6, 16(a0)
++	sd	a7, 24(a0)
++	sd	t0, 32(a0)
++	sd	t1, 40(a0)
++	sd	t3, 48(a0)
++	sd	t4, 56(a0)
++	addi	a0, a0, 64
++	addi	t5, t5, -64
++	beqz	t5, .Lin_out
++18:	INC(t6, t6, t2)
++	bgeu	t5, t2, .Lin_round
++.Lin_dwords:
+ 	li	t2, 8
+ 	bltu	t5, t2, .Lin_bytes
+ 3:	ld	t1, 0(t6)
+@@ -92,7 +133,7 @@
+ 	addi	t5, t5, -8
+ 	beqz	t5, .Lin_out
+ 4:	INC(t6, t6, t2)
+-	j	.Lin_words
++	j	.Lin_dwords
+ .Lin_bytes:
+ 5:	lb	t1, 0(t6)
+ 	sb	t1, 0(a0)
+@@ -102,20 +143,146 @@
+ 	li	t2, 1
+ 6:	INC(t6, t6, t2)
+ 	j	.Lin_bytes
++.Lin_mis:
++	andi	t1, a2, 7
++	beqz	t1, .Lin_mbody
++19:	lb	t1, 0(t6)
++	sb	t1, 0(a0)
++	addi	a0, a0, 1
++	addi	a2, a2, 1
++	addi	t5, t5, -1
++	beqz	t5, .Lin_out
++	li	t2, 1
++20:	INC(t6, t6, t2)
++	j	.Lin_mis
++.Lin_mbody:
++	/* t1 = lim, the bytes from a2 (aligned) below the end, at most t5; a3 = t5 - lim */
++21:	LCC(t1, t6, x4)
++	sub	t1, t1, a2
++	blez	t1, .Lin_bytes
++	bgeu	t5, t1, .Lin_mlim
++	mv	t1, t5
++.Lin_mlim:
++	li	t2, 32
++	bltu	t1, t2, .Lin_bytes
++	sub	a3, t5, t1
++	andi	a4, a0, 7		/* d, 1 to 7 */
++	slli	a5, a4, 3		/* 8d */
++	li	a6, 64
++	sub	a6, a6, a5		/* 64 - 8d */
++	li	t2, 8
++	sub	a7, t2, a4		/* 8 - d */
++22:	ld	t3, 0(t6)
++.Lin_mfirst:				/* its first 8 - d bytes end a0's doubleword */
++	sb	t3, 0(a0)
++	srli	t3, t3, 8
++	addi	a0, a0, 1
++	addi	t5, t5, -1
++	addi	a7, a7, -1
++	bnez	a7, .Lin_mfirst
++	/* t3 holds the carry: the last d bytes of the word at t6. a0 is aligned. The next word
++	 * lies below lim while t5 >= d + 8 + a3. */
++	add	a7, a4, a3
++	addi	a7, a7, 8
++.Lin_mloop:
++	bltu	t5, a7, .Lin_mtail
++23:	INC(t6, t6, t2)
++24:	ld	t4, 0(t6)
++	sll	t1, t4, a5
++	or	t1, t1, t3
++	sd	t1, 0(a0)
++	srl	t3, t4, a6
++	addi	a0, a0, 8
++	addi	t5, t5, -8
++	j	.Lin_mloop
++.Lin_mtail:
++	mv	a7, a4
++.Lin_mcarry:
++	sb	t3, 0(a0)
++	srli	t3, t3, 8
++	addi	a0, a0, 1
++	addi	t5, t5, -1
++	addi	a7, a7, -1
++	bnez	a7, .Lin_mcarry
++	beqz	t5, .Lin_out
++25:	INC(t6, t6, t2)
++	j	.Lin_bytes
+ .Lin_out:
+ 	sublet_leave t5
++	/* A load of a round faulted: store the doublewords loaded before it. */
++.Lin_r7:
++	sd	t3, 48(a0)
++	addi	t5, t5, -8
++.Lin_r6:
++	sd	t1, 40(a0)
++	addi	t5, t5, -8
++.Lin_r5:
++	sd	t0, 32(a0)
++	addi	t5, t5, -8
++.Lin_r4:
++	sd	a7, 24(a0)
++	addi	t5, t5, -8
++.Lin_r3:
++	sd	a6, 16(a0)
++	addi	t5, t5, -8
++.Lin_r2:
++	sd	a5, 8(a0)
++	addi	t5, t5, -8
++.Lin_r1:
++	sd	a4, 0(a0)
++	addi	t5, t5, -8
++	j	.Lin_out
++	/* A merge move or load faulted: store the carry's d bytes, which precede the fault. */
++.Lin_mfix:
++	mv	a7, a4
++.Lin_mfixloop:
++	sb	t3, 0(a0)
++	srli	t3, t3, 8
++	addi	a0, a0, 1
++	addi	t5, t5, -1
++	addi	a7, a7, -1
++	bnez	a7, .Lin_mfixloop
++	j	.Lin_out
+ 	_asm_extable	1b, .Lin_out
+ 	_asm_extable	2b, .Lin_out
+ 	_asm_extable	3b, .Lin_out
+ 	_asm_extable	4b, .Lin_out
+ 	_asm_extable	5b, .Lin_out
+ 	_asm_extable	6b, .Lin_out
++	_asm_extable	10b, .Lin_out
++	_asm_extable	11b, .Lin_r1
++	_asm_extable	12b, .Lin_r2
++	_asm_extable	13b, .Lin_r3
++	_asm_extable	14b, .Lin_r4
++	_asm_extable	15b, .Lin_r5
++	_asm_extable	16b, .Lin_r6
++	_asm_extable	17b, .Lin_r7
++	_asm_extable	18b, .Lin_out
++	_asm_extable	19b, .Lin_out
++	_asm_extable	20b, .Lin_out
++	_asm_extable	21b, .Lin_out
++	_asm_extable	22b, .Lin_out
++	_asm_extable	23b, .Lin_mfix
++	_asm_extable	24b, .Lin_mfix
++	_asm_extable	25b, .Lin_out
+ ENDPROC(__sublet_copy_in)
+ 
+ /*
+  * unsigned long __sublet_copy_out(unsigned long *slot, unsigned long to, const void *from, unsigned long n)
+  * Copy n bytes from kernel address from through the reference in slot to user address to.
+  * Returns the bytes not copied.
++ *
++ * to and from agree modulo 8: bytes up to an aligned to, then rounds of 64 bytes (eight kernel
++ * loads, then eight stores at offsets 0 to 56 from t6, then one move of t6 when bytes remain),
++ * then doublewords, then bytes. A store of a round that faults goes to a fixup that counts the
++ * stores before it, so the routine stops where the doubleword loop stops.
++ *
++ * to and from differ modulo 8: bytes up to an aligned to; then, for the bytes below the
++ * reference's end when there are 32 or more, the merge: the first 8 - s kernel bytes (s = from
++ * modulo 8) gather a byte at a time, then each aligned kernel doubleword completes an aligned
++ * doubleword stored through t6; then bytes. A merge store lies below the end, so it can only
++ * fault at its first byte, as the byte loop would. The routine returns what the byte loop
++ * returns.
+  */
+ ENTRY(__sublet_copy_out)
+ 	mv	t5, a3
+@@ -123,7 +290,7 @@
+ 	sublet_enter a0, a1, .Lout_out
+ 	xor	t1, a1, a2
+ 	andi	t1, t1, 7
+-	bnez	t1, .Lout_bytes
++	bnez	t1, .Lout_mis
+ .Lout_head:
+ 	andi	t1, a1, 7
+ 	beqz	t1, .Lout_words
+@@ -137,6 +304,31 @@
+ 2:	INC(t6, t6, t2)
+ 	j	.Lout_head
+ .Lout_words:
++	li	t2, 64
++	bltu	t5, t2, .Lout_dwords
++.Lout_round:
++	ld	a4, 0(a2)
++	ld	a5, 8(a2)
++	ld	a6, 16(a2)
++	ld	a7, 24(a2)
++	ld	t0, 32(a2)
++	ld	t1, 40(a2)
++	ld	t3, 48(a2)
++	ld	t4, 56(a2)
++10:	sd	a4, 0(t6)
++11:	sd	a5, 8(t6)
++12:	sd	a6, 16(t6)
++13:	sd	a7, 24(t6)
++14:	sd	t0, 32(t6)
++15:	sd	t1, 40(t6)
++16:	sd	t3, 48(t6)
++17:	sd	t4, 56(t6)
++	addi	a2, a2, 64
++	addi	t5, t5, -64
++	beqz	t5, .Lout_out
++18:	INC(t6, t6, t2)
++	bgeu	t5, t2, .Lout_round
++.Lout_dwords:
+ 	li	t2, 8
+ 	bltu	t5, t2, .Lout_bytes
+ 	ld	t1, 0(a2)
+@@ -145,7 +337,7 @@
+ 	addi	t5, t5, -8
+ 	beqz	t5, .Lout_out
+ 4:	INC(t6, t6, t2)
+-	j	.Lout_words
++	j	.Lout_dwords
+ .Lout_bytes:
+ 	lb	t1, 0(a2)
+ 5:	sb	t1, 0(t6)
+@@ -155,20 +347,109 @@
+ 	li	t2, 1
+ 6:	INC(t6, t6, t2)
+ 	j	.Lout_bytes
++.Lout_mis:
++	andi	t1, a1, 7
++	beqz	t1, .Lout_mbody
++	lb	t1, 0(a2)
++19:	sb	t1, 0(t6)
++	addi	a1, a1, 1
++	addi	a2, a2, 1
++	addi	t5, t5, -1
++	beqz	t5, .Lout_out
++	li	t2, 1
++20:	INC(t6, t6, t2)
++	j	.Lout_mis
++.Lout_mbody:
++	/* t1 = lim, the bytes from a1 (aligned) below the end, at most t5; a3 = t5 - lim */
++21:	LCC(t1, t6, x4)
++	sub	t1, t1, a1
++	blez	t1, .Lout_bytes
++	bgeu	t5, t1, .Lout_mlim
++	mv	t1, t5
++.Lout_mlim:
++	li	t2, 32
++	bltu	t1, t2, .Lout_bytes
++	sub	a3, t5, t1
++	andi	a4, a2, 7		/* s, 1 to 7 */
++	slli	a5, a4, 3		/* 8s */
++	li	a6, 64
++	sub	a6, a6, a5		/* 64 - 8s */
++	li	t2, 8
++	sub	a7, t2, a4		/* 8 - s */
++	li	t3, 0
++	li	t0, 0
++	mv	t4, a2
++.Lout_mgather:				/* the carry: the kernel bytes up to the next aligned word */
++	lbu	t1, 0(t4)
++	sll	t1, t1, t0
++	or	t3, t3, t1
++	addi	t4, t4, 1
++	addi	t0, t0, 8
++	addi	a7, a7, -1
++	bnez	a7, .Lout_mgather
++	/* t4 is the aligned kernel word after the carry. A user word needs 8 bytes below lim and
++	 * the kernel word inside the source: t5 >= 16 - s + a3 gives both. */
++	li	a7, 16
++	sub	a7, a7, a4
++	add	a7, a7, a3
++.Lout_mloop:
++	bltu	t5, a7, .Lout_bytes
++	ld	t0, 0(t4)
++	sll	t1, t0, a6
++	or	t1, t1, t3
++22:	sd	t1, 0(t6)
++	srl	t3, t0, a5
++	addi	t4, t4, 8
++	addi	a2, a2, 8
++	addi	t5, t5, -8
++23:	INC(t6, t6, t2)
++	j	.Lout_mloop
+ .Lout_out:
+ 	sublet_leave t5
++	/* A store of a round faulted: count the stores before it. */
++.Lout_r7:
++	addi	t5, t5, -8
++.Lout_r6:
++	addi	t5, t5, -8
++.Lout_r5:
++	addi	t5, t5, -8
++.Lout_r4:
++	addi	t5, t5, -8
++.Lout_r3:
++	addi	t5, t5, -8
++.Lout_r2:
++	addi	t5, t5, -8
++.Lout_r1:
++	addi	t5, t5, -8
++	j	.Lout_out
+ 	_asm_extable	1b, .Lout_out
+ 	_asm_extable	2b, .Lout_out
+ 	_asm_extable	3b, .Lout_out
+ 	_asm_extable	4b, .Lout_out
+ 	_asm_extable	5b, .Lout_out
+ 	_asm_extable	6b, .Lout_out
++	_asm_extable	10b, .Lout_out
++	_asm_extable	11b, .Lout_r1
++	_asm_extable	12b, .Lout_r2
++	_asm_extable	13b, .Lout_r3
++	_asm_extable	14b, .Lout_r4
++	_asm_extable	15b, .Lout_r5
++	_asm_extable	16b, .Lout_r6
++	_asm_extable	17b, .Lout_r7
++	_asm_extable	18b, .Lout_out
++	_asm_extable	19b, .Lout_out
++	_asm_extable	20b, .Lout_out
++	_asm_extable	21b, .Lout_out
++	_asm_extable	22b, .Lout_out
++	_asm_extable	23b, .Lout_out
+ ENDPROC(__sublet_copy_out)
+ 
+ /*
+  * unsigned long __sublet_clear(unsigned long *slot, unsigned long to, unsigned long n)
+  * Write n zero bytes through the reference in slot at user address to. Returns the bytes not
+- * written.
++ * written. Bytes up to an aligned to, rounds of 64 bytes (eight stores at offsets 0 to 56 from
++ * t6, one move of t6 when bytes remain; a faulting store's fixup counts the stores before it),
++ * then doublewords, then bytes.
+  */
+ ENTRY(__sublet_clear)
+ 	mv	t5, a2
+@@ -185,13 +466,29 @@
+ 2:	INC(t6, t6, t2)
+ 	j	.Lclr_head
+ .Lclr_words:
++	li	t2, 64
++	bltu	t5, t2, .Lclr_dwords
++.Lclr_round:
++10:	sd	zero, 0(t6)
++11:	sd	zero, 8(t6)
++12:	sd	zero, 16(t6)
++13:	sd	zero, 24(t6)
++14:	sd	zero, 32(t6)
++15:	sd	zero, 40(t6)
++16:	sd	zero, 48(t6)
++17:	sd	zero, 56(t6)
++	addi	t5, t5, -64
++	beqz	t5, .Lclr_out
++18:	INC(t6, t6, t2)
++	bgeu	t5, t2, .Lclr_round
++.Lclr_dwords:
+ 	li	t2, 8
+ 	bltu	t5, t2, .Lclr_bytes
+ 3:	sd	zero, 0(t6)
+ 	addi	t5, t5, -8
+ 	beqz	t5, .Lclr_out
+ 4:	INC(t6, t6, t2)
+-	j	.Lclr_words
++	j	.Lclr_dwords
+ .Lclr_bytes:
+ 5:	sb	zero, 0(t6)
+ 	addi	t5, t5, -1
+@@ -201,12 +498,36 @@
+ 	j	.Lclr_bytes
+ .Lclr_out:
+ 	sublet_leave t5
++.Lclr_r7:
++	addi	t5, t5, -8
++.Lclr_r6:
++	addi	t5, t5, -8
++.Lclr_r5:
++	addi	t5, t5, -8
++.Lclr_r4:
++	addi	t5, t5, -8
++.Lclr_r3:
++	addi	t5, t5, -8
++.Lclr_r2:
++	addi	t5, t5, -8
++.Lclr_r1:
++	addi	t5, t5, -8
++	j	.Lclr_out
+ 	_asm_extable	1b, .Lclr_out
+ 	_asm_extable	2b, .Lclr_out
+ 	_asm_extable	3b, .Lclr_out
+ 	_asm_extable	4b, .Lclr_out
+ 	_asm_extable	5b, .Lclr_out
+ 	_asm_extable	6b, .Lclr_out
++	_asm_extable	10b, .Lclr_out
++	_asm_extable	11b, .Lclr_r1
++	_asm_extable	12b, .Lclr_r2
++	_asm_extable	13b, .Lclr_r3
++	_asm_extable	14b, .Lclr_r4
++	_asm_extable	15b, .Lclr_r5
++	_asm_extable	16b, .Lclr_r6
++	_asm_extable	17b, .Lclr_r7
++	_asm_extable	18b, .Lclr_out
+ ENDPROC(__sublet_clear)
+ 
+ /*
+--- a/arch/riscv/kernel/sublet/uaccess.c
++++ b/arch/riscv/kernel/sublet/uaccess.c
+@@ -39,6 +39,27 @@
+ 	return kind == 1;
+ }
+ 
++/* The binder's six reads of a0 to a5 in one window with interrupts off, not six windows: each
++ * slot gets the run above, LDC, LCC and the clear of t0, so t0 holds a reference only inside
++ * one asm statement. */
++unsigned int sublet_kslots_tagged(unsigned long (*slot)[2], unsigned int n)
++{
++	unsigned long flags, kind;
++	unsigned int i, tagged = 0;
++
++	local_irq_save(flags);
++	for (i = 0; i < n; i++) {
++		asm volatile(".insn i 0x5b, 3, t0, %[slot], 0\n\t"
++			     ".insn r 0x5b, 1, 4, %[kind], t0, x1\n\t"
++			     "li t0, 0"
++			     : [kind] "=&r"(kind) : [slot] "r"(slot[i]) : "t0", "memory");
++		if (kind == 1)
++			tagged |= 1u << i;
++	}
++	local_irq_restore(flags);
++	return tagged;
++}
++
+ unsigned long *sublet_handle_slot(unsigned long handle)
+ {
+ 	unsigned long n = sublet_handle_number(handle);
+@@ -49,7 +70,7 @@
+ 	if (n >= SUBLET_HANDLE_FIRST_ARG && n < SUBLET_HANDLE_FIRST_ARG + SUBLET_HANDLE_ARGS)
+ 		return sublet_user_slot(current, 10 + n - SUBLET_HANDLE_FIRST_ARG);
+ 	if (refs && n >= SUBLET_HANDLE_FIRST_LIST && n - SUBLET_HANDLE_FIRST_LIST < refs->count)
+-		return refs->slot[n - SUBLET_HANDLE_FIRST_LIST];
++		return sublet_call_ref(refs, n - SUBLET_HANDLE_FIRST_LIST);
+ 	return NULL;
+ }
+ 
+@@ -127,12 +148,13 @@
+ 		return -EFAULT;
+ 	if (refs->count == SUBLET_CALL_REFS_MAX)
+ 		return -E2BIG;
+-	if (!refs->slot) {
+-		refs->slot = kvzalloc(SUBLET_CALL_REFS_MAX * sizeof(refs->slot[0]), GFP_KERNEL);
+-		if (!refs->slot)
++	if (refs->count >= SUBLET_CALL_REFS_INLINE && !refs->overflow) {
++		refs->overflow = kvzalloc((SUBLET_CALL_REFS_MAX - SUBLET_CALL_REFS_INLINE) *
++					  sizeof(refs->overflow[0]), GFP_KERNEL);
++		if (!refs->overflow)
+ 			return -ENOMEM;
+ 	}
+-	k = refs->slot[refs->count];
++	k = sublet_call_ref(refs, refs->count);
+ 	if (__sublet_load_ref(k, slot, sublet_handle_address(at)))
+ 		return -EFAULT;
+ 	if (sublet_kslot_tagged(k)) {
+--- a/arch/riscv/mm/context.c
++++ b/arch/riscv/mm/context.c
+@@ -314,11 +314,16 @@
+ 		return;
+ 
+ #ifdef CONFIG_RISCV_CAPSTONE_TRAP
+-	/* srevroot names the table of the mm that runs next, or none. */
++	/* srevroot names the table of the mm that runs next, or none. A write of the value it
++	 * already holds (two ordinary mms, root 0) is skipped, as select_root does: on the core it
++	 * only flushes the pipeline, since the namespace and walker invalidations follow a change
++	 * of the held value, and the TLB is flushed only by sfence.vma. The compare is against the
++	 * live CSR, so a writer elsewhere cannot leave a stale root selected. */
+ #ifdef SUBLET_MUTANT_LEAK_ROOT
+ 	if (next->context.capstone_root)
+ #endif
+-	csr_write(0x5c1, next->context.capstone_root);
++	if (csr_read(0x5c1) != next->context.capstone_root)
++		csr_write(0x5c1, next->context.capstone_root);
+ #endif
+ 
+ 	/*
