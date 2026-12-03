@@ -142,3 +142,28 @@ So the error was in the test only.
 - **Each matches the test's use.** The assembled SHRINK in arms 21 and 23 decodes as rd x5, rs1 x16, rs2 x17.
 
 The checks, the predictions and the rule are unchanged.
+
+## Amendment 2 (2026-12-03, before any reading): the second cut is not a reading either; the print path and loop placement fixed (6620195fc)
+
+**What rtl read** from 76e172e2c on both cores, from the trace (nothing printed):
+- **No trap:** every arm ran. The one M entry before the end is the final S ecall (cause 9).
+- **The print never ran.** It was a register-alias error, the compiler lane's: t5 is x30, the M continuation, and
+  the arm bodies write t5. So M's `jr x30` after the final ecall jumped into page_a. Likewise t3 is x28, the trap
+  counter, which s_trap overwrote.
+- **Check 3 FAILED on placement, not on the op.** Arm 33 reads 1,568 cycles against arm 24's 1,823 (14.0 %), but the
+  two are byte-identical code. Their loops sat at different offsets in a 64-byte fetch block (24 at 36, 33 at 52): 255
+  cycles, 2 per iteration. Every pair was misplaced the same way. This is the fetch-placement sensitivity of the
+  placement band, inside the test.
+- The b42c8c644 and 14f2ef81a cores read value for value identical on all 108 numbers.
+
+**The fixes (capstone-ariane 6620195fc), outside the arm bodies:**
+- M's S-ecall branch returns to m_after_s by label.
+- The M trap count is kept in mscratch and printed from it.
+- ARM() aligns its loop to 64 bytes after `li s8, ITERS`. The padding runs outside the window. All 36 loops now start
+  at offset 12 of their fetch block: 34 bodies of 36 bytes, and arms 30 and 31 of 44 bytes each (their lla is two
+  instructions). Checked on the assembled image.
+
+**Unchanged:** the checks, the predictions and the rule. **The stop:** if check 3 still fails with placement equal,
+the window does not measure the op, and the table stops there.
+
+The previews rtl relayed from the trace of 76e172e2c are not readings: check 3 had failed on them.
