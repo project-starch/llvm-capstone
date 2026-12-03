@@ -8210,11 +8210,23 @@ retraction of 2026-12-01).
 | nab | 628.34 | 1.158 | 1.152 | 1.053 |
 | xz | 4,415.17 | 1.063 | 1.062 | 1.058 |
 | mcf | 4,641.29 | 1.372 | 1.300 | 1.219 |
-| x264 (run) | 31,371.50 | 1.046 | 1.043 | 0.928 |
+| x264 (run; x264w, N = 3 per seal, updated 2026-12-03) | 31,371.50 | 1.045 | 1.042 | 0.928 |
+| **perlbench, the paper's full test (makerand + test.pl; N = 3 per arm, added 2026-12-03)** | 9,987.33 | **1.371** | **1.325** | 1.210 (full test) |
 | **geometric mean, eight stages incl. gcc test (not a reading: gcc is train only)** | | 1.201 | 1.191 | 1.087 |
-| **geometric mean, seven stages without gcc** | | **1.146** | **1.137** | |
+| **geometric mean, seven stages without gcc** (perlbench as makerand) | | **1.146** | **1.137** | |
+| **geometric mean, seven stages without gcc, perlbench on the paper's full test** | | **1.167** | **1.151** | |
 
-- **On the paper's footing for the seven stages other than gcc:** Full 1.146, +Spatial 1.137. Without x264 too (its
+- **Update 2026-12-03:**
+  - **x264** is now x264w at N = 3 per seal: Full 32,792.56 s and +Spatial 32,675.18 s (the compiler lane, dev
+    38fbe5f5424a, aa3061c2bd19).
+  - **perlbench on the paper's full test** (the nested lane, nested-workloads 9f6d4b4fb6cc,
+    tests/perl-fulltest/results-board.txt): Full 13,689.40 s, +Spatial 13,230.42 s, Plain 9,987.33 s, N = 3 each,
+    spreads 0.20 / 0.04 / 0.13 %. The protected arms' test.out differs from SPEC's only at the leaky-magic.t lines,
+    with one cause-28 `.perl-native` fault in each run; Plain's equals SPEC's.
+  - **With perlbench on its paper input, the seven-stage geomeans are Full 1.167 and +Spatial 1.151.** With makerand
+    in that row they are 1.146 and 1.137, as before.
+- **On the paper's footing for the seven stages other than gcc, with perlbench as makerand:** Full 1.146, +Spatial
+  1.137. Without x264 too (its
   Capstone encode is malformed, previous entries): 1.164 and 1.153.
 - **Where the difference from P1 sits, by row:** Line B's Plain is faster than P1's Plain (lbm −4.4 %, mcf −4.8 %, nab
   −4.7 %, xz −5.7 %, x264 −5.1 %, imagick −8.3 %; P1 Plain ran with live 100 Hz ticks and stock OpenSBI v1.3; corrected 2026-12-01: its kernel was K2N, Linux 6.4.14 NO_HZ_IDLE HZ=100, not a bring-up kernel), and
