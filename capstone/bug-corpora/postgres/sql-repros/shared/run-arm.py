@@ -59,7 +59,7 @@ import verdicts as v  # noqa: E402
 BUILD = {"virtual-mallocng": ("none", "virtual-mallocng"),
          "virtual-mallocng-pg-pools": ("sublet", "virtual-mallocng")}
 PG_ARGS = ("--single -D {data} -c shared_buffers=4MB -c max_connections=10 -c timezone=GMT "
-           "-c log_timezone=GMT -c dynamic_shared_memory_type=sysv postgres")
+           "-c log_timezone=GMT -c dynamic_shared_memory_type=mmap postgres")
 
 
 def identity(image):
@@ -99,7 +99,7 @@ def backend(args, sql_path, data_name, out_base, timeout=1800, extra=()):
     return appvm.run_app(args.state, args.image, [
         "--single", "-D", f"/mnt/host/{data_name}", "-c", "shared_buffers=4MB",
         "-c", "max_connections=10", "-c", "timezone=GMT", "-c", "log_timezone=GMT",
-        "-c", "dynamic_shared_memory_type=sysv", *extra, "postgres"], out_base,
+        "-c", "dynamic_shared_memory_type=mmap", *extra, "postgres"], out_base,
         run_args=["--user", "1000:1000", "--stdin", str(sql_path)], timeout=timeout)
 
 

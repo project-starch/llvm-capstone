@@ -37,20 +37,24 @@ each variant as a mirror of the manager files with its ordered patches applied:
 
 The capability platforms build `spatial`, or `sublet` with `PG_SUBLET=ON` (capstone-application
 only); native builds the pristine managers. Patch 0003 needs no table and no
-new file: every block keeps a generation in its header, the
-managers issue each chunk at their return sites as a child of the generation
-covering the chunk header and the request, and store the parent in the header.
-`pfree` reads the parent through the caller's own pointer, revokes the chunk
-through that pointer, and hands the context method a pointer derived from the
-parent. A reset that keeps a block renews its generation (`CRENEW`). The block
-header also keeps the pointer `malloc` returned for the block: `free` and
-`realloc` end only the lifetime their argument names, so the four paths that
-reach a block from one of its chunks (`AllocSetFree`, `AllocSetRealloc`,
-`GenerationFree`, `SlabFree`) return it to `malloc` through that pointer and
-not through the generation, and link or keep it through that pointer, so a
-later reset or delete frees it through `malloc`'s pointer as well. The patch header
-states the reasons and the one thing it gives up: a live pointer can load its
-block's generation from the header in front of it.
+new file: every block keeps a generation and its malloc reference in its
+header, the managers issue each chunk at their return sites as a child of the
+generation covering the chunk header and the request, and store the block's
+malloc reference in the chunk header. `pfree` reads that reference through the
+caller's own pointer, revokes the chunk through that pointer, and hands the
+context method a pointer derived from the reference. `free` and `realloc` end
+only the lifetime their argument names, so a block reached from one of its
+chunks goes back to `malloc` through `malloc`'s reference and never through the
+generation: the chunk header keeps that reference, and the four paths that reach
+a block from one of its chunks (`AllocSetFree`, `AllocSetRealloc`,
+`GenerationFree`, `SlabFree`) also take it from the block header before they
+unlink, keep, free or realloc the block, so a later reset or delete frees it
+through `malloc`'s reference as well. A reset that keeps a block revokes its
+generation (`CREVOKE`), and the next allocation derives a new one. A failed
+`CDERIVE` (no free table slot) is reported as out of memory, and every realloc
+creates the new chunk before it ends the old one. The patch header states the
+reasons and the one thing it gives up: a live pointer can load its block's
+malloc reference from the header in front of it.
 
 The patches require PostgreSQL's release-layout configuration; `MEMORY_CONTEXT_CHECKING` and
 `CLOBBER_FREED_MEMORY` are not supported.

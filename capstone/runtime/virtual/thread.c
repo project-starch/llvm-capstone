@@ -1,3 +1,36 @@
+#ifdef CAPSTONE_RUNTIME_TRAP
+#define _GNU_SOURCE
+#include <capstone/virtual.h>
+#include <sched.h>
+#include <errno.h>
+#include <unistd.h>
+#include <syscall.h>
+
+extern long __capstone_linux_clone(void *, void *, unsigned long, void *, int *, void *, int *);
+
+long capstone_virtual_thread_create(void *(*entry)(void *), void *arg, void *sp, void *tp)
+{
+    /* Only pthread_create initializes musl's TLS and thread bookkeeping. */
+    errno = (!entry || !sp) ? EINVAL : ENOTSUP;
+    return -1;
+}
+long __capstone_virtual_context_create(void *(*entry)(void *), void *arg, void *sp, void *tp)
+{
+    long id;
+    if (!entry || !sp || !tp) { errno = EINVAL; return -1; }
+    id = __capstone_linux_clone((void *)entry, sp,
+        CLONE_VM | CLONE_FS | CLONE_FILES | CLONE_SIGHAND | CLONE_THREAD |
+        CLONE_SYSVSEM | CLONE_SETTLS, arg, 0, tp, 0);
+    if (id < 0) { errno = -id; return -1; }
+    return id;
+}
+int capstone_virtual_thread_join(long thread) { errno = ENOTSUP; return -1; }
+_Noreturn void capstone_virtual_thread_exit(void *result)
+{
+    __syscall(SYS_exit, 0);
+    for (;;) __asm__ volatile("ebreak");
+}
+#else
 #include <capstone/capability.h>
 #include <capstone/virtual.h>
 #include <errno.h>
@@ -54,9 +87,7 @@ long __capstone_virtual_context_create(void *(*entry)(void *), void *argument,
     /* mmap in the virtual profile returns page-aligned, private anonymous
      * memory. One page is enough for the fixed CSRUNV start frame and gives
      * the kernel an unambiguous pinning unit. */
-    /* vm_map returns a linear grant.  Keep that grant in a slot and
-     * delinearise a loaded copy before C code stores or clears the frame;
-     * passing the linear return through a C variable loses its tag. */
+    /* Grants are copyable; retain a local slot while checking acquisition. */
     {
         sublet_cap slot;
         if (cap_vm_acquire(&slot, 4096, 4096, PROT_READ | PROT_WRITE,
@@ -125,3 +156,5 @@ int capstone_virtual_thread_join(long thread)
     }
     return 0;
 }
+
+#endif
