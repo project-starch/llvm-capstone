@@ -9858,6 +9858,109 @@ above. perl-stock (`f3c8c80d…`, B5TL1's own image) is used for calibration onl
 - MemAvailable is not printed by this stage's /init, so it is not recorded for test.pl.
 - The test.pl runs start when the marker `renew2/T-AMENDED` is created, after this amendment is pushed.
 
+#### Result: perl-fullren against perl-full on suns.pl and test.pl (written 2026-12-04 03:41 host time (+08), 19:41Z on Dec 3)
+
+**Every registered prediction held.** Renewing saves image instructions on both workloads, at −9.98 (suns.pl) and
+−10.46 (test.pl) per removed CDERIVE, inside the registered band of −2 to −14. Model A is supported and model B's sign
+is refuted on both. One expectation was wrong, and it is not a prediction: the pre-registration's renewal count and
+the reasoning behind it (below).
+
+The runs went through `run-chain.sh` (`103aafc7…`) between 2026-12-04 01:47 and 03:36 host time. Result lines, the
+opcount output of every boot and the scripts as run are in `capstone/tests/perl-renew-lb/renew2/`.
+
+**suns.pl** (image region, opcount; the calibration's s-full is full r1):
+
+| boot | image instructions | CDERIVE | CREVOKE | CRENEW | vmlinux | twin run (s) | boot.log |
+|---|---:|---:|---:|---:|---:|---:|---|
+| s-full (r1) | 2,249,316,107 | 3,166,905 | 2,575,605 | 281 | 1,147,666,687 | 74.03 | `550fdca5` |
+| s-fullren-r1 | 2,231,791,074 | 1,411,628 | 820,215 | 1,755,671 | 1,137,203,113 | 67.66 | `eb6bca96` |
+| s-fullren-r2 | 2,231,791,066 | 1,411,628 | 820,215 | 1,755,671 | 1,147,528,808 | 74.15 | `ce571dac` |
+| s-full-r2 | 2,249,316,103 | 3,166,905 | 2,575,605 | 281 | 1,141,078,092 | 71.55 | `b3c0a624` |
+
+**test.pl** (the calibration's t-full is full r1; twin run is makerand + test.pl):
+
+| boot | image instructions | CDERIVE | CREVOKE | CRENEW | vmlinux | twin run (s) | boot.log |
+|---|---:|---:|---:|---:|---:|---:|---|
+| t-full (r1) | 88,993,823,552 | 53,239,684 | 45,424,708 | 170,253 | 6,741,027,668 | 53.55 + 2,030.96 | `03d0beb0` |
+| t-fullren-r1 | 88,770,342,995 | 31,864,538 | 22,685,359 | 22,909,602 | 6,732,893,274 | 51.57 + 1,936.27 | `846da9c9` |
+| t-fullren-r2 | 88,770,343,443 | 31,864,538 | 22,685,359 | 22,909,602 | 6,379,071,318 | 57.10 + 1,966.33 | `44d21c70` |
+| t-full-r2 | 88,993,823,148 | 53,239,684 | 45,424,708 | 170,253 | 6,423,312,373 | 56.12 + 2,077.66 | `dc0f219c` |
+
+**Predictions checked.**
+1. **Answers: held.**
+   - suns.pl: all four boots PASS (`suns.out` = SPEC's).
+   - test.pl: in all four boots makerand.out equals SPEC's, and test.out is `d9e88cdc`, equal to t-full's.
+   - Every test.pl boot reads as the calibration did: control rc 7, @@PSEL rc 138 / 138, and one cause-28 fault from
+     pid 242 at 0x3ff7c01498. All boots end `BOOT: EOF`, and each opcount file ends `END`.
+2. **Lifetime instructions: held on both, exactly.**
+   - test.pl's gate (Amendment 1) opened: full r1 and r2 agree exactly in CRENEW, CREVOKE and CDERIVE. So did both
+     fullren runs.
+   - suns.pl: CRENEW rises by 1,755,390 and CREVOKE falls by 1,755,390. CDERIVE falls by 1,755,277.
+   - test.pl: CRENEW rises by 22,739,349 and CREVOKE falls by 22,739,349. CDERIVE falls by 21,375,146.
+   - Rise equals fall exactly, so no executed renewal fell back to a revoke.
+3. **Image instructions: held on both; model A.**
+   - suns.pl: ren − full = −17,525,033 (r1 against r1) and −17,525,037 (r2 against r2). That is −9.98 per removed
+     CDERIVE (R = 1,755,277).
+     - Model A at that R reads −17.36 M to −23.45 M, and the reading is inside it.
+     - Model B predicted +54 M to +118 M.
+   - test.pl: ren − full = −223,480,557 (r1) and −223,479,705 (r2). That is −10.46 per removed CDERIVE
+     (R = 21,375,146).
+     - Model A at that R reads −214.3 M to −288.5 M, before test.pl's own hash-entry term, and the reading is inside it.
+     - Model B's orientation was +0.83 G to +2.1 G.
+   - **By opcode, fullren r1 − full r1, per renewal:**
+
+     | | suns.pl | test.pl | B's per-renewal cost |
+     |---|---:|---:|---:|
+     | custom-2 funct7=0x04 | −2.33 | −2.30 | +10.9 |
+     | csldc (funct3=3) | −0.20 | −0.25 | +7.4 |
+     | csstc (funct3=4) | +0.11 | +0.03 | +3.9 |
+     | base ISA | −5.08 | −4.97 | +19.9 |
+
+     The rest of the change is one CRENEW for one CREVOKE, plus CDERIVE and funct7=0x05 at −1.00 (suns.pl) and −0.94 (test.pl), and funct7=0x0c at
+     about −0.47. In totals:
+     - suns.pl: 0x04 −4,082,102; 0x05 −1,755,277; 0x0c −837,756; csldc −358,764; csstc +186,269; base ISA −8,922,126.
+     - test.pl: 0x04 −52,194,602; 0x05 −21,375,178; 0x0c −10,492,095; csldc −5,756,791; csstc +788,474;
+       base ISA −113,076,966.
+     - The per-renewal rates agree across the two workloads to within 0.11.
+4. **Repeats: both workloads readable, and neither went as described.**
+   - suns.pl was expected to repeat exactly and did not: |ren1 − ren2| = 8 and |full r1 − full r2| = 4.
+   - test.pl was expected possibly not to repeat. Its lifetime counts repeat exactly, and its image instructions
+     differ by 448 (ren) and 404 (full).
+   - All four differences are far below a tenth of |ren − full| (1.75 M and 22.3 M), so prediction 3 is read on both.
+5. **Recorded:**
+   - Share of the port's own image instructions that renewing removes: −8.46 % on suns.pl (of 207,271,653) and
+     −4.77 % on test.pl (of 4,683,764,267).
+   - vmlinux and firmware instructions do not repeat on the same image: up to 10.3 M apart on suns.pl, 354 M on
+     test.pl. They are not read.
+   - MemAvailable on suns.pl: 841,512 kB (both fullren runs and full r1) and 841,764 kB (full r2). test.pl's /init does
+     not print it.
+   - Twin run times are in the tables. They are host time under other lanes' load, not a measurement.
+
+**The renewal count was not what the pre-registration expected (a correction of its reasoning, not a prediction).**
+- The pre-registration expected 1,756,112-2,575,605 renewals on suns.pl. Its reasoning was that stock's lifetimes are
+  body mallocs, which the port moves into arenas, so fullren could renew nearly all of perl-full's frees. Amendment 1
+  took the same range for its test.pl orientation (26.8 M to 45.4 M).
+- **What was read:**
+  - suns.pl: 1,755,390 renewals, 722 under the low end. fullren keeps 820,215 CREVOKEs, which is stock's 819,493
+    plus 722.
+  - test.pl: 22,739,349 renewals, 4,015,948 under the low end (the port's 26,755,297 added CREVOKEs). fullren keeps
+    22,685,359 CREVOKEs, stock's 18,669,411 plus 4,015,948.
+- So **stock's own lifetimes are not renewed**, and the reasoning that put them inside the range was wrong.
+- The port-added frees are not all renewed either: 722 remain on suns.pl and 4.0 M (15 %) on test.pl. They are
+  CREVOKEs in fullren, not failed renewals, because rise equals fall exactly (prediction 2).
+- opcount counts by region and opcode, so it cannot say which site these frees come from. They are left unattributed.
+  A reading taken after suns.pl alone, that the variant renews exactly the port-added frees, does not fit test.pl.
+
+**What this does and does not say.**
+- On Line B, CRENEW for perl's heads, bodies and hash entries pays on suns.pl and on test.pl. The paper uses test.pl.
+  The makerand Result above stands: it is a makerand reading, where the variant renews 104 times and costs 4,250
+  instructions.
+- On test.pl it removes 4.77 % of the image instructions the port adds. That is twin instructions only, not cycles or
+  board time.
+- Model B's per-renewal cost, read from makerand's 104 renewals, does not scale to these workloads. What makes
+  makerand positive is not separated here.
+- The three sites' shares are not separated. The arms are experiments, not port scripts.
+
 ## mcf's record-cache population depends on the emulator's speed: the v3 trace under QEMU -icount (2026-11-27)
 
 ### Pre-registration: the mcf v3 trace at -icount shift 7 and shift 8 (written 2026-11-27 05:53 host time (+08), 21:53Z on Nov 26, before either run)

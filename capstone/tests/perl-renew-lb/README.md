@@ -31,3 +31,19 @@ The diffs of the edited perl sources are not committed, because their context li
 The copies replace the account's paths with `<hdd>/` and `<home>/`, so they do not run as committed.
 `RAN-SHA256.txt` gives the sha256 prefixes of the files as they ran. They match the hashes the pre-registration
 quotes.
+
+## `renew2/`: perl-fullren against perl-full on suns.pl and test.pl (2026-12-03/04)
+
+These are the instruments and result lines behind the renew2 pre-registration (lane commit 67521f06e495), its
+Amendment 1 (e8f5ce1f60b8) and its Result in `capstone/docs/ref/nested-allocator-workloads.md`. The arms are the
+ones built above. Nothing is rebuilt.
+- `make-renew2.py` builds the suns.pl and test.pl stages per arm and writes their manifests.
+- `twin-renew2.sh` boots one arm on one stage, with the opcount plugin, and grades it.
+- `cal-chain.sh` ran the four calibration boots. `run-chain.sh` ran the six registered boots after the
+  pre-registration, and held the test.pl boots until the amendment's marker existed.
+- `results-renew2.txt` has, for each of the ten boots: the boot.log sha256 prefix, the stage's result lines, and the
+  opcount output (region totals and per-opcode image counts). The captures stay on `<hdd>`.
+
+The copies replace the account's paths with `<hdd>/` and `<home>/`, so they do not run as committed.
+`RAN-SHA256.txt` gives the sha256 prefixes of the files as they ran. Those of `make-renew2.py`, `twin-renew2.sh` and
+`run-chain.sh` match the pre-registration. `cal-chain.sh`'s is not quoted there.
