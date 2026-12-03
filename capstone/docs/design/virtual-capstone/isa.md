@@ -90,7 +90,14 @@ revision. Linux syscall and VM service numbers belong to software ABIs.
   authority.
 - Every `scc` rule applies unchanged:
   - an UNINIT or sealed gp raises cause 26;
-  - an untagged gp yields the untagged integer in the virtual profile and raises cause 24 in the physical one;
+  - an untagged gp follows scc's untagged-rs1 rule, which differs between the lines:
+    - **P1:** the integer in a virtual context, cause 24 outside one. That is capstone_flu_unit.anvil SCC at d83d3a633
+      (`*vctx_q == 1'b1` guards the integer branch) and dev's QEMU helper_csscc (ea57497908, the physical-profile
+      raise);
+    - **Line B:** the integer in every mode, with no trap. That is the same function at b42c8c644 ("the CHERI rule, in
+      every mode") and the Line B twin's helper_csscc (qemu-crv 3a9fc391678e). auipcgp on Line B (rtl's batch, gap-auipcgp
+      25d01362b) decodes to that SCC and inherits the rule;
+    - the image-gp ABI keeps gp tagged from entry (C-27), so compiled code meets neither case;
   - a LINEAR gp is moved, leaving x3 null, as `scc` moves rs1;
   - a cursor outside gp's bounds is an out-of-window cursor, checked at the access (R-60).
 - Under `-capstone-gp-captable` gp covers only the capability table, so the compiler never emits it there.
