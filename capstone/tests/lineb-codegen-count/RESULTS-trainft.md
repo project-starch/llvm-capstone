@@ -63,8 +63,8 @@ Dynamically that is 10.4 %, 6.1 %, 21.1 %, 23.6 % and 12.5 % of the FLU ops exec
 **The F1 ceiling.**
 - **The method:** each (a) event costs +1.63 cycles (a FLU reader) to +2.25 (a load reader) on resident data
   (b5b2-optab, ea481e179d53).
-- **The board's cycles** are time × 25 MHz. 25 MHz is the core clock the measurements doc reads for earlier
-  bitstreams; Line B's is not confirmed here, and at 50 MHz every share halves.
+- **The board's cycles** are time × 25 MHz. Line B's core clock is confirmed at 25 MHz on silicon by the runtime lane:
+  mcycle advances 24.89-24.90 M per uptime-second in the HPM probe boots on eb0eed044 (b5b2-sstc-full Amendments 4-8).
 - **What F1's removal could take off Full's time:**
 
   | command | share of Full's time |
@@ -73,8 +73,7 @@ Dynamically that is 10.4 %, 6.1 %, 21.1 %, 23.6 % and 12.5 % of the FLU ops exec
   | nab (727.55 s) | 1.1-1.6 % |
   | test.pl (13,395.59 s) | 0.7-1.0 % |
   | gcc train01 (1,926.82 s) | 0.6-0.9 % |
-
-  mcf's Full time is not in this folder.
+  | mcf (6,367.27 s, the campaign CF mean, b5b2-campaign RESULTS) | 0.21-0.29 % |
 - The ceiling counts each (a) event once and no other stall. It is resident-only.
 - rtl's F1-A fix removes the claim for a NONLIN rs1 (b5b2-auipcgp arm (d): scc = addi). Whether every (a) event's rs1
   is NONLIN is not read here.
