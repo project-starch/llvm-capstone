@@ -18,6 +18,11 @@
 ; RUN: llc -mtriple=capstone64 -mattr=+m -capstone-gp-free -capstone-image-gp \
 ; RUN:   -capstone-shrinkto-globals -capstone-shrinkto-end-adjust=1 < %s \
 ; RUN:   | FileCheck %s --check-prefix=IMG
+; The same ABI at adjust 0, the setting for cores with R-32's fix (ISSUES C-89): the
+; immediate is the global's size, so the region ends at &g + sizeof(g).
+; RUN: llc -mtriple=capstone64 -mattr=+m -capstone-gp-free -capstone-image-gp \
+; RUN:   -capstone-shrinkto-globals -capstone-shrinkto-end-adjust=0 < %s \
+; RUN:   | FileCheck %s --check-prefix=IMG0
 
 target datalayout = "e-m:e-p:64:128-p200:128:128:128:64-i64:64-i128:128-n32:64-S128-ni:200-A200-P200-G200"
 
@@ -37,6 +42,9 @@ target datalayout = "e-m:e-p:64:128-p200:128:128:128:64-i64:64-i128:128-n32:64-S
 ; IMG-NOT: {{^[[:space:]]+(shrink|add)[[:space:]]}}
 ; IMG: scc [[R:a[0-9]+]], gp, [[R]]
 ; IMG-NEXT: shrinkto [[R]], [[R]], 17
+; IMG0-LABEL: load_small:
+; IMG0: scc [[R0:a[0-9]+]], gp, [[R0]]
+; IMG0-NEXT: shrinkto [[R0]], [[R0]], 16
 define i8 @load_small() addrspace(200) {
   %p = getelementptr [16 x i8], ptr addrspace(200) @g, i64 0, i64 3
   %v = load i8, ptr addrspace(200) %p

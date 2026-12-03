@@ -54,9 +54,11 @@ cl::opt<bool> CapstoneShrinkGlobals(
 
 // Narrow a data global with one SHRINKTO (cursor = &g, length an immediate)
 // instead of li + add + SHRINK, when sizeof(g) plus the end adjustment fits a
-// 12-bit immediate. Default off. The adjustment is 1 for bitstreams up to C.5a,
-// whose SHRINKTO ends the capability at cursor + imm - 1, so the silicon bounds
-// equal SHRINK's; QEMU then ends it one byte later.
+// 12-bit immediate. Default off. The adjustment is 1 only for cores WITHOUT
+// R-32's fix (capstone-ariane 0ab365c26), whose SHRINKTO ends the capability at
+// cursor + imm - 1, so the silicon bounds equal SHRINK's. Every Line B seal and P1
+// from d83d3a633 carry the fix and need 0: with 1 there, each narrowed global is
+// granted one byte more than its size (ISSUES C-89). QEMU ends at cursor + imm.
 // With the adjustment, SHRINKTO traps (cursor + size + 1 > end) for a global
 // that ends exactly at the end of gp's grant. Launchers built with
 // CAPSTONE_VEXEC_EXACT_IMAGE grant exactly the page-rounded image, so this is a

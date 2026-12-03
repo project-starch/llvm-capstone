@@ -12212,7 +12212,7 @@ unknown alignment correctly needs a run-time alignment test in the expansion; no
   marker from clang (CHERI's `no_preserve_cheri_tags` is the model) would let typed copies such as
   `double complex` inline again.
 
-### C-89 — the measured application codegen narrows every SHRINKTO global one byte too wide on cores with R-32's fix: B5TL1 (Line B) and FRCDKMSa3 on fixed P1 bitstreams over-grant by one byte `OPEN — found 2026-12-03 by the compiler lane (lever audit), claim-auditor SUPPORTED; the fix is the lead's (it changes the measured definition)`
+### C-89 — the measured application codegen narrows every SHRINKTO global one byte too wide on cores with R-32's fix: B5TL1 (Line B) and FRCDKMSa3 on fixed P1 bitstreams over-grant by one byte `FIXED IN THE MEASURED DEFINITION 2026-12-03 (the lead's decision): adjust 0 for cores with R-32's fix; the measured images were built with 1 and keep the over-grant; P1 rows on fixed bitstreams not yet checked (runtime lane)`
 
 **What happens.** The measured set (`runtime/cmake/ApplicationCodegen.cmake:20`, behind
 `CAPSTONE_APPLICATION_MEASURED_CODEGEN`) passes `-capstone-shrinkto-end-adjust=1`. ISel then narrows a data global
@@ -12255,6 +12255,31 @@ application global reaches its neighbour without a fault.
 - Measured set: adjust=0 for every core with the fix, i.e. every Line B seal and P1 from d83d3a633.
 - Pin it with a lit test that the immediate equals sizeof.
 - Show, by a twin byte-diff, that the adjust=0 images differ only in SHRINKTO immediates, so the timing rows carry over.
+
+**Fixed, in the measured definition (2026-12-03, the lead's decision relayed by the runtime lane).**
+`ApplicationCodegen.cmake`'s measured set passes `-capstone-shrinkto-end-adjust=0`. The option's comment says which
+cores need 1. `cap-shrinkto-globals.ll` gains IMG0: the board ABI at adjust 0 checks `scc R, gp, R` followed by
+`shrinkto R, R, 16` for a 16-byte global, and IMG0 fails at adjust=1.
+- **The timing rows carry over.** B5TL1 rebuilt by its own replay (perf/cclever build-arm.sh, the same SDK and compiler)
+  is byte-identical in all 11 executables, which is the reproduction control. The adjust=0 rebuild differs from B5TL1
+  only in SHRINKTO immediates, each exactly one lower, at every site: gcc 54,470, perlbench 10,341, imagick 16,556,
+  ldecod 1,786, x264 1,936, nab 1,082, xz 370, mcf 37, lbm 27, imagevalidate 154 each. No other instruction, address,
+  section table or data byte differs.
+  - The checker is c4/c89/stodiff.py.
+  - Its controls, on mcf: a −1 patch to one SHRINKTO passes; a −2, a +1, a changed rd, a changed non-SHRINKTO
+    instruction and a flipped .rodata byte each fail.
+  - The fix therefore moves no instruction count and no code placement, and every Line B time row stands for the fixed
+    images too.
+- **The second hazard cannot fire on Line B.** It needs a global that ends at gp's grant end, which then traps under
+  adjust 1. Line B's loader grants gp roundup_pow_of_two(text.p_memsz + PAGE_ALIGN(data.p_memsz)) from the image base
+  (binfmt.h:114, :414 in the kcf tree). On that grant the slack after the last SHRINKTO-sized object is at least
+  113 KB in all 11 images.
+  - shrinkto-edge-check.py (2c2fb02ca579), which models P1's page-rounded window, reads SAFE on all 11. Its positive
+    control, the last object moved to the window end, reads TRAPS.
+  - Against the UNROUNDED image end the slack would be 0 for gcc, imagick, ldecod (PicPos, an application global)
+    and perlbench. So the safety comes from the loader's rounding.
+- **Not changed:** the measured images, which keep the over-grant until rebuilt; the paper's wording, which is the
+  lead's.
 
 **Repro.**
 ```

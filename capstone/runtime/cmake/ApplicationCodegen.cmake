@@ -10,6 +10,10 @@
 # CAPSTONE_APPLICATION_MEASURED_CODEGEN (default OFF): the rest of the paper's Full arm (FRCDKMSa3) application
 # flags, for SPEC and kit builds. With it, a compile with no codegen flags of its own is the Full arm's compile.
 # Making it every port's default is the lead's decision (ports/common/application/build-sdk.sh).
+#   SHRINKTO's end adjustment is 0 here (ISSUES C-89): every Line B seal, and P1 from d83d3a633, carries R-32's fix
+#   (capstone-ariane 0ab365c26), under which SHRINKTO gives exactly imm bytes; the measured images were built with 1,
+#   which grants each narrowed global one byte more. The two builds differ only in SHRINKTO immediates, each one lower
+#   (all 11 B5TL1 executables, c4/c89/stodiff.py), so no instruction, address or data byte moves.
 option(CAPSTONE_APPLICATION_REDUNDANT_BOUNDS "Applications drop provably redundant global narrowing (C5)" ON)
 option(CAPSTONE_APPLICATION_MEASURED_CODEGEN "Applications compile with the Full arm's flags" OFF)
 set(CAPSTONE_APPLICATION_CODEGEN)
@@ -17,7 +21,7 @@ if(CAPSTONE_APPLICATION_MEASURED_CODEGEN)
   list(APPEND CAPSTONE_APPLICATION_CODEGEN
     -Xclang -target-feature -Xclang +relax -Xclang -target-feature -Xclang +c
     -Xclang -target-feature -Xclang +cap-base-rvc
-    -mllvm -capstone-shrinkto-globals -mllvm -capstone-shrinkto-end-adjust=1 -mllvm -capstone-direct-calls
+    -mllvm -capstone-shrinkto-globals -mllvm -capstone-shrinkto-end-adjust=0 -mllvm -capstone-direct-calls
     -fomit-frame-pointer -fjump-tables
     -mllvm -capstone-fold-global-lo -mllvm -capstone-disable-cost-per-use -mllvm -capstone-memcpy-align-dispatch)
 endif()
