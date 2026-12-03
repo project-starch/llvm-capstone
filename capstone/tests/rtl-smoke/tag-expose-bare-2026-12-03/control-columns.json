@@ -127,5 +127,18 @@
     "0x3"
    ]
   }
- }
+ },
+ "class_u_indices_0based": [
+  24,
+  25,
+  26,
+  27,
+  28,
+  29,
+  30,
+  31,
+  32,
+  33
+ ],
+ "class_u_note": "sublet-life prints 14 causes (0-based 0-13), 20 pool quadwords at 0xbff00000 (14-33), then its trap count (34). Pool slots 5-9 are quadwords 10-19 = 0-based 24-33 = the gap-batch kit PREREG's positions 25-34 (1-based), class U there and here: their silicon values are not determined by the test (the board lane's captures of this image differ from the sim column only there, 2026-12-03). Every other position, the trap count included, is exact."
 }

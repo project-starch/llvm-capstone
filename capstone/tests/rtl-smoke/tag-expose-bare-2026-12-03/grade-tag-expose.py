@@ -6,7 +6,8 @@ layout; the SR/SV reader is rfix-grade.py's). <seal column> names the bitstream 
 Every expectation is read from the kit's JSON files, never from prose. The image hashes and the resident bitstream are
 checked by the runner before each boot, not here.
 Per the PREREG:
-- VOID: the control off its column; SR != 33 or the SV count != SR; U's ev24/ev26 != 0 or any ev27 != 0 (a page left
+- VOID: the control off its column at any class-E position (control-columns.json's class_u_indices_0based, pool slots
+  5-9, are class U and not compared, as in the gap-batch kit); SR != 33 or the SV count != SR; U's ev24/ev26 != 0 or any ev27 != 0 (a page left
   marked or a fill: not a cold boot).
 - MISS: any class-E position off its expected value (FAIL-E), or a prediction missed (GAP 64 X >= 1 cycle per write;
   F more than 1 % from U at either GAP).
@@ -45,7 +46,8 @@ def main():
     sess, col = sys.argv[1], sys.argv[2]
     try:
         exp = json.load(open(HERE / "expected-vectors-b42c8c644.json"))["images"]
-        ctl = json.load(open(HERE / "control-columns.json"))["columns"]
+        cj = json.load(open(HERE / "control-columns.json"))
+        ctl, cu = cj["columns"], set(cj["class_u_indices_0based"])
     except (OSError, KeyError, ValueError) as e:
         print(f"TAGX expectations unreadable: {e}"); sys.exit(2)
     if col not in ctl:
@@ -57,12 +59,13 @@ def main():
     if r is None:
         print("TAGX sublet-life NO DATA -> VOID"); sys.exit(2)
     sr, sv = r
-    if not (len(sr) == 1 and int(sr[0], 16) == len(want) and sv == want):
-        d = [f"{i}: {a:#x}/{b:#x}" for i, (a, b) in enumerate(zip(sv, want)) if a != b]
+    d = [f"{i}: {a:#x}/{b:#x}" for i, (a, b) in enumerate(zip(sv, want)) if a != b and i not in cu]
+    if not (len(sr) == 1 and int(sr[0], 16) == len(want) and len(sv) == len(want)) or d:
         print(f"TAGX VOID: the control sublet-life is not its {col} column (SR {sr}, {len(sv)} values, want {len(want)}; "
               f"read/want {'; '.join(d) or 'length only'})")
         sys.exit(2)
-    print(f"TAGX control sublet-life EXACT on the {col} column")
+    u = [i for i, (a, b) in enumerate(zip(sv, want)) if a != b and i in cu]
+    print(f"TAGX control sublet-life AS PREDICTED on the {col} column (class U differing at 0-based {u or 'none'})")
 
     got = {}
     for img in ("tag-expose-21", "tag-expose-64"):

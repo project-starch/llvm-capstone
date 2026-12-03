@@ -53,8 +53,7 @@ is CAP_PASS's spin to the limit after the report):
 **The grader** is `grade-tag-expose.py <session dir> <seal column>`. It reads `<session>/<image>/uart.txt`, the board
 runners' layout, and takes every expectation from the JSON files, never from this prose. Exit 0 = AS PREDICTED,
 1 = MISS, 2 = VOID or NO DATA. It prints the readings below and GAP 21's regime. `grade-selftest.py` holds its
-controls: 15 cases on board-format captures built from the image sims. As run before any board boot, all 15 read as
-stated:
+controls on board-format captures built from the image sims. All cases read as stated before any board boot:
 - the exact vectors read AS PREDICTED on b42c8c644, 8cce17865 and 56a2b305f (the last with its own control);
 - the b42c8c644 control graded as 56a2b305f reads VOID;
 - one perturbed class-E value, at either GAP, reads MISS, and so does a missed prediction (GAP 64 X = 2, or F 2 % off
@@ -62,6 +61,15 @@ stated:
 - a class-P deviation alone reads AS PREDICTED, printed;
 - each VOID rule fires: U's ev26 nonzero, an ev27, a lost SV, a console splice inside an SV token;
 - missing data reads VOID.
+
+**Correction before any tag-expose boot** (the board lane's catch, 2026-12-03, from real captures of this control image).
+The first grader (baa07ae04f8e) compared all 35 control positions, although the gap-batch kit classes pool slots 5-9 as
+U. Eight of the board's twelve b42c8c644 captures of this image differ from the sim column only there (seven at 1-based
+27-34, one at 28, 30, 32, 34), so that grader would have voided most silicon controls. The grader now excludes them (from
+the JSON). Five self-test cases were added, which is 20 in all:
+- the two real difference shapes read AS PREDICTED;
+- a control off at index 23 or 34, just outside the U range, or at a cause, reads VOID.
+The 15 earlier cases had no silicon-shaped control: that is the gap.
 
 **Classes, per tag-expose position.**
 - **E (exact; any mismatch is FAIL-E, read before anything else):** instret ×4, ev6 ×4, ev27 ×4 (all 0), the trap count
@@ -72,7 +80,9 @@ stated:
 - **M (measured, the readings):** cycles ×4, ev28 ×4, ev14 ×4.
 
 **VOID** (no reading taken from the image):
-- the control does not read its column on that bitstream;
+- the control does not read its column on that bitstream at a class-E position. Its pool slots 5-9 (0-based 24-33,
+  the gap-batch kit's positions 25-34) are class U, as in that kit: `control-columns.json` lists them. The trap count
+  (0-based 34) is exact;
 - the image's sha256 or board_rec differs from the table;
 - SR ≠ 33;
 - U's ev26 ≠ 0, or any ev27 ≠ 0. Either means pages left marked by earlier code, i.e. not a cold boot.
