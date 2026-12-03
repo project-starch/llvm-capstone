@@ -82,5 +82,6 @@ rtl's decode is capstone-ariane gap-auipcgp 25d01362b, on gap-batch 1002951fd = 
 | (e) | auipcgp outside gp's window, then ld | 0 traps across the auipcgp; 1 across the ld, mcause 0x1c (28, as b5b2-uprot reads a tagged out-of-bounds ld). If M mode checks no bounds, the ld reads 0 traps: reported, not a decode failure. |
 | — | the trap count at the end | 3 |
 
-**Control:** with +define+CAPSTONE_NO_AUIPCGP every auipcgp traps (illegal instruction), and the count rises by the
-number executed: 16 in this test.
+**Control:** with +define+CAPSTONE_NO_AUIPCGP every auipcgp traps (illegal instruction, mcause 2), and the count rises
+by the number executed: at least 2,056. That is 1 in (a), 3 in (b), 3 in (c), 2 × 128 × 8 = 2,048 in (d)'s loop and 1
+in (e). The 16 auipcgp sites in the source are not that number.
