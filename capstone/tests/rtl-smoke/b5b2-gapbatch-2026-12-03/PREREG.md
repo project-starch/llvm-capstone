@@ -142,3 +142,17 @@ own pre-registration made the same mistake. The other stages' counts held their 
 
 **New H2 band for g4mk:** faster by 2.0-7.5 %. The time share sits below the instruction share, because each auipcgp
 replaces a cheap integer sequence. The other H2 bands are unchanged.
+
+## Amendment 2 (runtime lane, 2026-12-03): the rtl lane's tag-expose kit rides on the Full session; before any boot
+
+On board 1, on the Full seal 8cce17865, right after gap-batch-bare-2026-12-03 reads AS PREDICTED and before the first
+SPEC boot, the session runs the rtl lane's **tag-expose-bare-2026-12-03**:
+- llvm-capstone land/rtl-tagexpose-kit, kit 1b6de9e06174, grader baa07ae04f8e;
+- three cold bare boots: sublet-life, tag-expose-21, tag-expose-64;
+- graded by `grade-tag-expose.py <session dir> 8cce17865`, whose 15-case self-test passes from the committed tree.
+
+It is the silicon check of lever 1's exposure. Its predictions and VOID rules are that kit's own.
+- Its outcome does NOT gate the SPEC boots: every image is a cold JTAG load, so neither a MISS nor a VOID carries
+  into the next boot.
+- A wedge, or a seal that does not read back, is a STOP as for any boot.
+- The SPEC rows, predictions and analysis of this kit are unchanged.
