@@ -12288,7 +12288,7 @@ llvm-readelf -s -W <B5TL1>/exes/mcf_r.full | grep -E ' (net|opt)$'
 ```
 Read the `scc` target (0xf1b90 = net, 720 B) and the object at 0xf1e60 (`opt`).
 
-### C-88 — the measured trap runtime (sdk-traplean1, alloc-lean) is not on dev: dev cannot rebuild the SDK the Line B campaign's Full and +Spatial rows ran on `OPEN — recorded 2026-12-03 at the runtime lane's request; landing is the lead's decision (plans/2026-11-25-line-b-final-campaign.md, audit of 2026-11-28)`
+### C-88 — the measured trap runtime (sdk-traplean1, alloc-lean) is not on dev: dev cannot rebuild the SDK the Line B campaign's Full and +Spatial rows ran on `FIXED 2026-12-03 — landed on dev 2e2d65981ec8 (the lead: "делай полную миграцию"); recorded 2026-12-03 at the runtime lane's request`
 
 **What happens.**
 - B5TL1's SDK, `c4/b5b2spec/sdk-traplean1`, is the source of `afeace3b2e0d` ("HEAP_MAPPING_REUSE ported"). The entry
@@ -12310,8 +12310,20 @@ build, so dev does not reproduce the measured images.
 - The codegen half is already reproducible: dev's compiler with the measured flags rebuilds 10 of 11 measured images
   byte for byte (history `20-11-2026_18-28-19`).
 
-**What is pending.** Landing trap/eval plus runtime/trap-alloc-lean on dev. The runtime lane recommends it. Part of
-trap/eval is the collaborator's series, so it lands through its owner.
+**Fixed 2026-12-03.** dev 2e2d65981ec8 merges the collaborator's trap/eval series (merge f67d1f6644b3), then adds
+the measured allocator series (mallocng 0012-0014) and the CRENEW mapping reuse.
+- **Byte check.** An SDK built by sdk-build-traplean1.sh's recipe (llvm-c9) reproduces the three measured archives
+  byte for byte: libc 2a42a0cb7351e36e, runtime e1a30f9bd74f6120, builtins 70a54a204073e021.
+  - It was built at the landing's pre-rebuild tip 0c51c82b7aef.
+  - Its SDK inputs (ports/musl-capstone, runtime/cmake, application, include, build-sdk.sh) equal 2e2d65981ec8's
+    except prepare-musl-capstone.sh, which the check puts back anyway.
+  - The runtime/virtual .c files that differ are contract test programs, not SDK sources.
+- **What the check puts back.** Five dev-only changes go to afeace3b2e0d's form for it: musl 0015 (dev's heap-excess,
+  now after the measured series), string_bounds_safe.c's word-grouped tails, survey-musl's -O2 libc, the policy
+  checker's 0015 row, and delegate.c's noinline TLS read. prepare's series check also goes back to its old form.
+- **Where it is recorded.** dev commit 738afdb9dc94's message.
+- **So dev's own SDK is the measured runtime plus those changes.** It is not byte-identical to B5TL1's.
+- **The codegen half** is the measured default on dev since a94620dac7e7 (the compiler lane; checks 1 and 2 met).
 
 ### C-87 — `-g` changes the generated code: a debuggable build does not run the code that was measured `MOSTLY FIXED 2026-11-20 (two Capstone passes); one generic-LLVM residual OPEN — COMPILER; found by the C2 weighting`
 
