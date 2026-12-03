@@ -190,3 +190,24 @@ and verdicts with its own accesses.
 
 **Unchanged:** the checks, the predictions, the rule, and the stop rule (a failed check 3 stops the table). The values
 rtl relayed from cuts 2 and 3 are not readings.
+
+## Amendment 4 (2026-12-03, before any reading): the fourth cut is not a table; the reading is a second pass of the same loop (6e4460444)
+
+**What rtl read** from c6d4a6f24 on both cores: SUCCESS, traps 0.
+- **Check 3:** arm 32 = arm 12 PASS; arm 33 against arm 24, 1,564 against 1,459 (7.2 %), **FAIL.** By Amendment 3's
+  rule this cut is not a table.
+- **The cause is the window's entry term, not the op.** Arm 24's first iteration took 56 cycles, and arms 33, 32 and
+  12 took 161. The 127 remaining iterations are equal (1,399 / 1,399 / 1,397 / 1,397). The entry cost is one-off and
+  varies by arm (478 in cut 3, 56 after the warm pass). A whole-window measure carries it.
+- **Steady state, from the trace, is exact on both controls:** 11.00 = 11.00 and 11.02 = 11.02 cycles per iteration.
+  The values rtl relayed from it are not readings.
+
+**The metric, from here on** (rtl's proposal, in the test so that the printed values are the reading):
+- The window runs twice over the same loop code: . The stored and printed values are the SECOND pass's.
+- The first pass warms the loop's own I$ lines, the D$, the TWC and the predictors with the exact code measured, so
+  the entry term is common to every arm.
+- tp (x4) is written by nothing else. On the assembled image the only tp writers are each arm's own li and addi, 36
+  of each.
+- Every loop still starts at offset 12.
+
+**Unchanged:** check 3 at 1 %, every other check, the predictions, the rule, and the stop rule.
