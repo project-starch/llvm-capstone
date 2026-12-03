@@ -167,3 +167,26 @@ The checks, the predictions and the rule are unchanged.
 the window does not measure the op, and the table stops there.
 
 The previews rtl relayed from the trace of 76e172e2c are not readings: check 3 had failed on them.
+
+## Amendment 3 (2026-12-03, before any reading): the third cut is not a table; a warm pass per arm (c6d4a6f24)
+
+**What rtl read** from 6620195fc on both cores: SUCCESS, traps 0, and every loop at offset 12. Check 3:
+- arm 32 against arm 12, 1,564 = 1,564: PASS;
+- arm 33 against arm 24, 1,564 against 1,874 (16.5 %): **FAIL.**
+
+So by Amendment 2's stop rule this cut is not a table.
+
+**The cause, from commit times in the trace.** The steady state is equal, 10.96 against 11.02 cycles per iteration.
+All 317 extra cycles sit in arm 24's FIRST iteration (rdcycle to first bnez: 478 against 161).
+- Arm 24 is the first arm to load arr+16, +48, +64, +80, +96 and +112.
+- S's stc stores into arr did not allocate, because the D$ is write-through and no-write-allocate.
+- So arm 24 paid about six cold misses inside its window. Arm 33, which runs later, found the lines warm.
+
+**The fix (c6d4a6f24):** ARM() runs BODY once after SETUP and before the window. That warms each arm's D$ lines, TWC words
+and verdicts with its own accesses.
+- The loop code's own first-iteration I$ cost is common to every arm and cancels in each pair.
+- Loop placement is unchanged: every loop starts at offset 12, as checked on the assembled image.
+- Arms 26-29's setup load is now redundant but harmless.
+
+**Unchanged:** the checks, the predictions, the rule, and the stop rule (a failed check 3 stops the table). The values
+rtl relayed from cuts 2 and 3 are not readings.
