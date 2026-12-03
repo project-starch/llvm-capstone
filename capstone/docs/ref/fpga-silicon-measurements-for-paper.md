@@ -8159,8 +8159,19 @@ RESULTS b341d69fcca6); rtl's verdict at dev a7038b49974f.
 - Silicon's ticks are far from uniform in instructions: 47.6 % of the program's instructions run in ticks at ≥ 1.8x
   the mean, with a slow peak at CPI 10-15.
 - Re-placing the twin trace's flushes at silicon's positions: **n = 7,493,273 removed misses, 5.45x under the build
-  line**, 0.183 % of 165.03 G even if every one is cold. With all three record-cache levers on gcc, perlbench and mcf
-  now NO BUILD, **Line B has no record-cache hardware**, and the paper's record-cache claims rest on the model only.
+  line**, 0.183 % of 165.03 G even if every one is cold. That decides the **verdict-cache line buffer (LB 1024x8)**
+  on mcf only; it is NO BUILD on the qualification kernel's M-mode tick positions.
+- **RETRACTED (2026-12-03): "with all three record-cache levers … NO BUILD, Line B has no record-cache hardware".**
+  - The model's own README at the same commit says the opposite: "RC stays UNDECIDED" (tools/record-cache-model/
+    README.md:247, :407), and "RC is BUILD or UNDECIDED, never NO BUILD, at this run time" (:218-221). a7038b49974f's
+    subject line ends "RC stays UNDECIDED".
+  - The recorded reason for not building RC is ownership: no lane owns a proven upper bound on RC's miss cost
+    (plans/2026-11-25-line-b-final-campaign.md:231-232). That is not a measurement.
+  - So: Line B carries no record cache because none was built. That RC is useless is NOT established. The gcc and perl
+    verdicts were read on gcc test (t1.c) and perl makerand, not on the paper's train01 and full-test inputs.
+  - The LB verdict above is also scoped to M-mode ticks that flush the verdict cache. With kernel-side Sstc those
+    flushes may go, which the model has not evaluated.
+  - Found by an independent audit of the dropped levers (runtime lane, 2026-12-03).
 - L1D misses of mcf's program in that window: 3,892,614,646 (all D$ ports, PTW and the lifetime unit's included).
 
 ## Hardware cost on Line B, from the sealed builds' routed reports (rtl and board lanes, 2026-11-26)
