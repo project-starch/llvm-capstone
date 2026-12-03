@@ -12212,6 +12212,78 @@ unknown alignment correctly needs a run-time alignment test in the expansion; no
   marker from clang (CHERI's `no_preserve_cheri_tags` is the model) would let typed copies such as
   `double complex` inline again.
 
+### C-89 — the measured application codegen narrows every SHRINKTO global one byte too wide on cores with R-32's fix: B5TL1 (Line B) and FRCDKMSa3 on fixed P1 bitstreams over-grant by one byte `OPEN — found 2026-12-03 by the compiler lane (lever audit), claim-auditor SUPPORTED; the fix is the lead's (it changes the measured definition)`
+
+**What happens.** The measured set (`runtime/cmake/ApplicationCodegen.cmake:20`, behind
+`CAPSTONE_APPLICATION_MEASURED_CODEGEN`) passes `-capstone-shrinkto-end-adjust=1`. ISel then narrows a data global
+with `SHRINKTO imm = sizeof(g) + 1` (`CapstoneISelDAGToDAG.cpp:1797-1808`, and `:1762` for extern-weak globals; read
+at origin/dev 2949a9bce9fb). The adjust exists for cores whose SHRINKTO ended at `cursor + imm - 1` (the option's
+comment, `:55-66`; its default is 0). Line B's seals carry R-32's fix, under which SHRINKTO gives exactly `imm` bytes:
+- capstone-ariane 0ab365c26 ("SHRINKTO: return a region of `imm` bytes, not `imm - 1`") is an ancestor of b42c8c644
+  and 14f2ef81a;
+- on b42c8c644 silicon, `b5b2-r32-shrinkto` (862931c38f0893dd) reads 1 → 1, 17 → 0x11 and 2047 → 0x7ff bytes
+  (R-32 above);
+- 14f2ef81a has the same FLU source, with no silicon reading of its own.
+
+So each SHRINKTO-narrowed application global is granted `sizeof(g) + 1` bytes. Lengths under 4096 take the byte-exact
+bounds encoding, so the extra byte is real.
+
+**Evidence in a measured image.** B5TL1 `mcf_r.full` (eb6067617b74e7a1), `global_opt`:
+- `net` (0xf1b90, 720 B) is narrowed with `shrinkto 0x2d1` (721). The next byte, 0xf1e60, is `opt`, a writable 1-byte
+  global, inside net's capability.
+- A 34-byte format string gets `shrinkto 0x23` (35), and its extra byte is the next string literal.
+- All 19 of mcf's 37 SHRINKTO sites that resolve by content (auipc + addi + scc + shrinkto) read size + 1. The rest
+  are hoisted forms and follow from the ISel source.
+
+**Scope:**
+- **Application compile units only.** The SDK runtime, builtins and libc are built without the measured set and use
+  exact SHRINK.
+- **P1 likely affected, not checked.** FRCDKMSa3 has the identical compile line (tests/lineb-codegen-count
+  RESULTS.md, "The builds, side by side"). P1 bitstreams from d83d3a633 carry the fix, so P1 Full / +Spatial rows on
+  them likely carry the same +1. Which paper rows ran on a fixed P1 bitstream is not checked here.
+- **Second hazard, unchecked.** Under adjust=1 a global that ends exactly at gp's grant end traps on SHRINKTO (the
+  option's comment). No record was found of `shrinkto-edge-check.py` being run on B5TL1.
+
+**Why nothing caught it.** QEMU ends SHRINKTO at `cursor + imm` as well, so the twin over-grants identically. The
+instruction stream under adjust 0 and 1 differs only for a global of exactly 2047 bytes (SHRINKTO becomes SHRINK), so
+no timing or instruction reading moves. A correct program never touches `&g + sizeof(g)`, so no output moves either.
+
+**Impact.** Spatial precision of the measured protected images, not their time. A one-byte overflow off the end of an
+application global reaches its neighbour without a fault.
+
+**Fix (proposed, not applied).**
+- Measured set: adjust=0 for every core with the fix, i.e. every Line B seal and P1 from d83d3a633.
+- Pin it with a lit test that the immediate equals sizeof.
+- Show, by a twin byte-diff, that the adjust=0 images differ only in SHRINKTO immediates, so the timing rows carry over.
+
+**Repro.**
+```
+llvm-objdump -d <B5TL1>/exes/mcf_r.full | grep -B12 'shrinkto.*0x2d1'
+llvm-readelf -s -W <B5TL1>/exes/mcf_r.full | grep -E ' (net|opt)$'
+```
+Read the `scc` target (0xf1b90 = net, 720 B) and the object at 0xf1e60 (`opt`).
+
+### C-88 — the measured trap runtime (sdk-traplean1, alloc-lean) is not on dev: dev cannot rebuild the SDK the Line B campaign's Full and +Spatial rows ran on `OPEN — recorded 2026-12-03 at the runtime lane's request; landing is the lead's decision (plans/2026-11-25-line-b-final-campaign.md, audit of 2026-11-28)`
+
+**What happens.**
+- B5TL1's SDK, `c4/b5b2spec/sdk-traplean1`, was built from llvm-capstone tree ba87c530a8f6. This comes from the BEGIN
+  line of `sdk-build-traplean1.log`, 2026-11-25.
+- That commit is on `origin/runtime/trap-alloc-lean` only. `git merge-base --is-ancestor ba87c530a8f6 origin/dev`
+  fails, and `branch -r --contains` lists only that branch.
+- The branch is 154 commits ahead of dev; `origin/trap/eval`, its base, is 144 ahead.
+- It carries the trap runtime with alloc-lean's mallocng series, the memset capability-zero path and the CRENEW
+  mapping cache (`-DCAPSTONE_MEMSET_CAP_ZERO=ON -DCAPSTONE_HEAP_MAPPING_REUSE=ON`).
+
+**Impact.** Every Line B Full and +Spatial SPEC row (the campaign plan's arm table, B5TL1) ran on a runtime dev cannot
+build, so dev does not reproduce the measured images.
+- The plan's audit row records that it is also the faster arm on b42c8c644: gcc test 5.76 s against 7.13-7.15 s,
+  imagick −1.8 %.
+- The codegen half is already reproducible: dev's compiler with the measured flags rebuilds 10 of 11 measured images
+  byte for byte (history `20-11-2026_18-28-19`).
+
+**What is pending.** Landing trap/eval plus runtime/trap-alloc-lean on dev. The runtime lane recommends it. Part of
+trap/eval is the collaborator's series, so it lands through its owner.
+
 ### C-87 — `-g` changes the generated code: a debuggable build does not run the code that was measured `MOSTLY FIXED 2026-11-20 (two Capstone passes); one generic-LLVM residual OPEN — COMPILER; found by the C2 weighting`
 
 **What happens.** With the measured SPEC flag set (FRCDKMS), compiling with `-g` changes `.text` in some objects:
