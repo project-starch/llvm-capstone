@@ -65,3 +65,54 @@ on the SPEC corpus without a functional difference, and the gates' own programs 
 
 - That dev's runtime builds B5TL1's images (C-88, the runtime lane's landing).
 - Any time: neither check is a measurement.
+
+## Amendment 1 (2026-12-03 14:10Z, before check 2's trap-route build): check 2 moves to the trap route on dev 2e2d65981ec8
+
+**Why.** dev 2e2d65981ec8 carries the trap-route migration: it builds only trap SDKs (CAPSTONE_RUNTIME_TRAP=1), and
+run-arm.sh runs the virtual gates on the trap route (ROUTE=trap, seven gates; pin-ahead and step-hooks retired). The
+flip lands on that dev, so check 2 is re-run there.
+
+**The module-route run is stopped, and nothing from it is read.**
+- It was the run registered above, on f048bd1362e6 and kit-c5.
+- It was stopped during the control's malloc gate, after hosted, runtime and nodes had each finished rc 0. No
+  treatment gate ran.
+- Nothing from it enters a bar or the verdict.
+
+**Check 1 stands.**
+- `git diff f048bd1362e6 2e2d65981ec8 -- llvm clang lld capstone/runtime/cmake/ApplicationCodegen.cmake` is empty, so
+  the compiler and the flipped file are unchanged.
+- The flip is cherry-picked onto 2e2d65981ec8 unchanged, as compiler/measured-codegen-default-trap.
+
+**Check 2, now:**
+- `run-arm.sh --mode off` with ROUTE=trap and the seven default gates (hosted, runtime, nodes, malloc, fp, pthread,
+  memcached). TRAP_SERVER_USER is unset, so memcached serves as 65534.
+- **The kit:** the runtime lane's kit-trap-kcf2 (tal-merge/runners), its SHA256SUMS verified OK on 2026-12-03:
+  - qemu ea5c05f31d93feb2 (qemu-crv);
+  - firmware 67115ce6494bb87d (keep-tags fw_jump);
+  - kernel 743df74020843af0 (nested's kcf Image);
+  - rootfs dd2dd8ffff780743;
+  - the adapter's trap-vexec.sh is dev's, with the other-thread fault fix.
+- **Each arm builds its own trap SDK, images and applications** from its tree, with llvm-devf048, CROSS_GCC and
+  MUSL_ARCHIVE as above, at JOBS=12. Each arm's images.sha256 is recorded, and the images that differ are listed.
+- **The gates:** each arm's gate phase runs under one hold of the global qemu.lock, with a private inner lock (the
+  runtime lane's runs/trap-arm.sh method). The control runs first, then the treatment. Neither runs two at once.
+- **control:** dev 2e2d65981ec8 unchanged (c4/wt-mcd-ctl2). **treatment:** that plus the flip, 34a7bcd4b0b2
+  (c4/wt-mcd-trt2).
+
+**The bars, replacing the module route's:**
+1. **The control is complete.**
+   - Every gate ran and none is NOT RUN or INCOMPLETE.
+   - Every runner printed TRAP_ROUTE naming the kit's Image (743df74020843af0).
+   - The runtime lane's trap-arm5 reading is the expectation, not a bar. It ran on the migration tree with the pinned
+     sdk-traplean1: hosted rc 1 90/94, runtime rc 1 38/44, nodes rc 0 16/16, malloc rc 1 20/21, fp rc 1 7/11,
+     pthread rc 1 5/15, memcached rc 1 86 PASS / 23 FAIL.
+   - A control gate passing FEWER checks than its trap-arm5 count is reported to the runtime lane as a finding. The
+     treatment still runs. The verdict then reads "on a degraded control", and the landing waits for the runtime lane's
+     reading of that gate.
+2. **`compare.py arm-ctl arm-trt` reads IDENTICAL:** exit 0, every gate's FAIL set equal, the route field trap on both,
+   and no row NOT RUN. A DIFFERENT gate blocks the landing until it is explained. INCOMPLETE is not a pass.
+
+**Predictions:**
+- IDENTICAL, as before: the flip's flags ran the SPEC corpus without a functional difference.
+- **The control:** trap-arm5's rc vector, with each gate's passed count at or above trap-arm5's. dev's SDK adds 0015,
+  -O2 libc and the copy tails, none of them expected to remove a passing check.
