@@ -89,3 +89,30 @@ layout included", as the stage-2 kit's gcc row does.
 - Any stage other than gcc on train01, or perlbench's full test.
 - Stage 2 replacing the campaign seal: N has not run the qualification kits.
 - Placement's share (above).
+
+## Amendment 1 (2026-12-03, before any board boot): BTG-ON and BTG-OFF, read; every twin requirement holds
+
+Both images' board-form replays ran by ktest/board-twin2.py under the QEMU lock:
+- K-twin plain (Image-plain), the fw-crvc twin build, the board's bootargs, -m 963M;
+- BTG-ON with x-capstone-crvc=true, BTG-OFF without it;
+- TWBOUND 10,800 s.
+
+| replay | log | sha256 (first 16) |
+|---|---|---|
+| BTG-ON (G-CRVCBN-K) | c4/kernels/ktest/BTG-ON.log | e5439ec3b8745357 |
+| BTG-OFF (G-LSHOFFL-K) | c4/kernels/ktest/BTG-OFF.log | 573c7f903d558443 |
+
+- **Both:** "TRAPTEST: done"; gcc, imagick and K-crvcmis each rc 0; 0 "sublet: fault" lines; gcc's .s equals
+  c786c07f51d56232.
+- **BTG-ON meets N's predicate (the stage-2 kit's Amendments 5/6):** gcc and imagick bind in the CRVC mode; inside the
+  K-crvcmis window there is exactly one `FWCRVC redirect=1 emulate-u=0` and `@@CRVCMIS rc=135`.
+- **BTG-OFF meets K0's:** the boot probe reads "no CRVC mode, flagged images are refused"; within the window, "sh[267]
+  CRVC image refused: this hart has no CRVC mode" and `@@CRVCMIS rc=2`. There is no FWCRVC redirect line.
+- **The twin times** (gcc 222.65 s ON, 287.92 s OFF) are host times, not readings of the board, and are not compared.
+
+**The crvcmis predicates are logged, not gated,** as in the stage-2 kit (its Amendment 5: "A boot whose control reads
+otherwise is reported as that reading. It is not VOID, and it does not stop the session").
+
+**The grade line** a READ boot must reach: `B5B2-SPECCHAIN C=ok B5TL1-502.gcc_r=PASS B5TL1-538.imagick_r=PASS done=yes`.
+
+The kit may be armed. The board lane's dry run uses these two captures, with ticks spliced as silicon puts them.
