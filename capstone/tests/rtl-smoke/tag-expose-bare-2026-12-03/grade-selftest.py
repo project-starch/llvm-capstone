@@ -52,6 +52,12 @@ CASES = [
      {"edit": lambda v: [v["sublet-life"].__setitem__(i, v["sublet-life"][i] ^ 0x55) for i in range(26, 34)]}, "b42c8c644", 0),
     ("control differing only at class U, 0-based 27, 29, 31, 33 (the eighth capture's shape)",
      {"edit": lambda v: [v["sublet-life"].__setitem__(i, v["sublet-life"][i] + 1) for i in (27, 29, 31, 33)]}, "b42c8c644", 0),
+    ("+Spatial control with residue in all pool slots (gbS's board-2 shape)",
+     {"ctl_col": "56a2b305f", "edit": lambda v: [v["sublet-life"].__setitem__(i, 0xffffffffffffffff if i % 2 == 0 else 0)
+                                                  for i in range(14, 34)]}, "56a2b305f", 0),
+    ("the same residue on a Full-column control (slot 0 is class E there)",
+     {"edit": lambda v: [v["sublet-life"].__setitem__(i, 0xffffffffffffffff if i % 2 == 0 else 0) for i in range(14, 34)]},
+     "b42c8c644", 2),
     ("control off at class-E index 23 (pool slot 4, just below the U range)", {"edit": bump("sublet-life", 23, 1)}, "b42c8c644", 2),
     ("control off at its trap count (index 34, just above the U range)", {"edit": bump("sublet-life", 34, 1)}, "b42c8c644", 2),
     ("control off at a cause (index 3)", {"edit": bump("sublet-life", 3, 1)}, "b42c8c644", 2),

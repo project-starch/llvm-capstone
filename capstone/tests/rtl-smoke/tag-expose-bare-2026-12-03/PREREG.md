@@ -70,6 +70,12 @@ the JSON). Five self-test cases were added, which is 20 in all:
 - the two real difference shapes read AS PREDICTED;
 - a control off at index 23 or 34, just outside the U range, or at a cause, reads VOID.
 The 15 earlier cases had no silicon-shaped control: that is the gap.
+A second correction, the same day, from the VOID gbS boot of the gap-batch kit (its PREREG Amendment 1): on +Spatial
+(56a2b305f) the stub never writes the pool, so all twenty pool quadwords (0-based 14-33) are class U there. The class-U
+list is now per column (`class_u_indices_0based_by_column`). Two more self-test cases, 22 in all:
+- gbS's residue shape on the +Spatial column reads AS PREDICTED;
+- the same residue on a Full column reads VOID.
+Full's columns are unchanged, so the run pinned at d62e42a1cf2b grades Full identically.
 
 **Classes, per tag-expose position.**
 - **E (exact; any mismatch is FAIL-E, read before anything else):** instret ×4, ev6 ×4, ev27 ×4 (all 0), the trap count

@@ -6,8 +6,8 @@ layout; the SR/SV reader is rfix-grade.py's). <seal column> names the bitstream 
 Every expectation is read from the kit's JSON files, never from prose. The image hashes and the resident bitstream are
 checked by the runner before each boot, not here.
 Per the PREREG:
-- VOID: the control off its column at any class-E position (control-columns.json's class_u_indices_0based, pool slots
-  5-9, are class U and not compared, as in the gap-batch kit); SR != 33 or the SV count != SR; U's ev24/ev26 != 0 or any ev27 != 0 (a page left
+- VOID: the control off its column at any class-E position (control-columns.json's class_u_indices_0based_by_column -- pool slots
+  5-9 on the full unit, all ten on +Spatial -- are class U and not compared, as in the gap-batch kit); SR != 33 or the SV count != SR; U's ev24/ev26 != 0 or any ev27 != 0 (a page left
   marked or a fill: not a cold boot).
 - MISS: any class-E position off its expected value (FAIL-E), or a prediction missed (GAP 64 X >= 1 cycle per write;
   F more than 1 % from U at either GAP).
@@ -47,11 +47,14 @@ def main():
     try:
         exp = json.load(open(HERE / "expected-vectors-b42c8c644.json"))["images"]
         cj = json.load(open(HERE / "control-columns.json"))
-        ctl, cu = cj["columns"], set(cj["class_u_indices_0based"])
+        ctl, cub = cj["columns"], cj["class_u_indices_0based_by_column"]
     except (OSError, KeyError, ValueError) as e:
         print(f"TAGX expectations unreadable: {e}"); sys.exit(2)
     if col not in ctl:
         print(f"TAGX unknown seal column {col}; have {sorted(ctl)}"); sys.exit(2)
+    if col not in cub:
+        print(f"TAGX no class-U list for column {col}"); sys.exit(2)
+    cu = set(cub[col])
     worst = 0
 
     want = [int(x, 16) for x in ctl[col]["vector"]]

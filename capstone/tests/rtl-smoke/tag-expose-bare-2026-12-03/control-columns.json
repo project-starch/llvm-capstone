@@ -128,17 +128,53 @@
    ]
   }
  },
- "class_u_indices_0based": [
-  24,
-  25,
-  26,
-  27,
-  28,
-  29,
-  30,
-  31,
-  32,
-  33
- ],
- "class_u_note": "sublet-life prints 14 causes (0-based 0-13), 20 pool quadwords at 0xbff00000 (14-33), then its trap count (34). Pool slots 5-9 are quadwords 10-19 = 0-based 24-33 = the gap-batch kit PREREG's positions 25-34 (1-based), class U there and here: their silicon values are not determined by the test (the board lane's captures of this image differ from the sim column only there, 2026-12-03). Every other position, the trap count included, is exact."
+ "class_u_note": "sublet-life prints 14 causes (0-based 0-13), 20 pool quadwords at 0xbff00000 (14-33), then its trap count (34). Pool slots 5-9 are quadwords 10-19 = 0-based 24-33 = the gap-batch kit PREREG's positions 25-34 (1-based), class U there and here: their silicon values are not determined by the test (the board lane's captures of this image differ from the sim column only there, 2026-12-03). Every other position, the trap count included, is exact. On 56a2b305f (+Spatial) all twenty pool quadwords (0-based 14-33) are class U: the stub never writes the table (capstone_sublet_life_stub.sv:155), so silicon reads DRAM residue there (gbS's VOID boot on board 2, 2026-12-03; the gap-batch kit's PREREG Amendment 1).",
+ "class_u_indices_0based_by_column": {
+  "b42c8c644": [
+   24,
+   25,
+   26,
+   27,
+   28,
+   29,
+   30,
+   31,
+   32,
+   33
+  ],
+  "8cce17865": [
+   24,
+   25,
+   26,
+   27,
+   28,
+   29,
+   30,
+   31,
+   32,
+   33
+  ],
+  "56a2b305f": [
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23,
+   24,
+   25,
+   26,
+   27,
+   28,
+   29,
+   30,
+   31,
+   32,
+   33
+  ]
+ }
 }
