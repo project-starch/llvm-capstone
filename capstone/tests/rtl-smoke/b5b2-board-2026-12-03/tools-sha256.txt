@@ -1,0 +1,14 @@
+# the board lane's b5b2linux tools these sessions ran, sha256 at 2026-12-03T09:25:12Z (the scripts stay local; their behaviour is in each
+# session's header and the commit message). Withdrawn arms ran no tool past their wait.
+6c3a308338d8e8704db7d3d1e1f459a408efa279fb0b4468809d77796e590301  orch-xw.sh
+06d3a9e2d77ba977258be56bf1b5d41f678bebcfc87376b4af6e8e4478e25cce  orch-ft3.sh
+54e73034119430321c4d216f486ef46342202acefac20d1e94e12a6ca5de95ed  orch-hpmc.sh
+8ac3950e41e540edc897857a98e85b1fa363c3a2069b9121158d39d68494525e  orch-hpmd.sh
+eefa049334129a5c6568946ffdffbb1b1c6e4efaa574f8dbf5e294abeb04bd3c  orch-camp10.sh
+e340181839f51cbb377cdbfd89173757b7f8d7922637d5309d7e4c8828173a2d  run-one-i-rt.sh
+d5c3cf31b8721a33f73c373b23afba999bec3f3dbfa13bc34393d60b27b2651d  flash-seal5.sh
+9686536eea226b03bb9a00d5da342fa6831a1e300016f4a1b102f90ac9033278  flash-seal7.sh
+b976d2884c8c42d5bf85a24ce4d8507ccf8b0c489b192eff8d6965a834ab2f82  grade-spec-chain-v2.py
+15847123c9ca52364afe00b1b0dcc3a7c758aeedec5191d1ac0e97e599161c38  grade-spec-chain-v2-plain.py
+e2c34cbb3ae243bc433a776d81c294302c0cb6e6f68e9ce97a9f53bcc0a2d5aa  xw-kit/grade-spec-chain-v2-x264w.py
+f56047dac0156a0c21abc14428ee7c39354b6319c2a92a6028de8255ff39054a  ft-kit/results-ft.py

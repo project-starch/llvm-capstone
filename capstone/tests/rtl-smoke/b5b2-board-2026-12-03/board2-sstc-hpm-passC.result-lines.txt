@@ -1,0 +1,475 @@
+# board 2: the runtime lane's b5b2-sstc-full HPM probe pass C (Amendment 7 ad3ef22c6979), HPMCb HPMCc x2 on eb0eed044, FLASH-BACK b42c8c644
+# cut at 2026-12-03T09:25:12Z; session hpmC-b2-20261202T1847
+# NOTE: every boot passed the read gate; each RAW perlbench grade reads NO READING because the probe's bare "@@HPM hb-" heartbeat
+# lines fall inside SPEC-HASH (the runtime lane's probe defect, recorded in Amendment 8 1779e95b0dc6). Copies with those lines
+# removed grade PASS on all four boots. Pass D (below) prefixes them "TRAPTEST: " and grades PASS on silicon.
+
+## every boot's binding grade line (its .grade.txt, last line)
+01-b-HPMCb-g4mk: B5B2-SPECCHAIN C=ok B5TL1-500.perlbench_r=NO READING done=yes
+02-c-HPMCc-g4mk: B5B2-SPECCHAIN C=ok B5TL1-500.perlbench_r=NO READING done=yes
+03-b-HPMCb-g4mk: B5B2-SPECCHAIN C=ok B5TL1-500.perlbench_r=NO READING done=yes
+04-c-HPMCc-g4mk: B5B2-SPECCHAIN C=ok B5TL1-500.perlbench_r=NO READING done=yes
+
+## orchestrator log
+2026-12-02T18:46:25Z armed dry=0 board 2 Sstc HPM pass C (A7 ad3ef22c6979, HPM_SZ 19565064); waits for <path>/b5b2linux/xwCF2-b2-20261201T1613.done
+2026-12-02T18:46:25Z the previous session ended: 'DONE rc=0 at 2026-12-02T18:30:50Z | last: 2026-12-02T18:30:50Z X264W SESSION END: board 2, CF run 2 READ, b42c8c644 resident; the reading is the compiler lane's'
+2026-12-02T18:46:25Z the predecessor's newest readback: b42c8c644 (<path>/b5b2linux/xwCF2-b2-20261201T1613-01-CF-x264w-r2/chain.log)
+2026-12-02T18:46:25Z gates PASS: PREREG 32babc3c6665, Amendment 4 6463e884e479, Amendment 5 f8397ed8fe62, Amendment 6 6cc3a77f1b59 and Amendment 7 ad3ef22c6979 on origin/runtime/b5b2-linux; 2 payloads by A7's table and disk (19565064 B); grader v2 b976d2884c8c42d5; seals b42c8c644 6a09f34d50842e01deff19296c79c5e06021730ce0da37ec01d0fd86270b190a, eb0eed044 3e1a57b06efd52cda16fbd28f0e26caa57d0faddf515c17519eae3c0ac5b07ba (local sha256); preflight dev 18a42a151b49
+2026-12-02T18:48:45Z FLASH-SSTC: rc=0: power state before the flash: PWR state 'off' api None FLASH END caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16 READBACK after flash = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stc RESULT eb0eed044 RESIDENT on board 2 (caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfi 
+2026-12-02T18:48:45Z FLASH-SSTC: eb0eed044 RESIDENT (readback name caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77-crevx-sstc_eb0eed044.bit)
+2026-12-02T18:48:45Z 01 (b) HPMCb-g4mk: PREFLIGHT exit 0 GO at 18:48:45Z
+2026-12-02T18:48:50Z IDLE: board free after 5 s
+2026-12-02T19:08:20Z 01 (b) HPMCb-g4mk: 19 RUN END rc=0 [lx 03:08:18] end: TRAPTEST: done seen; 77049 chars 19 READBACK after = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16k-merge-f2-hpmtag-lrscfix-tagoverlap6c-pagedtbl-r76-r 19 GRADE rc=1 B5B2-SPECCHAIN C=ok B5TL1-500.perlbench_r=NO READING done=yes 
+2026-12-02T19:08:20Z 01 (b) HPMCb-g4mk: control smoke.dom rc=7 lines: 1 | capture: 76078 chars; OpenSBI banner present; Run /init present C AS PREDICTED: okTRAPTEST: control smoke.dom rc=7 
+2026-12-02T19:08:20Z 01 (b) HPMCb-g4mk: banner 'Boot HART ISA Extensions  : time,sstc'; kernel Sstc timer lines: 0; firmware line 'HPMFW ev=23,29,30,1,3,4 inh=0x0 scen=0x1ff trap=0'
+2026-12-02T19:08:20Z 01 (b) HPMCb-g4mk: probe lines: named @@HPM 5 (READ needs exactly 5), @@HPM hb- 7 (READ needs >= 5), @@IRQ 5 (not gated); points: sleep0 hb-155.36 hb-275.94 sleep1 hb-397.01 busy1 stage0-B5TL1-500.perlbench_r hb-518.15 hb-639.28 hb-760.45 hb-881.64 stage1-B5TL1-500.perlbench_r 
+2026-12-02T19:08:20Z 01 (b) HPMCb-g4mk: counters across the stage (cycle instret h3..h8; information): ADV ADV ADV ADV ADV ADV ADV ADV
+2026-12-02T19:08:20Z 01 (b) HPMCb-g4mk: configuration checks PASS (banner names sstc; kernel Sstc line absent, as (b) requires; HPMFW ev=23,29,30,1,3,4 trap=0, inh/scen bits 3..8 ok)
+2026-12-02T19:08:20Z 01 (b) HPMCb-g4mk: READ: RUN END rc=0, TRAPTEST: done seen, grade done=yes, named @@HPM 5, hb- 7; capture <path>/b5b2linux/hpmC-b2-20261202T1847-01-b-HPMCb-g4mk/uart.txt (sha16 10de37047414f765); B5B2-SPECCHAIN C=ok B5TL1-500.perlbench_r=NO READING done=yes
+2026-12-02T19:08:20Z 01 (b) HPMCb-g4mk: TIER 1 on eb0eed044, board 2: Run /init, smoke.dom ok rc 7, configuration checks PASS
+2026-12-02T19:08:20Z 02 (c) HPMCc-g4mk: PREFLIGHT exit 0 GO at 19:08:20Z
+2026-12-02T19:08:25Z IDLE: board free after 5 s
+2026-12-02T19:27:57Z 02 (c) HPMCc-g4mk: 56 RUN END rc=0 [lx 03:27:56] end: TRAPTEST: done seen; 77109 chars 57 READBACK after = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16k-merge-f2-hpmtag-lrscfix-tagoverlap6c-pagedtbl-r76-r 57 GRADE rc=1 B5B2-SPECCHAIN C=ok B5TL1-500.perlbench_r=NO READING done=yes 
+2026-12-02T19:27:57Z 02 (c) HPMCc-g4mk: control smoke.dom rc=7 lines: 1 | capture: 76137 chars; OpenSBI banner present; Run /init present C AS PREDICTED: okTRAPTEST: control smoke.dom rc=7 
+2026-12-02T19:27:57Z 02 (c) HPMCc-g4mk: banner 'Boot HART ISA Extensions  : time,sstc'; kernel Sstc timer lines: 1; firmware line 'HPMFW ev=23,29,30,1,3,4 inh=0x0 scen=0x1ff trap=0'
+2026-12-02T19:27:57Z 02 (c) HPMCc-g4mk: probe lines: named @@HPM 5 (READ needs exactly 5), @@HPM hb- 7 (READ needs >= 5), @@IRQ 5 (not gated); points: sleep0 hb-154.76 hb-275.33 sleep1 hb-396.39 busy1 stage0-B5TL1-500.perlbench_r hb-517.53 hb-638.66 hb-759.82 hb-880.95 stage1-B5TL1-500.perlbench_r 
+2026-12-02T19:27:57Z 02 (c) HPMCc-g4mk: counters across the stage (cycle instret h3..h8; information): ADV ADV ADV ADV ADV ADV ADV ADV
+2026-12-02T19:27:57Z 02 (c) HPMCc-g4mk: configuration checks PASS (banner names sstc; kernel Sstc line present, as (c) requires; HPMFW ev=23,29,30,1,3,4 trap=0, inh/scen bits 3..8 ok)
+2026-12-02T19:27:57Z 02 (c) HPMCc-g4mk: READ: RUN END rc=0, TRAPTEST: done seen, grade done=yes, named @@HPM 5, hb- 7; capture <path>/b5b2linux/hpmC-b2-20261202T1847-02-c-HPMCc-g4mk/uart.txt (sha16 8a8e66d4d55d13dc); B5B2-SPECCHAIN C=ok B5TL1-500.perlbench_r=NO READING done=yes
+2026-12-02T19:27:57Z 03 (b) HPMCb-g4mk: PREFLIGHT exit 0 GO at 19:27:57Z
+2026-12-02T19:28:02Z IDLE: board free after 5 s
+2026-12-02T19:47:35Z 03 (b) HPMCb-g4mk: 35 RUN END rc=0 [lx 03:47:34] end: TRAPTEST: done seen; 77049 chars 35 READBACK after = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16k-merge-f2-hpmtag-lrscfix-tagoverlap6c-pagedtbl-r76-r 35 GRADE rc=1 B5B2-SPECCHAIN C=ok B5TL1-500.perlbench_r=NO READING done=yes 
+2026-12-02T19:47:35Z 03 (b) HPMCb-g4mk: control smoke.dom rc=7 lines: 1 | capture: 76078 chars; OpenSBI banner present; Run /init present C AS PREDICTED: okTRAPTEST: control smoke.dom rc=7 
+2026-12-02T19:47:35Z 03 (b) HPMCb-g4mk: banner 'Boot HART ISA Extensions  : time,sstc'; kernel Sstc timer lines: 0; firmware line 'HPMFW ev=23,29,30,1,3,4 inh=0x0 scen=0x1ff trap=0'
+2026-12-02T19:47:35Z 03 (b) HPMCb-g4mk: probe lines: named @@HPM 5 (READ needs exactly 5), @@HPM hb- 7 (READ needs >= 5), @@IRQ 5 (not gated); points: sleep0 hb-155.38 hb-275.96 sleep1 hb-397.03 busy1 stage0-B5TL1-500.perlbench_r hb-518.18 hb-639.31 hb-760.51 hb-881.64 stage1-B5TL1-500.perlbench_r 
+2026-12-02T19:47:35Z 03 (b) HPMCb-g4mk: counters across the stage (cycle instret h3..h8; information): ADV ADV ADV ADV ADV ADV ADV ADV
+2026-12-02T19:47:35Z 03 (b) HPMCb-g4mk: configuration checks PASS (banner names sstc; kernel Sstc line absent, as (b) requires; HPMFW ev=23,29,30,1,3,4 trap=0, inh/scen bits 3..8 ok)
+2026-12-02T19:47:35Z 03 (b) HPMCb-g4mk: READ: RUN END rc=0, TRAPTEST: done seen, grade done=yes, named @@HPM 5, hb- 7; capture <path>/b5b2linux/hpmC-b2-20261202T1847-03-b-HPMCb-g4mk/uart.txt (sha16 be41d7cc6fab3acf); B5B2-SPECCHAIN C=ok B5TL1-500.perlbench_r=NO READING done=yes
+2026-12-02T19:47:36Z 04 (c) HPMCc-g4mk: PREFLIGHT exit 0 GO at 19:47:36Z
+2026-12-02T19:47:41Z IDLE: board free after 5 s
+2026-12-02T20:07:12Z 04 (c) HPMCc-g4mk: 11 RUN END rc=0 [lx 04:07:11] end: TRAPTEST: done seen; 77109 chars 12 READBACK after = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16k-merge-f2-hpmtag-lrscfix-tagoverlap6c-pagedtbl-r76-r 12 GRADE rc=1 B5B2-SPECCHAIN C=ok B5TL1-500.perlbench_r=NO READING done=yes 
+2026-12-02T20:07:12Z 04 (c) HPMCc-g4mk: control smoke.dom rc=7 lines: 1 | capture: 76137 chars; OpenSBI banner present; Run /init present C AS PREDICTED: okTRAPTEST: control smoke.dom rc=7 
+2026-12-02T20:07:12Z 04 (c) HPMCc-g4mk: banner 'Boot HART ISA Extensions  : time,sstc'; kernel Sstc timer lines: 1; firmware line 'HPMFW ev=23,29,30,1,3,4 inh=0x0 scen=0x1ff trap=0'
+2026-12-02T20:07:12Z 04 (c) HPMCc-g4mk: probe lines: named @@HPM 5 (READ needs exactly 5), @@HPM hb- 7 (READ needs >= 5), @@IRQ 5 (not gated); points: sleep0 hb-154.74 hb-275.30 sleep1 hb-396.35 busy1 stage0-B5TL1-500.perlbench_r hb-517.46 hb-638.58 hb-759.74 hb-880.90 stage1-B5TL1-500.perlbench_r 
+2026-12-02T20:07:12Z 04 (c) HPMCc-g4mk: counters across the stage (cycle instret h3..h8; information): ADV ADV ADV ADV ADV ADV ADV ADV
+2026-12-02T20:07:12Z 04 (c) HPMCc-g4mk: configuration checks PASS (banner names sstc; kernel Sstc line present, as (c) requires; HPMFW ev=23,29,30,1,3,4 trap=0, inh/scen bits 3..8 ok)
+2026-12-02T20:07:12Z 04 (c) HPMCc-g4mk: READ: RUN END rc=0, TRAPTEST: done seen, grade done=yes, named @@HPM 5, hb- 7; capture <path>/b5b2linux/hpmC-b2-20261202T1847-04-c-HPMCc-g4mk/uart.txt (sha16 fe5487544c229e88); B5B2-SPECCHAIN C=ok B5TL1-500.perlbench_r=NO READING done=yes
+2026-12-02T20:07:12Z the boots on eb0eed044: 4 of 4 READ
+2026-12-02T20:09:32Z FLASH-BACK: rc=0: power state before the flash: PWR state 'off' api None FLASH END caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16 READBACK after flash = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stc RESULT b42c8c644 RESIDENT on board 2 (caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfi 
+2026-12-02T20:09:32Z FLASH-BACK: b42c8c644 RESIDENT (readback name caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77_b42c8c644.bit)
+2026-12-02T20:09:32Z SSTC HPM PASS C SESSION END: board 2, eb0eed044 flashed, all 4 boots READ, b42c8c644 restored; reading and grading are the runtime lane's
+
+## .done
+DONE rc=0 at 2026-12-02T20:09:32Z | last: 2026-12-02T20:09:32Z SSTC HPM PASS C SESSION END: board 2, eb0eed044 flashed, all 4 boots READ, b42c8c644 restored; reading and grading are the runtime lane's
+
+### boot 01-b-HPMCb-g4mk
+#### chain.log
+LX 2026-12-02 18:48:50 START dry=0 board 2 image 58650ddedddc1e54
+LX 2026-12-02 18:48:50 PREFLIGHT exit 0 GO
+FREE board 2
+LX 2026-12-02 18:48:51 holder started
+LX 2026-12-02 18:48:51 BOOKED 1860
+[fpga-board] 2
+[fpga-lease] board 2: held, until 1796237825.2827637, purpose 'nv-readback.py pid 1236522'
+[fpga-users] board 2 start 2
+[fpga-users] board 2 start 2 max 2 end 2; samples (count@seconds): 2@0s
+[fpga-lease] board 2: released (HTTP 200)
+NVRB name 'caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77-crevx-sstc_eb0eed044.bit' sha256 NOT EXPOSED
+LX 2026-12-02 18:48:52 READBACK before = caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77-crevx-sstc_eb0eed044.bit rc=3
+LX 2026-12-02 19:08:19 RUN END rc=0 [lx 03:08:18] end: TRAPTEST: done seen; 77049 chars
+[fpga-board] 2
+[fpga-lease] board 2: held, until 1796238992.6789422, purpose 'nv-readback.py pid 1267003'
+[fpga-users] board 2 start 3
+[fpga-users] board 2 start 3 max 3 end 3; samples (count@seconds): 3@0s
+[fpga-lease] board 2: released (HTTP 200)
+NVRB name 'caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77-crevx-sstc_eb0eed044.bit' sha256 NOT EXPOSED
+LX 2026-12-02 19:08:19 READBACK after = caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77-crevx-sstc_eb0eed044.bit rc=3 (0: name and sha256 match; 3: name matches, the console exposes no sha256)
+LX 2026-12-02 19:08:19 GRADE rc=1 B5B2-SPECCHAIN C=ok B5TL1-500.perlbench_r=NO READING done=yes
+UNBOOK 1860: 200
+LX 2026-12-02 19:08:19 UNBOOKED 1860
+LX 2026-12-02 19:08:19 END
+#### grade (binding)
+capture: 76078 chars; OpenSBI banner present; Run /init present
+  Capstone: register tags kept across M traps, causes 24-30 delegated
+  Boot HART MEDELEG         : 0x000000007f00b109
+  sublet: .dom loader registered
+  TRAPTEST: id uid=0(root) gid=0(root)
+  TRAPTEST: up, kernel 6.1.0, mem MemTotal:         956176 kB
+C AS PREDICTED: okTRAPTEST: control smoke.dom rc=7
+INBAND B5TL1-500.perlbench_r: 2 interleaved line(s) removed; 2 foreign line(s) remain: '@@HPM hb-760.45 19324320870 5211922221 440557 54779 626862 57257610 31711286 89781'
+S B5TL1-500.perlbench_r NO READING: unreadable in-band block: 2 foreign line(s) after removing 2 interleaved
+  TRAPTEST: stage B5TL1-500.perlbench_r begin
+  TRAPTEST: stage B5TL1-500.perlbench_r rc=0
+  TRAPTEST: dmesg [    0.000000] Kernel command line: earlycon console=ttyS0,57600 rdinit=/init sublet.dom_binfmt=1
+  TRAPTEST: dmesg [    0.195138] captag: bulk=0 (requires firmware S-mode CBZE permission)
+  TRAPTEST: dmesg [    1.134608] sublet: 63-bit Sublet format, exact bounds 0
+  TRAPTEST: dmesg [    1.870333] sublet: .dom loader registered
+  TRAPTEST: dmesg [  432.660037] sublet: smoke.dom[72] enters 0x3ff7ff0000, table 0x81d09000
+  TRAPTEST: dmesg [  449.754605] sublet: perlbench_r_bas[109] enters 0x3ff7c00000, table 0x81c95000
+
+B5B2-SPECCHAIN C=ok B5TL1-500.perlbench_r=NO READING done=yes
+#### capture stage/SPEC lines
+HPMFW ev=23,29,30,1,3,4 inh=0x0 scen=0x1ff trap=0
+Boot HART ISA Extensions  : time,sstc
+@@IRQ sleep0 up=35.11  1: 9 SiFive PLIC 1 Edge ttyS0| 5: 3574 RISC-V INTC 5 Edge riscv-timer|
+@@IRQSTAT sleep0 intr 3674 ctxt 3257 
+@@HPM sleep0 1231210639 524683250 18446744073709551615 0 0 6425745 61479 22857
+@@HPM hb-155.36 4194790503 528971293 18446744073709551615 0 0 6592295 63531 23543
+@@HPM hb-275.94 7209239015 533245940 18446744073709551615 0 0 6756618 65640 24249
+@@HPM sleep1 8233178852 533886623 18446744073709551615 0 0 6787342 66051 24376
+@@IRQ sleep1 up=317.22  1: 44 SiFive PLIC 1 Edge ttyS0| 5: 4036 RISC-V INTC 5 Edge riscv-timer|
+@@IRQSTAT sleep1 intr 4170 ctxt 3937 
+@@HPM hb-397.01 10237999927 1266179406 18446744073709551615 0 0 18162790 4606965 28101
+@@HPM busy1 11057462867 1568831600 18446744073709551615 0 0 22648973 6559933 28280
+@@IRQ busy1 up=430.19  1: 68 SiFive PLIC 1 Edge ttyS0| 5: 15332 RISC-V INTC 5 Edge riscv-timer|
+@@IRQSTAT busy1 intr 15490 ctxt 4523 
+TRAPTEST: stage B5TL1-500.perlbench_r begin
+@@QSTEP-BEGIN B5TL1-500.perlbench_r
+@@IRQ stage0-B5TL1-500.perlbench_r up=433.01  1: 88 SiFive PLIC 1 Edge ttyS0| 5: 15612 RISC-V INTC 5 Edge riscv-timer|
+@@IRQSTAT stage0-B5TL1-500.perlbench_r intr 15791 ctxt 4782 
+@@HPM stage0-B5TL1-500.perlbench_r 11178597222 1599933824 3 5 134 23958706 6574558 34968
+@@SPEC-STAGE 500.perlbench_r test arms=capstone-lifetimes commands=1 validations=0
+@@SPEC-BEGIN 0 run capstone-lifetimes 0
+@@HPM hb-518.15 13266491224 2478746674 110010 13641 164030 35143999 12605154 51883
+@@HPM hb-639.28 16294752150 3873576323 303558 37761 439041 44480923 23757795 54473
+@@SPEC-END 0 run capstone-lifetimes 0 rc=0 up0=449.42 up1=724.87 sys=0,0,0 nbench=0  :: (specdiff tail omitted)
+@@HPM hb-760.45 19324320870 5211922221 440557 54779 626862 57257610 31711286 89781
+@@HPM hb-881.64 22353468686 6262008148 440557 54779 626862 83392157 31984133 212033
+@@SPEC-DONE 500.perlbench_r test
+@@HPM stage1-B5TL1-500.perlbench_r 22970825543 6445174750 440557 54779 626862 88585079 32055518 236292
+@@IRQ stage1-B5TL1-500.perlbench_r up=906.72  1: 4575 SiFive PLIC 1 Edge ttyS0| 5: 62785 RISC-V INTC 5 Edge riscv-timer|
+@@IRQSTAT stage1-B5TL1-500.perlbench_r intr 67449 ctxt 13813 
+@@QSTEP-END B5TL1-500.perlbench_r rc=0
+TRAPTEST: stage B5TL1-500.perlbench_r rc=0
+TRAPTEST: done
+
+### boot 02-c-HPMCc-g4mk
+#### chain.log
+LX 2026-12-02 19:08:25 START dry=0 board 2 image f1b53a858731d7a7
+LX 2026-12-02 19:08:25 PREFLIGHT exit 0 GO
+FREE board 2
+LX 2026-12-02 19:08:26 holder started
+LX 2026-12-02 19:08:26 BOOKED 1861
+[fpga-board] 2
+[fpga-lease] board 2: held, until 1796238999.6786764, purpose 'nv-readback.py pid 1267248'
+[fpga-users] board 2 start 2
+[fpga-users] board 2 start 2 max 2 end 2; samples (count@seconds): 2@0s
+[fpga-lease] board 2: released (HTTP 200)
+NVRB name 'caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77-crevx-sstc_eb0eed044.bit' sha256 NOT EXPOSED
+LX 2026-12-02 19:08:26 READBACK before = caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77-crevx-sstc_eb0eed044.bit rc=3
+LX 2026-12-02 19:27:56 RUN END rc=0 [lx 03:27:56] end: TRAPTEST: done seen; 77109 chars
+[fpga-board] 2
+[fpga-lease] board 2: held, until 1796240170.1214583, purpose 'nv-readback.py pid 1368970'
+[fpga-users] board 2 start 2
+[fpga-users] board 2 start 2 max 2 end 2; samples (count@seconds): 2@0s
+[fpga-lease] board 2: released (HTTP 200)
+NVRB name 'caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77-crevx-sstc_eb0eed044.bit' sha256 NOT EXPOSED
+LX 2026-12-02 19:27:57 READBACK after = caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77-crevx-sstc_eb0eed044.bit rc=3 (0: name and sha256 match; 3: name matches, the console exposes no sha256)
+LX 2026-12-02 19:27:57 GRADE rc=1 B5B2-SPECCHAIN C=ok B5TL1-500.perlbench_r=NO READING done=yes
+UNBOOK 1861: 200
+LX 2026-12-02 19:27:57 UNBOOKED 1861
+LX 2026-12-02 19:27:57 END
+#### grade (binding)
+capture: 76137 chars; OpenSBI banner present; Run /init present
+  Capstone: register tags kept across M traps, causes 24-30 delegated
+  Boot HART MEDELEG         : 0x000000007f00b109
+  sublet: .dom loader registered
+  TRAPTEST: id uid=0(root) gid=0(root)
+  TRAPTEST: up, kernel 6.1.0, mem MemTotal:         956176 kB
+C AS PREDICTED: okTRAPTEST: control smoke.dom rc=7
+INBAND B5TL1-500.perlbench_r: 2 interleaved line(s) removed; 2 foreign line(s) remain: '@@HPM hb-759.82 19308362846 5143728046 2126 212 16143 65250169 34341235 81623'
+S B5TL1-500.perlbench_r NO READING: unreadable in-band block: 2 foreign line(s) after removing 2 interleaved
+  TRAPTEST: stage B5TL1-500.perlbench_r begin
+  TRAPTEST: stage B5TL1-500.perlbench_r rc=0
+  TRAPTEST: dmesg [    0.000000] Kernel command line: earlycon console=ttyS0,57600 rdinit=/init sublet.dom_binfmt=1
+  TRAPTEST: dmesg [    0.208215] captag: bulk=0 (requires firmware S-mode CBZE permission)
+  TRAPTEST: dmesg [    1.134960] sublet: 63-bit Sublet format, exact bounds 0
+  TRAPTEST: dmesg [    1.860821] sublet: .dom loader registered
+  TRAPTEST: dmesg [  430.472066] sublet: smoke.dom[72] enters 0x3ff7ff0000, table 0x81682000
+  TRAPTEST: dmesg [  447.248630] sublet: perlbench_r_bas[109] enters 0x3ff7c00000, table 0x81cbe000
+
+B5B2-SPECCHAIN C=ok B5TL1-500.perlbench_r=NO READING done=yes
+#### capture stage/SPEC lines
+HPMFW ev=23,29,30,1,3,4 inh=0x0 scen=0x1ff trap=0
+Boot HART ISA Extensions  : time,sstc
+[    0.017439] riscv-timer: Timer interrupt in S-mode is available via sstc extension
+@@IRQ sleep0 up=34.52  1: 9 SiFive PLIC 1 Edge ttyS0| 5: 3514 RISC-V INTC 5 Edge riscv-timer|
+@@IRQSTAT sleep0 intr 3612 ctxt 3201 
+@@HPM sleep0 1216061424 523509030 18446744073709551615 0 0 6062363 23445 22724
+@@HPM hb-154.76 4179520671 527777878 18446744073709551615 0 0 6221400 24992 23425
+@@HPM hb-275.33 7193802373 532058934 18446744073709551615 0 0 6379365 26585 24127
+@@HPM sleep1 8218107366 532694604 18446744073709551615 0 0 6407750 26873 24252
+@@IRQ sleep1 up=316.62  1: 44 SiFive PLIC 1 Edge ttyS0| 5: 3973 RISC-V INTC 5 Edge riscv-timer|
+@@IRQSTAT sleep1 intr 4108 ctxt 3883 
+@@HPM hb-396.39 10222432502 1271716662 18446744073709551615 0 0 17152074 4563134 27927
+@@HPM busy1 11002962434 1562788620 18446744073709551615 0 0 21195584 6376514 28086
+@@IRQ busy1 up=428.01  1: 68 SiFive PLIC 1 Edge ttyS0| 5: 15114 RISC-V INTC 5 Edge riscv-timer|
+@@IRQSTAT busy1 intr 15269 ctxt 4464 
+TRAPTEST: stage B5TL1-500.perlbench_r begin
+@@QSTEP-BEGIN B5TL1-500.perlbench_r
+@@IRQ stage0-B5TL1-500.perlbench_r up=430.83  1: 88 SiFive PLIC 1 Edge ttyS0| 5: 15395 RISC-V INTC 5 Edge riscv-timer|
+@@IRQSTAT stage0-B5TL1-500.perlbench_r intr 15574 ctxt 4734 
+@@HPM stage0-B5TL1-500.perlbench_r 11123953532 1594227901 1 4 172 22452415 6387913 34824
+@@SPEC-STAGE 500.perlbench_r test arms=capstone-lifetimes commands=1 validations=0
+@@SPEC-BEGIN 0 run capstone-lifetimes 0
+@@HPM hb-517.53 13251127876 2469572162 931 107 8019 36297643 13177994 50731
+@@HPM hb-638.66 16279382320 3818976013 1742 207 15739 50368957 24692723 52218
+@@SPEC-END 0 run capstone-lifetimes 0 rc=0 up0=446.92 up1=730.59 sys=0,0,0 nbench=0  :: (specdiff tail omitted)
+@@HPM hb-759.82 19308362846 5143728046 2126 212 16143 65250169 34341235 81623
+@@HPM hb-880.95 22336896460 6211507133 2126 212 16143 90514403 34537472 207036
+@@SPEC-DONE 500.perlbench_r test
+@@HPM stage1-B5TL1-500.perlbench_r 23035920049 6422108446 2126 212 16143 96264921 34600950 235337
+@@IRQ stage1-B5TL1-500.perlbench_r up=909.33  1: 4571 SiFive PLIC 1 Edge ttyS0| 5: 63047 RISC-V INTC 5 Edge riscv-timer|
+@@IRQSTAT stage1-B5TL1-500.perlbench_r intr 67708 ctxt 13726 
+@@QSTEP-END B5TL1-500.perlbench_r rc=0
+TRAPTEST: stage B5TL1-500.perlbench_r rc=0
+TRAPTEST: done
+
+### boot 03-b-HPMCb-g4mk
+#### chain.log
+LX 2026-12-02 19:28:02 START dry=0 board 2 image 58650ddedddc1e54
+LX 2026-12-02 19:28:02 PREFLIGHT exit 0 GO
+FREE board 2
+LX 2026-12-02 19:28:03 holder started
+LX 2026-12-02 19:28:03 BOOKED 1862
+[fpga-board] 2
+[fpga-lease] board 2: held, until 1796240177.1112092, purpose 'nv-readback.py pid 1370587'
+[fpga-users] board 2 start 2
+[fpga-users] board 2 start 2 max 2 end 2; samples (count@seconds): 2@0s
+[fpga-lease] board 2: released (HTTP 200)
+NVRB name 'caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77-crevx-sstc_eb0eed044.bit' sha256 NOT EXPOSED
+LX 2026-12-02 19:28:04 READBACK before = caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77-crevx-sstc_eb0eed044.bit rc=3
+LX 2026-12-02 19:47:35 RUN END rc=0 [lx 03:47:34] end: TRAPTEST: done seen; 77049 chars
+[fpga-board] 2
+[fpga-lease] board 2: held, until 1796241348.4626913, purpose 'nv-readback.py pid 1471267'
+[fpga-users] board 2 start 2
+[fpga-users] board 2 start 2 max 2 end 2; samples (count@seconds): 2@0s
+[fpga-lease] board 2: released (HTTP 200)
+NVRB name 'caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77-crevx-sstc_eb0eed044.bit' sha256 NOT EXPOSED
+LX 2026-12-02 19:47:35 READBACK after = caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77-crevx-sstc_eb0eed044.bit rc=3 (0: name and sha256 match; 3: name matches, the console exposes no sha256)
+LX 2026-12-02 19:47:35 GRADE rc=1 B5B2-SPECCHAIN C=ok B5TL1-500.perlbench_r=NO READING done=yes
+UNBOOK 1862: 200
+LX 2026-12-02 19:47:35 UNBOOKED 1862
+LX 2026-12-02 19:47:35 END
+#### grade (binding)
+capture: 76078 chars; OpenSBI banner present; Run /init present
+  Capstone: register tags kept across M traps, causes 24-30 delegated
+  Boot HART MEDELEG         : 0x000000007f00b109
+  sublet: .dom loader registered
+  TRAPTEST: id uid=0(root) gid=0(root)
+  TRAPTEST: up, kernel 6.1.0, mem MemTotal:         956176 kB
+C AS PREDICTED: okTRAPTEST: control smoke.dom rc=7
+INBAND B5TL1-500.perlbench_r: 2 interleaved line(s) removed; 2 foreign line(s) remain: '@@HPM hb-760.51 19325546267 5228402047 438690 54540 836491 54934257 30767897 88687'
+S B5TL1-500.perlbench_r NO READING: unreadable in-band block: 2 foreign line(s) after removing 2 interleaved
+  TRAPTEST: stage B5TL1-500.perlbench_r begin
+  TRAPTEST: stage B5TL1-500.perlbench_r rc=0
+  TRAPTEST: dmesg [    0.000000] Kernel command line: earlycon console=ttyS0,57600 rdinit=/init sublet.dom_binfmt=1
+  TRAPTEST: dmesg [    0.195291] captag: bulk=0 (requires firmware S-mode CBZE permission)
+  TRAPTEST: dmesg [    1.134580] sublet: 63-bit Sublet format, exact bounds 0
+  TRAPTEST: dmesg [    1.870231] sublet: .dom loader registered
+  TRAPTEST: dmesg [  432.682277] sublet: smoke.dom[72] enters 0x3ff7ff0000, table 0x81cba000
+  TRAPTEST: dmesg [  449.783162] sublet: perlbench_r_bas[109] enters 0x3ff7c00000, table 0x8168c000
+
+B5B2-SPECCHAIN C=ok B5TL1-500.perlbench_r=NO READING done=yes
+#### capture stage/SPEC lines
+HPMFW ev=23,29,30,1,3,4 inh=0x0 scen=0x1ff trap=0
+Boot HART ISA Extensions  : time,sstc
+@@IRQ sleep0 up=35.13  1: 9 SiFive PLIC 1 Edge ttyS0| 5: 3576 RISC-V INTC 5 Edge riscv-timer|
+@@IRQSTAT sleep0 intr 3676 ctxt 3284 
+@@HPM sleep0 1231571531 524806889 18446744073709551615 0 0 6438701 61830 22695
+@@HPM hb-155.38 4195327076 529094063 18446744073709551615 0 0 6606033 63949 23411
+@@HPM hb-275.96 7209808835 533379032 18446744073709551615 0 0 6773830 66078 24103
+@@HPM sleep1 8233666408 534017378 18446744073709551615 0 0 6803359 66468 24230
+@@IRQ sleep1 up=317.24  1: 44 SiFive PLIC 1 Edge ttyS0| 5: 4037 RISC-V INTC 5 Edge riscv-timer|
+@@IRQSTAT sleep1 intr 4171 ctxt 3960 
+@@HPM hb-397.03 10238796671 1265907419 18446744073709551615 0 0 18221964 4609013 27944
+@@HPM busy1 11057739298 1568943181 18446744073709551615 0 0 22662935 6504435 28104
+@@IRQ busy1 up=430.20  1: 68 SiFive PLIC 1 Edge ttyS0| 5: 15331 RISC-V INTC 5 Edge riscv-timer|
+@@IRQSTAT busy1 intr 15488 ctxt 4554 
+TRAPTEST: stage B5TL1-500.perlbench_r begin
+@@QSTEP-BEGIN B5TL1-500.perlbench_r
+@@IRQ stage0-B5TL1-500.perlbench_r up=433.03  1: 88 SiFive PLIC 1 Edge ttyS0| 5: 15613 RISC-V INTC 5 Edge riscv-timer|
+@@IRQSTAT stage0-B5TL1-500.perlbench_r intr 15795 ctxt 4814 
+@@HPM stage0-B5TL1-500.perlbench_r 11179234813 1600069509 4 5 111 23979049 6519313 34692
+@@SPEC-STAGE 500.perlbench_r test arms=capstone-lifetimes commands=1 validations=0
+@@SPEC-BEGIN 0 run capstone-lifetimes 0
+@@HPM hb-518.18 13267499041 2484503589 110050 13643 214729 34384404 12714313 51544
+@@HPM hb-639.31 16296047351 3882627277 303627 37765 584508 42560976 23203540 53952
+@@SPEC-END 0 run capstone-lifetimes 0 rc=0 up0=449.45 up1=723.73 sys=0,0,0 nbench=0  :: (specdiff tail omitted)
+@@HPM hb-760.51 19325546267 5228402047 438690 54540 836491 54934257 30767897 88687
+@@HPM hb-881.64 22354344040 6274911431 438690 54540 836491 81122609 31038775 209655
+@@SPEC-DONE 500.perlbench_r test
+@@HPM stage1-B5TL1-500.perlbench_r 22945333853 6445446566 438690 54540 836491 86163469 31108337 233439
+@@IRQ stage1-B5TL1-500.perlbench_r up=905.70  1: 4575 SiFive PLIC 1 Edge ttyS0| 5: 62685 RISC-V INTC 5 Edge riscv-timer|
+@@IRQSTAT stage1-B5TL1-500.perlbench_r intr 67348 ctxt 13898 
+@@QSTEP-END B5TL1-500.perlbench_r rc=0
+TRAPTEST: stage B5TL1-500.perlbench_r rc=0
+TRAPTEST: done
+
+### boot 04-c-HPMCc-g4mk
+#### chain.log
+LX 2026-12-02 19:47:41 START dry=0 board 2 image f1b53a858731d7a7
+LX 2026-12-02 19:47:41 PREFLIGHT exit 0 GO
+FREE board 2
+LX 2026-12-02 19:47:42 holder started
+LX 2026-12-02 19:47:42 BOOKED 1863
+[fpga-board] 2
+[fpga-lease] board 2: held, until 1796241355.508979, purpose 'nv-readback.py pid 1471534'
+[fpga-users] board 2 start 2
+[fpga-users] board 2 start 2 max 2 end 2; samples (count@seconds): 2@0s
+[fpga-lease] board 2: released (HTTP 200)
+NVRB name 'caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77-crevx-sstc_eb0eed044.bit' sha256 NOT EXPOSED
+LX 2026-12-02 19:47:42 READBACK before = caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77-crevx-sstc_eb0eed044.bit rc=3
+LX 2026-12-02 20:07:11 RUN END rc=0 [lx 04:07:11] end: TRAPTEST: done seen; 77109 chars
+[fpga-board] 2
+[fpga-lease] board 2: held, until 1796242525.2716537, purpose 'nv-readback.py pid 1505875'
+[fpga-users] board 2 start 2
+[fpga-users] board 2 start 2 max 2 end 2; samples (count@seconds): 2@0s
+[fpga-lease] board 2: released (HTTP 200)
+NVRB name 'caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77-crevx-sstc_eb0eed044.bit' sha256 NOT EXPOSED
+LX 2026-12-02 20:07:12 READBACK after = caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77-crevx-sstc_eb0eed044.bit rc=3 (0: name and sha256 match; 3: name matches, the console exposes no sha256)
+LX 2026-12-02 20:07:12 GRADE rc=1 B5B2-SPECCHAIN C=ok B5TL1-500.perlbench_r=NO READING done=yes
+UNBOOK 1863: 200
+LX 2026-12-02 20:07:12 UNBOOKED 1863
+LX 2026-12-02 20:07:12 END
+#### grade (binding)
+capture: 76137 chars; OpenSBI banner present; Run /init present
+  Capstone: register tags kept across M traps, causes 24-30 delegated
+  Boot HART MEDELEG         : 0x000000007f00b109
+  sublet: .dom loader registered
+  TRAPTEST: id uid=0(root) gid=0(root)
+  TRAPTEST: up, kernel 6.1.0, mem MemTotal:         956176 kB
+C AS PREDICTED: okTRAPTEST: control smoke.dom rc=7
+INBAND B5TL1-500.perlbench_r: 2 interleaved line(s) removed; 2 foreign line(s) remain: '@@HPM hb-759.74 19306383393 5146763287 2122 210 16723 64448909 34766290 82434'
+S B5TL1-500.perlbench_r NO READING: unreadable in-band block: 2 foreign line(s) after removing 2 interleaved
+  TRAPTEST: stage B5TL1-500.perlbench_r begin
+  TRAPTEST: stage B5TL1-500.perlbench_r rc=0
+  TRAPTEST: dmesg [    0.000000] Kernel command line: earlycon console=ttyS0,57600 rdinit=/init sublet.dom_binfmt=1
+  TRAPTEST: dmesg [    0.208370] captag: bulk=0 (requires firmware S-mode CBZE permission)
+  TRAPTEST: dmesg [    1.135124] sublet: 63-bit Sublet format, exact bounds 0
+  TRAPTEST: dmesg [    1.861832] sublet: .dom loader registered
+  TRAPTEST: dmesg [  430.319194] sublet: smoke.dom[72] enters 0x3ff7ff0000, table 0x81681000
+  TRAPTEST: dmesg [  447.057692] sublet: perlbench_r_bas[109] enters 0x3ff7c00000, table 0x8168f000
+
+B5B2-SPECCHAIN C=ok B5TL1-500.perlbench_r=NO READING done=yes
+#### capture stage/SPEC lines
+HPMFW ev=23,29,30,1,3,4 inh=0x0 scen=0x1ff trap=0
+Boot HART ISA Extensions  : time,sstc
+[    0.017427] riscv-timer: Timer interrupt in S-mode is available via sstc extension
+@@IRQ sleep0 up=34.49  1: 9 SiFive PLIC 1 Edge ttyS0| 5: 3507 RISC-V INTC 5 Edge riscv-timer|
+@@IRQSTAT sleep0 intr 3606 ctxt 3190 
+@@HPM sleep0 1214498273 523068959 18446744073709551615 0 0 6057271 23187 22932
+@@HPM hb-154.74 4179094950 527274454 18446744073709551615 0 0 6215891 24640 23641
+@@HPM hb-275.30 7193132958 531514892 18446744073709551615 0 0 6374599 26095 24331
+@@HPM sleep1 8216557352 532146115 18446744073709551615 0 0 6403524 26385 24464
+@@IRQ sleep1 up=316.55  1: 44 SiFive PLIC 1 Edge ttyS0| 5: 3965 RISC-V INTC 5 Edge riscv-timer|
+@@IRQSTAT sleep1 intr 4098 ctxt 3865 
+@@HPM hb-396.35 10221391529 1271686278 18446744073709551615 0 0 17134129 4604084 28129
+@@HPM busy1 10999713565 1562029636 18446744073709551615 0 0 21149691 6411055 28288
+@@IRQ busy1 up=427.88  1: 68 SiFive PLIC 1 Edge ttyS0| 5: 15096 RISC-V INTC 5 Edge riscv-timer|
+@@IRQSTAT busy1 intr 15254 ctxt 4441 
+TRAPTEST: stage B5TL1-500.perlbench_r begin
+@@QSTEP-BEGIN B5TL1-500.perlbench_r
+@@IRQ stage0-B5TL1-500.perlbench_r up=430.66  1: 88 SiFive PLIC 1 Edge ttyS0| 5: 15375 RISC-V INTC 5 Edge riscv-timer|
+@@IRQSTAT stage0-B5TL1-500.perlbench_r intr 15554 ctxt 4710 
+@@HPM stage0-B5TL1-500.perlbench_r 11118981697 1592948954 1 4 145 22402868 6422556 35022
+@@SPEC-STAGE 500.perlbench_r test arms=capstone-lifetimes commands=1 validations=0
+@@SPEC-BEGIN 0 run capstone-lifetimes 0
+@@HPM hb-517.46 13249379430 2468716809 915 105 8298 36042600 13494498 51219
+@@HPM hb-638.58 16277383944 3828481469 1738 205 16330 48486680 25644508 52916
+@@SPEC-END 0 run capstone-lifetimes 0 rc=0 up0=446.73 up1=730.01 sys=0,0,0 nbench=0  :: (specdiff tail omitted)
+@@HPM hb-759.74 19306383393 5146763287 2122 210 16723 64448909 34766290 82434
+@@HPM hb-880.90 22335195046 6214532789 2122 210 16723 89749968 34961026 209816
+@@SPEC-DONE 500.perlbench_r test
+@@HPM stage1-B5TL1-500.perlbench_r 23019127833 6419896777 2122 210 16723 95368580 35023520 237969
+@@IRQ stage1-B5TL1-500.perlbench_r up=908.65  1: 4571 SiFive PLIC 1 Edge ttyS0| 5: 62976 RISC-V INTC 5 Edge riscv-timer|
+@@IRQSTAT stage1-B5TL1-500.perlbench_r intr 67637 ctxt 13690 
+@@QSTEP-END B5TL1-500.perlbench_r rc=0
+TRAPTEST: stage B5TL1-500.perlbench_r rc=0
+TRAPTEST: done
+
+### boot FLASH-BACK
+#### chain.log
+FS 2026-12-02 20:07:12 START dry=0 board 2 seal b42c8c644
+FS 2026-12-02 20:07:12 seal b42c8c644 sha 6a09f34d50842e01 (local sha256 equal to the verdict's); fallback 14f2ef81a sha df9de4d49b21b475934e3a90ee81722ece98f6b1207c893bbc9a475e4c928be9 (local, equal to its verdict's)
+FS 2026-12-02 20:07:18 holder started FPGA_BOARD=2
+FS 2026-12-02 20:07:18 BOOKED 1864
+FS 2026-12-02 20:07:19 power state before the flash: PWR state 'off' api None
+[fpga-board] 2
+[fpga-lease] board 2: held, until 1796242532.4317987, purpose 'nv-readback.py pid 1506216'
+[fpga-users] board 2 start 2
+[fpga-users] board 2 start 2 max 2 end 2; samples (count@seconds): 2@0s
+[fpga-lease] board 2: released (HTTP 200)
+NVRB name 'caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77-crevx-sstc_eb0eed044.bit' sha256 NOT EXPOSED
+NVRB MISMATCH
+FS 2026-12-02 20:07:19 FLASH BEGIN caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77_b42c8c644.bit (resident readback rc=1)
+[flash 04:07:19] local sha256 matches the synth lane's sealed hash
+[fpga-board] 2
+[fpga-lease] board 2: held, until 1796242532.681865, purpose 'flash-bitstream.py pid 1506234'
+[fpga-users] board 2 start 2
+[flash 04:07:19] resident before: 'caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77-crevx-sstc_eb0eed044.bit'
+[flash 04:07:19] present in the server store
+[flash 04:07:34] flashing caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77_b42c8c644.bit (~90 s)
+[flash 04:09:08] MANDATORY power cycle: off 8 s, on 15 s
+[flash 04:09:31] resident AFTER power cycle: 'caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77_b42c8c644.bit'
+[flash 04:09:31] powered off
+[flash 04:09:31] unlocked
+[fpga-users] board 2 start 2 max 3 end 2; samples (count@seconds): 2@0s 3@56s 2@58s 3@58s 2@60s 3@60s 2@62s 3@62s 2@64s 3@64s 2@64s
+[fpga-lease] board 2: released (HTTP 200)
+rc=0
+FS 2026-12-02 20:09:31 FLASH END caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77_b42c8c644.bit rc=0
+[fpga-board] 2
+[fpga-lease] board 2: held, until 1796242665.2023108, purpose 'nv-readback.py pid 1511398'
+[fpga-users] board 2 start 2
+[fpga-users] board 2 start 2 max 2 end 2; samples (count@seconds): 2@0s
+[fpga-lease] board 2: released (HTTP 200)
+NVRB name 'caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77_b42c8c644.bit' sha256 NOT EXPOSED
+FS 2026-12-02 20:09:32 READBACK after flash = caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77_b42c8c644.bit rc=3
+FS 2026-12-02 20:09:32 RESULT b42c8c644 RESIDENT on board 2 (caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77_b42c8c644.bit read back); fallback 14f2ef81a registered locally, sha checked
+UNBOOK 1864: 200
+FS 2026-12-02 20:09:32 UNBOOKED 1864
+FS 2026-12-02 20:09:32 END
+
+### boot FLASH-SSTC
+#### chain.log
+FS 2026-12-02 18:46:25 START dry=0 board 2 seal eb0eed044
+FS 2026-12-02 18:46:25 seal eb0eed044 sha 3e1a57b06efd52cd (local sha256 equal to the verdict's); fallback b42c8c644 sha 6a09f34d50842e01deff19296c79c5e06021730ce0da37ec01d0fd86270b190a (local, equal to its verdict's)
+FS 2026-12-02 18:46:26 holder started FPGA_BOARD=2
+FS 2026-12-02 18:46:26 BOOKED 1859
+FS 2026-12-02 18:46:27 power state before the flash: PWR state 'off' api None
+[fpga-board] 2
+[fpga-lease] board 2: held, until 1796237680.5736587, purpose 'nv-readback.py pid 1231223'
+[fpga-users] board 2 start 2
+[fpga-users] board 2 start 2 max 2 end 2; samples (count@seconds): 2@0s
+[fpga-lease] board 2: released (HTTP 200)
+NVRB name 'caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77_b42c8c644.bit' sha256 NOT EXPOSED
+NVRB MISMATCH
+FS 2026-12-02 18:46:27 FLASH BEGIN caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77-crevx-sstc_eb0eed044.bit (resident readback rc=1)
+[flash 02:46:27] local sha256 matches the synth lane's sealed hash
+[fpga-board] 2
+[fpga-lease] board 2: held, until 1796237680.9439216, purpose 'flash-bitstream.py pid 1231241'
+[fpga-users] board 2 start 2
+[flash 02:46:27] resident before: 'caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77_b42c8c644.bit'
+[flash 02:46:27] not in the server store -- uploading via API
+[flash 02:46:33] upload HTTP 201
+[flash 02:46:33] present in the server store
+[flash 02:46:48] flashing caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77-crevx-sstc_eb0eed044.bit (~90 s)
+[flash 02:48:22] MANDATORY power cycle: off 8 s, on 15 s
+[flash 02:48:45] resident AFTER power cycle: 'caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77-crevx-sstc_eb0eed044.bit'
+[flash 02:48:45] powered off
+[flash 02:48:45] unlocked
+[fpga-users] board 2 start 2 max 3 end 2; samples (count@seconds): 2@0s 3@21s 2@23s 3@23s 2@25s 3@25s 2@27s 3@27s 2@29s 3@29s 2@29s
+[fpga-lease] board 2: released (HTTP 200)
+rc=0
+FS 2026-12-02 18:48:45 FLASH END caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77-crevx-sstc_eb0eed044.bit rc=0
+[fpga-board] 2
+[fpga-lease] board 2: held, until 1796237818.454262, purpose 'nv-readback.py pid 1235895'
+[fpga-users] board 2 start 2
+[fpga-users] board 2 start 2 max 2 end 2; samples (count@seconds): 2@0s
+[fpga-lease] board 2: released (HTTP 200)
+NVRB name 'caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77-crevx-sstc_eb0eed044.bit' sha256 NOT EXPOSED
+FS 2026-12-02 18:48:45 READBACK after flash = caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77-crevx-sstc_eb0eed044.bit rc=3
+FS 2026-12-02 18:48:45 RESULT eb0eed044 RESIDENT on board 2 (caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77-crevx-sstc_eb0eed044.bit read back); fallback b42c8c644 registered locally, sha checked
+UNBOOK 1859: 200
+FS 2026-12-02 18:48:45 UNBOOKED 1859
+FS 2026-12-02 18:48:45 END

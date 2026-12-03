@@ -1,0 +1,67 @@
+# withdrawn while waiting, before any booking (queue order changed; the reason is its WITHDRAWN line)
+# cut at 2026-12-03T09:25:12Z; session campF3-b1-20261203T0244-w1
+
+## every boot's binding grade line (its .grade.txt, last line)
+(no graded boot)
+
+## orchestrator log
+2026-12-03T02:44:39Z armed dry=0 board 1 plan <path>/b5b2linux/campF3-b1.src.plan; waits for <path>/b5b2linux/xwCF3-b1-20261201T1613.done
+2026-12-03T05:44:05Z WITHDRAWN: campaign Amendment 7 (0433d7646ab7): board 1's Amendment 6 filler moves to board 3 after TAGS; TAGF then CF250 take board 1
+
+## .done
+(no .done: the session is still running)
+
+# withdrawn while waiting, before any booking (queue order changed; the reason is its WITHDRAWN line)
+# cut at 2026-12-03T09:25:12Z; session campF4-b2-20261203T0244-w1
+
+## every boot's binding grade line (its .grade.txt, last line)
+(no graded boot)
+
+## orchestrator log
+2026-12-03T02:44:39Z armed dry=0 board 2 plan <path>/b5b2linux/campF4-b2.src.plan; waits for <path>/b5b2linux/ftCS3-b2-20261202T2354.done
+2026-12-03T05:44:05Z WITHDRAWN: campaign Amendment 7 (0433d7646ab7): board 2's Amendment 6 filler is withdrawn; KG then PLM250 take board 2
+
+## .done
+(no .done: the session is still running)
+
+# withdrawn while waiting, before any booking (queue order changed; the reason is its WITHDRAWN line)
+# cut at 2026-12-03T09:25:12Z; session ftCS3-b3-20261201T1613-w1
+
+## every boot's binding grade line (its .grade.txt, last line)
+(no graded boot)
+
+## orchestrator log
+2026-12-01T16:13:39Z armed dry=0 board 3 arm CS run 3 (Amendment 1, flash back: 1); waits for <path>/b5b2linux/xwCF1-b3-20261201T1211.done and <path>/b5b2linux/ftCS2-b3-20261201T1211.done, then not before 00:00Z of the day after <path>/b5b2linux/ftCS2-b3-20261201T1211.done
+2026-12-02T23:54:35Z WITHDRAWN: moved to board 2 behind hpmD (runtime's proposal; nested's yes under Amendment 1, 2026-12-03)
+
+## .done
+(no .done: the session is still running)
+
+# withdrawn while waiting, before any booking (queue order changed; the reason is its WITHDRAWN line)
+# cut at 2026-12-03T09:25:12Z; session ftPLM3-b2-20261201T1613-w1
+
+## every boot's binding grade line (its .grade.txt, last line)
+(no graded boot)
+
+## orchestrator log
+2026-12-01T16:13:39Z armed dry=0 board 2 arm PLM run 3 (Amendment 1, flash back: 1); waits for <path>/b5b2linux/xwCF2-b2-20261201T1613.done and <path>/b5b2linux/ftPLM2-b2-20261201T1613.done, then not before 00:00Z of the day after <path>/b5b2linux/ftPLM2-b2-20261201T1613.done
+2026-12-02T18:31:44Z the previous session ended: 'DONE rc=0 at 2026-12-02T18:30:50Z | last: 2026-12-02T18:30:50Z X264W SESSION END: board 2, CF run 2 READ, b42c8c644 resident; the reading is the compiler lane's'
+2026-12-02T18:31:44Z run 2 ended: 'DONE rc=0 at 2026-12-02T01:26:55Z | last: 2026-12-02T01:26:55Z PERL-FT SESSION END: board 2, PLM run 2 READ, 8db8f9cda resident; reading and grading are nested's' (file dated 2026-12-02T01:26:55Z); NOT_BEFORE = 2026-12-03T00:00:00Z
+2026-12-02T18:31:44Z waiting until 2026-12-03T00:00:00Z (no arm's runs share a UTC day)
+2026-12-02T18:46:40Z WITHDRAWN before any booking by the board lane: HPM pass C (b5b2-sstc-full A7) and the campaign's A5 filler go first on board 2 (runtime's order); re-armed under the same OB behind the filler's .done, NOT_BEFORE rule unchanged
+
+## .done
+(no .done: the session is still running)
+
+# withdrawn while waiting, before any booking (queue order changed; the reason is its WITHDRAWN line)
+# cut at 2026-12-03T09:25:12Z; session xwCS3-b3-20261201T1613-w1
+
+## every boot's binding grade line (its .grade.txt, last line)
+(no graded boot)
+
+## orchestrator log
+2026-12-01T16:13:39Z armed dry=0 board 3 x264w CS run 3 (flash back: 1); waits for <path>/b5b2linux/ftCS3-b3-20261201T1613.done
+2026-12-02T23:54:35Z WITHDRAWN: re-armed on board 3 behind xwCF1 (ftCS3 moved to board 2)
+
+## .done
+(no .done: the session is still running)

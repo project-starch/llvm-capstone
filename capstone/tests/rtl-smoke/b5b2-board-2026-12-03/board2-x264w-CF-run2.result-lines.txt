@@ -1,0 +1,112 @@
+# RETRACTION (2026-11-28, dev 59f229e2579d; campaign 7aa0ea1c229c): every "x264_r=PASS" / "7/7 data outputs EQUAL" below on a
+# Capstone arm is reproducibility, not correctness. X264_REF's BuckBunny_New.264 key is the malformed stream every Capstone
+# x264 writes (WORD_SIZE = sizeof(void*) = 16 on capstone64). The reconstructed frames remain a correct-output check.
+
+# board 2, b42c8c644: the compiler lane's stage-2 x264w (PREREG 2637df8901b4), CF run 2
+# cut at 2026-12-03T09:25:12Z; session xwCF2-b2-20261201T1613
+
+## every boot's binding grade line (its .grade.txt, last line)
+01-CF-x264w-r2: B5B2-SPECCHAIN C=ok B5TL1-525.x264_r=PASS done=yes
+
+## orchestrator log
+2026-12-01T16:13:39Z armed dry=0 board 2 x264w CF run 2 (flash back: 1); waits for <path>/b5b2linux/sstc-b2-20261201T1613.done
+2026-12-02T08:26:42Z the previous session ended: 'DONE rc=0 at 2026-12-02T08:25:48Z | last: 2026-12-02T08:25:48Z SSTC SESSION END: board 2, c2733742c flashed, all 6 boots READ, b42c8c644 restored; reading and grading are the runtime lane's'
+2026-12-02T08:26:42Z gates PASS: PREREG 2637df8901b4 (heading; the CF-B5TL1-x264w row c38c9680ed7fdb66, 21662216 B, b42c8c644) on origin/compiler/stage2-trap-spec; payload on disk; grader e2c34cbb3ae243bc = the PREREG's; stage root; seals b42c8c644 and b42c8c644; preflight dev 18a42a151b49
+2026-12-02T08:26:44Z FLASH-CF: rc=0: power state before the flash: PWR state 'off' api None READBACK resident = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoc RESULT b42c8c644 RESIDENT on board 2 (caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfi 
+2026-12-02T08:26:44Z FLASH-CF: b42c8c644 RESIDENT (readback name lifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16k-merge-f2-hpmtag-lrscfix-tagoverlap6c-pagedtbl-r76-r75d-b5b2n-crev4b-wap-flu-r80-r77_b42c8c644.bit)
+2026-12-02T08:26:44Z 01 CF-x264w-r2: PREFLIGHT exit 1 BLOCKED at 08:26:44Z by C10's 20 MB working budget only: C10 BLOCK at 21662216 B, proceeded by the size rule: this size (at most 21,662,216 B) ran on b42c8c644
+2026-12-02T08:26:49Z IDLE: board free after 5 s
+2026-12-02T18:30:50Z 01 CF-x264w-r2: 50 RUN END rc=0 [lx 02:30:49] end: TRAPTEST: done seen; 19574 chars 50 READBACK after = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16k-merge-f2-hpmtag-lrscfix-tagoverlap6c-pagedtbl-r76-r 50 GRADE rc=0 B5B2-SPECCHAIN C=ok B5TL1-525.x264_r=PASS done=yes 
+2026-12-02T18:30:50Z 01 CF-x264w-r2: capture: 19074 chars; OpenSBI banner present; Run /init present C AS PREDICTED: okTRAPTEST: control smoke.dom rc=7 S B5TL1-525.x264_r PASS: QSTEP rc=0; read rc=1; X264 (Amendment 13): gen+run rc 0, 7/7 data outputs EQUAL 
+2026-12-02T18:30:50Z 01 CF-x264w-r2: READ: RUN END rc=0, TRAPTEST: done seen, grade done=yes; capture <path>/b5b2linux/xwCF2-b2-20261201T1613-01-CF-x264w-r2/uart.txt (sha16 23c9a5cc38ed4e07); B5B2-SPECCHAIN C=ok B5TL1-525.x264_r=PASS done=yes
+2026-12-02T18:30:50Z X264W SESSION END: board 2, CF run 2 READ, b42c8c644 resident; the reading is the compiler lane's
+
+## .done
+DONE rc=0 at 2026-12-02T18:30:50Z | last: 2026-12-02T18:30:50Z X264W SESSION END: board 2, CF run 2 READ, b42c8c644 resident; the reading is the compiler lane's
+
+### boot 01-CF-x264w-r2
+#### chain.log
+LX 2026-12-02 08:26:49 START dry=0 board 2 image c38c9680ed7fdb66
+LX 2026-12-02 08:26:49 PREFLIGHT exit 1 BLOCKED at 08:26:44Z by C10's 20 MB working budget only: C10 BLOCK at 21662216 B, proceeded by the size rule: this size (at most 21,662,216 B) ran on b42c8c644
+FREE board 2
+LX 2026-12-02 08:26:51 holder started
+LX 2026-12-02 08:26:51 BOOKED 1836
+[fpga-board] 2
+[fpga-lease] board 2: held, until 1796200504.849424, purpose 'nv-readback.py pid 433743'
+[fpga-users] board 2 start 2
+[fpga-users] board 2 start 2 max 2 end 2; samples (count@seconds): 2@0s
+[fpga-lease] board 2: released (HTTP 200)
+NVRB name 'caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77_b42c8c644.bit' sha256 NOT EXPOSED
+LX 2026-12-02 08:26:51 READBACK before = caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77_b42c8c644.bit rc=3
+LX 2026-12-02 18:30:50 RUN END rc=0 [lx 02:30:49] end: TRAPTEST: done seen; 19574 chars
+[fpga-board] 2
+[fpga-lease] board 2: held, until 1796236743.4655075, purpose 'nv-readback.py pid 1187273'
+[fpga-users] board 2 start 2
+[fpga-users] board 2 start 2 max 2 end 2; samples (count@seconds): 2@0s
+[fpga-lease] board 2: released (HTTP 200)
+NVRB name 'caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77_b42c8c644.bit' sha256 NOT EXPOSED
+LX 2026-12-02 18:30:50 READBACK after = caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77_b42c8c644.bit rc=3 (0: name and sha256 match; 3: name matches, the console exposes no sha256)
+LX 2026-12-02 18:30:50 GRADE rc=0 B5B2-SPECCHAIN C=ok B5TL1-525.x264_r=PASS done=yes
+UNBOOK 1836: 200
+LX 2026-12-02 18:30:50 UNBOOKED 1836
+LX 2026-12-02 18:30:50 END
+#### grade (binding)
+capture: 19074 chars; OpenSBI banner present; Run /init present
+  Capstone: register tags kept across M traps, causes 24-30 delegated
+  Boot HART MEDELEG         : 0x000000007f00b109
+  sublet: .dom loader registered
+  TRAPTEST: id uid=0(root) gid=0(root)
+  TRAPTEST: up, kernel 6.1.0, mem MemTotal:         954648 kB
+C AS PREDICTED: okTRAPTEST: control smoke.dom rc=7
+INBAND B5TL1-525.x264_r: 9 interleaved line(s) removed
+S B5TL1-525.x264_r PASS: QSTEP rc=0; read rc=1; X264 (Amendment 13): gen+run rc 0, 7/7 data outputs EQUAL
+    READ 525.x264_r test capstone-lifetimes: 2/2 commands ended, rc!=0: 0, hashes 15, in-band 2, specdiff 0/3 PASS
+    run0: rc 0 32782.93 s instret None cycles None entries None peak_pages None nodes None collections None (bench line NOT fresh)
+    specdiff NO-OUTPUT ['imagevalidate_frame_100.out']: SPEC/benchspec/CPU/525.x264_r/data/test/output/imagevalidate_frame_100.out imagevalidate_frame_100.out :: (specdiff tail omitted)
+    specdiff NO-OUTPUT ['imagevalidate_frame_155.out']: SPEC/benchspec/CPU/525.x264_r/data/test/output/imagevalidate_frame_155.out imagevalidate_frame_155.out :: (specdiff tail omitted)
+    specdiff NO-OUTPUT ['imagevalidate_frame_50.out']: SPEC/benchspec/CPU/525.x264_r/data/test/output/imagevalidate_frame_50.out imagevalidate_frame_50.out :: (specdiff tail omitted)
+    X264 capstone-lifetimes: data outputs 7/7 equal the reference; specdiff 3x NO-OUTPUT (expected)
+  TRAPTEST: stage B5TL1-525.x264_r begin
+  TRAPTEST: stage B5TL1-525.x264_r bound 43200s
+  TRAPTEST: stage B5TL1-525.x264_r rc=0
+  TRAPTEST: dmesg [    0.000000] Kernel command line: earlycon console=ttyS0,57600 rdinit=/init sublet.dom_binfmt=1
+  TRAPTEST: dmesg [    0.197396] captag: bulk=0 (requires firmware S-mode CBZE permission)
+  TRAPTEST: dmesg [    1.144418] sublet: 63-bit Sublet format, exact bounds 0
+  TRAPTEST: dmesg [    1.886979] sublet: .dom loader registered
+  TRAPTEST: dmesg [   25.800531] sublet: smoke.dom[32] enters 0x3ff7ff0000, table 0x8245e000
+  TRAPTEST: dmesg [ 2094.772709] sublet: x264_r_base.nat[112] enters 0x3ff7e00000, table 0x82498000
+
+B5B2-SPECCHAIN C=ok B5TL1-525.x264_r=PASS done=yes
+#### capture stage/SPEC lines
+Boot HART ISA Extensions  : none
+TRAPTEST: stage B5TL1-525.x264_r begin
+@@QSTEP-BEGIN B5TL1-525.x264_r
+TRAPTEST: stage B5TL1-525.x264_r bound 43200s
+@@SPEC-STAGE 525.x264_r test arms=capstone-lifetimes commands=1 validations=0
+@@SPEC-BEGIN 0 gen capstone-lifetimes 0
+@@SPEC-END 0 gen capstone-lifetimes 0 rc=0 up0=31.88 up1=2088.31 sys=0,0,0 nbench=0  :: (specdiff tail omitted)
+@@SPEC-BEGIN 1 run capstone-lifetimes 0
+@@SPEC-END 1 run capstone-lifetimes 0 rc=0 up0=2094.41 up1=34877.34 sys=0,0,0 nbench=0  :: (specdiff tail omitted)
+@@SPEC-DONE 525.x264_r test
+@@QSTEP-END B5TL1-525.x264_r rc=0
+TRAPTEST: stage B5TL1-525.x264_r rc=0
+TRAPTEST: done
+
+### boot FLASH-CF
+#### chain.log
+FS 2026-12-02 08:26:42 START dry=0 board 2 seal b42c8c644
+FS 2026-12-02 08:26:42 seal b42c8c644 sha 6a09f34d50842e01 (local sha256 equal to the verdict's); fallback 14f2ef81a sha df9de4d49b21b475934e3a90ee81722ece98f6b1207c893bbc9a475e4c928be9 (local, equal to its verdict's)
+FS 2026-12-02 08:26:43 holder started FPGA_BOARD=2
+FS 2026-12-02 08:26:44 BOOKED 1835
+FS 2026-12-02 08:26:44 power state before the flash: PWR state 'off' api None
+[fpga-board] 2
+[fpga-lease] board 2: held, until 1796200498.0733693, purpose 'nv-readback.py pid 433405'
+[fpga-users] board 2 start 2
+[fpga-users] board 2 start 2 max 2 end 2; samples (count@seconds): 2@0s
+[fpga-lease] board 2: released (HTTP 200)
+NVRB name 'caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77_b42c8c644.bit' sha256 NOT EXPOSED
+FS 2026-12-02 08:26:44 READBACK resident = caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77_b42c8c644.bit rc=3 (no flash)
+FS 2026-12-02 08:26:44 RESULT b42c8c644 RESIDENT on board 2 (caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77_b42c8c644.bit read back); fallback 14f2ef81a registered locally, sha checked
+UNBOOK 1835: 200
+FS 2026-12-02 08:26:44 UNBOOKED 1835
+FS 2026-12-02 08:26:44 END
