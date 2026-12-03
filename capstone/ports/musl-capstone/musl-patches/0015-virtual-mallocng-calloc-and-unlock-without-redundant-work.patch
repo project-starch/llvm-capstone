@@ -54,7 +54,7 @@ is_allzero's three-line test instead of is_allzero being rewritten to call it.
  }
 --- a/src/malloc/mallocng/glue.h
 +++ b/src/malloc/mallocng/glue.h
-@@ -79,7 +79,9 @@
+@@ -85,7 +85,9 @@
  }
  static inline void unlock()
  {
@@ -67,8 +67,8 @@ is_allzero's three-line test instead of is_allzero being rewritten to call it.
  {
 --- a/src/malloc/mallocng/malloc.c
 +++ b/src/malloc/mallocng/malloc.c
-@@ -370,6 +370,36 @@
- 	return enframe(g, idx, n, ctr);
+@@ -379,6 +379,36 @@
+ 	return malloc_alloc(n);
  }
  
 +/* is_allzero's test on the allocator's own pointer, for a slot that has not
