@@ -246,3 +246,15 @@ waits for the lead. Under the boards-24/7 rule, two more CF-B5TL1-g1b boots run 
   - Board 2: the mean of its two boots, lbm 1,015.40, nab 727.44, xz 4,693.80, mcf 6,367.14.
 - **Use.** Extra-N rows only. The CF means are not redefined.
 - **Priority.** A registered kit takes the board first, including train on the lead's word.
+
+## Amendment 7 (runtime lane, 2026-12-03): Amendment 6's fillers move behind the registered kits; before their boots
+
+Registered kits take boards 1 and 2 after the campaign's last rows: b5b2-tagpath TAGF then b5b2-tickshare2 CF250 on
+board 1, and the stage-2 KG session then b5b2-tickshare2 PLM250 on board 2. Of Amendment 6's two fillers:
+- board 2's is withdrawn;
+- board 1's moves to board 3, after b5b2-tagpath's TAGS session ends with its flash back to b42c8c644. Its
+  prediction is board 3's own earlier CF-g1b ±0.1 %: lbm 1,015.54, nab 727.44, xz 4,694.98, mcf 6,367.35, the N = 3
+  means in RESULTS.
+
+Image, rules and use are Amendment 6's. A registered kit that arms before the filler books (b5b2-fasttimer,
+b5b2-cachesplit) takes the slot, and the filler is withdrawn.
