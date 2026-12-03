@@ -7,9 +7,11 @@ set(CMAKE_C_STANDARD 11)
 option(CAPSTONE_APPLICATION_VIRTUAL "Use the virtual C runtime adapter (OFF: the physical profile)" ON)
 set(profile_codegen)
 set(sdk_profile physical)
+set(sdk_application_abi 2)
 set(sdk_script my_first_domain/link.ld)
 if(CAPSTONE_APPLICATION_VIRTUAL)
   set(sdk_profile virtual)
+  set(sdk_application_abi 3)
   # Two load segments, text mapped from the image file (virtual/link.ld).
   set(sdk_script runtime/virtual/link.ld)
   set(sdk_allocator mallocng)
@@ -112,15 +114,21 @@ capstone_configure_application(${CAPSTONE_APPLICATION_NAME}
   CONTEXT_BYTES ${CAPSTONE_APPLICATION_CONTEXT_BYTES})
 if(CAPSTONE_APPLICATION_SDK)
   get_filename_component(capstone "${CMAKE_CURRENT_LIST_DIR}/../.." ABSOLUTE)
+  if(CAPSTONE_MUSL_NATIVE_IO)
+    set(sdk_native_io true)
+  else()
+    set(sdk_native_io false)
+  endif()
   file(GENERATE OUTPUT "${CMAKE_CURRENT_BINARY_DIR}/sdk.json" CONTENT
 "{
   \"version\": 1,
-  \"application_abi\": 2,
+  \"application_abi\": ${sdk_application_abi},
   \"profile\": \"${sdk_profile}\",
   \"allocator\": \"${sdk_allocator}\",
   \"heap_lifetimes\": ${sdk_CAPSTONE_HEAP_LIFETIMES},
   \"heap_scrub_free\": ${sdk_CAPSTONE_HEAP_SCRUB_FREE},
   \"heap_object_bounds\": ${sdk_CAPSTONE_HEAP_OBJECT_BOUNDS},
+  \"native_io\": ${sdk_native_io},
   \"codegen\": ${sdk_codegen},
   \"cc\": \"${CMAKE_C_COMPILER}\",
   \"ld\": \"${CMAKE_LINKER}\",

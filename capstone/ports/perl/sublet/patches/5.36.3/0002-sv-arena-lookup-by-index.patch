@@ -1,5 +1,5 @@
---- a/sv.c	2026-11-18 11:00:50.420818596 +0800
-+++ b/sv.c	2026-11-18 11:00:50.431818596 +0800
+--- a/sv.c
++++ b/sv.c
 @@ -266,16 +266,55 @@
  
  static SV *sv_arena_last;	/* the arena found last; most lookups repeat it */
@@ -59,15 +59,17 @@
      return NULL;
  }
  
-@@ -365,6 +404,7 @@
-     /* The heads, then the child each was handed out as (above plant_SV). */
-     Newxz(chunk, PERL_ARENA_SIZE + SV_ARENA_HEADS * sizeof(SV *), char);
+@@ -369,6 +408,9 @@
+     Newx(chunk,PERL_ARENA_SIZE,char);  /* Safefree() in sv_free_arenas() */
+ #endif
      sv_add_arena(chunk, PERL_ARENA_SIZE, 0);
++#ifdef PERL_CAPSTONE_SUBLET
 +    S_sv_arena_register((SV *)chunk);
-     ((SV *)chunk)->sv_u.svu_rv = (SV *)capstone_cap_derive(chunk,
-         __builtin_capstone_cap_get_cursor(chunk)
-             - __builtin_capstone_cap_get_base(chunk), PERL_ARENA_SIZE);
-@@ -781,6 +821,9 @@
++#endif
+     uproot_SV(sv);
+     return sv;
+ }
+@@ -778,6 +820,9 @@
      PL_sv_root = 0;
  #ifdef PERL_CAPSTONE_SUBLET
      sv_arena_last = NULL;
