@@ -81,5 +81,15 @@ defect and is not used here.
 4. **Silicon bare kit TAGX** (tag-expose-bare, on 8cce17865 in the gap-batch session, AS PREDICTED): at GAP 21 the
    path is COMPUTE-BOUND. Drain is 41.79 cycles/store, X = −0.01, and ev28 = ev26 (no queueing). So at gcc's MEAN
    density a tag write costs the core nothing on silicon.
-5. **Open:** gcc's ~8.4 queued adapter cycles per op must then come from bursts. The tag-burst-bare kit (rtl lane
-   0472fb5d6002) decides it: bursts HIDDEN closes lever 1 for gcc, and EXPOSED hands it to the census's 60 %.
+5. **Silicon bare kit TAGB** (tag-burst-bare, rtl lane 0472fb5d6002, board 3 on b42c8c644, tbB-b3-20261203T1847,
+   19:05Z), graded TAGX AS PREDICTED:
+   - bursts of 8 back-to-back stores at gcc's mean density: drain 41.84, X −0.00 (HIDDEN);
+   - bursts at 5 instructions per store: drain 41.82, X −0.00 (HIDDEN);
+   - the continuous saturated reference, 2 instructions per store: drain 14.05 cycles/store, X 0.00, ev28 = ev26.
+
+**Lever 1 is CLOSED** by the pre-registered rule: "if the continuous reference itself is < 1, lever 1 closes
+outright". On silicon a tag write costs the core nothing, even with the store path saturated. The sim's ~15 cycles per
+write is a sim-memory artefact, not silicon.
+
+So gcc's ~9.4 ev28 cycles per tag op measure the adapter's occupancy, not core stall, as the PREREG warned ("ev28 is
+never decisive alone"). Tag-write coalescing would not move gcc's time, and it is not designed.
