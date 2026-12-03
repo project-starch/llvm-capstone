@@ -164,10 +164,10 @@ open.
   route on silicon (nested-workloads 098cae0f858b).
 - **QEMU runtime cases 29-31** belong to P1's flat-table route (design/virtual-capstone/isa.md:524-526) and do not
   bear on Line B.
-- **dev's default build is not the measured configuration.** For an SDK or port build, the measured codegen flags sit
-  behind CAPSTONE_APPLICATION_MEASURED_CODEGEN, which is off (redundant-shrink is the exception, on). The measured
-  images got their flags from the replayed `make.out` lines. The measured runtime (alloc-lean) is not on dev. Landing
-  it is the lead's decision.
+- **dev's default build has the measured codegen, not the measured runtime.** For an SDK or port build, the measured
+  codegen flags sit behind CAPSTONE_APPLICATION_MEASURED_CODEGEN, ON by default since 2026-12-03 (the lead's decision;
+  tests/measured-codegen-default). The measured images got their flags from the replayed `make.out` lines. The
+  measured runtime (alloc-lean) is not on dev. Landing it is the lead's decision.
 
 ## Audit and decisions, 2026-11-28 (the lead: "audit the current state thoroughly, then decide")
 
