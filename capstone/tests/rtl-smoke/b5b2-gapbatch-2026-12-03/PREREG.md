@@ -156,3 +156,19 @@ It is the silicon check of lever 1's exposure. Its predictions and VOID rules ar
   into the next boot.
 - A wedge, or a seal that does not read back, is a STOP as for any boot.
 - The SPEC rows, predictions and analysis of this kit are unchanged.
+
+## Amendment 3 (runtime lane, 2026-12-03): the (b) images are admitted; before any (b) boot
+
+The compiler lane replayed all eight (b) images on the auipcgp-decoding twins (the trap twin and the spatial twin,
+both with x-capstone-auipcgp=true). Each was compared by c4/agpkit/compare.py against the campaign's own twin replay
+of the same overlay (run-camp-<p>-<g>; run-gtr-<p> for gcc).
+- **compare.py reads EQUAL on every stage of every image, compare rc 0**, each with rc 0, TRAPTEST: done and 0 sublet
+  faults. Hash lines per stage: imagick 8, perlbench 557, gcc train01 5, mcf 5, lbm 4, nab 5, xz 26.
+- The comparison fires: the CF gtr log with gcc's .s hash replaced reads DIFFERS.
+- The gcc native holds 75,790 auipcgp instructions (0 without the feature), so the images execute the new decode.
+- Record: compiler/stage2-trap-spec 1252a45d3c6c, tests/auipcgp-lineb/RESULTS.md (lines 112-123).
+- The fw_payload sha256 prefixes equal this PREREG's (b) table on all eight: CF/CS g4mk 83263fcb/1ff6f72a, g1b
+  2cc4bc43/60f3f7f6, g2i aa3db6db/c1533d91, gtr c59c5ac3/97cbe106.
+
+**So the (b) images are admitted.** If a session is already running (a) alone, the (b) boots join the next free slot
+on the same seal and board, in the PREREG's order.
