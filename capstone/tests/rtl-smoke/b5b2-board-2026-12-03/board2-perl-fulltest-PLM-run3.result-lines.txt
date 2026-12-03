@@ -1,0 +1,204 @@
+# board 2: the nested lane's perl full test (PREREG a9aacad2b606, Amendment 1 4e63d7dfba29), Plain run 3 on 8db8f9cda, FLASH-BACK b42c8c644
+# cut at 2026-12-03T09:25:12Z; session ftPLM3-b2-20261201T1613
+
+## every boot's binding grade line (its .grade.txt, last line)
+01-PLM-ft-r3: B5B2-SPECCHAIN C=ok PLM-500.perlbench_r=PASS done=yes
+
+## orchestrator log
+2026-12-02T18:46:41Z armed dry=0 board 2 arm PLM run 3 (Amendment 1, flash back: 1); waits for <path>/b5b2linux/campF2-b2-20261202T1847.done and <path>/b5b2linux/ftPLM2-b2-20261201T1613.done, then not before 00:00Z of the day after <path>/b5b2linux/ftPLM2-b2-20261201T1613.done
+2026-12-02T23:51:42Z the previous session ended: 'DONE rc=0 at 2026-12-02T23:51:22Z | last: 2026-12-02T23:51:22Z CAMPAIGN SESSION END: board 2, 2 plan steps, every boot READ'
+2026-12-02T23:51:42Z run 2 ended: 'DONE rc=0 at 2026-12-02T01:26:55Z | last: 2026-12-02T01:26:55Z PERL-FT SESSION END: board 2, PLM run 2 READ, 8db8f9cda resident; reading and grading are nested's' (file dated 2026-12-02T01:26:55Z); NOT_BEFORE = 2026-12-03T00:00:00Z
+2026-12-02T23:51:42Z waiting until 2026-12-03T00:00:00Z (no arm's runs share a UTC day)
+2026-12-03T00:00:12Z 2026-12-03T00:00:00Z reached
+2026-12-03T00:00:13Z gates PASS: PREREG a9aacad2b606 (heading; the Plain row 1714dba039b721bd, 21661704 B) on origin/nested-workloads; payload on disk; results-ft.py f56047dac0156a0c; grader 15847123c9ca5236; stage root PLM; seals 8db8f9cda and b42c8c644; preflight dev 18a42a151b49
+2026-12-03T00:02:27Z FLASH-PLM: rc=0: power state before the flash: PWR state 'off' api None FLASH END caplifive_rvbase-matched-ic32k-dtlb64_8db8f9cda.bit rc=0 READBACK after flash = caplifive_rvbase-matched-ic32k-dtlb64_8db8f9cda.bit rc=3 RESULT 8db8f9cda RESIDENT on board 2 (caplifive_rvbase-matched-ic32k-dtlb64_8db8f9cda.bit read back); fallback b42c8c 
+2026-12-03T00:02:27Z FLASH-PLM: 8db8f9cda RESIDENT (readback name caplifive_rvbase-matched-ic32k-dtlb64_8db8f9cda.bit)
+2026-12-03T00:02:27Z 01 PLM-ft-r3: PREFLIGHT exit 1 BLOCKED at 00:02:27Z by C10's 20 MB working budget only: C10 BLOCK at 21661704 B, proceeded by the size rule: this size (at most 21,662,216 B) ran on 8db8f9cda
+2026-12-03T00:02:32Z IDLE: board free after 5 s
+2026-12-03T02:57:29Z 01 PLM-ft-r3: 28 RUN END rc=0 [lx 10:57:27] end: TRAPTEST: done seen; 79515 chars 29 READBACK after = caplifive_rvbase-matched-ic32k-dtlb64_8db8f9cda.bit rc=3 (0: name and sha256 match; 3: name matches, the console exposes no sha256) 29 GRADE rc=0 B5B2-SPECCHAIN C=ok PLM-500.perlbench_r=PASS done=yes 
+2026-12-03T02:57:29Z 01 PLM-ft-r3: capture: 78451 chars; OpenSBI banner present; Run /init present C AS PREDICTED: ok S PLM-500.perlbench_r PASS: QSTEP rc=0; read rc=0 
+2026-12-03T02:57:29Z 01 PLM-ft-r3: results-ft: capture sha256 1a8a9e1e31c509f4
+2026-12-03T02:57:29Z 01 PLM-ft-r3: results-ft: TRAPTEST: control plain-smoke rc=7
+2026-12-03T02:57:29Z 01 PLM-ft-r3: results-ft: TRAPTEST: stage PLM-500.perlbench_r bound 21600s
+2026-12-03T02:57:29Z 01 PLM-ft-r3: results-ft: @@SPEC-END 0 run capstone-lifetimes 0 rc=0 up0=55.49 up1=286.15 sys=0,0,0 nbench=0  ::
+2026-12-03T02:57:29Z 01 PLM-ft-r3: results-ft: @@SPEC-END 1 run capstone-lifetimes 1 rc=0 up0=291.98 up1=10040.77 sys=0,0,0 nbench=0  ::
+2026-12-03T02:57:29Z 01 PLM-ft-r3: results-ft: TRAPTEST: stage PLM-500.perlbench_r rc=0
+2026-12-03T02:57:29Z 01 PLM-ft-r3: results-ft: TRAPTEST: done
+2026-12-03T02:57:29Z 01 PLM-ft-r3: results-ft: grade: C AS PREDICTED: ok
+2026-12-03T02:57:29Z 01 PLM-ft-r3: results-ft: grade: S PLM-500.perlbench_r PASS: QSTEP rc=0; read rc=0
+2026-12-03T02:57:29Z 01 PLM-ft-r3: results-ft: grade: READ 500.perlbench_r test capstone-lifetimes: 2/2 commands ended, rc!=0: 0, hashes 560, in-band 4, specdiff 2/2 PASS
+2026-12-03T02:57:29Z 01 PLM-ft-r3: results-ft: grade: run0: rc 0 230.66 s instret None cycles None entries None peak_pages None nodes None collections None (bench line NOT fresh)
+2026-12-03T02:57:29Z 01 PLM-ft-r3: results-ft: grade: run1: rc 0 9748.79 s instret None cycles None entries None peak_pages None nodes None collections None (bench line NOT fresh)
+2026-12-03T02:57:29Z 01 PLM-ft-r3: results-ft: sublet: fault lines 0, distinct pids 0
+2026-12-03T02:57:29Z 01 PLM-ft-r3: results-ft: makerand.out 539d02dc10fabf70 43841 B; SPEC 539d02dc10fabf70 43841 B; EQUALS SPEC's
+2026-12-03T02:57:29Z 01 PLM-ft-r3: results-ft: test.out b41ee90a9ea04241 15555 B; SPEC b41ee90a9ea04241 15555 B; EQUALS SPEC's
+2026-12-03T02:57:29Z 01 PLM-ft-r3: results-ft: results-ft.py rc=0
+2026-12-03T02:57:29Z 01 PLM-ft-r3: results-ft: diff lines 0 (in <path>/b5b2linux/ftPLM3-b2-20261201T1613-01-PLM-ft-r3.results-ft.txt)
+2026-12-03T02:57:29Z 01 PLM-ft-r3: READ: RUN END rc=0, TRAPTEST: done seen, grade done=yes; capture <path>/b5b2linux/ftPLM3-b2-20261201T1613-01-PLM-ft-r3/uart.txt (sha16 1a8a9e1e31c509f4); B5B2-SPECCHAIN C=ok PLM-500.perlbench_r=PASS done=yes
+2026-12-03T02:59:44Z FLASH-BACK: rc=0: power state before the flash: PWR state 'off' api None FLASH END caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16 READBACK after flash = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stc RESULT b42c8c644 RESIDENT on board 2 (caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfi 
+2026-12-03T02:59:44Z FLASH-BACK: b42c8c644 RESIDENT (readback name caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77_b42c8c644.bit)
+2026-12-03T02:59:44Z PERL-FT SESSION END: board 2, PLM run 3 READ, b42c8c644 resident; reading and grading are nested's
+
+## .done
+DONE rc=0 at 2026-12-03T02:59:44Z | last: 2026-12-03T02:59:44Z PERL-FT SESSION END: board 2, PLM run 3 READ, b42c8c644 resident; reading and grading are nested's
+
+### boot 01-PLM-ft-r3
+#### chain.log
+LX 2026-12-03 00:02:32 START dry=0 board 2 image 1714dba039b721bd
+LX 2026-12-03 00:02:32 PREFLIGHT exit 1 BLOCKED at 00:02:27Z by C10's 20 MB working budget only: C10 BLOCK at 21661704 B, proceeded by the size rule: this size (at most 21,662,216 B) ran on 8db8f9cda
+FREE board 2
+LX 2026-12-03 00:02:33 holder started
+LX 2026-12-03 00:02:33 BOOKED 1867
+[fpga-board] 2
+[fpga-lease] board 2: held, until 1796256646.6398785, purpose 'nv-readback.py pid 1919697'
+[fpga-users] board 2 start 2
+[fpga-users] board 2 start 2 max 2 end 2; samples (count@seconds): 2@0s
+[fpga-lease] board 2: released (HTTP 200)
+NVRB name 'caplifive_…_8db8f9cda.bit' sha256 NOT EXPOSED
+LX 2026-12-03 00:02:33 READBACK before = caplifive_rvbase-matched-ic32k-dtlb64_8db8f9cda.bit rc=3
+LX 2026-12-03 02:57:28 RUN END rc=0 [lx 10:57:27] end: TRAPTEST: done seen; 79515 chars
+[fpga-board] 2
+[fpga-lease] board 2: held, until 1796267141.4289052, purpose 'nv-readback.py pid 2026187'
+[fpga-users] board 2 start 2
+[fpga-users] board 2 start 2 max 2 end 2; samples (count@seconds): 2@0s
+[fpga-lease] board 2: released (HTTP 200)
+NVRB name 'caplifive_…_8db8f9cda.bit' sha256 NOT EXPOSED
+LX 2026-12-03 02:57:29 READBACK after = caplifive_rvbase-matched-ic32k-dtlb64_8db8f9cda.bit rc=3 (0: name and sha256 match; 3: name matches, the console exposes no sha256)
+LX 2026-12-03 02:57:29 GRADE rc=0 B5B2-SPECCHAIN C=ok PLM-500.perlbench_r=PASS done=yes
+UNBOOK 1867: 200
+LX 2026-12-03 02:57:29 UNBOOKED 1867
+LX 2026-12-03 02:57:29 END
+#### grade (binding)
+capture: 78451 chars; OpenSBI banner present; Run /init present
+  ABSENT: Capstone: register tags kept
+  Boot HART MEDELEG         : 0x000000000000b109
+  ABSENT: sublet: .dom loader registered
+  TRAPTEST: id uid=0(root) gid=0(root)
+  TRAPTEST: up, kernel 6.1.0, mem MemTotal:         955376 kB
+C AS PREDICTED: ok
+TRAPTEST: control plain-smoke rc=7
+INBAND PLM-500.perlbench_r: 1 interleaved line(s) removed
+S PLM-500.perlbench_r PASS: QSTEP rc=0; read rc=0
+    READ 500.perlbench_r test capstone-lifetimes: 2/2 commands ended, rc!=0: 0, hashes 560, in-band 4, specdiff 2/2 PASS
+    run0: rc 0 230.66 s instret None cycles None entries None peak_pages None nodes None collections None (bench line NOT fresh)
+    run1: rc 0 9748.79 s instret None cycles None entries None peak_pages None nodes None collections None (bench line NOT fresh)
+  TRAPTEST: stage PLM-500.perlbench_r begin
+  TRAPTEST: stage PLM-500.perlbench_r bound 21600s
+  TRAPTEST: stage PLM-500.perlbench_r rc=0
+
+B5B2-SPECCHAIN C=ok PLM-500.perlbench_r=PASS done=yes
+#### results-ft (nested's reader)
+capture sha256 1a8a9e1e31c509f4
+TRAPTEST: control plain-smoke rc=7
+TRAPTEST: stage PLM-500.perlbench_r bound 21600s
+@@SPEC-END 0 run capstone-lifetimes 0 rc=0 up0=55.49 up1=286.15 sys=0,0,0 nbench=0  ::
+@@SPEC-END 1 run capstone-lifetimes 1 rc=0 up0=291.98 up1=10040.77 sys=0,0,0 nbench=0  ::
+TRAPTEST: stage PLM-500.perlbench_r rc=0
+TRAPTEST: done
+grade: C AS PREDICTED: ok
+grade: S PLM-500.perlbench_r PASS: QSTEP rc=0; read rc=0
+grade: READ 500.perlbench_r test capstone-lifetimes: 2/2 commands ended, rc!=0: 0, hashes 560, in-band 4, specdiff 2/2 PASS
+grade: run0: rc 0 230.66 s instret None cycles None entries None peak_pages None nodes None collections None (bench line NOT fresh)
+grade: run1: rc 0 9748.79 s instret None cycles None entries None peak_pages None nodes None collections None (bench line NOT fresh)
+sublet: fault lines 0, distinct pids 0
+makerand.out 539d02dc10fabf70 43841 B; SPEC 539d02dc10fabf70 43841 B; EQUALS SPEC's
+test.out b41ee90a9ea04241 15555 B; SPEC b41ee90a9ea04241 15555 B; EQUALS SPEC's
+results-ft.py rc=0
+#### capture stage/SPEC lines
+Boot HART ISA Extensions  : none
+TRAPTEST: stage PLM-500.perlbench_r begin
+@@QSTEP-BEGIN PLM-500.perlbench_r
+TRAPTEST: stage PLM-500.perlbench_r bound 21600s
+@@SPEC-STAGE 500.perlbench_r test arms=capstone-lifetimes commands=2 validations=0
+@@SPEC-BEGIN 0 run capstone-lifetimes 0
+@@SPEC-END 0 run capstone-lifetimes 0 rc=0 up0=55.49 up1=286.15 sys=0,0,0 nbench=0  :: (specdiff tail omitted)
+@@SPEC-BEGIN 1 run capstone-lifetimes 1
+@@SPEC-END 1 run capstone-lifetimes 1 rc=0 up0=291.98 up1=10040.77 sys=0,0,0 nbench=0  :: (specdiff tail omitted)
+@@SPEC-DONE 500.perlbench_r test
+@@QSTEP-END PLM-500.perlbench_r rc=0
+TRAPTEST: stage PLM-500.perlbench_r rc=0
+TRAPTEST: done
+
+### boot FLASH-BACK
+#### chain.log
+FS 2026-12-03 02:57:29 START dry=0 board 2 seal b42c8c644
+FS 2026-12-03 02:57:29 seal b42c8c644 sha 6a09f34d50842e01 (local sha256 equal to the verdict's); fallback 14f2ef81a sha df9de4d49b21b475934e3a90ee81722ece98f6b1207c893bbc9a475e4c928be9 (local, equal to its verdict's)
+FS 2026-12-03 02:57:30 holder started FPGA_BOARD=2
+FS 2026-12-03 02:57:30 BOOKED 1871
+FS 2026-12-03 02:57:30 power state before the flash: PWR state 'off' api None
+[fpga-board] 2
+[fpga-lease] board 2: held, until 1796267143.9760156, purpose 'nv-readback.py pid 2026414'
+[fpga-users] board 2 start 3
+[fpga-users] board 2 start 3 max 3 end 3; samples (count@seconds): 3@0s
+[fpga-lease] board 2: released (HTTP 200)
+NVRB name 'caplifive_…_8db8f9cda.bit' sha256 NOT EXPOSED
+NVRB MISMATCH
+FS 2026-12-03 02:57:31 FLASH BEGIN caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77_b42c8c644.bit (resident readback rc=1)
+[flash 10:57:31] local sha256 matches the synth lane's sealed hash
+[fpga-board] 2
+[fpga-lease] board 2: held, until 1796267144.4676347, purpose 'flash-bitstream.py pid 2026438'
+[fpga-users] board 2 start 3
+[flash 10:57:31] resident before: 'caplifive_rvbase-matched-ic32k-dtlb64_8db8f9cda.bit'
+[flash 10:57:31] present in the server store
+[flash 10:57:46] flashing caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77_b42c8c644.bit (~90 s)
+[flash 10:59:20] MANDATORY power cycle: off 8 s, on 15 s
+[flash 10:59:43] resident AFTER power cycle: 'caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77_b42c8c644.bit'
+[flash 10:59:43] powered off
+[flash 10:59:43] unlocked
+[fpga-users] board 2 start 3 max 3 end 2; samples (count@seconds): 3@0s 2@1s 3@1s 2@3s 3@3s 2@5s 3@5s 2@5s 3@118s 2@120s 3@120s 2@122s 3@122s 2@124s 3@124s 2@126s 3@126s 2@126s
+[fpga-lease] board 2: released (HTTP 200)
+rc=0
+FS 2026-12-03 02:59:43 FLASH END caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77_b42c8c644.bit rc=0
+[fpga-board] 2
+[fpga-lease] board 2: held, until 1796267276.6212976, purpose 'nv-readback.py pid 2028316'
+[fpga-users] board 2 start 2
+[fpga-users] board 2 start 2 max 2 end 2; samples (count@seconds): 2@0s
+[fpga-lease] board 2: released (HTTP 200)
+NVRB name 'caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77_b42c8c644.bit' sha256 NOT EXPOSED
+FS 2026-12-03 02:59:44 READBACK after flash = caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77_b42c8c644.bit rc=3
+FS 2026-12-03 02:59:44 RESULT b42c8c644 RESIDENT on board 2 (caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77_b42c8c644.bit read back); fallback 14f2ef81a registered locally, sha checked
+UNBOOK 1871: 200
+FS 2026-12-03 02:59:44 UNBOOKED 1871
+FS 2026-12-03 02:59:44 END
+
+### boot FLASH-PLM
+#### chain.log
+FS 2026-12-03 00:00:13 START dry=0 board 2 seal 8db8f9cda
+FS 2026-12-03 00:00:13 seal 8db8f9cda sha efc3ab8abd5aa194 (local sha256 equal to the verdict's); fallback b42c8c644 sha 6a09f34d50842e01deff19296c79c5e06021730ce0da37ec01d0fd86270b190a (local, equal to its verdict's)
+FS 2026-12-03 00:00:14 holder started FPGA_BOARD=2
+FS 2026-12-03 00:00:14 BOOKED 1866
+FS 2026-12-03 00:00:15 power state before the flash: PWR state 'off' api None
+[fpga-board] 2
+[fpga-lease] board 2: held, until 1796256508.3538575, purpose 'nv-readback.py pid 1918773'
+[fpga-users] board 2 start 2
+[fpga-users] board 2 start 2 max 2 end 2; samples (count@seconds): 2@0s
+[fpga-lease] board 2: released (HTTP 200)
+NVRB name 'caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77_b42c8c644.bit' sha256 NOT EXPOSED
+NVRB MISMATCH
+FS 2026-12-03 00:00:15 FLASH BEGIN caplifive_rvbase-matched-ic32k-dtlb64_8db8f9cda.bit (resident readback rc=1)
+[flash 08:00:15] local sha256 matches the synth lane's sealed hash
+[fpga-board] 2
+[fpga-lease] board 2: held, until 1796256508.704458, purpose 'flash-bitstream.py pid 1918791'
+[fpga-users] board 2 start 2
+[flash 08:00:15] resident before: 'caplifive_…-r75d-b5b2n-crev4b-wap-flu-r80-r77_b42c8c644.bit'
+[flash 08:00:15] present in the server store
+[flash 08:00:31] flashing caplifive_rvbase-matched-ic32k-dtlb64_8db8f9cda.bit (~90 s)
+[flash 08:02:03] MANDATORY power cycle: off 8 s, on 15 s
+[flash 08:02:26] resident AFTER power cycle: 'caplifive_rvbase-matched-ic32k-dtlb64_8db8f9cda.bit'
+[flash 08:02:26] powered off
+[flash 08:02:26] unlocked
+[fpga-users] board 2 start 2 max 3 end 2; samples (count@seconds): 2@0s 3@93s 2@95s 3@95s 2@97s 3@97s 2@99s 3@99s 2@101s 3@101s 2@101s
+[fpga-lease] board 2: released (HTTP 200)
+rc=0
+FS 2026-12-03 00:02:26 FLASH END caplifive_rvbase-matched-ic32k-dtlb64_8db8f9cda.bit rc=0
+[fpga-board] 2
+[fpga-lease] board 2: held, until 1796256639.8324757, purpose 'nv-readback.py pid 1919557'
+[fpga-users] board 2 start 2
+[fpga-users] board 2 start 2 max 2 end 2; samples (count@seconds): 2@0s
+[fpga-lease] board 2: released (HTTP 200)
+NVRB name 'caplifive_…_8db8f9cda.bit' sha256 NOT EXPOSED
+FS 2026-12-03 00:02:27 READBACK after flash = caplifive_rvbase-matched-ic32k-dtlb64_8db8f9cda.bit rc=3
+FS 2026-12-03 00:02:27 RESULT 8db8f9cda RESIDENT on board 2 (caplifive_rvbase-matched-ic32k-dtlb64_8db8f9cda.bit read back); fallback b42c8c644 registered locally, sha checked
+UNBOOK 1866: 200
+FS 2026-12-03 00:02:27 UNBOOKED 1866
+FS 2026-12-03 00:02:27 END
