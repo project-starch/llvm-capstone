@@ -20,7 +20,9 @@
 # Words the kernel line lacks read 0x0. The entry is the kernel's entry= word, else the address
 # of the loader's line `sublet: COMM[PID] enters 0x..` for the child. The code base is the
 # kernel's code= word, else the loader's dom_last_base. The record is the newest one that names
-# the child's pid (a fault of another thread of the child names that thread's id and prints no line). As before, the line goes to stderr when stderr is a terminal or
+# the child's pid. The kernel names the faulting THREAD (task_pid_nr), so a fault in another thread of the child
+# names that thread's id: when no record names the child's pid, the first record after the child's own `enters`
+# line whose comm is the child's counts (threads keep their process's comm). As before, the line goes to stderr when stderr is a terminal or
 # CAPSTONE_EXEC_DIAGNOSTICS is set, and to the file CAPSTONE_FAULT_RECORD names when that is set.
 # A signal death with no Sublet record (Linux's own trap path: an illegal instruction, a page
 # fault) gets a diagnostic line `capstone-exec: unhandled signal=...` on stderr only; see unhandled().
@@ -104,8 +106,10 @@ run() {
     # One read of the kernel log serves both reports: each process start costs a second or more
     # under QEMU, so the reports parse in the shell and start nothing else.
     log=$(dmesg | grep -E "$RECORDS|sublet: kernel fault |sublet: .*\[$child\] enters |\[$child\]: unhandled signal |\] epc : |\] status: ")
+    child_comm "$child"
     kernel_faults "$child" "$image"
     if [ $rc -le 128 ] || [ $rc -gt 192 ]; then
+        exited "$image"
         exit $rc
     fi
     report "$child" "$image"
@@ -123,6 +127,31 @@ emit() {
     emit_stderr "$1"
 }
 
+# child_comm PID: the child's comm, from its own `sublet: COMM[PID] enters` line ('' without one).
+child_comm() {
+    comm=
+    while IFS= read -r line; do
+        case $line in
+            *"sublet: "*"[$1] enters 0x"*) comm=${line#*sublet: }; comm=${comm%"[$1] enters 0x"*} ;;
+        esac
+    done <<EOF_LOG
+$log
+EOF_LOG
+}
+
+# in_window PID LINE: 0 when LINE comes from the child (it names PID), or from another of its threads: after the
+# child's `enters` line, with the child's comm. Reads the variables `comm` and `window` that the callers keep.
+in_window() {
+    case $2 in
+        *" pid=$1 "*) return 0 ;;
+    esac
+    [ -n "$window" ] && [ -n "$comm" ] || return 1
+    case $2 in
+        *" comm=$comm "*|*" comm=$comm") return 0 ;;
+    esac
+    return 1
+}
+
 # kernel_faults PID IMAGE: one line per kernel access through the child's reference that faulted,
 #   sublet: kernel fault cause=C address=A nr=N pid=PID comm=NAME
 # printed as
@@ -131,9 +160,11 @@ emit() {
 # stand beside the exit status: the judges count such a run as blocked in the kernel, apart from
 # caught and missed.
 kernel_faults() {
+    window=
     echo "$log" | while IFS= read -r line; do
         case $line in
-            *"sublet: kernel fault "*" pid=$1 "*) ;;
+            *"sublet: "*"[$1] enters 0x"*) window=1; continue ;;
+            *"sublet: kernel fault "*) in_window "$1" "$line" || continue ;;
             *) continue ;;
         esac
         cause= address= nr=
@@ -152,15 +183,17 @@ kernel_faults() {
 # record lacks read 0x0; the entry falls back to the loader's `enters` line for PID, the code base to
 # the loader's dom_last_base.
 report() {
-    record= entered=
+    record= entered= thread= window=
     while IFS= read -r line; do
         case $line in
             *"sublet: fault "*" pid=$1 "*|*"capstone_task: fault "*" pid=$1 "*) record=$line ;;
-            *"[$1] enters 0x"*) entered=${line##* enters }; entered=${entered%%,*} ;;
+            *"[$1] enters 0x"*) entered=${line##* enters }; entered=${entered%%,*}; window=1 ;;
+            *"sublet: fault "*) [ -z "$thread" ] && in_window "$1" "$line" && thread=$line ;;
         esac
     done <<EOF_LOG
 $log
 EOF_LOG
+    [ -n "$record" ] || record=$thread
     if [ -z "$record" ]; then
         unhandled "$1" "$2"
         return 0
@@ -217,6 +250,17 @@ $log
 EOF_LOG
     [ -n "$found" ] || return 0
     emit_stderr "capstone-exec: unhandled signal=$signal code=$code cause=$(hex_dec "$cause") pc=$(hex "$pc") address=$(hex "$address") ra=$(hex "$ra") image=$2"
+}
+
+# exited IMAGE: the image's identity on a run that ENDS, the launcher's line (runtime/virtual/exec.c)
+#   capstone-exec: exit image=IMAGE sha256=HEX
+# under the same gate as its fault record: stderr is a terminal or CAPSTONE_EXEC_DIAGNOSTICS is set. A judge that reads a
+# probe's successful run (the putenv probe) checks the transcript against this digest. One more process, on that gate only.
+exited() {
+    if [ -t 2 ] || [ -n "$CAPSTONE_EXEC_DIAGNOSTICS" ]; then
+        digest=$(sha256sum "$1" 2>/dev/null)
+        echo "capstone-exec: exit image=$1 sha256=${digest%% *}" >&2
+    fi
 }
 
 # signal_words S code 0xC at 0xADDR ...; epc_words PC ra : RA ...

@@ -74,7 +74,7 @@ def platform(kit, compiler, runner):
     record["judge"] = sha256(Path(__file__).with_name("verdicts.py"))
     record["profile"] = "virtual"
     record["machine"] = "board"
-    return virtualvm.record_params(record, kit)
+    return virtualvm.record_params(record, kit, virtualvm.PARAMS)
 
 
 def record_firmware(record, work):

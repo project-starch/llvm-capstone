@@ -15,8 +15,12 @@ import shutil
 import subprocess
 import sys
 import memory_mode
-import native_platform
+import trap_gate
 HERE=Path(__file__).resolve().parent
+# Retired on the trap route: the hot-service-control case (its control asks the module for a service,
+# __capstone_vm_wait, which the trap runtime does not have) and the two checks that read the module launcher's
+# CAPSTONE_VM_TRACE boundary records in the hot intervals (local_fast_path, service_control).
+TRAP_RETIRED_CASES=('hot-service-control',)
 
 def image_abi(path):
     data = path.read_bytes()
@@ -71,45 +75,59 @@ def main():
     p.add_argument('--malloc-count',type=int,default=70000)
     p.add_argument('--exact-bounds',action=argparse.BooleanOptionalAction,default=False)
     p.add_argument('--unpinned',action='store_true')
+    trap_gate.add_route_argument(p)
     a=p.parse_args()
+    trap=a.route=='trap'
     if a.malloc_count<1:p.error('--malloc-count must be positive')
     config=json.loads((a.sdk/'sdk.json').read_text())
     lifetimes=config['heap_lifetimes']
-    abi=image_abi(a.application)
+    if trap:
+        if a.unpinned:p.error('--unpinned is a module parameter; the trap route has none')
+        trap_gate.check_images(a.images)
+        trap_gate.check_adapter(a.adapter)
+        # The trap loader's own checks (dom_parse) in place of the module image magic.
+        trap_gate.require_image(a.application,p)
+        abi=None
+    else:
+        abi=image_abi(a.application)
     offset=fault_offset(a.application,config)
     if not config['heap_object_bounds']:
         p.error('this denial suite requires object bounds; use public/nested controls for the mapping-authority arm')
     cases=['native','ok','population','hot','hot-service-control']+([] if a.skip_churn else ['churn'])
     cases+=['stale','stale-free','inplace-stale','remap-stale','bounds','interior-free','reuse-stale','reuse-free','nested-ok','nested-stale','nested-grandchild','nested-double']
+    if trap:cases=[c for c in cases if c not in TRAP_RETIRED_CASES]
     a.work.mkdir(parents=True,exist_ok=False); stage=a.work/'stage';stage.mkdir()
-    inputs={native_platform.LAUNCHER:a.adapter/native_platform.LAUNCHER,'malloc.dom':a.application,'native':a.native}
+    inputs={'capstone-vexec':a.adapter/'capstone-vexec','capstone_vm.ko':a.adapter/'module/capstone_vm.ko','malloc.dom':a.application,'native':a.native}
+    if trap:del inputs['capstone_vm.ko']
     for name,path in inputs.items():shutil.copy2(path,stage/name)
-    gate=['#!/bin/sh','cd /mnt/vm || exit 1','dmesg -n 1',native_platform.admit(),memory_mode.echo('MALLOC_'),f'export CAPSTONE_MALLOC_COUNT={a.malloc_count}']
+    gate=['#!/bin/sh','cd /mnt/vm || exit 1','dmesg -n 1',f'insmod capstone_vm.ko {memory_mode.args(a.unpinned)} || exit 1',memory_mode.echo('MALLOC_'),f'export CAPSTONE_MALLOC_COUNT={a.malloc_count}']
     for name in cases:
         gate+=['echo MALLOC_CASE:'+name, './native ok' if name=='native' else ('CAPSTONE_VM_TRACE=1 ' if name in ('hot','hot-service-control') else '')+'./capstone-vexec malloc.dom '+name+(' may-survive' if not lifetimes else ''),'echo MALLOC_EXIT:'+name+':$?']
-    gate+=[native_platform.leave('MALLOC_'),'echo VIRTUAL_STAGED_DONE']
-    (stage/'gate.sh').write_text('\n'.join(gate)+'\n')
-    run=subprocess.run([sys.executable,str(HERE/'run-staged.py'),'--qemu',str(a.qemu.resolve()),'--images',str(a.images.resolve()),'--stage',str(stage.resolve()),'--work',str((a.work/'guest').resolve()),'--timeout',str(a.timeout),'--exact-bounds' if a.exact_bounds else '--no-exact-bounds'])
+    gate+=['rmmod capstone_vm','echo MALLOC_CLEANUP:$?','echo VIRTUAL_STAGED_DONE']
+    gate='\n'.join(gate)+'\n'
+    if trap:
+        # insmod and the mode lines: the admission check and the route line; rmmod: no protected context is left; the
+        # launcher trace of the hot cases has no counterpart.
+        kernel=trap_gate.kernel_sha256(a.images)
+        gate=trap_gate.substitute(gate,f'insmod capstone_vm.ko {memory_mode.args(a.unpinned)} || exit 1\n'+memory_mode.echo('MALLOC_')+'\n',trap_gate.admit(kernel,'MALLOC_')+'\n')
+        gate=trap_gate.substitute(gate,'rmmod capstone_vm\necho MALLOC_CLEANUP:$?\n',trap_gate.leave('MALLOC_')+'\n')
+        gate=trap_gate.substitute(gate,'CAPSTONE_VM_TRACE=1 ./capstone-vexec malloc.dom hot','./capstone-vexec malloc.dom hot')
+    (stage/'gate.sh').write_text(gate)
+    run=subprocess.run([sys.executable,str(HERE/'run-staged.py'),'--qemu',str(a.qemu.resolve()),'--images',str(a.images.resolve()),'--stage',str(stage.resolve()),'--work',str((a.work/'guest').resolve()),'--timeout',str(a.timeout),'--exact-bounds' if a.exact_bounds else '--no-exact-bounds']+(['--route','trap'] if trap else []))
     log=(a.work/'guest/serial.log').read_text(errors='replace').replace('\r','')
     checks=grade(log,cases,lifetimes,offset)
     checks['cleanup']=run.returncode==0 and 'MALLOC_CLEANUP:0\n' in log
-    checks['memory_mode']=memory_mode.verified(log,a.unpinned,1)
+    if trap:checks['trap_route_verified']=trap_gate.route_verified(log,kernel,1)
+    else:checks['memory_mode']=memory_mode.verified(log,a.unpinned,1)
     checks['no_kernel_fault']='Kernel panic' not in log and 'Oops' not in log
     checks['population_count']=f'MALLOC_COUNT_USED {a.malloc_count}\n' in log
     intervals=re.findall(r'MALLOC_HOT_BEGIN\n(.*?)MALLOC_HOT_END\n',log,re.S)
     kinds=[re.findall(r'CAPSTONE_VM_BOUNDARY kind=(\d+)',x) for x in intervals]
-    # These two checks read the launcher's boundary trace (CAPSTONE_VM_BOUNDARY). A native task
-    # has no launcher loop and prints no such trace. The hot cases still run and are graded by
-    # their own markers, and the record names the two observations as not available.
-    not_observable=[]
-    if 'CAPSTONE_VM_BOUNDARY' in log:
+    if not trap:
         checks['local_fast_path']=len(kinds)==2 and kinds[0]==['10']
         checks['service_control']=len(kinds)==2 and '7' in kinds[1]
-    else:
-        not_observable=['local_fast_path','service_control']
-    result={'status':'PASS' if all(checks.values()) else 'FAIL','tests':checks,'checks':checks,'pass':all(checks.values()),'not_observable':not_observable,'sdk':config,'virtual_vm_abi':abi,'fault_store_offset':offset,'exact_bounds':a.exact_bounds,'inputs':{name:hashlib.sha256(path.read_bytes()).hexdigest() for name,path in inputs.items()}}
+    result={'status':'PASS' if all(checks.values()) else 'FAIL','tests':checks,'checks':checks,'pass':all(checks.values()),'sdk':config,'virtual_vm_abi':abi,'route':a.route,'fault_store_offset':offset,'exact_bounds':a.exact_bounds,'inputs':{name:hashlib.sha256(path.read_bytes()).hexdigest() for name,path in inputs.items()}}
     (a.work/'result.json').write_text(json.dumps(result,indent=2)+'\n')
     for name,ok in checks.items():print(('PASS ' if ok else 'FAIL ')+name)
-    for name in not_observable:print('NOT OBSERVABLE '+name)
     return 0 if result['pass'] else 1
 if __name__=='__main__':raise SystemExit(main())

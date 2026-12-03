@@ -8,6 +8,7 @@ from pathlib import Path
 import shutil
 import subprocess
 import sys
+import trap_gate
 
 HERE = Path(__file__).resolve().parent
 
@@ -23,6 +24,7 @@ def main():
     p.add_argument('--timeout', type=int, default=180)
     p.add_argument('--exact-bounds', action=argparse.BooleanOptionalAction, default=False)
     a = p.parse_args()
+    trap_gate.refuse_trap_kit(a.images, p, 'not migrated: not one of the landing gates')
     a.work.mkdir(parents=True, exist_ok=False)
     stage = a.work/'stage'
     stage.mkdir()
