@@ -24,33 +24,39 @@ source "$SCRIPT_DIR/../../tests/capstone-test-env.sh"
 MUSL_SRC_DIR=$(bash "$SCRIPT_DIR/fetch-musl.sh" | tail -1)
 ARCH_DIR="$MUSL_SRC_DIR/arch/capstone64"
 
-# The startup overlay changes glue.h, whose complete content is in patch
-# 0009. Undo this final overlay before checking the older patch's context.
-startup_patch="$SCRIPT_DIR/musl-patches/0011-linux-trap-startup.patch"
-if patch -d "$MUSL_SRC_DIR" -p1 -R --dry-run -s -f < "$startup_patch" >/dev/null 2>&1; then
-  patch --no-backup-if-mismatch -d "$MUSL_SRC_DIR" -p1 -R -s -f < "$startup_patch"
-fi
-
-# Patches apply once: a patch that is already in (reverse applies cleanly) is
-# skipped, one that fits neither way is an error, not a silent partial tree.
-for patch in "$SCRIPT_DIR"/musl-patches/*.patch; do
-  if patch --no-backup-if-mismatch -d "$MUSL_SRC_DIR" -p1 -R --dry-run -s -f < "$patch" > /dev/null 2>&1; then
-    continue
+# The series is layered: 0011's startup overlay and 0012-0014 rewrite lines that 0009 added, so once the series
+# is in, an earlier patch no longer reverse-applies on its own and "already applied" cannot be read patch by patch.
+# The prepared tree therefore records the series it carries (the sha256 of every patch, in order) in
+# .capstone-musl-series: the same series makes this a no-op, a different one is an error that asks for a fresh tree,
+# never a partial re-apply.
+stamp="$MUSL_SRC_DIR/.capstone-musl-series"
+series=$(cd "$SCRIPT_DIR/musl-patches" && sha256sum -- *.patch)
+if [ -f "$stamp" ]; then
+  if [ "$(cat "$stamp")" != "$series" ]; then
+    echo "prepare failed: $MUSL_SRC_DIR carries a different musl patch series ($stamp); remove the tree and prepare again" >&2
+    exit 1
   fi
-  patch --no-backup-if-mismatch -d "$MUSL_SRC_DIR" -p1 -N -s -f < "$patch" || {
-    echo "prepare failed: $patch does not apply to $MUSL_SRC_DIR" >&2
-    exit 1
-  }
-done
-# A patch counts as applied only while it reverse-applies on its own: the test above, and build-sdk.sh's. A later
-# patch that rewrites an earlier one's lines ends that for the earlier patch, so the next prepare would try to apply
-# it again and the next SDK build would refuse the tree. Say so here, at the prepare that applied the later patch.
-for patch in "$SCRIPT_DIR"/musl-patches/*.patch; do
-  patch --no-backup-if-mismatch -d "$MUSL_SRC_DIR" -p1 -R --dry-run -s -f < "$patch" > /dev/null 2>&1 || {
-    echo "prepare failed: $(basename "$patch") no longer reverse-applies to $MUSL_SRC_DIR: a later patch rewrites its lines" >&2
-    exit 1
-  }
-done
+else
+  # A tree with no record: fresh from the archive, or prepared before the record existed.
+  # The startup overlay changes glue.h, whose complete content is in patch
+  # 0009. Undo this final overlay before checking the older patch's context.
+  startup_patch="$SCRIPT_DIR/musl-patches/0011-linux-trap-startup.patch"
+  if patch -d "$MUSL_SRC_DIR" -p1 -R --dry-run -s -f < "$startup_patch" >/dev/null 2>&1; then
+    patch --no-backup-if-mismatch -d "$MUSL_SRC_DIR" -p1 -R -s -f < "$startup_patch"
+  fi
+  # Patches apply once: a patch that is already in (reverse applies cleanly) is
+  # skipped, one that fits neither way is an error, not a silent partial tree.
+  for patch in "$SCRIPT_DIR"/musl-patches/*.patch; do
+    if patch --no-backup-if-mismatch -d "$MUSL_SRC_DIR" -p1 -R --dry-run -s -f < "$patch" > /dev/null 2>&1; then
+      continue
+    fi
+    patch --no-backup-if-mismatch -d "$MUSL_SRC_DIR" -p1 -N -s -f < "$patch" || {
+      echo "prepare failed: $patch does not apply to $MUSL_SRC_DIR" >&2
+      exit 1
+    }
+  done
+  printf '%s\n' "$series" > "$stamp"
+fi
 
 python3 "$SCRIPT_DIR/check-mallocng-policy.py" "$MUSL_SRC_DIR" \
   "${MUSL_ARCHIVE:-${MUSL_CACHE_ROOT:-$CAPSTONE_TMP_ROOT/musl-src}/musl-${MUSL_VERSION:-1.2.5}.tar.gz}" >&2
