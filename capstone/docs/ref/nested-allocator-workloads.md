@@ -9827,6 +9827,37 @@ above. perl-stock (`f3c8c80d…`, B5TL1's own image) is used for calibration onl
 - opcount counts by region and opcode, not by site, so the three sites' shares are not separated.
 - The arms are experiments, not port scripts.
 
+#### Amendment 1 to the renew2 pre-registration: test.pl's calibration (written 2026-12-04 01:47 host time (+08), 17:47Z on Dec 3, before any test.pl run)
+
+**The two calibration boots** (one each; image region, opcount; twin-renew2.sh as registered):
+
+| boot | image | makerand.out | test.out | image instructions | CDERIVE | CREVOKE | CRENEW | vmlinux | makerand + test.pl (s) |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|
+| t-stock | perl-stock | = SPEC's | `d9e88cdc` | 84,310,059,285 | 20,439,376 | 18,669,411 | 42,558 | 6,108,492,207 | 53.62 + 1,708.84 |
+| t-full | perl-full | = SPEC's | `d9e88cdc` | 88,993,823,552 | 53,239,684 | 45,424,708 | 170,253 | 6,741,027,668 | 53.55 + 2,030.96 |
+
+- **Only the renamed stage ran.** Both boot logs name `B5TL1Q-500.perlbench_r` only, with no `B5TL1-500` line, so the
+  kcf Image's built-in stage did not run.
+- Both read as the board's CF runs read:
+  - control rc 7; @@PSEL protected = native, rc 138 / 138;
+  - test.out equal to the board's (`d9e88cdc`), differing from SPEC's at the leaky-magic.t lines only;
+  - one cause-28 fault from a `.perl-native` child at 0x3ff7c01498.
+- t-full's test.out is the reference of prediction 1.
+- On test.pl the port costs **4,683,764,267 image instructions (+5.56 %)**. It adds 32,800,308 CDERIVEs and
+  26,755,297 CREVOKEs.
+- **The runtime's CRENEW is not constant here:** 42,558 in stock and 170,253 in full, against 258 and 281 on suns.pl.
+
+**What this changes, before the runs.**
+- **Prediction 2 on test.pl** is read only if full r1 and full r2 agree in CRENEW and in CREVOKE to within 0.1 % of
+  fullren's CRENEW rise. Otherwise the runtime's own renewals vary between runs by more than the band. Prediction 2
+  on test.pl is then reported as not resolved, and the rise and fall are given as read.
+- **No new band.** Prediction 3 on test.pl keeps −2 to −14 per removed CDERIVE (model A), with model B the stated
+  alternative. For orientation, take renewals between the port's added CREVOKEs (26.8 M) and all of full's (45.4 M):
+  - A gives about −270 M to −610 M, plus the hash-entry term, whose test.pl issue count is not known;
+  - B gives about +0.83 G to +2.1 G.
+- MemAvailable is not printed by this stage's /init, so it is not recorded for test.pl.
+- The test.pl runs start when the marker `renew2/T-AMENDED` is created, after this amendment is pushed.
+
 ## mcf's record-cache population depends on the emulator's speed: the v3 trace under QEMU -icount (2026-11-27)
 
 ### Pre-registration: the mcf v3 trace at -icount shift 7 and shift 8 (written 2026-11-27 05:53 host time (+08), 21:53Z on Nov 26, before either run)
