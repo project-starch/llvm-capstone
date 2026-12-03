@@ -40,7 +40,20 @@
    "0x0",
    "0x6"
   ],
-  "sim_rtl": "fd8b41648 (= 8cce17865 + tests)"
+  "sim_rtl": "fd8b41648 (= 8cce17865 + tests)",
+  "class_u_positions_1based": [
+   25,
+   26,
+   27,
+   28,
+   29,
+   30,
+   31,
+   32,
+   33,
+   34
+  ],
+  "class_u_basis": "pool slots 5-9: not written by the test on the full lifetime unit"
  },
  "b5b2-f1hazard": {
   "sha256": "52d762b8ed5ebc2a6ee9fb9fb74b27992f7f0d4ed8a1c9b04cdd09f1ff364cb0",

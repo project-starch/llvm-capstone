@@ -43,3 +43,30 @@ Every position is class E (exact). buf (0x80004000) and its zeros are in the ima
 6. **NO REPORT** from an image is a wedge: FAIL for that image, not VOID. Everything after it in the boot is unread.
 
 **What silicon cannot show.** Cycle counts are not part of the vector. F1-A's and F2's costs were measured in simulation (b5b2-optab; the plan's readings), and silicon timing is the runtime lane's. The LINEAR/SEALED arms (f1hazard A7-A10, auipcgp S5) stay simulation-only. They need the debug CAPTYPE, which this silicon refuses.
+
+## Amendment 1 (2026-12-03, after the VOID gbS boot; written before any re-run): the +Spatial control's class U
+
+**What happened.** gbS (board 2, 56a2b305f resident by readback, 16:56:38Z) graded VOID on the control. sublet-life's
+causes (positions 1-14) and trap count (35) were exact on the +Spatial column, and images 2-4 matched it. The 20 pool
+quadwords (positions 15-34) read 0xffffffffffffffff and 0x0 alternating, against a column of 0.
+
+**Cause: the column's defect, not the seal's.**
+- On +Spatial the lifetime unit is capstone_sublet_life_stub.sv. Its memory write channel is tied off
+  (`_mem_ch_write_req_valid = 1'b0`, :155), and its header states "the table is never read or written".
+- So nothing in this image writes the pool on 56a2b305f. Its column's zeros are the simulator's zeroed memory, and on
+  silicon those words hold DRAM residue: zeros on board 1 (all six 14f2ef81a captures), Linux leftovers on board 2
+  after KG's boots.
+- The pre-registration classed only slots 5-9 (positions 25-34) as U, the Full unit's unwritten slots. It carried that
+  set to +Spatial without asking which slots the stub writes.
+
+**Amended class U for sublet-life, by column** (machine-readable as `class_u_positions_1based` in each
+`expected-vectors-<seal>.json`):
+- b42c8c644 and 8cce17865: positions 25-34, as before. The full unit writes slots 0-4 at reset and through the test's
+  operations. The board lane's twelve b42c8c644 captures of this image match every other position, including slot 2's
+  zeros, seven of them after Linux boots left residue in slots 5-9.
+- 56a2b305f: positions 15-34, all twenty pool quadwords. The causes 1-14 and the trap count 35 stay exact. They alone
+  tell +Spatial from Full: positions 4, 7, 11 and 12 read 0x0 / 0x0 / 0x1d / 0x0 on +Spatial against 0x19 on Full, and the
+  trap count 3 against 6.
+
+**Re-run.** The runtime lane's amendment decides whether gbS runs again under this column. The other three images' rules
+are unchanged. gbS's VOID boot stays on record as VOID; this amendment does not regrade it.
