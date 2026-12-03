@@ -45,6 +45,14 @@ and exports it to the runners, which pass unpinned_fast_fault=1 for `on` and log
 every insmod. An output with the file must log one such line per module load, Y for `on` and N or A for `off`
 (otherwise REFUSED); `on` needs mode on. --control-fast / --arm-fast pin the pair (a control without the file
 counts as off).
+TRAP ROUTE. run-arm.sh ROUTE=trap writes OUT/route (trap) and OUT/trap-image (the sha256 of the kit's kernel Image);
+an output without OUT/route is the module route and is judged as above. On the trap route there is no module, so no
+memory-mode or fault-path line: every runner prints TRAP_ROUTE:<sha256 of the Image it booted> once per boot
+(TRAP_BOOTS) after its guest admitted protected programs, and reports trap_route_verified. --check-mode refuses a trap
+output whose gate logged no such line, a line naming another Image, another number of lines than boots, a
+memory-mode line (a module was loaded), or a failed or missing trap_route_verified. The trap route's gates are
+TRAP_GATES (pin-ahead and step-hooks are retired there), and its required rows drop the rows of retired modes
+(TRAP_RETIRED_ROWS). A control and an arm of different routes are REFUSED: their FAIL sets are not comparable.
 The logs are read, never the binaries: libc's strerror table contains "Exec format error".
 A row's PASS/FAIL is reported where the runner gives it per row (runtime.json, memcached's checks);
 elsewhere a row that ran is RAN and its outcome is in the gate's FAIL set.
@@ -75,6 +83,15 @@ OPTIONAL_GATES = ["unpinned-mm", "unpinned-mutants"]
 MODE_LOADS = {"hosted": 1, "runtime": 1, "nodes": 2, "malloc": 1, "pin-ahead": 3, "fp": 1,
               "pthread": 1, "step-hooks": 30, "memcached": 1}
 MM_LOADS = 7
+# The trap route (OUT/route = trap): its gates, the boots each makes (one TRAP_ROUTE line each: nodes boots once per
+# set of node quotas), and the REQUIRED_ROWS its runners no longer make (malloc's hot-service-control asks the module
+# for a service; pthread's fallback and identity modes use the module launcher's services).
+TRAP_GATES = ["hosted", "runtime", "nodes", "malloc", "fp", "pthread", "memcached"]
+TRAP_BOOTS = {"hosted": 1, "runtime": 1, "nodes": 2, "malloc": 1, "fp": 1, "pthread": 1, "memcached": 1}
+TRAP_RETIRED_ROWS = {"malloc": ["MALLOC_EXIT:hot-service-control"],
+                     "pthread": ["PTHREAD_FALLBACK_EXIT", "PTHREAD_IDENTITY_EXIT:identity-exit",
+                                 "PTHREAD_IDENTITY_EXIT:identity-jump", "PTHREAD_IDENTITY_EXIT:private-tls"]}
+TRAP_LINE = re.compile(r"^TRAP_ROUTE:(\S*)\s*$", re.M)
 # An arm-level rejection run-arm.sh wrote into SUMMARY.txt: no comparison may use that output.
 ARM_REJECTION = re.compile(r"^(MODE_CHECK_FAILED|OPTIONAL_GATE_FAILED)\b.*$", re.M)
 # The rows the runners at dev 976df58996f3 make (compare.py --rows on that commit's gate run; the
@@ -372,9 +389,10 @@ def fast_lines(out, gate):
     return [m for text in gate_texts(out, gate) for m in memory_mode.fast_modes(text)]
 
 
-def verified_results(out, gate, ctl=False):
+def verified_results(out, gate, ctl=False, names=None):
     """Every memory_mode_verified result the gate's runner reported: its PASS/FAIL line, and the value in
-    each JSON record (the log's, runtime.json, the gate's own result.json), as booleans."""
+    each JSON record (the log's, runtime.json, the gate's own result.json), as booleans. NAMES overrides the
+    check names (the trap route's trap_route_verified)."""
     g = gate_dir(out)
     log = g / f"{gate}.log"
     if ctl and gate == "step-hooks" and (g / "step-hooks2.log").exists():
@@ -382,7 +400,8 @@ def verified_results(out, gate, ctl=False):
     text = read(log)
     # The malloc runner (run-malloc.py since the protected-mallocng rewrite) names its check `memory_mode`; every
     # other runner says memory_mode_verified. The alias is accepted for the malloc gate only.
-    names = ("memory_mode_verified", "memory_mode") if gate == "malloc" else ("memory_mode_verified",)
+    if names is None:
+        names = ("memory_mode_verified", "memory_mode") if gate == "malloc" else ("memory_mode_verified",)
     found = [m[1] == "PASS" for m in re.finditer(r"^(PASS|FAIL) (?:%s)\s*$" % "|".join(names), text, re.M)]
     recs = records(text)
     for path in (g / "runtime.json" if gate == "runtime" else None, g / gate / "result.json"):
@@ -414,6 +433,64 @@ def requested_fast(out):
     f = out / "fast-fault"
     word = read(f).strip() if f.is_file() else ""
     return word if word in ("on", "off") else None
+
+
+def requested_route(out):
+    """The route run-arm.sh ran (OUT/route); an output without the file is the module route."""
+    f = out / "route"
+    return read(f).strip() if f.is_file() else "module"
+
+
+def required_rows(gate, route):
+    rows = REQUIRED_ROWS.get(gate, [])
+    return [r for r in rows if r not in TRAP_RETIRED_ROWS.get(gate, [])] if route == "trap" else rows
+
+
+def route_gates(route):
+    return TRAP_GATES if route == "trap" else GATES
+
+
+def trap_lines(out, gate):
+    """The TRAP_ROUTE values the gate's guest console logged (one per boot)."""
+    return [m for text in gate_texts(out, gate) for m in TRAP_LINE.findall(text)]
+
+
+def check_trap(out, gates=None):
+    """check_mode for a trap-route output: the route lines and the runners' trap_route_verified, per gate."""
+    problems = []
+    want = read(out / "trap-image").strip()
+    if not re.fullmatch(r"[0-9a-f]{64}", want):
+        problems.append(f"{out}: no trap-image file (written by run-arm.sh ROUTE=trap)")
+    if requested_mode(out) != "off":
+        problems.append(f"{out}: the trap route records mode off, not {requested_mode(out)}")
+    if requested_fast(out) not in (None, "off"):
+        problems.append(f"{out}: fast fault path {requested_fast(out)} on the trap route")
+    summary = read(gate_dir(out) / "SUMMARY.txt")
+    finished = re.findall(r"^(\S+)\s+rc=(\d+)", summary, re.M)
+    names = [n for n, _ in finished]
+    problems += [f"arm rejected itself: {m[0].strip()}" for m in ARM_REJECTION.finditer(summary)]
+    problems += [f"{n}: not a gate of the trap route" for n in names if n not in TRAP_GATES]
+    for gate in (gates or [x for x in TRAP_GATES if x in names]):
+        if gate not in TRAP_GATES:
+            problems.append(f"{gate}: retired on the trap route")
+            continue
+        found = trap_lines(out, gate)
+        if not found:
+            problems.append(f"{gate}: logged no TRAP_ROUTE line (trap route requested)")
+        elif any(v != want for v in found):
+            problems.append(f"{gate}: TRAP_ROUTE names {sorted(set(found))}, not the kit's Image {want[:16]}")
+        elif len(found) != TRAP_BOOTS[gate]:
+            problems.append(f"{gate}: {len(found)} TRAP_ROUTE line(s) for {TRAP_BOOTS[gate]} boot(s)")
+        if mode_lines(out, gate):
+            problems.append(f"{gate}: a memory-mode line on the trap route")
+        verified = verified_results(out, gate, names=("trap_route_verified",))
+        if not verified:
+            problems.append(f"{gate}: no trap_route_verified result")
+        elif not all(verified):
+            problems.append(f"{gate}: trap_route_verified failed")
+    if not (gates or finished):
+        problems.append(f"{out}: SUMMARY.txt lists no finished gate")
+    return problems
 
 
 def requested_mode(out):
@@ -460,6 +537,11 @@ def check_mode(out, gates=None, ctl=False):
     """Problems (a list of strings) with OUT as evidence of the mode it was asked to run in:
     the mode file; the arm's own rejection lines; a failed optional qualification gate; and per gate
     the number of mode lines (one per module load), their value and the runner's memory_mode_verified."""
+    route = requested_route(out)
+    if route == "trap":
+        return check_trap(out, gates)
+    if route != "module":
+        return [f"{out}: route {route!r} (OUT/route: trap, or no file for the module route)"]
     want = requested_mode(out)
     if want is None:
         return [f"{out}: no mode file (written by run-arm.sh --mode on|off)"]
@@ -509,9 +591,9 @@ def check_mode(out, gates=None, ctl=False):
     return problems
 
 
-def compare_gate(gate, c, r):
-    # A row one side makes is required on the other, and so is every REQUIRED_ROWS row.
-    for row in dict.fromkeys(REQUIRED_ROWS.get(gate, []) + list(c["rows"]) + list(r["rows"])):
+def compare_gate(gate, c, r, route="module"):
+    # A row one side makes is required on the other, and so is every REQUIRED_ROWS row (of the route).
+    for row in dict.fromkeys(required_rows(gate, route) + list(c["rows"]) + list(r["rows"])):
         for x in (c, r):
             x["rows"].setdefault(row, ("NOT RUN", "row missing"))
     unrun = [row for row in c["rows"] if c["rows"][row][0] == "NOT RUN" or r["rows"][row][0] == "NOT RUN"]
@@ -523,7 +605,7 @@ def compare_gate(gate, c, r):
 
 
 def print_rows(out):
-    for gate in GATES:
+    for gate in route_gates(requested_route(out)):
         s = side(out, gate, False)
         print(f"{gate}: " + " ".join(f"{k}={v[0]}" for k, v in s["rows"].items()))
 
@@ -535,6 +617,13 @@ def main():
         out = Path(sys.argv[2])
         problems = check_mode(out)
         want = requested_mode(out)
+        if requested_route(out) == "trap":
+            for gate in TRAP_GATES:
+                found = trap_lines(out, gate)
+                if found:
+                    print(f"TRAP {gate}: {len(found)} TRAP_ROUTE line(s) {sorted(v[:16] for v in set(found))} "
+                          f"for {TRAP_BOOTS[gate]} boot(s), trap_route_verified "
+                          f"{verified_results(out, gate, names=('trap_route_verified',))}")
         for gate in GATES:
             found = mode_lines(out, gate)
             if found:
@@ -547,7 +636,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("control", type=Path)
     ap.add_argument("arm", type=Path)
-    ap.add_argument("--gates", default=" ".join(GATES), help="gates to compare (default: all nine)")
+    ap.add_argument("--gates", help="gates to compare (default: all nine; on the trap route its seven, TRAP_GATES)")
     ap.add_argument("--json", type=Path)
     ap.add_argument("--all-rows", action="store_true", help="print every row, not only the NOT RUN and application rows")
     ap.add_argument("--control-mode", choices=("on", "off"), help="the memory mode the control must have been run in")
@@ -558,7 +647,12 @@ def main():
     for d in (a.control, a.arm):
         if not d.is_dir():
             print(f"compare.py: no directory {d}", file=sys.stderr); return 3
+    route = requested_route(a.control)
+    if a.gates is None:
+        a.gates = " ".join(route_gates(route))
     refused = []
+    if requested_route(a.arm) != route:
+        refused.append(f"control ran the {route} route, the arm the {requested_route(a.arm)} route")
     for label, d, pinned, path in (("control", a.control, a.control_mode, a.control_fast), ("arm", a.arm, a.arm_mode, a.arm_fast)):
         refused += [f"{label}: {x}" for x in check_mode(d, a.gates.split() or None, label == "control")]
         if pinned and requested_mode(d) != pinned:
@@ -575,7 +669,7 @@ def main():
         print("compare.py: no gates selected", file=sys.stderr); return 3
     for gate in a.gates.split():
         c, r = side(a.control, gate, True), side(a.arm, gate, False)
-        v, unrun = compare_gate(gate, c, r)
+        v, unrun = compare_gate(gate, c, r, route)
         verdicts[gate] = v
         ran = sum(1 for k in c["rows"] if c["rows"][k][0] != "NOT RUN" and r["rows"][k][0] != "NOT RUN")
         print(f"{gate:10s} {v:10s} rows ran {ran}/{len(c['rows'])} | control[{c['log']} {c['rc']}] "

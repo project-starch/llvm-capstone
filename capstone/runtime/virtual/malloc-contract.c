@@ -116,6 +116,8 @@ static void tagged(void)
 #endif
     require(container[0][0] == 71, "moving realloc preserves capability");
     free(container[0]); free(container);
+#ifndef CAPSTONE_RUNTIME_TRAP /* a module VM grant (linear tag transfer): not on the trap route */
+#line 119
 #ifdef __CAPSTONE_PURECAP__
     sublet_cap owner;
     require(!cap_vm_acquire(&owner, 4096, 4096, PROT_READ | PROT_WRITE,
@@ -127,6 +129,8 @@ static void tagged(void)
     require(sublet_base((sublet_cap *)container) == base, "linear tag transfer");
     require(!__capstone_vm_unmap(base, 4096), "linear VM grant release");
     free(container);
+#endif
+#line 130
 #endif
     puts("MALLOC_TAG_COPY_OK");
 }
@@ -181,7 +185,11 @@ static void hot(int force_service)
         char *p = malloc(100); require(p!=NULL, "hot allocation");
         p[99] = 7; require(p[99]==7, "hot contents"); free(p);
 #ifdef __CAPSTONE_PURECAP__
+#ifndef CAPSTONE_RUNTIME_TRAP /* the module's service control: hot-service-control is retired on the trap route */
+#line 184
         if (force_service && i == 0) __capstone_vm_wait();
+#endif
+#line 185
 #endif
     }
     puts("MALLOC_HOT_END"); fflush(stdout);

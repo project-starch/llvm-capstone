@@ -17,17 +17,18 @@ REPO = APP.parents[3]
 VIRTUAL = REPO / 'capstone/runtime/virtual'
 sys.path.insert(0, str(VIRTUAL))
 import memory_mode
-import native_platform
+import trap_gate
 spec = importlib.util.spec_from_file_location('judge', APP.parents[1] / 'common/application/check-safety.py')
 judge = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(judge)
+
 
 
 # The guest exports CAPSTONE_EXEC_DIAGNOSTICS=1, and since 6f57d1987420 (2026-10-28) the launcher then ends its stderr
 # with its own exit line (exec.c: `capstone-exec: exit image=<path> sha256=<hex>`). That line is not the server's
 # stderr, so the _stderr checks compare without it: only that exact line, anchored, and only while the guest asks for
 # diagnostics. Any other stderr difference still fails.
-# On the trap route the launcher is trap-vexec.sh (native_platform.LAUNCHER). It prints the same line under the same
+# On the trap route the launcher is trap-vexec.sh (the kit's capstone-vexec). It prints the same line under the same
 # gate from runtime/trap-route-tools 081c21bd1f0e on; a trap-vexec.sh without that change prints none, and the strip
 # then removes nothing.
 EXEC_DIAGNOSTICS = True
@@ -36,7 +37,6 @@ LAUNCHER_EXIT_LINE = re.compile(rb'^capstone-exec: exit image=\S+ sha256=[0-9a-f
 
 def launcher_stderr_stripped(err):
     return LAUNCHER_EXIT_LINE.sub(b'', err) if EXEC_DIAGNOSTICS else err
-
 
 def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
@@ -60,14 +60,11 @@ def self_reported_noop(detail):
 
 
 def kernel_records(label):
-    """The guest shell line that prints the adapter's kernel records of the case that just ended.
-
-    The console is quiet (dmesg -n 1), so the kernel's fault record of a native task and the calls
-    the adapter refused (capstone_vm.native_refused_trace=1) reach the serial log only this way.
-    The line stands after the case's MC_END line: the judge reads the text between MC_BEGIN and
-    MC_END and never these records.
-    """
-    return f'dmesg -c | grep -E "capstone|native refused" | sed "s/^/MC_KERNEL:{label}: /"'
+    """Trap route: the guest line that prints the kernel's sublet lines of the case that just ended, then clears the
+    ring buffer. The console is quiet (dmesg -n 1), so a protected program's kernel lines (a caught signal that killed
+    it, a fault) reach the serial log only this way. The line stands after the case's MC_END line: the judge reads the
+    text between MC_BEGIN and MC_END, never these records."""
+    return f'dmesg -c | grep "sublet" | sed "s/^/MC_KERNEL:{label}: /"'
 
 
 def worker_counts(data):
@@ -88,12 +85,28 @@ def main():
     p.add_argument('--arm', choices=('virtual', 'sublet'), default='virtual')
     p.add_argument('--port', type=int, default=21299)
     p.add_argument('--timeout', type=int, default=1200)
-    p.add_argument('--unpinned', action='store_true', help='require the adapter to report unpinned memory (the native adapter has no other mode)')
-    p.add_argument('--kernel-arg', action='append', default=[],
-                   help='Additional kernel command-line argument for the guest (repeatable), as run-staged.py takes it')
+    p.add_argument('--unpinned', action='store_true', help='load the module with unpinned=1 and require it to report so')
     p.add_argument('--native-reference', type=Path,
                    help='Reuse native transcripts from a passing gate with identical native binaries and harness source')
+    trap_gate.add_route_argument(p)
+    # The module route starts every server as uid 65534 (capstone-job --user), and so does the trap route by default:
+    # the kernel's .dom loader admits a program of uid 65534 (twin, 2026-12-03), while memcached refuses to start as
+    # root without -u (memcached.c: "must add '-u root' to start as root", exit 64), and -u needs getpwnam, which
+    # reads /etc/passwd, outside a protected program's grants. root is kept as the option the migration spec named.
+    p.add_argument('--server-user', choices=('root', 'nobody'), default='nobody',
+                   help='trap route only: the uid capstone-job starts each server as (default nobody, 65534)')
+    p.add_argument('--kernel-arg', action='append', default=[],
+                   help='trap route only: an additional kernel word for the guest (repeatable), as run-staged.py '
+                        'takes it (sublet.trace_errors=1, say)')
     a = p.parse_args()
+    trap = a.route == 'trap'
+    if trap:
+        if a.unpinned:
+            p.error('--unpinned is a module parameter; the trap route has none')
+        trap_gate.check_images(a.images)
+        trap_gate.check_adapter(a.adapter, job=True)
+    elif a.kernel_arg:
+        p.error('--kernel-arg is a trap-route option')
     a.work.mkdir(parents=True, exist_ok=False)
     stage = a.work / 'stage'
     stage.mkdir()
@@ -101,7 +114,7 @@ def main():
     host_harness = a.work / 'mc-harness-host'
     subprocess.run(['gcc', '-O1', '-Wall', str(harness_source), '-lpthread', '-o', str(host_harness)], check=True)
     subprocess.run([str(a.cross_cc), '-O1', '-Wall', str(harness_source), '-lpthread', '-o', str(stage/'mc-harness')], check=True)
-    inputs = dict(launcher=a.adapter/native_platform.LAUNCHER,
+    inputs = dict(launcher=a.adapter/'capstone-vexec', module=a.adapter/'module/capstone_vm.ko',
                   job=a.adapter/'capstone-job', pthread=a.pthread,
                   memcached=a.build/('sublet/memcached.dom' if a.arm == 'sublet' else 'domain/memcached.dom'),
                   marker=a.build/'marker/memcached.dom',
@@ -110,10 +123,16 @@ def main():
                   native=a.build/'native/bin/memcached', native_marker=a.build/'marker/memcached-native',
                   qemu=a.qemu, harness_source=harness_source)
     inputs.update({name: a.images/name for name in ('Image', 'fw_jump.elf', 'rootfs.ext2')})
-    for name, filename in [('launcher', native_platform.LAUNCHER),
+    if trap:
+        del inputs['module'], inputs['rootfs.ext2']
+        inputs['rootfs.cpio'] = a.images/'rootfs.cpio'
+        for name in ('pthread', 'memcached', 'marker', 'safety'):
+            trap_gate.require_image(inputs[name], p)
+    for name, filename in [('launcher', 'capstone-vexec'), ('module', 'capstone_vm.ko'),
                            ('job', 'capstone-job'), ('pthread', 'pthread.dom'),
                            ('memcached', 'memcached.dom'), ('marker', 'marker.dom'), ('safety', 'safety.dom')]:
-        shutil.copy2(inputs[name], stage/filename)
+        if name in inputs:
+            shutil.copy2(inputs[name], stage/filename)
     flags = ['-l', '127.0.0.1', '-p', str(a.port), '-U', '0', '-m', '64', '-t', '4']
     native = {}
     reference_record = None
@@ -149,15 +168,21 @@ def main():
     check('native_null', reference == native['null2']['transcript.norm'])
     for label in ('value', 'cas'):
         check('oracle_detects_' + label, reference != native[label]['transcript.norm'])
-    # The deleted route loaded capstone_vm.ko here, and from ba66310faf14 a gate gave it the CPU's supervisor slot count
-    # (memory_mode.args: supervisor_slots=<n>). The trap route has no equivalent: the kernel's .dom loader
-    # (sublet.dom_binfmt=1) runs the server as an ordinary Linux task, so there is no module, no context capacity and
-    # nothing to pass a count to. native_platform.admit() only checks that the kernel runs protected programs.
     script = ['#!/bin/sh', 'cd /mnt/vm || exit 1', 'dmesg -n 1',
-              native_platform.admit(), memory_mode.echo('MC_'),
+              'insmod capstone_vm.ko' + memory_mode.args(a.unpinned) + ' || exit 1', memory_mode.echo('MC_'), 'chmod 666 /dev/capstone-vm',
               'export CAPSTONE_EXEC_DIAGNOSTICS=1' if EXEC_DIAGNOSTICS else ':',
-              'echo MC_BEGIN:pthread', './capstone-vexec ./pthread.dom', 'echo MC_END:pthread:$?',
-              kernel_records('pthread')]
+              'echo MC_BEGIN:pthread', './capstone-vexec ./pthread.dom', 'echo MC_END:pthread:$?']
+    if trap:
+        # insmod, the mode lines and the device's mode give way to the admission check and the route line; the
+        # kernel's lines of each case follow its MC_END (kernel_records).
+        kernel = trap_gate.kernel_sha256(a.images)
+        # The trap libc answers epoll with ENOSYS, and libevent's epoll backend then ends the server at startup
+        # ("Epoll ADD(1) on fd 7 failed ... Function not implemented"; twin, 2026-12-03): libevent uses poll instead.
+        # The guest runs nothing else that reads it (mc-harness does not use libevent; the native servers run on the
+        # host).
+        script[3:6] = [trap_gate.admit(kernel, 'MC_'), 'export EVENT_NOEPOLL=1']
+        script.append(kernel_records('pthread'))
+    user = '' if trap and a.server_user == 'root' else ' --user 65534:65534'
     predicted_arm = 'lifetimes' if a.arm == 'sublet' else 'sublet'
     predictions = {}
     for line in (APP/'host/safety-expect.txt').read_text().splitlines():
@@ -177,24 +202,28 @@ def main():
             options += ' --signal-child'
         script += [f'echo MC_BEGIN:{label}', f'mkdir -p {out}; chmod 777 {out}',
                    f'CAPSTONE_FAULT_RECORD={out}/fault.txt ./mc-harness --out {out} --port {a.port} {options} -- '
-                   f'./capstone-job {out}/job.json --user 65534:65534 -- ./capstone-vexec ./{image}.dom ' + ' '.join(flags),
+                   f'./capstone-job {out}/job.json{user} -- ./capstone-vexec ./{image}.dom ' + ' '.join(flags),
                    'mc_status=$?',
                    f'[ ! -f {out}/transcript.norm ] || gzip -c {out}/transcript.norm > {out}/transcript.norm.gz',
                    f'for name in transcript.norm.gz status.txt identity.txt job.json server.out server.err fault.txt; do '
                    f'f={out}/$name; [ -f "$f" ] || continue; echo MC_FILE:{label}:$name; base64 "$f"; echo MC_FILE_END; done',
-                   f'echo MC_END:{label}:$mc_status', kernel_records(label)]
-    script += [native_platform.leave('MC_'), 'echo VIRTUAL_STAGED_DONE']
+                   f'echo MC_END:{label}:$mc_status'] + ([kernel_records(label)] if trap else [])
+    # rmmod's counterpart on the trap route: no protected context is left once every server has ended.
+    script += ([trap_gate.leave('MC_')] if trap else ['rmmod capstone_vm', 'echo MC_CLEANUP:$?']) + ['echo VIRTUAL_STAGED_DONE']
     gate = '\n'.join(script) + '\n'
     (stage/'gate.sh').write_text(gate)
     run = subprocess.run([sys.executable, str(VIRTUAL/'run-staged.py'), '--qemu', str(a.qemu.resolve()),
                           '--images', str(a.images.resolve()), '--stage', str(stage),
-                          '--work', str(a.work/'guest'), '--timeout', str(a.timeout),
-                          *(word for arg in a.kernel_arg for word in ('--kernel-arg', arg))])
+                          '--work', str(a.work/'guest'), '--timeout', str(a.timeout)]
+                         + (['--route', 'trap', *(w for arg in a.kernel_arg for w in ('--kernel-arg', arg))] if trap else []))
     log = (a.work/'guest/serial.log').read_text(errors='replace').replace('\r', '')
     parts = {label: (text, int(status)) for label, text, status in
              re.findall(r'^MC_BEGIN:([^\n]+)\n(.*?)^MC_END:\1:(\d+)\n', log, re.M | re.S)}
     pthread_text, pthread_status = parts.get('pthread', ('', -1))
-    check('memory_mode_verified', memory_mode.verified(log, a.unpinned, 1))
+    if trap:
+        check('trap_route_verified', trap_gate.route_verified(log, kernel, 1))
+    else:
+        check('memory_mode_verified', memory_mode.verified(log, a.unpinned, 1))
     for mark in ('unsupported_clone_refused', 'tls mutex cond tagged_join', 'timed_wait', 'independent_blocking_io', 'private_epoll_events', 'shared_tls_transport', '64_joined_lifetimes'):
         check('pthread_' + mark.replace(' ', '_'), pthread_status == 0 and 'VIRTUAL_PTHREAD_OK ' + mark in pthread_text)
     fixtures = []
@@ -247,8 +276,9 @@ def main():
                              for want in predictions[number])
             check(label + '_trigger',
                   got != 'RETURN' or registered or not self_reported_noop(detail))
-    check('no_loadable_module', run.returncode == 0 and '\nMC_CLEANUP:0\n' in log)
+    check('adapter_cleanup', run.returncode == 0 and '\nMC_CLEANUP:0\n' in log)
     record = dict(status='PASS' if all(c['passed'] for c in checks) else 'FAIL', arm=a.arm, unpinned=a.unpinned,
+                  route=a.route, **({'server_user': a.server_user, 'kernel_sha256': kernel} if trap else {}),
                   checks=checks, fixtures=fixtures, workers=4, harts=1, virtual_vm_abi=5,
                   native_reference_sha256=sha(reference_record) if reference_record else None,
                   native_transcript_sha256={label: hashlib.sha256(files['transcript.norm']).hexdigest()

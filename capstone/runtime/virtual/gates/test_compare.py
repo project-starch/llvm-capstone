@@ -115,6 +115,33 @@ def stamp(out, gate, mode, line, count=None, verified=True, summary=None, fast=N
         log.write_text(log.read_text() + ("PASS" if verified else "FAIL") + " memory_mode_verified\n")
 
 
+TRAP_IMAGE = "a" * 64
+
+
+def trap_stamp(out, gate, route="trap", image=TRAP_IMAGE, count=None, verified=True, mode_line=None, image_file=True,
+               summary=None):
+    """What run-arm.sh ROUTE=trap and the runners leave: OUT/route, OUT/mode (off), OUT/trap-image, `count`
+    TRAP_ROUTE lines naming IMAGE (default one per boot) in the gate's guest console, the runner's trap_route_verified
+    line (None: absent). route=None stamps a module-route output instead (mode lines, memory_mode_verified)."""
+    g = out / "gates"
+    if route is None:
+        stamp(out, gate, "off", "TEST_MEMORY_MODE:N")
+        return
+    (out / "route").write_text(route + "\n")
+    (out / "mode").write_text("off\n")
+    if image_file:
+        (out / "trap-image").write_text(TRAP_IMAGE + "\n")
+    if summary is not None:
+        (g / "SUMMARY.txt").write_text(summary)
+    serials = sorted(g.glob(f"{gate}/**/serial.log"))
+    target = g / "runtime.log" if gate == "runtime" else serials[0] if serials else g / f"{gate}.log"
+    n = compare.TRAP_BOOTS.get(gate, 1) if count is None else count
+    target.write_text(target.read_text() + f"TRAP_ROUTE:{image}\n" * n + (mode_line + "\n" if mode_line else ""))
+    if verified is not None:
+        log = g / f"{gate}.log"
+        log.write_text(log.read_text() + ("PASS" if verified else "FAIL") + " trap_route_verified\n")
+
+
 def run(gate, make_ctl, make_arm, ctl_mode=("off", "TEST_MEMORY_MODE:N"), arm_mode=("off", "TEST_MEMORY_MODE:N"),
         extra=()):
     """The exit status of compare.py on a synthetic pair; a mode is (mode, line[, count[, verified[, summary]]])."""
@@ -365,7 +392,47 @@ def main():
         failed += not ok
         alias.append(ok)
         print(f"{'PASS' if ok else 'FAIL'} memory_mode alias: {gate} {key}={value}: {got}, want {want}")
-    total = len(cases) + len(modes) + len(fx) + len(complete) + len(paths) + len(cli) + len(alias) + 1
+    # The trap route (run-arm.sh ROUTE=trap): OUT/route, OUT/trap-image and one TRAP_ROUTE line per boot replace the
+    # mode lines; a control and an arm of different routes are refused, and the trap route's required rows drop the
+    # retired modes' rows.
+    trap = []
+    for name, gate, make, ctl, arm, want in [
+            ("clean trap pair", "fp", fp, {}, {}, 0),
+            ("a line naming another Image", "fp", fp, {}, dict(image="f" * 64), 4),
+            ("no TRAP_ROUTE line", "fp", fp, {}, dict(count=0), 4),
+            ("nodes, one line for two boots", "nodes", required("nodes"), {}, dict(count=1), 4),
+            ("nodes, two lines for two boots", "nodes", required("nodes"), {}, {}, 0),
+            ("trap_route_verified FAIL on both sides", "fp", fp, dict(verified=False), dict(verified=False), 4),
+            ("no trap_route_verified result", "fp", fp, {}, dict(verified=None), 4),
+            ("a memory-mode line on the trap route", "fp", fp, {}, dict(mode_line="TEST_MEMORY_MODE:N"), 4),
+            ("no trap-image file", "fp", fp, {}, dict(image_file=False), 4),
+            ("module control, trap arm", "fp", fp, dict(route=None), {}, 4),
+            ("pthread: PTHREAD_EXIT alone is complete on the trap route", "pthread",
+             lambda g: (g / "pthread.log").write_text("PASS fixture\nPTHREAD_EXIT:0\n"), {}, {}, 0),
+            ("malloc without hot-service-control is complete on the trap route", "malloc",
+             required("malloc", "MALLOC_EXIT:hot-service-control"), {}, {}, 0),
+            ("malloc without hot is incomplete on the trap route", "malloc", required("malloc", "MALLOC_EXIT:hot"), {}, {}, 2),
+            ("retired gate asked for", "step-hooks", required("step-hooks"), {}, {}, 4)]:
+        with tempfile.TemporaryDirectory() as t:
+            for side, spec in (("ctl", ctl), ("arm", arm)):
+                out = Path(t) / side
+                g = out / "gates"
+                g.mkdir(parents=True)
+                make(g)
+                trap_stamp(out, gate, **spec)
+            got = subprocess.run([sys.executable, str(COMPARE), f"{t}/ctl", f"{t}/arm", "--gates", gate],
+                                 capture_output=True, text=True).returncode
+        ok = got == want
+        failed += not ok
+        trap.append(ok)
+        print(f"{'PASS' if ok else 'FAIL'} trap route: {name}: exit {got}, want {want}")
+    for name, spec, want in [("clean", {}, 0), ("another Image", dict(image="0" * 64), 1), ("no trap-image", dict(image_file=False), 1)]:
+        got = check_cli(lambda o, spec=spec: (fp(o / "gates"), trap_stamp(o, "fp", summary="fp         rc=0      3s\n", **spec)))
+        ok = got == want
+        failed += not ok
+        trap.append(ok)
+        print(f"{'PASS' if ok else 'FAIL'} trap route --check-mode: {name}: exit {got}, want {want}")
+    total = len(cases) + len(modes) + len(fx) + len(complete) + len(paths) + len(cli) + len(alias) + len(trap) + 1
     print(f"{total - failed}/{total} passed")
     return 1 if failed else 0
 

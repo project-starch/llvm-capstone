@@ -94,9 +94,11 @@ def check_params(params, text):
                                f"kit's configuration (or never reached the batch)")
 
 
-def record_params(record, kit):
-    """Add the kit's adapter parameters to a platform record, only when it has any (records without stay as before)."""
-    params = kernel_params(kit)
+def record_params(record, kit, which=KERNEL_PARAMS):
+    """Add the kit's adapter parameters to a platform record, only when it has any (records without stay as before).
+    `which` names the kit's parameter file: a QEMU kit's adapter/params (the default), or a board kit's
+    adapter/module/params, which boardvm passes."""
+    params = module_params(kit, which)
     if params:
         record["module_params"] = " ".join(f"{n}={v}" for n, v in params)
     return record
