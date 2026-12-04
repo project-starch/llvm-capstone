@@ -1,8 +1,8 @@
 # b5b2-gapbatch-2026-12-03: RESULTS — the Full session (runtime lane, 2026-12-04)
 
 The pre-registration is PREREG.md (c265cffcaf4a; Amendments 1-4 up to f93bfb99882a). This file records the Full seal's
-session, the +Spatial sessions (gbS2, gbS3) and the perlbench full test on both seals (gbF2, gbS3; Amendments 5-9).
-The x264w rows (gbS2's 05) are pending.
+session, the +Spatial sessions (gbS2, gbS3) and the perlbench full test on both seals (gbF2, gbS3; Amendments 5-9),
+and x264w on the +Spatial seal (gbS2's 05).
 
 ## The session
 
@@ -75,7 +75,8 @@ Plain references: perlbench 230.43, imagick 9.725, lbm 960.09, nab 628.35, xz 4,
 
 ## Does not establish
 
-- x264w on either seal (gbS2's 05 is pending; gbF2's was withdrawn by Track A, Amendment 9's insurance).
+- x264w on the Full gap seal. gbF2's 03 was withdrawn by Track A, the nb campaign's insurance (b5b2-nb-campaign
+  Amendment 3), so that nb-full could start earlier on board 3.
 - Same-board references for gcc train01 (board 3) and g1b's N (1 on board 1).
 - The split between F1-A and F2.
 - The base question (Sstc), which is the lead's.
@@ -85,7 +86,7 @@ Plain references: perlbench 230.43, imagick 9.725, lbm 960.09, nab 628.35, xz 4,
 **gbS2-b2-20261203T1712**, board 2, seal 56a2b305f. It was cut to the (b) images by Amendment 9.
 - **First boot:** `GBKIT 56a2b305f AS PREDICTED: images 2-4 read the 56a2b305f column exactly, the control exact`. The
   kit's class-U columns are per rtl bec5a9d2699a (Amendment 4).
-- **Boots:** 01-04 READ, all PASS with the campaign's hashes. 05 (CS-B5TL1-x264w) is still running.
+- **Boots:** 01-05 READ, all PASS with the campaign's hashes.
 
 **gbS3-b1-20261204T0653**, board 1, the same seal (Amendment 8):
 - **First boot:** the gap kit, read again AS PREDICTED.
@@ -97,6 +98,7 @@ Plain references: perlbench 230.43, imagick 9.725, lbm 960.09, nab 628.35, xz 4,
 | gbS2 02 | (b) CS-AGP-g2i | 8dd0b91f2c86aff0 | imagick 11.12 |
 | gbS2 03 | (b) CS-AGP-gtr | 053f2d455e78f967 | gcc train01 1,836.36 |
 | gbS2 04 | (b) CS-AGP-g1b | 1a050fc7deef5edc | lbm 997.39, nab 717.27, xz 4,575.34, mcf 5,921.51 |
+| gbS2 05 | (a) CS-B5TL1-x264w | c1b8e79dc3577d97 | x264 32,025.25 (run phase) |
 | gbS3 01 | (a) CS-ft | 4b7be5b22a0bdadd | perlbench full test 13,020.94 |
 
 H3 is read as (b) against the campaign's CS means (Amendment 9). The (a)/(b) split on +Spatial was given up for the
@@ -141,3 +143,14 @@ These are the campaign's own output and fault, so the gap seal changes neither.
 
 On the full test the hardware levers give about −1.6 %, against −5.0 % on makerand alone. test.pl gains less from
 F1-A + F2 than makerand does. That is inferred from the two totals, not measured per part.
+
+## x264w on the +Spatial gap seal (gbS2 05)
+
+| image | time (s) | CS campaign (14f2ef81a, N = 3) | vs the campaign | +Spatial/Plain, campaign → gap |
+|---|---|---|---|---|
+| (a) CS-B5TL1-x264w | 32,025.25 | 32,675.18 | −1.99 % | 1.042 → 1.021 |
+
+- **Plain reference:** 31,371.50, the run phase, N = 1 (b5b2-plain-campaign).
+- **Grade:** PASS. The patched x264w (WORD_SIZE fix) gives the reference output.
+- **What it is:** variant (a), so it measures the hardware levers alone; auipcgp is not in it.
+- **What is missing:** there is no Full x264w on the gap seal (see "Does not establish").
