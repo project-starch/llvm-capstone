@@ -1,0 +1,23 @@
+trace traces/spec-mcf-ic7.1876342
+events 4094376172 tables 3805 edges 6231440 instructions_all 32179748437 instructions_protected 26644263390 with_pcc 0
+org class       accesses           hits         misses      mem_reads     mem_writes   tlb_misses   writebacks
+LB  check    10044639808     9872308798      172331010      172331010              0       452286            0
+LB  op           1355829              0        1355829         993360         362469        22809            0
+RC  check    10044639808     9999796408       44843400       44843400         124517       494024       124517
+RC  op           1355829        1257511          98318          98318          14370        18910        14370
+GC  check    10044639808     9866689891      177949917      177949917              0       497959            0
+GC  op           1355829              0        1355829         993360         362469        20544            0
+NC  check    10044639808              0    10044639808    10044639808              0       452168            0
+NC  op           1355829              0        1355829         993360         362469        22809            0
+LB probes 172331010 deny_hit_dead 0 dead_record 0 installs 173626844 invalidations 59995 flushes 7626
+LB op_stretches 120822 self_evict 0 untracked 0
+LB self_evict by kind a 0 r 0 v 0 o 0 walk asis
+LB geometry 256 sets x 4 ways
+E by op 3112989 5463 1110266 2002722
+RC flush_writebacks 409
+v3 check_run_starts 4078574638 bit44 184032220 mismatch_vs_LB0 6080465 LB0_misses 180461677
+v3 pop all_LB0_misses n      180461677 resident 1134680 1135052 1134594 1134584 cold_fraction 0.993712 0.993710 0.993713 0.993713
+v3 pop removed_lb     n        8405436 resident 1043483 1043818 1043437 1043437 cold_fraction 0.875856 0.875816 0.875862 0.875862
+v3 pop removed_rc     n      135624783 resident 1007148 1007424 1007015 1007014 cold_fraction 0.992574 0.992572 0.992575 0.992575
+thin k 4000000000 ph 3999999999 ticks 1001357 dropped 1001357 closed 1001353 reopened 4 open_at_end 0 flush_bits_cleared 4005428 root_writes_inside 8 other_traps_inside 973671
+END
