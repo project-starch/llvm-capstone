@@ -221,3 +221,35 @@ RAMB36 +48 is reported.
 
 **All three:** a seal is a NAMED experiment under the ruling that sealed eb0eed044 and c2733742c. The registry's
 default and fallbacks change only where the runtime lane's pre-registration names the new seals.
+
+## Amendment 1 (2026-12-04 ~07:00Z, before any synthesis run): the order changes for the deadline
+
+The runtime lane relayed the lead's deadline: everything by Monday 12-07. Its campaign, N=1 per stage on three arms
+over about 18 hours, needs the seals and first-boot kits by Saturday 06:00-10:00Z. The runtime lane also asked that
+Full and Plain go first, +Spatial last, and that only correctness gates stay in the sequence.
+
+**Change.** A synthesis-only gate is handed over when its tree has passed **lint and the claim-auditor**. It no longer
+waits for the simulation gates.
+- **N2-N3, S2 and P2-P3 now bind the FULL BUILD instead.** A miss there stops that tree's full build until it is read
+  and attributed, exactly as it would have stopped the gate.
+- **The reason:** a gate spends synthesis time, never a reflash or a board session. Running it beside the simulations
+  costs at most one gate's compute if a simulation later fails. Waiting costs about 3 hours of wall clock per tree.
+- **What does not change:** every key above, the synthesis-only gate itself, the claim-auditor and the kits.
+- **The sweep:** N3 stays as written. It is the side-by-side on nb-full that the runtime lane kept. No sweep was ever
+  planned for +Spatial or Plain.
+
+**Read at the time of this amendment:**
+- **N1 PASS** (nb-full 8b8bb0ae8, `.sup/lint-nbf.txt`). Every counter equals the key: LATCH 44, MULTIDRIVEN 3,
+  ALWCOMBORDER 0, COMBDLY 0, UNOPTFLAT 39 with the REF's 39 names, BLKSEQ 2, UNDRIVEN 24, UNUSEDSIGNAL 831,
+  CASEOVERLAP 2, SELRANGE 100, ANVIL_UNOPTFLAT 0, and errors 0.
+- **S1 PASS** (nb-spatial 282cbfa6b). UNUSEDSIGNAL 833, and the gate's other counters and loop names equal N1.
+- **The claim-auditor over the nb-full merge** found nothing refuted. That verdict is PLAUSIBLE BUT UNPROVEN: it read
+  the code and ran nothing, so the synthesis gates still decide.
+  - F2 with L3, supported: CREVOKE issues only with no older instruction in flight (issue_read_operands.sv:1684-1687),
+    and commit flushes the younger ones (commit_stage.sv:953). Both were re-read here.
+  - F1-A with CRVC, supported.
+  - ic64 with R-77, supported in structure; the r77 arms in N2 decide the timing.
+  - csr_regfile.sv and cva6.sv are an exact union of the two parents, diffed both ways here.
+- **An instrument miss, not an RTL reading.** N2(c)'s fresh reference on 796af23d9 did not build in crvc-wt. That
+  worktree is a sparse checkout without `util/` (`ModuleNotFoundError: user_config`). The reference re-runs in a full
+  worktree at the same commit (crvr-wt) and has no result yet.
