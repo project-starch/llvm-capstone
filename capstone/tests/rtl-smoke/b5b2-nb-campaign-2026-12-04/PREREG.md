@@ -1,0 +1,98 @@
+# b5b2-nb-campaign-2026-12-04: the final campaign on the next bitstream (nb-full, nb-spatial, nb-plain) (PREREG)
+
+Runtime lane, 2026-12-04. Written before the seals exist and before any boot.
+- **Deadline:** Monday 2026-12-07 (the lead).
+- **Base:** the lead set it as "the one that gives the smaller gap". It is eb0eed044's Sstc-capable base (the rtl lane's
+  scope, llvm-capstone land/rtl-nb-scope 660dbee39b21, and its Amendment 1, 7b57da8b460c).
+- **Fallback:** the gap seals' campaign (b5b2-gapbatch, Amendments 1-8). It carries the paper's rows if these seals
+  miss the deadline or fail their first boots.
+
+## The seals (filled in by Amendment 1 when the rtl lane grades them; no boot before it)
+
+| arm | tree (capstone-ariane) | content | fallback |
+|---|---|---|---|
+| Full | nb-full 8b8bb0ae8 | eb0eed044 + gap batch (F1-A, F2, auipcgp) + 64-B I$ lines + stage-2 CRVC (inert until its kernel enables it) | 8cce17865 (gap seal) / b42c8c644 |
+| +Spatial | nb-spatial 282cbfa6b | nb-full + the spatial-only lifetime stub | 56a2b305f / 14f2ef81a |
+| Plain | nb-plain 02aef4d75 | c2733742c (rvbase + Sstc + time CSR) + 64-B I$ lines, nothing Capstone-specific | c2733742c / 8db8f9cda |
+
+**Fairness:**
+- Sstc, the time CSR and the 64-B I$ are in all three seals.
+- The Capstone levers (F1-A, F2, auipcgp, CRVC) are in Full and +Spatial only. L3 is in Full only.
+
+**The timer configuration is (b) for every arm:** the images run unchanged, with the campaign's DTB and no "_sstc". So
+the kernel uses the SBI timer, and OpenSBI programs stimecmp.
+- The deadline leaves no time to rebuild and twin 18 images with an Sstc DTB.
+- On the measured stages, the Sstc DTB switch is gap-neutral as a whole: about −0.9 points on lbm, nab, xz and mcf,
+  and +3.3 points on perlbench makerand (b5b2-sstc-full and -plain).
+- The same configuration on all three arms keeps the comparison fair.
+
+## First boots (the rtl lane's kits, vectors from image sims on each tree, class U per column)
+
+Each is a STOP gate (no re-run, except a load that never starts):
+- **nb-full:** sublet-life + gap-batch-bare + the I$ line-width / k probe.
+- **nb-plain:** a Plain smoke + the k probe.
+- **nb-spatial:** sublet-life + gap-batch-bare (+Spatial column).
+
+The k probe also proves the 64-B line is resident: C24 misses of 384-416 per rep, against 1,536-1,600 at 16 B.
+
+**The first 8-beat I$ refill on silicon is that first boot.** If it gives no banner, the arm falls back.
+
+## Images (all already built and twinned in their own kits; no new image)
+
+| arm | stage | image | sha256 |
+|---|---|---|---|
+| Full | perlbench makerand | CF-AGP-g4mk | 83263fcba6a50e5fe9f0924ee8dfacc3c1d2bc2d7fb3c36d88d5cb36cb048496 |
+| Full | imagick | CF-AGP-g2i | aa3db6dbf1c6bed8233c71627de9645599cfcd4814d3645c059beef908629b28 |
+| Full | gcc train01 | CF-AGP-gtr | c59c5ac3fcb3704e8e611d7dd351e5db9f04863f4d0848ac4405f41a37b39518 |
+| Full | lbm, nab, xz, mcf | CF-AGP-g1b | 2cc4bc4349928d1e9976b0ccb399078464d8adcc4ee51ed92a6f73277be338c2 |
+| Full | perlbench full test | CF-AGP-ft (pay-kcf-agp) | db0e1010028da0fbbd0139c4696184960b02f09225df22ea54c61cfb26bc22ea |
+| Full | x264 | CF-B5TL1-x264w | c38c9680ed7fdb6689f044c055cd5590699bc26d593d220ecab73bb4da4bb1cd |
+| +Spatial | perlbench makerand | CS-AGP-g4mk | 1ff6f72a3c5a48776768326eaba53adb1704454f6d27200f6683bcd161ab3ac8 |
+| +Spatial | imagick | CS-AGP-g2i | c1533d91f7ce987ebb957ca6f8e2f87d50df0a6063b1ee17a91539b8b4d118e1 |
+| +Spatial | gcc train01 | CS-AGP-gtr | 97cbe1069cd79f9b7d3a9d38f39593f3b6e5886c59a8678f32b4931d4ce22ea3 |
+| +Spatial | lbm, nab, xz, mcf | CS-AGP-g1b | 60f3f7f66a736f43b7ddd95ed0f5e68232ce1bcf6ea691ba24a7757fbb2aace8 |
+| +Spatial | perlbench full test | pay-kcs-1 (no AGP build) | c690e2a849dadc306465c1aed8d58901bafbc3c4357c9546c6dd0e43aa935a1c |
+| +Spatial | x264 | CS-B5TL1-x264w | dfc7be84f6ad58559560a51f0c370fe974230a27b34359422646b46f4a7b5499 |
+| Plain | perlbench makerand | PLM-g4mk | 64ed3f3a12884d5ac74a4403c0cd845b08cd38815fd202cd78807087bc53b4f8 |
+| Plain | imagick | PLM-g2i | d8eebda2e4e6b9764ea19a27d186734e3067f37a4fe72f6583c497480d6e90d3 |
+| Plain | gcc train01 | gtr/img/PLM | b3736208425faadeb7d63a6ee761fe392260c8994ae6ab6e96bbd43bd29acc9d |
+| Plain | lbm, nab, xz, mcf | PLM-g1b | 35cbcd318cba587e09e6495202be3af5cf3c2d777c491ee0786b5f0c9d54cdf2 |
+| Plain | perlbench full test | pay-plm-1/PLM-ft | 1714dba039b721bd705a0546fc44431e0f9c5550b261ca9401f9c817c4dcc797 |
+| Plain | x264 | PLM-x264b (its stream equals x264w's) | 98b5d8ceff1bdc96246b1451251840442c5ca1a8a15bf0753eee2ba4f2f436e1 |
+
+- Graders and gates are each image's own kit's: grade v2 with its stage root, the Plain grader, the x264w grader, and
+  the full-test read gate (board lane ft-read-gate.py).
+- The 21.66 MB images are over C10's 20 MB budget, which the size rule overrides as in their kits.
+- The first image over 20 MB on each new seal is its size proof.
+
+## Sessions (one per seal, N = 1 per stage, then N = 2 on the short stages)
+
+The order on each seal:
+1. the first-boot kit;
+2. g4mk;
+3. g2i;
+4. gtr;
+5. g1b;
+6. the full test;
+7. x264;
+8. g4mk, g2i and gtr again.
+
+Then the flash back. Boards are taken as they free; the board lane places them.
+
+## Predictions (before the seals exist)
+
+- **N1.** Every hash and output equals its kit's reference.
+- **N2, Plain on nb-plain against the Plain campaign (8db8f9cda).** Every stage is faster by 0.3-5.0 %. The time CSR
+  and the SBI timer on Sstc hardware; the 64-B I$ is largest on perlbench's full test (model −326 s, −3.3 %).
+- **N3, Full on nb-full against the gap seal's (b) reading on the same stage.** Faster by 0-6 %, largest on the
+  perlbench full test (the 64-B I$ model, −669 s on b42c8c644's Full).
+- **N4, Full/Plain on nb against Full(b)/Plain on the gap seal.** Lower on the perlbench full test (the model's
+  excess −343 s), and within ±1.5 % elsewhere.
+- **N5, k.** The k probe reads k ≤ 3.4 cycles per extra beat, the break-even. If it reads above, the 64-B line is
+  reported as a cost.
+
+## Does not establish
+
+- Anything with the Sstc DTB.
+- CRVC: its kernel switch stays off unless a later amendment adds the KG ON image as an extra row.
+- The L2 verdict cache, which is not in these seals.
