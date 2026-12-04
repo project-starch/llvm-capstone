@@ -1,0 +1,13 @@
+{
+  "_comment": "The I$ line of each seal the probe may run on (capstone-ariane config packages: CVA6ConfigIcacheLineWidth bits / 8).",
+  "b42c8c644": {"icache_line_bytes": 16, "tree": "Full (Line B seal)"},
+  "8cce17865": {"icache_line_bytes": 16, "tree": "Full (gap batch gbf)"},
+  "56a2b305f": {"icache_line_bytes": 16, "tree": "+Spatial (gap batch gbs)"},
+  "14f2ef81a": {"icache_line_bytes": 16, "tree": "+Spatial (Line B seal)"},
+  "eb0eed044": {"icache_line_bytes": 16, "tree": "Full (Sstc + L3 experiment)"},
+  "c2733742c": {"icache_line_bytes": 16, "tree": "Plain (rvbase + Sstc experiment)"},
+  "8db8f9cda": {"icache_line_bytes": 16, "tree": "Plain (rvbase)"},
+  "8b8bb0ae8": {"icache_line_bytes": 64, "tree": "Full (nb-full, next bitstream)"},
+  "282cbfa6b": {"icache_line_bytes": 64, "tree": "+Spatial (nb-spatial, next bitstream)"},
+  "02aef4d75": {"icache_line_bytes": 64, "tree": "Plain (nb-plain, next bitstream)"}
+}
