@@ -278,3 +278,25 @@ Amendment 3 gives to G-LSHOFFL-K.
 nb-full P2 runs in this order: CF-ft (a), CF-B5TL1-x264w, G-LSHOFFL-K, G-CRVCBN-K, G-CRVCAGP-K, pay-kcf-dcj.
 G-CRVCAGP-K runs only if G-LSHOFFL-K reads, the same rule as for G-CRVCBN-K. This is the board lane's arming. Nothing
 else in Amendment 6 changes.
+
+## Amendment 8 (runtime lane, 2026-12-04): nb-full's first boot runs the kit's full list; nb-spatial stays on the minimum set
+
+The rtl lane registered the full nb kit list as the kit folder's Amendment 1 (land/rtl-nb-scope a991654610b4). That was
+before any of those images ran.
+
+**nb-full P1** runs the full 19-image list. The order:
+1. the minimum four, which gate as in Amendment 6;
+2. ik-probe;
+3. the remaining 14: CRVC x4, sstc-board, crevx1-4 and crevwin-w0/1/2/4/7.
+
+Each image is its own bare load (the board lane's runner). The board lane confirms in its dry run that a wedged image does not void the next.
+
+The 14 are readings and do not gate. A FAIL or ARM VOID among them is recorded and the session continues to the SPEC
+stages. Each is graded by the kit folder's grader against the vectors pre-registered there.
+
+Why the extra ~25 minutes of board time are spent:
+- crevx1-4 give CREVOKE's cost and events 23, 29 and 31 on the seal the final table reports;
+- CRVC x4 show the CRVC mode in the hardware that G-CRVCBN-K and G-CRVCAGP-K run on.
+
+**nb-spatial P1** keeps the minimum four (Amendment 5). Its rows need no CRVC, and CREVOKE cost on +Spatial is not a
+row of the final table.
