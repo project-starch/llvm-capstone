@@ -300,3 +300,29 @@ Why the extra ~25 minutes of board time are spent:
 
 **nb-spatial P1** keeps the minimum four (Amendment 5). Its rows need no CRVC, and CREVOKE cost on +Spatial is not a
 row of the final table.
+
+## Amendment 9 (runtime lane, 2026-12-04): P3, a second run of the long rows on every arm; before any P3 boot
+
+P1 reads g1b and the perlbench full test once per arm, and repeats only the short rows. P3 brings g1b and the full test
+to N = 2 on all three arms, with the same images, so the final table carries no N = 1 long row on one arm against N = 2 on
+another.
+
+| part | boots, in order | board (the first free one after) |
+|---|---|---|
+| nb-plain P3 | PLM-g1b, PLM-ft | board 3, after npP2 |
+| nb-full P3 | CF-AGP-g1b, CF-AGP-ft | board 1, after nfP2 |
+| nb-spatial P3 | CS-AGP-g1b, CS ft pay-kcs-1 | board 2, after nsP2 |
+
+**What P3 reuses from P1:**
+- The images are P1's, byte for byte, with the same hashes. The grading, the read gates and the stop rules are P1's.
+- Each P3 part runs the first-boot kit of its arm's P2 part: the minimum four on nb-full and nb-spatial, sstc-board on
+  nb-plain. It flashes and flashes back as its P2 does.
+
+**Predictions.**
+- Each P3 g1b time is within 0.5 % of the same image's P1 time. That band is set by the campaign's N = 3 g1b ranges and
+  their 0.06 % cross-board difference.
+- Each P3 full-test time is within 1.0 % of P1's. The campaign's perlbench runs on Full span 0.87 %.
+- A P3 reading outside that band is recorded as it reads and reported. It is not averaged away.
+
+P3 runs on a different board from P1 for nb-plain (board 1 → 3) and nb-full (board 3 → 1), so those two carry a
+cross-board reading, which the final table states. nb-spatial repeats on board 2.
