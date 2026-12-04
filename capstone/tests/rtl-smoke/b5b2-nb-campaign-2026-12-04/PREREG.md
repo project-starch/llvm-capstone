@@ -96,3 +96,30 @@ Then the flash back. Boards are taken as they free; the board lane places them.
 - Anything with the Sstc DTB.
 - CRVC: its kernel switch stays off unless a later amendment adds the KG ON image as an extra row.
 - The L2 verdict cache, which is not in these seals.
+
+## Amendment 1 (runtime lane, 2026-12-04): full-test pairing, its gate reference, and the CRVC pair; before the seals and any boot
+
+The compiler lane's review of this PREREG raised three points, and they are taken here.
+- **Full-test pairing.** Full's full-test row is CF-AGP-ft (with auipcgp), while +Spatial's is pay-kcs-1 (without).
+  So nb-full also runs the (a) full test, nested's pay-kcf-1:
+  - sha256 d21ba0b53db1224a48475358d5dbab20f69d2173e2ad17e1ee3c4a1fe5e25e20, 21,662,216 B;
+  - it goes right after CF-AGP-ft in nb-full's order.
+  Full against +Spatial on the full test is then read (a) against (a) only. CF-AGP-ft is read against Plain and against
+  (a), the auipcgp effect on nb-full.
+- **The full test's gate reference** is the (a) twin's, not SPEC's, for every full-test image, CF-AGP-ft included:
+  - test.out d9e88cdc;
+  - grade v2 perlbench MISS, specdiff 1/2, on the leaky-magic.t line;
+  - one cause-28 .perl-native fault.
+  That is exactly the board lane's ft-read-gate. Plain's full test keeps Plain's reference (both outputs equal SPEC's).
+- **N3 and N4's full-test reference** is the gap seal's gbF2 reading (gapbatch Amendments 5-7, board 3, running before
+  nb-full's full-test boots). If gbF2 has no full-test reading, N3 and N4 on the full test are reported as not
+  comparable.
+- **The CRVC pair** (the compiler lane's KG payloads) goes at the end of nb-full's session, OFF then ON:
+  - G-LSHOFFL-K 28ecbcbe2475966cf924d02f5c20dd3ad989e4792dd920256aecbbcfd91fcd5f;
+  - G-CRVCBN-K 256cafd30d67b40f8f15f175d043d18e378c073d5f1059b92fb227a771ad1ecd;
+  - both 23,759,368 B, with K-fpga + sbi-crvc and the campaign's DTB, graded and self-checked as in KG.
+  - The rtl lane confirmed from source that nb-full keeps everything those payloads ran on with 796af23d9: srevroot
+    bit 0 / crvc_q, the compressed decoder, the memory map and the misaligned path.
+  - **CR1.** ON is faster than OFF on gcc train01 by 1.0-3.5 %, KG's band.
+
+The seal amendment is therefore Amendment 2.
