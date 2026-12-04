@@ -151,3 +151,25 @@ nb-plain 02aef4d75 — sha256 465916d46b59c273269f620e52df66ace479241206889e6d0a
 - **The Linux Tier 1** is boot 01 (PLM-g4mk); it must reach /init. The first 21.66 MB image (PLM gtr) is the size proof.
 
 nb-full and nb-spatial follow in Amendments 3 and 4.
+
+## Amendment 3 (runtime lane, 2026-12-04): each arm runs in two parts on two boards; Track A becomes insurance; before any nb boot
+
+Each arm's session is split into two parts, which may run concurrently on different boards. Each part flashes the same
+seal, runs the same bare first-boot STOP gate, runs its SPEC boots and flashes back:
+
+- nb-full P1: CF-AGP-g4mk, CF-AGP-g2i, CF-AGP-gtr, CF-AGP-g1b, CF-AGP-ft, CF-AGP-g4mk, CF-AGP-g2i, CF-AGP-gtr
+- nb-full P2: CF ft (a) pay-kcf-1, CF-B5TL1-x264w, G-LSHOFFL-K, G-CRVCBN-K
+- nb-plain P1: PLM-g4mk, PLM-g2i, PLM gtr, PLM-g1b, PLM-ft, PLM-g4mk, PLM-g2i, PLM gtr
+- nb-plain P2: PLM-x264b
+- nb-spatial P1: CS-AGP-g4mk, CS-AGP-g2i, CS-AGP-gtr, CS-AGP-g1b, CS ft pay-kcs-1, CS-AGP-g4mk, CS-AGP-g2i, CS-AGP-gtr
+- nb-spatial P2: CS-B5TL1-x264w
+
+Rules:
+- **The Linux Tier 1** is each part's first SPEC boot.
+- **The size proof** is each part's first image over 20 MB on its seal. Above 21,662,216 B, that is G-LSHOFFL-K at
+  23,759,368 B.
+- **Track A** (gapbatch gbF2/gbS2) is insurance only. When the first nb-full or nb-plain part's bare gate reads AS
+  PREDICTED on silicon (the 8-beat I$ refill works), the not-yet-started Track A x264w boots are withdrawn at their
+  next boundary. A running boot is never killed. If an nb gate fails, Track A runs to its end.
+- **Placement is the board lane's,** keeping all three boards busy.
+- The nb-full and nb-spatial seals follow in Amendment 4.
