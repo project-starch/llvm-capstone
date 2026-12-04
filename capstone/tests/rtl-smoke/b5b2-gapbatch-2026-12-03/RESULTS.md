@@ -32,7 +32,9 @@ gbF-b1-20261203T1628, board 1, on the Full gap seal 8cce17865 (sha256 b5ed8a1c�
 ## Readings
 
 References on b42c8c644:
-- **g4mk and g2i:** the campaign's board-1 means, N = 3: perlbench 277.297, imagick 11.213.
+- **g4mk and g2i:** the campaign's board-1 (Phase A) means, N = 3: perlbench 277.610, imagick 11.213.
+**Correction (2026-12-04, runtime lane):** perlbench makerand's b42c8c644 reference was cited as 277.297 s "board 1". In b5b2-campaign RESULTS, 277.297 is board 2's Phase C mean; board 1's Phase A CF mean is 277.610 s. The rows below use 277.610 (found by the final-table generator's reference check).
+
 - **g1b:** board 1's own campaign row, N = 1 (lbm 1,015.96, nab 727.45, xz 4,692.99, mcf 6,368.63). Board 3's N = 3
   means are within 0.06 % of it.
 - **gcc train01:** b5b2-gcctrain's CF, N = 3, 1,926.82 s. That was board 3, so gcc is cross-board.
@@ -40,7 +42,7 @@ References on b42c8c644:
 
 | stage | b42c8c644 | (a) on 8cce17865 | H1: (a) vs ref | (b) | H2: (b) vs (a) | total | Full/Plain ref → (b) |
 |---|---|---|---|---|---|---|---|
-| perlbench makerand | 277.30 | 263.77 | **−4.88 %** | 255.47 | **−3.15 %** | −7.87 % | 1.203 → **1.109** |
+| perlbench makerand | 277.61 | 263.77 | **−4.99 %** | 255.47 | **−3.15 %** | −7.98 % | 1.205 → **1.109** |
 | imagick | 11.213 | 11.205 | −0.07 % | 11.165 | −0.36 % | −0.43 % | 1.153 → 1.148 |
 | lbm | 1,015.96 | 998.19 | −1.75 % | 998.34 | +0.02 % | −1.74 % | 1.058 → 1.040 |
 | nab | 727.45 | 720.02 | −1.02 % | 720.23 | +0.03 % | −0.99 % | 1.158 → 1.146 |
@@ -55,7 +57,7 @@ Plain references: perlbench 230.43, imagick 9.725, lbm 960.09, nab 628.35, xz 4,
 
 - **Every hash equals the campaign's** (and the train kit's twin for gtr): holds on all 12 boots.
 - **H1, the hardware levers (F1-A + F2).**
-  - g4mk: −4.88 %, band 1.5-4.0 %. MISSED, faster than predicted.
+  - g4mk: −4.99 %, band 1.5-4.0 %. MISSED, faster than predicted.
   - nab: −1.02 %, band 0.5-2.0 %. Holds.
   - imagick: −0.07 %, band 0-1.5 %. Holds.
   - lbm −1.75 %, xz −2.10 % and mcf −1.68 %, band 0-1.5 %. MISSED, faster than predicted.

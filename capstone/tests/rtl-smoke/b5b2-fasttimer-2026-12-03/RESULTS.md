@@ -20,7 +20,9 @@ The pre-registration is PREREG.md (95e0feb645da).
 
 **References:**
 - CF g1b: board 3, N = 3 (b5b2-campaign Amendment 4).
-- CF g4mk: board 1, N = 3, 277.297 s.
+- CF g4mk: board 1 (Phase A), N = 3, 277.610 s.
+**Correction (2026-12-04, runtime lane):** perlbench makerand's b42c8c644 reference was cited as 277.297 s "board 1". In b5b2-campaign RESULTS, 277.297 is board 2's Phase C mean; board 1's Phase A CF mean is 277.610 s. The rows below use 277.610 (found by the final-table generator's reference check).
+
 - Plain: b5b2-plain-campaign, board 2: g1b N = 3, g4mk 230.43 s N = 3.
 
 So Full's g1b comparison is same-board. Full's g4mk and every Plain comparison are cross-board (board 3 against 1 or
@@ -32,17 +34,17 @@ So Full's g1b comparison is same-board. Full's g4mk and every Plain comparison a
 | nab | 628.35 → 623.67 | −0.74 % | 727.44 → 716.61 | −1.49 % | 1.1577 → 1.1490 | −0.75 % |
 | xz | 4,415.44 → 4,377.04 | −0.87 % | 4,694.98 → 4,609.85 | −1.81 % | 1.0633 → 1.0532 | −0.95 % |
 | mcf | 4,641.52 → 4,592.66 | −1.05 % | 6,367.35 → 6,240.61 | −1.99 % | 1.3718 → 1.3588 | −0.95 % |
-| perlbench makerand | 230.43 → 227.02 (226.91, 227.14) | −1.48 % | 277.297 → 276.69 (275.82, 277.55) | −0.22 % | 1.2034 → 1.2187 | **+1.27 %** |
+| perlbench makerand | 230.43 → 227.02 (226.91, 227.14) | −1.48 % | 277.610 → 276.69 (275.82, 277.55) | −0.33 % | 1.2047 → 1.2188 | **+1.17 %** |
 
 ## Predictions
 
 - **T1 holds.** Every boot passes, and every hash equals the campaign's.
 - **T2 holds.** Plain is faster on every stage, by 0.74-1.48 % (band 0.3-1.5 %).
 - **T3 holds on g1b and misses on perlbench.** Full is faster by 1.49-1.99 % on g1b (band 0.6-2.5 %). On perlbench it
-  reads −0.22 %, below the band and inside the two boots' own 0.6 % spread.
+  reads −0.33 %, below the band and inside the two boots' own 0.6 % spread.
 - **T4 (on every stage Full gains more than Plain) is NOT met.**
   - It holds on all four g1b stages: Full gains about twice what Plain gains, and Full/Plain falls by 0.75-0.95 %.
-  - It is reversed on perlbench makerand: Plain gains 1.48 % and Full 0.22 %, so Full/Plain rises by 1.27 %.
+  - It is reversed on perlbench makerand: Plain gains 1.48 % and Full 0.33 %, so Full/Plain rises by 1.17 %.
 
 ## What it means
 
