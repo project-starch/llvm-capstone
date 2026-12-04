@@ -143,13 +143,38 @@ captures before landing. Its corrections are included here.
    - **Still open, two branches:** the tick evicts perl's near-capacity working set differently, or perl itself
      executes differently under (c). A kernel-side bracket (L1I misses at IRQ entry and exit) separates them.
 
+10. **Pass E, the interrupt bracket (Amendment 9, adf9350bf844).**
+   - Run: irqbE-b3-20261203T1242, board 3, eb0eed044, IRQBb, IRQBc, IRQBb, IRQBc, all READ. Uarts 901af094ce335bf3,
+     67e916e10c2bbfcc, c1fb2b95429daa65 and 8ea0edc5c04bf321. Every boot printed 5 named IRQHPM lines with n rising.
+   - Window: perl's heartbeat pair, about 520..643 s (122.2 s), with 12,236-12,238 interrupts in each boot (100.1/s).
+   - Means of two boots per configuration (L1I misses are ev1, h6 in the bracket):
+
+| | (b) SBI timer path | (c) Sstc | (c) − (b) |
+|---|---|---|---|
+| L1I misses, whole window | 8,874,178 (6.23/ki) | 11,510,662 (8.24/ki) | +2,636,484 (+2.00/ki) |
+| L1I misses inside interrupt handling | 50.2 per interrupt | 36.8 per interrupt | −13.4 per interrupt |
+| L1I misses outside it | 8,260,032 | 11,060,614 | +2,800,582 |
+| cycles inside interrupt handling | 7,892 per interrupt | 5,934 per interrupt | −1,958 (the M round trip) |
+
+   - **E2 holds.** Per interrupt, (c) − (b) is −13.4 (under +50), and the outside-handler share carries 106 % of the
+     excess. **E1 is refuted.**
+   - **E0 misses on the low side:** +2.00/ki against the band +2.5 to +4.5. Passes C and D read +3.4/ki. The excess is
+     smaller in this pair, though in the same direction in all four boots.
+   - **So the extra misses are not taken in the kernel's tick path.** Under (c), perl's own user-mode execution, after
+     each return, misses the I-cache more. The handler itself is cheaper and misses less under (c).
+   - **What would cause it is not measured.** Two candidates remain: a different eviction pattern of perl's
+     near-capacity working set, or a different execution of perl itself (instret over the same 122 s is 1.1-1.6 %
+     lower in (c), as the lower IPC implies).
+   - Separating them needs user-mode sampling (PC or I-side by address), which no instrument here has.
+
 ## What it means
 
 - **On Full, the kernel writing stimecmp itself makes four of five stages 1.3-1.6 % faster.** perlbench is 2.3-3.0 %
   slower.
 - **The perlbench slowdown follows the timer path, not the DTB.** HPMx times like (b).
-- **Inside perl, (c) takes about 54 % more L1I demand misses, and they account for its lower IPC** (item 9, four
-  boots per arm). What raises them under the Sstc timer path is open, and has been handed to the rtl lane.
+- **Inside perl, (c) takes 30-54 % more L1I demand misses, and they account for its lower IPC** (items 9-10). They
+  are taken in perl's own user-mode execution, not in the interrupt handler (pass E). The core's re-arm path is
+  excluded in simulation. What raises them is open.
 - **Not tested: perlbench's 4.1 % placement band** (measurements doc) might share an instruction-side cause. It has
   been attributed only by suspicion to BHT/BTB aliasing.
 - **Geomean over the five stages:** (c)/(b) −0.54 % and (c)/(a) −1.49 % against the campaign's Full. On Plain the same

@@ -468,3 +468,46 @@ event list above and the heartbeat count over `@@HPM hb-` anywhere in a line.
 - **D3.** Fetch-empty cycles (ev15) rising by about the +170 M-cycle gap scaled to the window (about 75 M per 121 s
   window) would show the front end carries the gap.
 - ev19 should read about the same in both: sfence.vma does not sit on the timer path.
+
+## Amendment 9 (runtime lane, 2026-12-03): pass E, an interrupt bracket inside the kernel; before any boot of it
+
+**Why.** Passes C and D place (c)'s extra L1I misses inside perl's window: +3.4/ki, about +38,000/s, or about +380 per
+interrupt at perl's ~105 interrupts/s (RESULTS item 9). Two things are already excluded:
+- the core's re-arm path (the rtl lane's sim, sstci 4a07156ae and d9d8ea9eb: on capability code the per-tick flush
+  makes (b) miss MORE, not (c));
+- the kernel's tick path in the pre-perl shell loop, where (c) takes fewer misses.
+
+What is left is to split perl's window into the time spent handling interrupts and the rest.
+
+**Instrument.** The pass D kernel (trapk/fpga-final) plus irqb-kernel.diff:
+- entry.S's interrupt dispatch calls irqhpm_handle_arch_irq, which brackets generic_handle_arch_irq with reads of
+  cycle, instret and hpmcounter3..8. The bracket includes irq_exit's softirq work, and in (b) the SBI set_timer M round
+  trip.
+- The deltas are summed. /proc/interrupts prints them as one `IRQHPM n= cyc= ins= h3..h8` line.
+- irqbprobe-init is pass D's init with that line printed beside every named snapshot and every heartbeat. The
+  heartbeat line keeps the `TRAPTEST: ` prefix.
+- Firmware: sbi-hpmD's, with events 16,10,15,1,3,19 on hpmcounter3..8, so ev1 (L1I misses) is h6. DTBs as pass D.
+
+| image | sha256 | bytes |
+|---|---|---|
+| IRQBb-g4mk | 2d071d72d148f160d2225aa7ee70d0a081146db1d5d237aebd2d2fbb7d0d98c7 | 19,565,064 |
+| IRQBc-g4mk | 1f6b6337526da39d88bd61da7386ae65fdb75f3997cc192a5ebebe27b5bf4df3 | 19,565,064 |
+
+**Twin** (qemu-crv, run-trap-q-long.sh, pass D's generic firmware): both grade PASS. Each prints 5 named and 2
+heartbeat IRQHPM lines; n, cyc and ins grow monotonically (IRQBc: n 207 → 8,371 over the run). QEMU's hpmcounters
+read 0 except h6, so the twin checks the plumbing and not the counts.
+
+**Session.** On eb0eed044, as pass D: IRQBb, IRQBc, IRQBb, IRQBc. Flash, then flash back to b42c8c644. Pass D's gates
+apply, plus: every boot prints the 5 named IRQHPM lines, with n increasing.
+
+**Readings.** Over the heartbeat window wholly inside perl, the same window as passes C and D:
+- the IRQ deltas (ΔIRQHPM) per interrupt;
+- the user-plus-other share, which is the /hpmread delta minus the IRQ delta.
+
+**Predictions:**
+- **E0.** (c) − (b) in total L1I misses over the window repeats pass D's: +2.5 to +4.5/ki.
+- **E1, the kernel path carries it.** (c) − (b) in L1I misses per interrupt is at least +200, and the outside-IRQ
+  share does not grow by more than a third of the total excess.
+- **E2, it lies outside the handler.** (c) − (b) per interrupt is under +50 (it may be negative: (b)'s bracket also
+  holds the firmware's fetches), and the outside-IRQ share carries at least two thirds of the excess.
+- Whichever of E1 and E2 holds, the RESULTS states it. If neither holds, the split is reported as read.

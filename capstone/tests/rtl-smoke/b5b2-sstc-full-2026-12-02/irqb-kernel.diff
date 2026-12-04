@@ -1,0 +1,51 @@
+--- trapk/fpga-final/linux-6.1/arch/riscv/kernel/entry.S	2026-11-25 11:09:14.769557166 +0800
++++ sstcexp/irqb/linux-6.1/arch/riscv/kernel/entry.S	2026-12-03 18:37:50.218128788 +0800
+@@ -244,7 +244,7 @@
+ 
+ 	/* Handle interrupts */
+ 	move a0, sp /* pt_regs */
+-	la a1, generic_handle_arch_irq
++	la a1, irqhpm_handle_arch_irq
+ 	jr a1
+ 1:
+ 	/*
+--- trapk/fpga-final/linux-6.1/arch/riscv/kernel/irq.c	2022-12-12 06:15:18.000000000 +0800
++++ sstcexp/irqb/linux-6.1/arch/riscv/kernel/irq.c	2026-12-03 18:37:50.218128788 +0800
+@@ -9,10 +9,37 @@
+ #include <linux/irqchip.h>
+ #include <linux/seq_file.h>
+ #include <asm/smp.h>
++#include <asm/csr.h>
++
++/* sstcexp irqb (runtime lane, 2026-12-03, experiment only): bracket every interrupt, including the softirq work done
++ * at irq_exit, with cycle, instret and hpmcounter3..8, and sum the deltas. Printed as the IRQHPM line of
++ * /proc/interrupts. Single hart (no SMP in this kernel). */
++static u64 irqhpm_n, irqhpm_acc[8];
++static __always_inline void irqhpm_read(u64 *v)
++{
++	v[0] = csr_read(CSR_CYCLE); v[1] = csr_read(CSR_INSTRET);
++	v[2] = csr_read(CSR_HPMCOUNTER3); v[3] = csr_read(CSR_HPMCOUNTER4);
++	v[4] = csr_read(CSR_HPMCOUNTER5); v[5] = csr_read(CSR_HPMCOUNTER6);
++	v[6] = csr_read(CSR_HPMCOUNTER7); v[7] = csr_read(CSR_HPMCOUNTER8);
++}
++asmlinkage void irqhpm_handle_arch_irq(struct pt_regs *regs)
++{
++	u64 a[8], b[8];
++	int i;
++	irqhpm_read(a);
++	generic_handle_arch_irq(regs);
++	irqhpm_read(b);
++	for (i = 0; i < 8; i++)
++		irqhpm_acc[i] += b[i] - a[i];
++	irqhpm_n++;
++}
+ 
+ int arch_show_interrupts(struct seq_file *p, int prec)
+ {
+ 	show_ipi_stats(p, prec);
++	seq_printf(p, "IRQHPM n=%llu cyc=%llu ins=%llu h3=%llu h4=%llu h5=%llu h6=%llu h7=%llu h8=%llu\n", irqhpm_n,
++		   irqhpm_acc[0], irqhpm_acc[1], irqhpm_acc[2], irqhpm_acc[3], irqhpm_acc[4], irqhpm_acc[5],
++		   irqhpm_acc[6], irqhpm_acc[7]);
+ 	return 0;
+ }
+ 
