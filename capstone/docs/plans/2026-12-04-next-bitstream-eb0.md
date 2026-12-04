@@ -451,3 +451,30 @@ every Plain build key:
 The bitstream is 11,443,722 B, sha256 465916d46b59c273269f620e52df66ace479241206889e6d0a0ad8bc91617082 (synth's
 host, work-fpga/ariane_xilinx.bit). The artifact tarball is synth-02aef4d75a17-exit0.tar.gz, sha256 07e83ba96b75fb50…,
 and the bit inside it has the same hash.
+
+**nb-spatial SEALED** (synth, full build 282cbfa6b, launched 08:27Z, bitstream written 10:34Z after 2h07m including
+Anvil, run.exit 0). It passes every +Spatial build key (base gbs 56a2b305f, placed):
+- WNS clk_out1 (intra-clock) +0.873 ns, inside [−1.382, +6.098]; gbs read +1.190. TNS 0, with 0 of 119,491 endpoints
+  failing. The design-wide +0.177 is the MIG.
+- Placed LUT 142,646 (key 142,024 ± 3,000; gbs 140,760) and FF 64,745 (key 64,233 ± 2,000; gbs 63,640).
+- RAMB36 163 against 115, +48 exactly.
+- 0 nets with routing errors, 191,697 fully routed; router overlaps 55,577 → 1,610 → 5 → 0 in about 7 min.
+- Placer congestion N 8x8, S 4x4, E 16x16, W 4x4: max level 4 (key ≤ 5).
+- Routed check_timing 0 combinational loops and LUTLP-1 0; synthesis found 0 loops and 0 Synth 8-326.
+- Guard peak 27.06 GB, largest single process 8.83 GB; the 9 GB alarm did not trip.
+
+The bitstream is 11,443,722 B, sha256 c3cb992340164ae8f9c1278c306a695d6d28c593bb0e1f8062079bc70c1856d3 (synth's
+host, work-fpga/ariane_xilinx.bit). The artifact tarball is synth-282cbfa6b46c-exit0.tar.gz, 327,666,866 B, sha256
+c5b56f702027968aef41a0380d30fcf6e62070e35cbd11ae2a5ef20853818808; its PROVENANCE HEAD is 282cbfa6b46c and the bit
+inside has the same hash.
+
+**First-boot kit, pre-registered** (`capstone/tests/rtl-smoke/nb-first-boot-2026-12-04`, lane commit 0b68db84f6a9,
+before any board run). It covers the minimum set, sublet-life plus the three gap-batch images, on nb-full and
+nb-spatial.
+- In image sims, each tree reads its gap-batch column exactly: 8cce17865's for nb-full and 56a2b305f's for nb-spatial.
+- Class U is named by its writer:
+  - nb-full: the lifetime unit writes pool idx 2-5 only, so positions 25-34 are U, as in the sibling kit;
+  - nb-spatial: the stub writes nothing, so positions 15-34 are U.
+- The grader is `grade-nb-kit.py`. It passed 22 self-test cases, and the board's five real gap-kit captures each
+  graded PASS as their own tree and VOID as the other.
+- nb-full's k probe is graded by `ik-probe-bare-2026-12-04`'s grader at seal 8b8bb0ae8.
