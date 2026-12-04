@@ -126,6 +126,48 @@ sublet faults.
 - **The decode was on:** on a twin without it, auipcgp is an illegal instruction. Correct outputs with no trap
   therefore show it.
 
+## CF-AGP-ft: perl's full test with auipcgp, for the gap-batch seal 8cce17865 (2026-12-04, the runtime lane's request)
+
+**The pair.** The runtime lane's gbF2 runs perl's full test (makerand.pl and test.pl):
+- (a) the nested lane's CF full-test image d21ba0b53db1224a, unchanged;
+- (b) CF-AGP-ft, which differs from (a) only in perlbench's native.
+
+**The image (b).** fw_payload.bin db0e1010028da0fbbd0139c4696184960b02f09225df22ea54c61cfb26bc22ea, 21,662,216 B; Image
+709bd567e3cbefb6.
+- It was built by the nested lane's make-payload-ft.sh recipe, on private copies of its kcf tree and its ovl1/cf
+  overlay (c4/agpft), with FW_FAST_RDTIME=y, keep-tags and caplifive-b5b2.dtb; fast-path-refs=2.
+- The kernel's .config differs from fpga-final's only in INITRAMFS_SOURCE. vmlinux.o's .text (c63b02447a9b572c) and
+  .head.text (410d6f36805be3e7) are byte-equal to (a)'s pselect6-loader kernel.
+- Of the overlay's 567 files, exactly one differs: stage/bin/native/perlbench_r_base.native, f3c8c80d71844564 →
+  B5TL1D1G's b6be0c481f26c99e, mode 0775 as before.
+- B5TL1D1's perlbench is byte-identical to f3c8c80d (strip.dom f3c8c80d71844564, full 4ce92612b4d8f9cc), so (b)
+  differs from (a) by +cap-auipcgp alone, on dev's compiler 256ba50b8238. llvm-objdump counts 17,478 opcode-0x2b
+  instructions in D1G's perlbench_r.full and 0 in D1's.
+
+**The twin (admission evidence).** It ran by the nested lane's twin-ft.sh recipe (the payload's own Image, base rootfs
+plus the overlay as initrd, fw-y fw_jump, 962M) under the global QEMU lock, 12:13-12:41 host time:
+- the QEMU was qemu-crv-agp 8fff52dad8e05ed8 through qemu-agp-cf.sh 678231e46cf2e33d, which adds
+  x-capstone-auipcgp=true;
+- the initramfs was fdce240d2ee919b0.
+
+It reads exactly as (a)'s twin (twin-ft1cf, the nested lane's pre-registration):
+
+| | (a) twin-ft1cf | (b) twin-agp1 |
+|---|---|---|
+| psel, native and protected | fails=0, rc 138 / 138 | fails=0, rc 138 / 138 |
+| makerand.out | 539d02dc10fabf70 (SPEC's) | 539d02dc10fabf70 |
+| test.out | d9e88cdc9c12ac02 | d9e88cdc9c12ac02 |
+| test.err | 94638056a9848704 | 94638056a9848704 |
+| both commands rc | 0, 0 | 0, 0 |
+| sublet faults | the leaky-magic.t one (pid 241, cause 28, pc 0x3ff7c01498) | the same |
+| grader v2 | perlbench MISS, specdiff 1/2 (test.out's leaky-magic.t line) | the same |
+
+- (b)'s fault has a different ra and a smaller code window (0x3ff7e40000 against 0x3ff7e51000). That fits a
+  different, smaller binary.
+- The decode was used, as in the kit replays: on a twin without it, auipcgp is an illegal instruction.
+- **On silicon:** 8cce17865 decodes auipcgp. gbF's bare session read b5b2-auipcgp-smoke as `SV 800042B8 0 80004000
+  2B8 0 0`, with `…-gap_8cce17865.bit` resident in its chain.log; both were read here.
+
 ## What this does not show
 
 - The decode on silicon, and its synthesis: rtl's batch, after lint, the sweep and the claim-auditor.
