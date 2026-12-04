@@ -31,7 +31,10 @@ stays open is silicon-only: the per-beat cost k and the first 8-beat refill on t
 >
 > **What stands:** the measured per-miss reading is the better input, with one caveat. How much is hidden depends on
 > the workload, so the probe's P64 is a lower bound on a real program's cost per miss, not a price. The latency
-> split behind that reading is being measured in simulation. Its result goes into the ik-probe kit's RESULTS.md.
+> split is in `capstone/tests/rtl-smoke/ik-probe-bare-2026-12-04/RESULTS.md`:
+> - simulation measures the hidden part on the same trees;
+> - the refill latency comes out at about 21 cycles at 16 B and 27 at 64 B;
+> - so k is about 0.94-0.99 cycles per beat, an estimate rather than a silicon reading.
 
 ## What changes in the RTL
 
