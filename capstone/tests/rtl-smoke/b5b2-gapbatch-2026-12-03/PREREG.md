@@ -204,3 +204,52 @@ else in Amendments 1-3 holds:
 
 The Full session (gbF) is not affected: the full lifetime unit writes the pool from reset, and all 12 real b42c8c644
 captures match every class-E position.
+
+## Amendment 5 (runtime lane, 2026-12-04): a second Full session on 8cce17865 — the perl full test, and N = 2 on the long stages; before any of its boots
+
+**Why.** The Full session (RESULTS 634a3d4377e9) read perlbench only on makerand. The paper's perlbench row is the full
+test (makerand + test.pl). The long stages (g1b, gcc train01) are at N = 1 per arm.
+
+**Session gbF2, board 3, after kfast.**
+- It opens with FLASH-GAP 8cce17865 (read back), then gap-batch-bare-2026-12-03 on the 8cce17865 column. That first
+  boot is a STOP gate with no re-run, as Amendment 1 sets it.
+- Then the SPEC boots in this order, then the flash back to b42c8c644:
+
+| # | arm | image (fw_payload.bin) | sha256 | bytes | stage, grader |
+|---|---|---|---|---|---|
+| 1 | (a) CF perl full test | <hdd>/nested/b5b2/fulltest/pay-kcf-1 | d21ba0b53db1224a48475358d5dbab20f69d2173e2ad17e1ee3c4a1fe5e25e20 | 21,662,216 | B5TL1-500.perlbench_r, bound 21,600 s; graded as below |
+| 2 | (b) CF-AGP perl full test | only if a later amendment admits it, citing the compiler lane's twin EQUAL | — | — | — |
+| 3 | (a) CF-gtr | as boot 11 of gbF (this PREREG's (a) table) | 4db7ede22d62e5b51f28720453de35514ef4b5cd9f9ad54e5fb2f1eb291a41cd | 21,662,216 | gcc train01, as gbF |
+| 4 | (b) CF-AGP-gtr | as boot 12 of gbF | c59c5ac3fcb3704e8e611d7dd351e5db9f04863f4d0848ac4405f41a37b39518 | 21,662,216 | as gbF |
+| 5 | (a) CF-B5TL1-g1b | as boot 09 of gbF | 592d6e9bef95d83c51408fe739fb4a70b629dd2b1cf47525a388871360ed2f2b | 19,565,064 | as gbF |
+| 6 | (b) CF-AGP-g1b | as boot 10 of gbF | 2cc4bc4349928d1e9976b0ccb399078464d8adcc4ee51ed92a6f73277be338c2 | 19,565,064 | as gbF |
+
+**The perl full-test image** is the nested lane's CF full-test payload, unchanged. It is the payload of all three CF
+reference runs (nested-workloads 9f6d4b4fb6cc). Its sha256 was read from disk by this lane.
+- It is 21,662,216 B, over C10's 20 MB budget. C10 is overridden by the size rule, as in its three runs.
+- Its kernel is kcf: fpga-final plus the pselect6 sigset-pack loader (runtime 1d4ecda3f49f), Image 743df74020843af0.
+  The firmware is sbi-keep with KEEP_TAGS and FAST_RDTIME, on caplifive-b5b2.dtb.
+- **Boot 1 is that kernel's Tier 1 on 8cce17865, and the size proof.** It must reach /init. On failure, one re-run,
+  then STOP and flash back. The campaign's dtb has run on 8cce17865 in gbF (12 boots).
+- **Grading** is the nested lane's own:
+  - first, `SPEC_STAGE_ROOT=<hdd>/nested/b5b2/fulltest/ovl1/stage-root grade-spec-chain-v2.py UART DIR
+    B5TL1-500.perlbench_r` (grader b976d2884c8c42d5). It is expected to read MISS, exit 1, specdiff 1/2: the
+    leaky-magic.t lines, as in all three CF runs;
+  - then results-ft.py (f56047dac0156a0c) with HDD=<hdd>.
+- **The read gate is that kit's expected reading:**
+  - control rc 7;
+  - @@PSEL protected equal to native, fails=0, rc 138/138;
+  - makerand.out 539d02dc;
+  - test.out d9e88cdc, differing from SPEC's only at the leaky-magic.t lines.
+  Any other test.out is a defect of the batch and is reported.
+
+**References** (b42c8c644): perl full test CF N = 3, 13,689.40 s (boards 1, 1, 2; spread 0.20 %). This run is on board
+3, which none of them used, and the ratio names it. gtr and g1b are compared with gbF's own boots 09-12 on the same
+seal (board 1), and with the b42c8c644 references as in RESULTS.
+
+**Predictions (before any boot of this session):**
+- **P5-1.** (a) perl full test is faster than 13,689.40 s by 1.0-5.0 %. makerand read −4.9 %. F1-A's census ceiling on
+  test.pl is 0.7-1.0 %, against 2.7-3.7 % on makerand, so test.pl is expected to gain less.
+- **P5-2.** If (b) is admitted, it is faster than (a) by 1.0-3.0 % (twin count: test.pl −1.854 % instructions).
+- **P5-3.** Each gtr and g1b stage repeats gbF's reading of the same arm within ±0.3 %.
+- **P5-4.** Every hash and output reads as in the reference runs.
