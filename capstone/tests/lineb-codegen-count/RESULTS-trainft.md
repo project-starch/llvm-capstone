@@ -75,8 +75,18 @@ Dynamically that is 10.4 %, 6.1 %, 21.1 %, 23.6 % and 12.5 % of the FLU ops exec
   | gcc train01 (1,926.82 s) | 0.6-0.9 % |
   | mcf (6,367.27 s, the campaign CF mean, b5b2-campaign RESULTS) | 0.21-0.29 % |
 - The ceiling counts each (a) event once and no other stall. It is resident-only.
-- rtl's F1-A fix removes the claim for a NONLIN rs1 (b5b2-auipcgp arm (d): scc = addi). Whether every (a) event's rs1
-  is NONLIN is not read here.
+- rtl's F1-A fix removes the claim for a NONLIN rs1 (b5b2-auipcgp arm (d): scc = addi). This census does not read rs1's
+  type.
+- **The rtl lane (2026-12-03): on Line B silicon every (a) event's rs1 is NONLIN, by construction.** So the ceiling
+  above applies as computed, at resident cost.
+  - Every capability that reaches a register comes through a load, which decodes NONLIN (fmt_unpack_lane, applied
+    to load results at ex_stage.sv:1070-1074 at b42c8c644; that it yields NONLIN is the rtl lane's reading), or is an
+    FLU/DYN result derived from those.
+  - The two LINEAR producers are illegal on any synthesised Line B build:
+    - CAPTYPE: the custom-3 debug family is illegal under CAPSTONE_SUBLET_FMT unless the simulation-only
+      CAPSTONE_SIM_DEBUG_MINT is set (decoder.sv:1227-1233 at b42c8c644, read here);
+    - CAPENTER traps (the rtl lane's reading, not re-read here).
+  - SEALED blocks only MOVC's no-claim, and the (a) shape is FLU ops reading rs1.
 
 ## What this does not show
 
