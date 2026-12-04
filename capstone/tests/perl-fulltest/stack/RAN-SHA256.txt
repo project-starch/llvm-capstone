@@ -1,0 +1,5 @@
+ef6b86198e5f3d20  build-sdk.sh
+157be7db54c1c880  build-perl.sh
+9d65c308af137b2d  make-stack-ovl.py
+e65de8a692511248  twin-stack.sh
+7d330ab133687baa  chain-twin.sh

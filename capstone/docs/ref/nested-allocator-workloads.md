@@ -11889,6 +11889,57 @@ runs. So the board change does not show above each arm's spread.
 - **CF and CS ran the leaky-magic.t child's fault path, and Plain did not.** The Capstone arms' test.out keeps that
   registered one-test difference from SPEC's.
 
+### Build record: a stacked stock image for a full-test board row (written 2026-12-04 17:44 host time (+08), 09:44Z; asked by the runtime lane)
+
+This is a build and its twin check, not a measurement. Runtime asked for one CF full-test image that stacks two
+software levers on stock perl, to run as an extra full-test row on the next campaign's bitstreams. The board run and
+its pre-registration are runtime's. Scripts, identities and the twin lines are in `tests/perl-fulltest/stack/`.
+
+**What is stacked, and what is not.**
+- The CF row above runs perl-stock (`f3c8c80d`, B5TL1's own image), not the own-allocator port. So the renew2 lever
+  (fullren, −223 M against perl-full on test.pl) does not apply to it. Against stock, perl-fullren is +4,460,283,710 image
+  instructions on test.pl. It is left out, and runtime agreed.
+- **The SDK is from dev a638d7956e6b** (2e2d65981ec8 is an ancestor), built with runtime's recipe
+  (`sdk-build-traplean1.sh`'s options, llvm-c9). It carries musl 0001-0015, the virtual libc at -O2, and the
+  word-grouped copy tails.
+- **libc's extra flags:** `-fomit-frame-pointer -mllvm -capstone-direct-calls -fjump-tables`, through
+  MUSL_CAPSTONE_EXTRA_CFLAGS. The compiler lane confirmed this is how its libc-flags arm passed them; its tree was
+  afeace3b2e0d, not dev.
+  - A control SDK without the two flags was built beside it.
+  - 1,051 of 1,349 libc objects differ.
+  - The runtime and builtins archives are byte-equal (`c2f2a51c…`, `70a54a20…`).
+- **perl** is B5TL1's own tree, compiled and linked with its own compile.txt and link.txt, so B5TL1's flags. Only the
+  compiler driver changes: an SDK directory holding B5TL1's sdk.json codegen unchanged, with dev's archives, dev's
+  link.ld (which adds a 2 KiB gp tail margin) and dev's capstone-cc.
+  - dev's own sdk.json is not used. Its codegen now bakes in arm flags, among them
+    `-capstone-shrinkto-end-adjust=0`, where B5TL1's compile lines say `=1`.
+- Images:
+  - perl-dcj (stacked): `814c8fbc16952792`;
+  - perl-base (the dev SDK without the libc flags, built but not twinned): `cdd4cdac6cbc757a`.
+  - Both scans read ILLEGAL=0.
+- auipcgp is not in it.
+
+**Payloads** (`fulltest/make-payload-ft.sh`, unchanged):
+- The overlay is `ovl1/cf` with only the stage image and plan.json changed, which records the new image. Every other
+  file is asserted byte-identical.
+- CF on kcf: `36071a8b16f6f7a4`. CS on kcs: `16da1bd62b8c8a6e`. Both are 21,662,216 B.
+- The kernels' vmlinux.o .text equal pay-kcf-1's (`c63b0244`) and pay-kcs-1's (`5473e873`).
+- The embedded FDT is the same 3,518 B (`072ae3cc`) in all four payloads.
+- The grader root is `stack/stage-root-dcj`. The stage is still `B5TL1-500.perlbench_r`.
+
+**Twin check** (`stack/twin-stack.sh`, fulltest/twin-ft.sh with the new overlay and root; 08:53-09:43Z):
+
+| twin | psel | makerand.out | test.out | fault | makerand + test.pl (s) |
+|---|---|---|---|---|---|
+| stk-cf (qemu-crv) | protected = native, rc 138 / 138 | = SPEC's | `d9e88cdc` | 1 pid, cause 28 at 0x3ff7c01780, `.perl-native` | 52.33 + 1,594.18 |
+| stk-cs (spatial QEMU) | as CF | = SPEC's | `d9e88cdc` | as CF | 51.30 + 1,230.87 |
+
+- Both read as runtime asked: makerand.out equals SPEC's, and test.out is `d9e88cdc`. Its diff from SPEC's is the
+  leaky-magic.t lines only, equal to t-full's apart from the stage label.
+- **The leaky-magic fault's pc moved** from 0x3ff7c01498 to 0x3ff7c01780, because the image's code layout changed.
+  Gates or readers keyed to the old pc must take the new one for this image.
+- Twin seconds follow host load and are not a cost reading.
+
 ## The security corpus on Line B (2026-12-01; instruments and result lines in `tests/corpus-lineb/`)
 
 The paper's security corpus is 159 cases in 9 applications (`\qeSecurityCases`). Per application, nested-allocator

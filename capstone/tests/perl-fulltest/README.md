@@ -37,3 +37,17 @@ Line B" gives the decisions, the twin readings and the board pre-registration. P
 
 **Twin times are not cost readings.** These twins run without -icount, so their seconds follow the host's load (CF's
 test.pl 1,602 s and CS's 1,231 s on one kernel family). The board's seconds are predicted from silicon, not from them.
+
+## `stack/`: the stacked stock image for a full-test board row (2026-12-04)
+
+This is the build record in the lane doc's section "Build record: a stacked stock image for a full-test board row". It
+contains stock perl (B5TL1's tree and flags), a dev a638d7956e6b SDK, and libc built with `-capstone-direct-calls
+-fjump-tables`.
+- `build-sdk.sh` builds the SDK. `STACK_LIBC_FLAGS` builds the control without the two flags.
+- `build-perl.sh` builds perl-dcj and the perl-base control.
+- `make-stack-ovl.py` makes the overlay and the grader root.
+- `twin-stack.sh` and `chain-twin.sh` run the two twin replays.
+- `results-stack.txt` has the archive, image and payload identities, the musl series, and both twins' result lines.
+
+The copies replace the account's paths with `<hdd>/`, so they do not run as committed. `RAN-SHA256.txt` gives the
+sha256 prefixes of the files as they ran.

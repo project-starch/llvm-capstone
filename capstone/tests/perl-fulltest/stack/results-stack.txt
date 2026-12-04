@@ -1,0 +1,140 @@
+# stacked stock perl full-test image (nested lane, 2026-12-04): build identities and twin result lines. Paths are <hdd>.
+## SDK archives (stack/sdk-dcj: libc with -capstone-direct-calls -fjump-tables; stack/sdk-base: without)
+e12e496e2562886ef287542c66aefeeb3fcd377fbb8343ea986db83b27d0a641  sdk-dcj/libc/libc-capstone-virtual.a
+c2f2a51c7a9dfa6687adcec4ecdb60d8ed723515b3eabe74ea92241a6258d184  sdk-dcj/sdk/libapplication-runtime.a
+70a54a204073e0217737d55183ae0f4c0043a2c5b6c2528e34aa8063ecf33417  sdk-dcj/sdk/libcapstone-application-builtins.a
+00bd1b7471e73f11fb221cd419ea93d04b14dff2c14335ee784516a5924fa737  sdk-base/libc/libc-capstone-virtual.a
+c2f2a51c7a9dfa6687adcec4ecdb60d8ed723515b3eabe74ea92241a6258d184  sdk-base/sdk/libapplication-runtime.a
+70a54a204073e0217737d55183ae0f4c0043a2c5b6c2528e34aa8063ecf33417  sdk-base/sdk/libcapstone-application-builtins.a
+7aa4cb44e61a808ef63e15b5a3e3ccf6341fdbd50da1024f6cd820c8d8803d71  link.ld (dev a638d7956e6b)
+musl series in the prepared tree (sdk-dcj):
+  a00d993d04e4845b93bb8843b65f8931d6dc32e5c101e67f19f8b4b8845b0e0f  0001-stdio-buffer-8-kib.patch
+  27dfa795f7d6c335718635481d7ade12230cf3c7af9d674dcc9454e3ddd60d8c  0002-dirent-buffer-32-kib.patch
+  210ad66361e98be8ab023df6b77f3f782b4ff6a700c0db48bf17642a6d1323dd  0003-no-cloexec-fcntl-after-o-cloexec-open.patch
+  5d252d7a91517ce835f83c06456fa9379c43709c8d57e55731d463489350fe10  0004-pselect-mask-stays-a-capability.patch
+  d09e998b2da290b59c9c3a108f5d4e7694dd39234caef8ce228e1a96a1cd00d2  0005-fcntl-lock-argument-stays-a-capability.patch
+  bb44af62825487a721b8a9d1d20eb9f9b02f006418277a026e601df8afcf7417  0006-pthread-cond-capability-layout.patch
+  85ed5890d1f5931608e65b67f3fd40500f9a5e192fabbfba58d4149c9e6d087b  0007-pthread-attr-stack-pointer.patch
+  a844667de3b4d0c7dce4391e63db805dd42eb0fb260f0dcd9aa7dd0ca29540d9  0008-prctl-name-pointer.patch
+  394a19df28ab368f7f79dc41c9b95b356ad273e8f355d5de2502d0e5276003af  0009-virtual-mallocng-capabilities.patch
+  e50d44ea9372d3982bb05bcde38788a8420b169aa58fa03dc507ea331cc3d45f  0010-virtual-mallocng-meta-area-at-once.patch
+  aecef59c4dcb96a7f74197c7f49c6c5a8f6e2e8cfb06b256c306b46f37edf0fb  0011-linux-trap-startup.patch
+  13ffcac9d28198c340236d874d91051b3d6454d3cfc0d47a6bf9bf7316a0de3d  0012-virtual-mallocng-grow-mmapped-chunks-in-place.patch
+  b91715a9f4257a4f9952a9241ad3841b8ad3c999fbb2a351012cce435b358104  0013-virtual-mallocng-one-call-malloc.patch
+  5910a164979ed4c7c4b498fb41036865e3fe759f5969ad9d558ac5a149cc2309  0014-virtual-mallocng-get-meta-inline.patch
+  55fa9491bbea4a3e46946ce30b09ed7e78d9a6bd146472339649a2c158674cfb  0015-virtual-mallocng-calloc-and-unlock-without-redundant-work.patch
+build-sdk.log: BEGIN 2026-12-04 16:49:16 clang clang version 22.0.0git (llvm-capstone 29027126f39b8b19c43e27017c12ccbf7300b36d) tree a638d7956e6b6476ca362fd646d6717f8d963195
+build-sdk.log: surveyed       1349 files (169 foreign-arch sources excluded)
+build-sdk.log: compiled       1349
+build-sdk.log: failed         0   (100.0% ok)
+build-sdk.log: END 2026-12-04 16:49:33
+## perl images (stack/exes)
+814c8fbc16952792e7cd216502b6f79c83b2e40042b4b3253faf13f7d73a1d8e  perl-dcj.strip.dom
+d97ec994bd1bad3ad7b329131d74e5195bfda762ec0a730e96325e18d21c8301  perl-dcj.full
+cdd4cdac6cbc757a2b4205a4db988385f82b9b9c74fc09a3acd20ed197f8734b  perl-base.strip.dom
+3bd7b531c439205070041813ff7bc049d1fd193526f60abef0a522785ca484af  perl-base.full
+build-perl.log: perl-dcj 69 compiles; strip 814c8fbc16952792 full d97ec994bd1bad3a; scan rc=0 <hdd>/nested/b5b2/stack/exes/perl-dcj.full: words32=392246 parcels16=146188 ILLEGAL=0 DELIN=0 CDERIVE
+build-perl.log: perl-base 69 compiles; strip cdd4cdac6cbc757a full 3bd7b531c4392050; scan rc=0 <hdd>/nested/b5b2/stack/exes/perl-base.full: words32=394210 parcels16=146188 ILLEGAL=0 DELIN=0 CDERIV
+build-perl.log: PERL-DONE
+## payloads (SHA256SUMS)
+pay-kcf-dcj: 36071a8b16f6f7a48e5202f3dea5cd06095b1a4b9b151deb9bd8d8cd6d38d54e  fw_payload.bin
+pay-kcf-dcj: ef1abbde35b5382da020ab8bcc518922a6a86e1706c8bb84eea87a54859ae81c  Image
+pay-kcf-dcj: 2d094b40799fb1fe945c9ef60f567e9a9b2c55dc79c9f4c4477f22c9057fb156  overlay.cpio
+pay-kcf-dcj: f49849286b264d96d7a034cede00f06ec26b8d2d6d515959123f59d03ff239b6  initramfs.cpio
+pay-kcf-dcj: c63b02447a9b572c13fdf33ec69b5d3559ba04accbe6cda58f0cd448f0e1b6c6  v.text.bin
+pay-kcf-dcj: 410d6f36805be3e78e13350a11d364b71bc54e22004c932b698bf9f2bca2b37a  v.head.text.bin
+pay-kcf-dcj: fw_payload.bin 21662216 bytes
+pay-kcf-dcj: kcf fw_payload.bin 36071a8b16f6f7a4 bytes 21662216 keep=y fast-path-refs=2 Image ef1abbde35b5382d text c63b02447a9b572c head 410d6f36805be3e7
+pay-kcs-dcj: 16da1bd62b8c8a6e7a59dbf2d86b94b34bcf15f40a3995dac9c69237df45027c  fw_payload.bin
+pay-kcs-dcj: fe120d0484b0c95758fa763d341fff2af29280d9ff50a7ed3796fa93675d27a6  Image
+pay-kcs-dcj: 2d094b40799fb1fe945c9ef60f567e9a9b2c55dc79c9f4c4477f22c9057fb156  overlay.cpio
+pay-kcs-dcj: f49849286b264d96d7a034cede00f06ec26b8d2d6d515959123f59d03ff239b6  initramfs.cpio
+pay-kcs-dcj: 5473e873e5fb05208356daa68fec8b49582e25718ee8579f7a016965e7ba1253  v.text.bin
+pay-kcs-dcj: 410d6f36805be3e78e13350a11d364b71bc54e22004c932b698bf9f2bca2b37a  v.head.text.bin
+pay-kcs-dcj: fw_payload.bin 21662216 bytes
+pay-kcs-dcj: kcs fw_payload.bin 16da1bd62b8c8a6e bytes 21662216 keep=y fast-path-refs=2 Image fe120d0484b0c957 text 5473e873e5fb0520 head 410d6f36805be3e7
+## twin stk-cf: boot.log sha256 acf455555fce0208; verdict BOOT: EOF
+ea5c05f31d93feb2a57746524f3c394c7f3b1755328e04af177a588e0f847f80  <hdd>/qemu-crv/build/qemu-system-riscv64
+ef1abbde35b5382da020ab8bcc518922a6a86e1706c8bb84eea87a54859ae81c  <hdd>/nested/b5b2/stack/pay-kcf-dcj/Image
+628c8c468667e6fd9606428ec30c89e9f2843b3657bf476fe0530a4564a6abe1  <hdd>/nested/b5b2/stack/twin-stk-cf/initramfs.cpio.gz
+1d6c39c732376cbae72195b5bd5d4c4a24a2bdda68cb927328449080b151fbac  <hdd>/nested/b5b2/stack/twin-stk-cf/boot.py
+capture sha256 acf455555fce0208
+okTRAPTEST: control smoke.dom rc=7
+@@PSEL native PSEL select 1 errno=0 isset=1
+@@PSEL native PSEL pselect-timeout 0 errno=0 mask-kept=1
+@@PSEL native PSEL pselect-masked 0 errno=0
+@@PSEL native PSEL before-unmask fails=0
+@@PSEL native User defined signal 1
+@@PSEL native rc=138
+@@PSEL protected PSEL select 1 errno=0 isset=1
+@@PSEL protected PSEL pselect-timeout 0 errno=0 mask-kept=1
+@@PSEL protected PSEL pselect-masked 0 errno=0
+@@PSEL protected PSEL before-unmask fails=0
+@@PSEL protected User defined signal 1
+@@PSEL protected rc=138
+TRAPTEST: stage B5TL1-500.perlbench_r bound 21600s
+@@SPEC-END 0 run capstone-lifetimes 0 rc=0 up0=4.31 up1=56.64 sys=0,0,0 nbench=0  ::
+@@SPEC-END 1 run capstone-lifetimes 1 rc=0 up0=56.99 up1=1651.17 sys=0,0,0 nbench=0  ::
+TRAPTEST: stage B5TL1-500.perlbench_r rc=0
+TRAPTEST: done
+grade: C AS PREDICTED: okTRAPTEST: control smoke.dom rc=7
+grade: S B5TL1-500.perlbench_r MISS: QSTEP rc=0; read rc=1
+grade: READ 500.perlbench_r test capstone-lifetimes: 2/2 commands ended, rc!=0: 0, hashes 560, in-band 4, specdiff 1/2 PASS
+grade: run0: rc 0 52.33 s instret None cycles None entries None peak_pages None nodes None collections None (bench line NOT fresh)
+grade: run1: rc 0 1594.18 s instret None cycles None entries None peak_pages None nodes None collections None (bench line NOT fresh)
+grade: specdiff FAIL: SPEC/benchspec/CPU/500.perlbench_r/data/test/output/test.out test.out :: '--no leader found\n                                                     ^\n0318:  All tests successful.\n
+sublet: fault lines 2, distinct pids 1
+  fault pid 241 cause=28 pc 0x3ff7c01780 comm .perl-native
+makerand.out 539d02dc10fabf70 43841 B; SPEC 539d02dc10fabf70 43841 B; EQUALS SPEC's
+test.out d9e88cdc9c12ac02 15572 B; SPEC b41ee90a9ea04241 15555 B; DIFFERS from SPEC's
+  diff: --- SPEC
+  diff: +++ B5TL1-500.perlbench_r
+  diff: @@ -130 +130 @@
+  diff: -t/op/leaky-magic ............................ ok
+  diff: +t/op/leaky-magic ............................ FAILED--no leader found
+  diff: @@ -318 +318 @@
+  diff: -All tests successful.
+  diff: +	op/leaky-magic.t
+## twin stk-cs: boot.log sha256 16fe0505045575b5; verdict BOOT: EOF
+d52ea2af3597405d30579a1a2324227ff22e95a620c59f3323e868faff1bdd88  <hdd>/c4/spatial-gates/qemu-on.sh
+fe120d0484b0c95758fa763d341fff2af29280d9ff50a7ed3796fa93675d27a6  <hdd>/nested/b5b2/stack/pay-kcs-dcj/Image
+628c8c468667e6fd9606428ec30c89e9f2843b3657bf476fe0530a4564a6abe1  <hdd>/nested/b5b2/stack/twin-stk-cs/initramfs.cpio.gz
+1d6c39c732376cbae72195b5bd5d4c4a24a2bdda68cb927328449080b151fbac  <hdd>/nested/b5b2/stack/twin-stk-cs/boot.py
+761555b3000bedf64dd198cfc9abbf641c7d66f4584b1c0fad324725a1f2b9dc  <hdd>/c4/qemu-spatial/build/qemu-system-riscv64
+capture sha256 16fe0505045575b5
+okTRAPTEST: control smoke.dom rc=7
+@@PSEL native PSEL select 1 errno=0 isset=1
+@@PSEL native PSEL pselect-timeout 0 errno=0 mask-kept=1
+@@PSEL native PSEL pselect-masked 0 errno=0
+@@PSEL native PSEL before-unmask fails=0
+@@PSEL native User defined signal 1
+@@PSEL native rc=138
+@@PSEL protected PSEL select 1 errno=0 isset=1
+@@PSEL protected PSEL pselect-timeout 0 errno=0 mask-kept=1
+@@PSEL protected PSEL pselect-masked 0 errno=0
+@@PSEL protected PSEL before-unmask fails=0
+@@PSEL protected User defined signal 1
+@@PSEL protected rc=138
+TRAPTEST: stage B5TL1-500.perlbench_r bound 21600s
+@@SPEC-END 0 run capstone-lifetimes 0 rc=0 up0=3.97 up1=55.27 sys=0,0,0 nbench=0  ::
+@@SPEC-END 1 run capstone-lifetimes 1 rc=0 up0=55.58 up1=1286.45 sys=0,0,0 nbench=0  ::
+TRAPTEST: stage B5TL1-500.perlbench_r rc=0
+TRAPTEST: done
+grade: C AS PREDICTED: okTRAPTEST: control smoke.dom rc=7
+grade: S B5TL1-500.perlbench_r MISS: QSTEP rc=0; read rc=1
+grade: READ 500.perlbench_r test capstone-lifetimes: 2/2 commands ended, rc!=0: 0, hashes 560, in-band 4, specdiff 1/2 PASS
+grade: run0: rc 0 51.3 s instret None cycles None entries None peak_pages None nodes None collections None (bench line NOT fresh)
+grade: run1: rc 0 1230.87 s instret None cycles None entries None peak_pages None nodes None collections None (bench line NOT fresh)
+grade: specdiff FAIL: SPEC/benchspec/CPU/500.perlbench_r/data/test/output/test.out test.out :: '--no leader found\n                                                     ^\n0318:  All tests successful.\n
+sublet: fault lines 2, distinct pids 1
+  fault pid 241 cause=28 pc 0x3ff7c01780 comm .perl-native
+makerand.out 539d02dc10fabf70 43841 B; SPEC 539d02dc10fabf70 43841 B; EQUALS SPEC's
+test.out d9e88cdc9c12ac02 15572 B; SPEC b41ee90a9ea04241 15555 B; DIFFERS from SPEC's
+  diff: --- SPEC
+  diff: +++ B5TL1-500.perlbench_r
+  diff: @@ -130 +130 @@
+  diff: -t/op/leaky-magic ............................ ok
+  diff: +t/op/leaky-magic ............................ FAILED--no leader found
+  diff: @@ -318 +318 @@
+  diff: -All tests successful.
+  diff: +	op/leaky-magic.t
