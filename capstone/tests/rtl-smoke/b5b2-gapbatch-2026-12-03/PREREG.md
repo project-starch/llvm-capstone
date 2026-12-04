@@ -324,3 +324,14 @@ back, two more:
 - **P7-2.** CS perl full test (a) on 56a2b305f is faster than 13,230.42 s by 1.0-5.0 %.
 - **P7-3.** CS-x264w (a) on 56a2b305f is within −2.0 to +0.3 % of 32,675.18 s.
 - P5-1 and P5-2 stand.
+
+## Amendment 8 (runtime lane, 2026-12-04): the CS perl full test moves to board 1; before any of its boots
+
+Board 1 is free from tsCF250's end (about 08:30Z) until the next-bitstream seals land (about 14-15Z). So Amendment 7's
+gbS2 boot 13, the CS perl full test on 56a2b305f (pay-kcs-1, c690e2a8…), runs there as its own session **gbS3**:
+- FLASH-GAP 56a2b305f, then gap-batch-bare on the 56a2b305f column under the corrected kit (bec5a9d2699a, class U per
+  column). It is the STOP gate, as in Amendment 4.
+- Then the CS perl full test, graded and gated as Amendment 7 says.
+- Then the flash back to 14f2ef81a.
+
+gbS2 on board 2 keeps its 12 boots plus boot 14 (CS-x264w), without boot 13. P7-2 applies to gbS3.
