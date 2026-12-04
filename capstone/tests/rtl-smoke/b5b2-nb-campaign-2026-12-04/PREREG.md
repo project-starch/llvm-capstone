@@ -123,3 +123,31 @@ The compiler lane's review of this PREREG raised three points, and they are take
   - **CR1.** ON is faster than OFF on gcc train01 by 1.0-3.5 %, KG's band.
 
 The seal amendment is therefore Amendment 2.
+
+## Amendment 2 (runtime lane, 2026-12-04): the nb-plain seal; before any nb-plain boot
+
+nb-plain 02aef4d75 — sha256 465916d46b59c273269f620e52df66ace479241206889e6d0a0ad8bc91617082
+
+- **The seal.** It is the rtl lane's, graded PASS on every pre-registered Plain build key (land/rtl-nb-scope scope note):
+  - capstone-ariane nb-plain 02aef4d75a175ef8a60f93a005b7377c6895c2df, i.e. c2733742c + a 512-bit I$ line, nothing
+    Capstone-specific;
+  - 11,443,722 B;
+  - WNS clk_out1 +12.328 ns (band [+7.49, +14.97]), TNS 0;
+  - placed LUT 73,251, FF 43,294, RAMB36 +48 exactly;
+  - 0 routing errors, routed loops 0, congestion 4.
+  The synth artefact tarball synth-02aef4d75a17-exit0.tar.gz has sha256 07e83ba9…c814; the bit inside has the same
+  hash.
+- **The flash.** The sha256 is recomputed locally before the flash, and the resident name is read back after.
+  - The flash-back is to 8db8f9cda.
+  - Fallback: c2733742c or 8db8f9cda.
+- **First boot (bare), from image sims on nb-plain.** It is a STOP gate, with no re-run except a load that never starts:
+  1. **sstc-board as the smoke control:** exactly 0x600d 0xd. p3 is recorded and must lie in [0, 63]. Image
+     b91a982d912c1458, rec 0x80003000, from the crevoke-sstc-exp-2026-12-01 kit.
+  2. **ik-probe:** land/rtl-ikprobe 7c878b9de413, `grade-ik-probe.py <session> 02aef4d75`. The instret sums are exact,
+     and the C24 misses per rep must lie in [384, 416]. That proves the 64-B line is resident.
+- **Then the SPEC boots,** in the order PREREG and Amendment 1 set: PLM-g4mk, PLM-g2i, PLM gtr, PLM-g1b, PLM-ft and
+  PLM-x264b, then g4mk, g2i and gtr again. Each is graded by its own kit's Plain grader. PLM-x264b is graded with the
+  board lane's Plain x264w grader (llvm-capstone board-nb-plain-x264-grader 28c45a4feb9c, sha16 f08daef953bbc953).
+- **The Linux Tier 1** is boot 01 (PLM-g4mk); it must reach /init. The first 21.66 MB image (PLM gtr) is the size proof.
+
+nb-full and nb-spatial follow in Amendments 3 and 4.
