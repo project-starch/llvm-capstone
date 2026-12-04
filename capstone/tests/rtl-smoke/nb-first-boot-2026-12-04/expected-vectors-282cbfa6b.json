@@ -123,5 +123,142 @@
   ],
   "sim_rtl": "282cbfa6b (dirty=no)",
   "sim_retired": 9954672
+ },
+ "crvc": {
+  "sha256": "99b30442d10b31f7f4d26f8b6b1052b2b9af274cba3aa34d0c8085baed018b5d",
+  "board_rec": "0x8000c000",
+  "sr": 5,
+  "vector": [
+   "0x0",
+   "0x3",
+   "0x2",
+   "0x40",
+   "0x1"
+  ],
+  "sim_rtl": "282cbfa6b",
+  "sim_retired": 9874279,
+  "sim_run": "kitnbs"
+ },
+ "crvc-sret": {
+  "sha256": "8e501ceef3965d78e5297ca554f68e62d3155b28acfbc47b07505376d8b35ff4",
+  "board_rec": "0x8000c000",
+  "sr": 5,
+  "vector": [
+   "0x0",
+   "0x3",
+   "0x2",
+   "0x40",
+   "0x1"
+  ],
+  "sim_rtl": "282cbfa6b",
+  "sim_retired": 9873908,
+  "sim_run": "kitnbs"
+ },
+ "crvc-off": {
+  "sha256": "481371a967a7dd68157d57a6f81327f7e571632dfd74f7f21f6c3fb5f46439ec",
+  "board_rec": "0x8000c000",
+  "sr": 5,
+  "vector": [
+   "0x0",
+   "0xa",
+   "0x2",
+   "0x0",
+   "0x0"
+  ],
+  "sim_rtl": "282cbfa6b",
+  "sim_retired": 9876591,
+  "sim_run": "kitnbs"
+ },
+ "crvc-smode": {
+  "sha256": "4edd3e40eba5fb92c9095a07518fc619a113dddf19503e74accdfdbb1c5624d0",
+  "board_rec": "0x8000c000",
+  "sr": 5,
+  "vector": [
+   "0x0",
+   "0xa",
+   "0x2",
+   "0x0",
+   "0x1"
+  ],
+  "sim_rtl": "282cbfa6b",
+  "sim_retired": 1876438,
+  "sim_run": "kitnbs3"
+ },
+ "sstc-board": {
+  "sha256": "b91a982d912c14581157eac25f8beeb6520862fc84a01813cab7d6c06af9f4ac",
+  "board_rec": "0x80003000",
+  "sr": 3,
+  "vector": [
+   "0x600d",
+   "0xd",
+   "0x1"
+  ],
+  "sim_rtl": "282cbfa6b",
+  "sim_retired": 9983455,
+  "sim_run": "kitnbs3",
+  "range": {
+   "3": [
+    "0x0",
+    "0x3f"
+   ]
+  }
+ },
+ "ik-probe": {
+  "sha256": "a4eb7a88ad04eb36ff9c254fb66b65b328628c4ec733ee06c01617892b7f982b",
+  "board_rec": "0x800130c0",
+  "sr": 21,
+  "vector": [
+   "0x76110",
+   "0xc030",
+   "0xc00",
+   "0x73878",
+   "0x60068",
+   "0x18048",
+   "0xc030",
+   "0x8",
+   "0xc478",
+   "0x420",
+   "0xc462f",
+   "0x14030",
+   "0x1403",
+   "0xc0a16",
+   "0xa01d7",
+   "0x60646",
+   "0x14030",
+   "0x714",
+   "0x51d5d",
+   "0x396b8",
+   "0x8"
+  ],
+  "sim_rtl": "282cbfa6b",
+  "sim_retired": 3344960,
+  "sim_run": "kitnbs3",
+  "class_r_positions_1based": [
+   1,
+   4,
+   5,
+   6,
+   9,
+   10,
+   11,
+   13,
+   14,
+   15,
+   16,
+   18,
+   19,
+   20
+  ],
+  "range": {
+   "3": [
+    "0xc00",
+    "0xd00"
+   ],
+   "8": [
+    "0x0",
+    "0x20"
+   ]
+  },
+  "rule_basis": "ik-probe-bare-2026-12-04: instret sums (p2, p7, p12, p17) and REPS (p21) exact; C24 misses in [384, 416] per rep x 8 at a 64-byte line (p3); W24 misses <= 4 per rep x 8 (p8). P and k come from that kit's grade-ik-probe.py."
  }
 }

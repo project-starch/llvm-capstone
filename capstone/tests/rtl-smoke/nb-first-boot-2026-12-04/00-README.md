@@ -18,6 +18,7 @@ The record and the build keys are in llvm-capstone `capstone/docs/plans/2026-12-
 - `expected-vectors-<tree>.json` carries the same for `grade-nb-kit.py`.
 - `grade-selftest.py` drives every branch of the grader.
 
-**Not yet graded:** the four CRVC images (new here, built by `build-crvc.sh` from `tests/b5b2-crvc.S`, which is the
-CRVC test at nb-full), sstc-board, crevx1-4 and crevwin-*. Their vectors are appended to the JSON files in a later
-commit, pushed before any of them runs. The grader refuses an image that has no entry.
+**Graded since Amendment 1 (PREREG.md):** the full list. nb-full adds the four CRVC images (new here, built by
+`build-crvc.sh` from `tests/b5b2-crvc.S`, which is the CRVC test at nb-full), sstc-board, ik-probe, crevx1-4 and
+crevwin-*; nb-spatial adds the CRVC four, sstc-board and ik-probe. `grade-nb-kit.py <session> <tree> --all` grades
+them. With no image named, only the minimum set is graded. The grader refuses an image that has no entry for the tree.
