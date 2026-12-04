@@ -211,3 +211,21 @@ nested-workloads 953eb595096c):
 first.
 
 nb-full follows in Amendment 5.
+
+## Amendment 5 (runtime lane, 2026-12-04): the nb-spatial first-boot kit; before any nb-spatial boot
+
+**The kit** is the rtl lane's nb first-boot kit, minimum set: llvm-capstone land/rtl-nb-scope 0b68db84f6a9, folder
+capstone/tests/rtl-smoke/nb-first-boot-2026-12-04/.
+- **Images:** sublet-life (the control), then b5b2-f1hazard, b5b2-f2ldc and b5b2-auipcgp-smoke, byte-identical to the
+  gap kit's.
+- **Expected vectors:** expected-vectors-282cbfa6b.json, taken from image simulations on the sealed tree.
+- **Grader:** grade-nb-kit.py. Its PASS line is `NBK 282cbfa6b PASS (4 images)`.
+The kit folder's PREREG governs how the kit is read.
+
+**Gate for nb-spatial P1.** The nb-spatial stages run only if the kit grades PASS. Otherwise the session stops and
+flashes back to 14f2ef81a.
+
+**The rest of the full kit list** comes in a later amendment of the kit folder, before any of those images runs: CRVC x4,
+sstc-board, crevx, crevwin.
+
+nb-full's seal, kit and extra rows follow in Amendment 6. They are G-CRVCAGP-K and pay-kcf-dcj.
