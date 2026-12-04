@@ -269,3 +269,12 @@ reading, not a gate.
    - stage B5TL1-500.perlbench_r, bound 21,600 s;
    - grade and read gate as for pay-kcs-dcj in Amendment 4;
    - no prediction. It is one stacked lever against pay-kcf-1 on the same seal.
+
+## Amendment 7 (runtime lane, 2026-12-04): the order of nb-full P2's extra rows; before any nb-full boot
+
+Amendment 6 said "appended after CF-B5TL1-x264w". That would make G-CRVCAGP-K the 23,759,368 B size proof, which
+Amendment 3 gives to G-LSHOFFL-K.
+
+nb-full P2 runs in this order: CF-ft (a), CF-B5TL1-x264w, G-LSHOFFL-K, G-CRVCBN-K, G-CRVCAGP-K, pay-kcf-dcj.
+G-CRVCAGP-K runs only if G-LSHOFFL-K reads, the same rule as for G-CRVCBN-K. This is the board lane's arming. Nothing
+else in Amendment 6 changes.
