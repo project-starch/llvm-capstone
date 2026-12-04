@@ -10,7 +10,7 @@ flash.
 
 | stage | reference | 0022 kernel | Δ |
 |---|---|---|---|
-| perlbench makerand | 277.297 (campaign CF, board 1, N = 3) | 274.29, 274.70 → 274.50 | −1.01 % (cross-board) |
+| perlbench makerand | 277.610 (campaign CF, board 1 Phase A, N = 3) | 274.29, 274.70 → 274.50 | −1.12 % (cross-board) |
 | lbm | 1,015.54 (campaign CF, board 3, N = 3) | 1,015.59 | 0.00 % |
 | nab | 727.44 | 727.23 | −0.03 % |
 | xz | 4,694.98 | 4,688.04 | −0.15 % |
@@ -21,7 +21,7 @@ flash.
 - **K1 holds.** Every hash equals the campaign's.
 - **K2 (x264w) is not tested:** that boot was withdrawn.
 - **K3 holds on lbm, nab, xz and mcf,** all within ±0.15 % on the same board (band ±0.4 %, xz −1.0 to +0.4 %).
-  perlbench reads −1.01 %, outside ±0.4 %. But its reference is board 1's, and board 3 has no b42c8c644 CF g4mk row on
+  perlbench reads −1.12 %, outside ±0.4 %. But its reference is board 1's, and board 3 has no b42c8c644 CF g4mk row on
   the stock kernel, so the board offset is not separable. Not attributed.
 - **K4 holds:** no stage is slower.
 
