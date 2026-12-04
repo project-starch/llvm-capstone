@@ -13,6 +13,26 @@ excess. **The functional gate passes in simulation.** P1's variant was withdrawn
 B those two, the R-77 ordering pair and the whole 95-test sweep show no value difference, and lint is at baseline. What
 stays open is silicon-only: the per-beat cost k and the first 8-beat refill on the board.
 
+> **RETRACTION (2026-12-05): the "24 + 6k" pricing below is withdrawn.** Silicon read ik-probe (llvm-capstone
+> land/rtl-ikprobe, PREREG 7c878b9de413):
+> - P16 is 18.18 cycles per refill on b42c8c644;
+> - P64 is 12.24 on both 8b8bb0ae8 and 02aef4d75.
+>
+> A 64-byte miss cost *less* per refill than a 16-byte one, and a cold 24 KiB pass cost 4,688 cycles against 27,947.
+> - **What was wrong:** the note equated a miss's cost with its refill latency. The core sees only the *exposed*
+>   stall, the latency minus what the instruction queue hides.
+> - **Why the hiding grows with the line:** on a 2.0-CPI stream the front end runs ahead. At 64 B (16 instructions
+>   per line) the queue is full when the next miss issues. At 16 B (4 per line) misses come back to back.
+> - **So "k = (P64 - P16) / 6"** reads k minus the change in hiding, not the cost of a beat. Its −0.99 is not a
+>   per-beat cost.
+>
+> **Void:** the k table under "What the model's figures become at that penalty", the break-even 3.4 / 4.8, and the
+> 670 s / 340 s in the short answer.
+>
+> **What stands:** the measured per-miss reading is the better input, with one caveat. How much is hidden depends on
+> the workload, so the probe's P64 is a lower bound on a real program's cost per miss, not a price. The latency
+> split behind that reading is being measured in simulation. Its result goes into the ik-probe kit's RESULTS.md.
+
 ## What changes in the RTL
 
 One line: `CVA6ConfigIcacheLineWidth` 128 → 512 in `core/include/capstone_cv64a6_imafdc_sv39_config_pkg.sv`. The
