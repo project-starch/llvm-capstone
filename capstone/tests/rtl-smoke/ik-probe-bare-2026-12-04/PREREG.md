@@ -87,10 +87,23 @@ and ev15. Then REPS.
    | nb-plain 02aef4d75 (64 B) | stock, delay 0 | 98,520 / 49,200 / 3,072 | 8 | 5,120 / 1,808 | 384 |
    | c2733742c (16 B) | stock, delay 0 | 110,704 / 49,200 / 12,304 | 16 | 20,492 / 7,118 | 1,538 |
    | b42c8c644 (16 B; gap-wt d1bada358, core = b42c8c644) | Capstone, S12_MEM_DELAY 12 | 676,320 / 49,200 / 12,304 | 8 | 20,492 / 7,087 | 1,538 |
+   | eb0eed044 (16 B), run comb-wt .sup/kiteb0 | Capstone, S12_MEM_DELAY 12 | 676,320 / 49,200 / 12,304 | 8 | 20,492 / 7,087 | 1,538 |
+   | nb-full 8b8bb0ae8 (64 B), run nbf-wt .sup/kitnbf3 | Capstone, S12_MEM_DELAY 12 | 483,600 / 49,200 / 3,072 | 8 | 5,123 / 1,812 | 384 |
+   | nb-spatial 282cbfa6b (64 B), run nbs-wt .sup/kitnbs3 | Capstone, S12_MEM_DELAY 12 | 483,600 / 49,200 / 3,072 | 8 | 5,123 / 1,812 | 384 |
 
    The instret sums are 49,200 / 49,200 / 81,968 / 81,968 on every row, Plain and Capstone harness alike:
    expected-vector.json. With the 12-cycle beat, b42c8c644's sim P is (676,320 - 99,472) / (12,304 - 8) = 46.9 cycles. In simulation P is the testbench's per-beat
    cost, not silicon's. Only the instret sums and the miss bands transfer.
+   - The three rows below b42c8c644's were added 2026-12-04, after the next-bitstream seals were graded and before any
+     board run of this image on them. Each is an image sim of the kit's ELF on that tree, rtl dirty=no, time_out
+     20,000,000 (eb0eed044) or 8,000,000 (the nb seals); the image spins after about 2.45 M cycles.
+   - eb0eed044's row equals b42c8c644's in every column.
+   - nb-full's and nb-spatial's rows are identical to each other and read the 64-byte band (384 per rep). Their sim P
+     is 125.7 cycles against 46.9 at 16 bytes. The AXI data path is 64 bits (CVA6ConfigAxiDataWidth), so a refill is
+     8 beats instead of 2, and the sim's k is (125.7 - 46.9) / 6 = 13.1 cycles per extra beat: the testbench's
+     12-cycle memory delay shows up per beat. On silicon k measures what the MIG and the clock converter add per
+     extra beat, which simulation does not model, so the sim's k says nothing about prediction 4.
+   - Both nb rows grade AS PREDICTED through grade-ik-probe.py with the seal's 64-byte entry in seals.json.
 
 ## Runs
 

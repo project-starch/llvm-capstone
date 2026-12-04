@@ -36,15 +36,22 @@ def main():
     json.dump({"instret_sums": INSTRET, "reps": REPS}, open(tmp / "expected-vector.json", "w"))
     g = [sys.executable, str(tmp / "grade-ik-probe.py")]
 
-    def sess(name, text):
-        d = tmp / name / "ik-probe"; d.mkdir(parents=True)
+    def sess(name, text, sub="ik-probe"):
+        d = tmp / name / sub; d.mkdir(parents=True)
         if text is not None:
             (d / "uart.txt").write_text(text)
+        return str(tmp / name)
+
+    def sess2(name, text, sub):  # a second capture directory in an existing session
+        d = tmp / name / sub; d.mkdir(parents=True); (d / "uart.txt").write_text(text)
         return str(tmp / name)
 
     cases = [  # (label, argv tail, expected exit, a substring the output must contain)
         ("pass-16", [sess("p16", cap(vec())), "b42c8c644"], 0, "AS PREDICTED"),
         ("pass-64", [sess("p64", cap(vec(c24=390, line_cyc=36))), "8b8bb0ae8"], 0, "AS PREDICTED"),
+        ("nn-layout", [sess("nn", cap(vec(c24=390, line_cyc=36)), "05-ik-probe"), "8b8bb0ae8"], 0, "AS PREDICTED"),
+        ("two-captures", [sess("two", cap(vec()), "05-ik-probe") and sess2("two", cap(vec()), "06-ik-probe"), "b42c8c644"],
+         2, "NO DATA"),
         ("spliced", [sess("spl", cap(vec(), splice=True)), "b42c8c644"], 0, "AS PREDICTED"),
         ("no-capture", [sess("nocap", None), "b42c8c644"], 2, "NO DATA"),
         ("sr-wrong", [sess("sr", cap(vec(), sr=20)), "b42c8c644"], 2, "VOID"),

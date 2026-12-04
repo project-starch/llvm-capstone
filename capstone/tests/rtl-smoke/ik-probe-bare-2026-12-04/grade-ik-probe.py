@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """grade-ik-probe.py <session dir> <seal> : grade one board run of ik-probe (PREREG.md beside this file) from
-<session>/ik-probe/uart.txt (the board runners' layout; SR/SV as CAP_PASS prints them). <seal> is a key of seals.json,
+<session>/ik-probe/uart.txt or the bare runner's <session>/NN-ik-probe/uart.txt (exactly one match; SR/SV as CAP_PASS
+prints them). <seal> is a key of seals.json,
 which gives the seal's I$ line (16 or 64 bytes). Every expectation is read from the kit's JSON files, never from prose.
 Image hashes and the resident bitstream are checked by the runner before the load, not here.
 Per the PREREG:
@@ -25,9 +26,12 @@ BANDS = {16: (1536, 1600), 64: (384, 416)}
 
 
 def read(sess):
-    p = Path(sess) / "ik-probe" / "uart.txt"
-    if not p.is_file():
+    # <session>/ik-probe/uart.txt, or the bare runner's <session>/NN-ik-probe/uart.txt (exactly one match, else no data)
+    c = [q for q in [Path(sess) / "ik-probe" / "uart.txt"] + sorted(Path(sess).glob("[0-9][0-9]-ik-probe/uart.txt"))
+         if q.is_file()]
+    if len(c) != 1:
         return None
+    p = c[0]
     t = p.read_text(errors="replace")
     return re.findall(r"SR ([0-9A-Fa-f]{16})", t), [int(v, 16) for v in re.findall(r"SV ([0-9A-Fa-f]{16})", t)]
 
