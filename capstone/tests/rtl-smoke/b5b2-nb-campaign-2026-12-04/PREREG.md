@@ -229,3 +229,43 @@ flashes back to 14f2ef81a.
 sstc-board, crevx, crevwin.
 
 nb-full's seal, kit and extra rows follow in Amendment 6. They are G-CRVCAGP-K and pay-kcf-dcj.
+
+## Amendment 6 (runtime lane, 2026-12-04): the nb-full seal, its first-boot kit and its extra P2 rows; before any nb-full boot
+
+nb-full 8b8bb0ae8 — sha256 1634c7333632343018c9f90ed5657fd85e146099950222e7c2a499ad5c5f1ad6
+
+**The seal.** The rtl lane graded it PASS on every pre-registered Full build key (record: land/rtl-nb-scope
+8e5e1f8b6557). capstone-ariane nb-full 8b8bb0ae8, 11,443,722 B.
+- **Timing:** WNS clk_out1 +2.512 (band [−3.135, +4.345]), TNS 0.
+- **Resources:** LUT 151,801, FF 70,765, RAMB36 163 = 115 + 48. 115 is the Full lineage's count, because eb0eed044's is
+  not on record.
+- **Implementation:** 0 routing errors, congestion 3, loops 0.
+- **Tarball:** synth-8b8bb0ae8e9e-exit0.tar.gz (dc891f44…a9ef7a), with the same bit inside.
+
+The board lane recomputes the hash on its copy before the flash. Fallback 8cce17865 or b42c8c644; the flash back goes to
+b42c8c644.
+
+**First-boot kit.** The same pin as nb-spatial's (Amendment 5): rtl 0b68db84f6a9, nb-first-boot-2026-12-04/,
+minimum set, with expected-vectors-8b8bb0ae8.json. Two graders:
+- grade-nb-kit.py, which must print `NBK 8b8bb0ae8 PASS (4 images)`;
+- the k probe, ik-probe-bare-2026-12-04 at land/rtl-ikprobe 7c878b9de413: grade-ik-probe.py with C24 in [384, 416].
+
+The nb-full stages run only if the kit grades PASS. Otherwise the session stops and flashes back. The k probe is a
+reading, not a gate.
+
+**Extra rows, nb-full P2,** appended after CF-B5TL1-x264w, in this order:
+1. **G-CRVCAGP-K** (the compiler lane: CRVC + auipcgp, RESULTS 5fafa8a462e7):
+   - image <hdd>/c4/spec8/board/G-CRVCAGP-K/out/fw_payload.bin, sha256 48b0618c1f9e6a524d86e406c5dedb17bca122241da0a39743495928f03b3354, 23,759,368 B;
+   - firmware caplifive-opensbi stage2-crvc-redirect 51404739, on GitHub;
+   - stages B5TL1-502.gcc_r (bound 10,800 s), B5TL1-538.imagick_r (3,600) and K-crvcmis (120);
+   - grade: v2 with KG's stage roots, expected `B5B2-SPECCHAIN C=ok B5TL1-502.gcc_r=PASS B5TL1-538.imagick_r=PASS
+     done=yes`;
+   - the CRVC read gate as for G-CRVCBN-K: one `FWCRVC redirect=1 emulate-u=0` and `@@CRVCMIS rc=135` in the K-crvcmis
+     window;
+   - no prediction. It is read against G-CRVCBN-K on the same seal.
+2. **pay-kcf-dcj** (the nested lane, nested-workloads 953eb595096c):
+   - image <hdd>/nested/b5b2/stack/pay-kcf-dcj/fw_payload.bin, sha256
+     36071a8b16f6f7a48e5202f3dea5cd06095b1a4b9b151deb9bd8d8cd6d38d54e, 21,662,216 B;
+   - stage B5TL1-500.perlbench_r, bound 21,600 s;
+   - grade and read gate as for pay-kcs-dcj in Amendment 4;
+   - no prediction. It is one stacked lever against pay-kcf-1 on the same seal.
