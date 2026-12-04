@@ -478,3 +478,25 @@ nb-spatial.
 - The grader is `grade-nb-kit.py`. It passed 22 self-test cases, and the board's five real gap-kit captures each
   graded PASS as their own tree and VOID as the other.
 - nb-full's k probe is graded by `ik-probe-bare-2026-12-04`'s grader at seal 8b8bb0ae8.
+
+**nb-full SEALED** (synth, full build 8b8bb0ae8, launched 08:25Z, bitstream written 10:42Z after 2h17m including
+Anvil, run.exit 0). It passes every Full build key (synth's comparison base is gbf 8cce17865, placed):
+- WNS clk_out1 (intra-clock) +2.512 ns, inside [−3.135, +4.345]; gbf read +0.804. TNS 0, with 0 of 138,672 endpoints
+  failing. The design-wide +0.177 is the MIG.
+- Placed LUT 151,801 (key 151,365 ± 3,000; gbf 149,222) and FF 70,765 (key 70,635 ± 2,000; gbf 68,826).
+- RAMB36 163, +48 exactly on the Full lineage's 115 (gbf).
+  - The key names eb0eed044's seal, whose RAMB36 is not on record.
+  - Its RTL changes over the Full lineage (Sstc, the time CSR, one-pass CREVOKE) add no block RAM.
+  - So the base read is 115, stated rather than measured.
+- 0 nets with routing errors, 204,918 fully routed; router overlaps 59,941 → 8,509 → 365 → 2 → 0 in about 8 min.
+- Placer congestion N 8x8, S 4x4, E 8x8, W 8x8: max level 3 (key ≤ 5; gbf level 4).
+- Routed check_timing 0 combinational loops and LUTLP-1 0; synthesis found 0 loops and 0 Synth 8-326.
+- Guard peak 26.28 GB, largest single process 8.12 GB; the 9 GB alarm did not trip.
+
+The bitstream is 11,443,722 B, sha256 1634c7333632343018c9f90ed5657fd85e146099950222e7c2a499ad5c5f1ad6 (synth's
+host, work-fpga/ariane_xilinx.bit). The artifact tarball is synth-8b8bb0ae8e9e-exit0.tar.gz, 350,284,429 B, sha256
+dc891f4425f8c18860adcb0724166421a947bfe8e40408d9e92ff13d59a9ef7a; its PROVENANCE HEAD is 8b8bb0ae8e9e and the bit
+inside has the same hash.
+
+**All three next-bitstream seals pass every build key.** clk_out1 WNS: nb-plain +12.328, nb-full +2.512,
+nb-spatial +0.873.

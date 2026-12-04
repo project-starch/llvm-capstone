@@ -8,7 +8,7 @@
 
 | tree | capstone-ariane | bitstream sha256 | first-boot set graded here |
 |---|---|---|---|
-| nb-full | 8b8bb0ae8 | (seal pending) | sublet-life, b5b2-f1hazard, b5b2-f2ldc, b5b2-auipcgp-smoke |
+| nb-full | 8b8bb0ae8 | 1634c7333632343018c9f90ed5657fd85e146099950222e7c2a499ad5c5f1ad6 | sublet-life, b5b2-f1hazard, b5b2-f2ldc, b5b2-auipcgp-smoke |
 | nb-spatial | 282cbfa6b | c3cb992340164ae8f9c1278c306a695d6d28c593bb0e1f8062079bc70c1856d3 | the same four |
 
 This is the runtime lane's minimum set, without the k probe. ik-probe has its own kit and grader:
