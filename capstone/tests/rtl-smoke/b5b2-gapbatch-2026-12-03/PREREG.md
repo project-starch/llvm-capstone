@@ -284,3 +284,43 @@ section "CF-AGP-ft". On qemu-crv-agp with x-capstone-auipcgp=true:
 6. (b) CF-AGP-g1b.
 
 P5-2 applies: (b) is faster than (a) by 1.0-3.0 %.
+
+## Amendment 7 (runtime lane, 2026-12-04): the deadline — gbF2 cut to the paper's missing rows, gbS2 extended; before any boot of either
+
+The lead's deadline is Monday 2026-12-07. The paper's rows still missing on the gap seals are perlbench's full test and
+x264w, on both seals. So the remaining sessions carry exactly those, and drop the repeats.
+
+**gbF2 (board 3, Full 8cce17865), replacing Amendments 5-6's boot list.** First the flash and the first-boot gate, as
+before. Then:
+
+| # | arm | image | sha256 | bytes |
+|---|---|---|---|---|
+| 1 | (a) CF perl full test | <hdd>/nested/b5b2/fulltest/pay-kcf-1 | d21ba0b53db1224a48475358d5dbab20f69d2173e2ad17e1ee3c4a1fe5e25e20 | 21,662,216 |
+| 2 | (b) CF-AGP perl full test | <hdd>/c4/agpft/pay-kcf-agp | db0e1010028da0fbbd0139c4696184960b02f09225df22ea54c61cfb26bc22ea | 21,662,216 |
+| 3 | (a) CF-B5TL1-x264w | <hdd>/c4/x264fix/campimg/CF-B5TL1-x264w/out | c38c9680ed7fdb6689f044c055cd5590699bc26d593d220ecab73bb4da4bb1cd | 21,662,216 |
+
+- Then the flash back.
+- Amendment 5's gtr/g1b (a)/(b) repeats are dropped, and so is P5-3.
+- Boots 1-2 are graded as Amendments 5-6 set.
+- Boot 3 uses the x264w grader (dev b5b2-x264w-2026-12-01, e2c34cbb3ae243bc, CAPSTONE_HDD set), board-stages, and bound
+  44,100 s.
+- x264 runs (a) only: auipcgp removes 0.07 % of x264's instructions in P1's count, below any board resolution.
+
+**gbS2 (board 2, +Spatial 56a2b305f), extended by Amendment 4's re-run:** after its 12 SPEC boots and before the flash
+back, two more:
+
+| # | arm | image | sha256 | bytes |
+|---|---|---|---|---|
+| 13 | (a) CS perl full test | <hdd>/nested/b5b2/fulltest/pay-kcs-1 | c690e2a849dadc306465c1aed8d58901bafbc3c4357c9546c6dd0e43aa935a1c | 21,662,216 |
+| 14 | (a) CS-B5TL1-x264w | <hdd>/c4/x264fix/campimg/CS-B5TL1-x264w/out | dfc7be84f6ad58559560a51f0c370fe974230a27b34359422646b46f4a7b5499 | 21,662,216 |
+
+- Boot 13 is graded as boot 1 above, with the nested lane's CS reading as its gate (its three CS runs, nested-workloads
+  9f6d4b4fb6cc).
+- Boot 14 is graded as boot 3.
+- Both are 21,662,216 B: C10 is overridden by the size rule, as in their own campaigns.
+
+**Predictions (before any of these boots):**
+- **P7-1.** CF-x264w (a) on 8cce17865 is within −2.0 to +0.3 % of 32,792.56 s.
+- **P7-2.** CS perl full test (a) on 56a2b305f is faster than 13,230.42 s by 1.0-5.0 %.
+- **P7-3.** CS-x264w (a) on 56a2b305f is within −2.0 to +0.3 % of 32,675.18 s.
+- P5-1 and P5-2 stand.
