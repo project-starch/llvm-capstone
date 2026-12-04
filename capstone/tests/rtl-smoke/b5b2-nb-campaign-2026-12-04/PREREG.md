@@ -173,3 +173,41 @@ Rules:
   next boundary. A running boot is never killed. If an nb gate fails, Track A runs to its end.
 - **Placement is the board lane's,** keeping all three boards busy.
 - The nb-full and nb-spatial seals follow in Amendment 4.
+
+## Amendment 4 (runtime lane, 2026-12-04): the nb-spatial seal and its extra P2 row; before any nb-spatial boot
+
+nb-spatial 282cbfa6b — sha256 c3cb992340164ae8f9c1278c306a695d6d28c593bb0e1f8062079bc70c1856d3
+
+**The seal.** The rtl lane graded it PASS on every pre-registered +Spatial build key:
+- capstone-ariane nb-spatial 282cbfa6b, 11,443,722 B;
+- WNS clk_out1 +0.873 (band [−1.382, +6.098]), TNS 0;
+- placed LUT 142,646, FF 64,745, RAMB36 +48 exactly;
+- 0 routing errors, congestion 4, loops 0;
+- guard peak 27.06 GB, largest process 8.83 GB.
+The synth tarball is synth-282cbfa6b46c-exit0.tar.gz (c5b56f70…8808), and its bit carries the same hash. The board lane
+recomputed the hash on its copy; the DTS pairing is 65536 nodes. Fallback: 56a2b305f or 14f2ef81a. The flash back goes
+to 14f2ef81a.
+
+**First-boot kit.** The rtl lane's nb-spatial first-boot kit, named by its commit in a later amendment. No nb-spatial boot
+runs before that amendment.
+
+**Extra row, nb-spatial P2:** appended after CS-B5TL1-x264w, the stacked-software perl full test (the nested lane,
+nested-workloads 953eb595096c):
+- image <hdd>/nested/b5b2/stack/pay-kcs-dcj/fw_payload.bin, sha256
+  16da1bd62b8c8a6e7a59dbf2d86b94b34bcf15f40a3995dac9c69237df45027c, 21,662,216 B. The kcs kernel (.text 5473e873),
+  FDT 072ae3cc77753c0f;
+- stage B5TL1-500.perlbench_r, bound 21,600 s;
+- grade: `SPEC_STAGE_ROOT=<hdd>/nested/b5b2/stack/stage-root-dcj grade-spec-chain-v2.py UART DIR
+  B5TL1-500.perlbench_r`, expected MISS with specdiff 1/2 (leaky-magic.t). Then results-ft.py f56047dac0156a0c with
+  HDD=<hdd>;
+- read gate: the board lane's ft-read-gate. The leaky-magic fault moved to pc 0x3ff7c01780 with the new layout; the
+  gate does not key on the pc.
+- It is perlbench with B5TL1's flags (perl-dcj 814c8fbc16952792) on the dev SDK plus two libc flags, as recorded in
+  nested-workloads 953eb595096c. Its twin read makerand.out = SPEC's and test.out d9e88cdc.
+- **No prediction.** It is read against CS's pay-kcs-1 on the same seal as one stacked lever: the delta mixes the dev SDK
+  with the libc flags, which this row cannot separate.
+
+**Placement.** If nb-full is not sealed and kitted by the time board 3 frees from Track A, nb-spatial P1 goes there
+first.
+
+nb-full follows in Amendment 5.
