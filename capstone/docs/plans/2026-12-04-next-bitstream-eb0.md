@@ -423,3 +423,31 @@ sides ran 92 tests; rand, perf_tcache_random and perf_riscv_random are missing o
 - **nb-full:** full build GO sent to synth after N1-N3 and the gate; synth launched it at 08:25Z, beside the Plain
   build.
 - **nb-spatial:** S1, S2 and its audit read; its full build is GO conditional on its gate.
+
+**+Spatial gate (synth, nbsg on 282cbfa6b, base gbsg 56a2b305f): PASS on all three keys.**
+1. Mapping peak 5,199.2 MB against 5,134.3 MB (+64.9; band ±505). The guard peaked at 26.99 GB and the largest single
+   process at 8.77 GB.
+2. Loops all 0, with the controls firing.
+3. Core LUT 117,470 against a limit of 120,128 (+1,767).
+
+RAMB36 +48 exactly, and i_cva6_icache equals nbfg's. Gate dcp sha256 218d82c1f1e2a58c…
+
+The +Spatial full build launched at 08:27Z under the conditional go. **All three full builds are running:** Plain
+since 07:34Z, Full since 08:25Z, +Spatial since 08:27Z.
+
+**Plain's sstc-board column** (image sims of the kit image, stock harness, dirty=no): nb-plain 02aef4d75 and c2733742c
+both read 0x600d 0xd 0x1. That is all 13 checks, with p3 = 1 inside [0, 63].
+
+**nb-plain SEALED** (synth, full build 02aef4d75, launched 07:34Z, bitstream written 08:37Z, run.exit 0). It passes
+every Plain build key:
+- WNS clk_out1 +12.328 ns, inside [+7.49, +14.97]. TNS 0, with 0 of 80,173 endpoints failing. The design-wide +0.177
+  is the MIG's mem_refclk.
+- Placed LUT 73,251 (key 73,175 ± 3,000) and FF 43,294 (key 43,288 ± 2,000).
+- RAMB36 113 against 65, +48 exactly.
+- 0 routing errors. Routed check_timing 0 loops and LUTLP-1 0.
+- Placer congestion max level 4 (not a Plain key).
+- Guard peak 22.69 GB; the 9 GB alarm did not trip.
+
+The bitstream is 11,443,722 B, sha256 465916d46b59c273269f620e52df66ace479241206889e6d0a0ad8bc91617082 (synth's
+host, work-fpga/ariane_xilinx.bit). The artifact tarball is synth-02aef4d75a17-exit0.tar.gz, sha256 07e83ba96b75fb50…,
+and the bit inside it has the same hash.
