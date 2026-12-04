@@ -335,3 +335,16 @@ gbS2 boot 13, the CS perl full test on 56a2b305f (pay-kcs-1, c690e2a8…), runs 
 - Then the flash back to 14f2ef81a.
 
 gbS2 on board 2 keeps its 12 boots plus boot 14 (CS-x264w), without boot 13. P7-2 applies to gbS3.
+
+## Amendment 9 (runtime lane, 2026-12-04): gbS2 cut to the +Spatial fallback row; before any boot of gbS2
+
+For the deadline, gbS2 (board 2, +Spatial 56a2b305f) runs the +Spatial fallback row only:
+- FLASH-GAP 56a2b305f, then the gap-batch-bare STOP gate under bec5a9d2699a and grade-gbkit2, as in Amendment 4;
+- then (b) CS-AGP-g4mk, CS-AGP-g2i, CS-AGP-gtr and CS-AGP-g1b, and (a) CS-B5TL1-x264w (dfc7be84…);
+- then the flash back to 14f2ef81a.
+
+The (a) twins of the short and long stages are dropped.
+- **Lost:** H3's (a) against (b) on +Spatial. H3 is read instead as (b) against the campaign's CS means, in the same
+  direction as Full's.
+- **Kept:** the board lane's measured estimate puts board 2 free at about 22Z Friday instead of about 03Z Saturday,
+  ahead of nb-spatial's seal.
