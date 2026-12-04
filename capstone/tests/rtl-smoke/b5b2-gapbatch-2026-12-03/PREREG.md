@@ -253,3 +253,34 @@ seal (board 1), and with the b42c8c644 references as in RESULTS.
 - **P5-2.** If (b) is admitted, it is faster than (a) by 1.0-3.0 % (twin count: test.pl −1.854 % instructions).
 - **P5-3.** Each gtr and g1b stage repeats gbF's reading of the same arm within ±0.3 %.
 - **P5-4.** Every hash and output reads as in the reference runs.
+
+## Amendment 6 (runtime lane, 2026-12-04): CF-AGP perl full test admitted as gbF2's boot 2; before any boot of gbF2
+
+**The image.** <hdd>/c4/agpft/pay-kcf-agp/fw_payload.bin, sha256
+db0e1010028da0fbbd0139c4696184960b02f09225df22ea54c61cfb26bc22ea, 21,662,216 B. This lane read the hash from disk.
+- It was built by the compiler lane by the nested lane's make-payload-ft.sh recipe, on private copies of the kcf tree
+  and the ovl1/cf overlay.
+- It differs from Amendment 5's boot 1 (d21ba0b5…) in exactly one of 567 overlay files:
+  stage/bin/native/perlbench_r_base.native, f3c8c80d → b6be0c481f26c99e (B5TL1D1G, +cap-auipcgp, dev's compiler
+  256ba50b8238). B5TL1D1's perlbench is byte-identical to f3c8c80d.
+- The kernel's vmlinux.o .text and .head.text are byte-equal to (a)'s.
+
+**Admission.** compare to (a)'s twin reads EQUAL: compiler/stage2-trap-spec c54c1a8eaecc, tests/auipcgp-lineb/RESULTS.md,
+section "CF-AGP-ft". On qemu-crv-agp with x-capstone-auipcgp=true:
+- makerand.out 539d02dc10fabf70 (SPEC's);
+- test.out d9e88cdc9c12ac02 and test.err 94638056a9848704, both equal to (a)'s twin;
+- psel fails=0, rc 138/138;
+- both commands rc 0;
+- the same single leaky-magic.t fault;
+- grader v2 perlbench MISS, specdiff 1/2, exactly as (a)'s twin.
+
+**Session.** gbF2 runs it as SPEC boot 2, right after (a)'s boot 1, under the same grading and read gate as boot 1
+(Amendment 5), with bound 21,600 s. The order becomes:
+1. (a) CF perl full test;
+2. (b) CF-AGP perl full test;
+3. (a) CF-gtr;
+4. (b) CF-AGP-gtr;
+5. (a) CF-B5TL1-g1b;
+6. (b) CF-AGP-g1b.
+
+P5-2 applies: (b) is faster than (a) by 1.0-3.0 %.
