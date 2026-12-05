@@ -11949,7 +11949,7 @@ its pre-registration are runtime's. Scripts, identities and the twin lines are i
   Gates or readers keyed to the old pc must take the new one for this image.
 - Twin seconds follow host load and are not a cost reading.
 
-#### Board reading: the stacked row on nb-full, and two more full-test rows (written 2026-12-05 22:25 host time (+08), 14:25Z)
+#### Board reading: the stacked rows on nb-full and nb-spatial, and two more full-test rows (written 2026-12-05 22:25 host time (+08), 14:25Z; nb-spatial pair added 2026-12-06 03:30 (+08), 19:30Z)
 
 The board sessions and their pre-registrations belong to the board and runtime lanes (gapbatch Amendment 5;
 nb-campaign Amendment 4). This lane regraded each capture itself, with grade-spec-chain-v2.py and then results-ft.py.
@@ -11962,6 +11962,8 @@ readback, and the payloads from the hash the runner logged at load.
 | CS gbS3 01 | 1, 56a2b305f | pay-kcs-1 (`c690e2a8`) | MISS, specdiff 1/2 | 271.05 + 12,749.89 |
 | CF nfP2 01 | 1, 8b8bb0ae8 | pay-kcf-1 (`d21ba0b5`) | MISS, specdiff 1/2 | 255.21 + 11,750.69 = 12,005.90 |
 | CF nfP2 06, stacked | 1, 8b8bb0ae8 | pay-kcf-dcj (`36071a8b`) | MISS, specdiff 1/2 | 264.03 + 11,697.68 = 11,961.71 |
+| CS nsP1 05 | 2, 282cbfa6b | pay-kcs-1 (`c690e2a8`) | MISS, specdiff 1/2 | 255.52 + 11,313.25 = 11,568.77 |
+| CS nsP2 02, stacked | 2, 282cbfa6b | pay-kcs-dcj (`16da1bd6`) | MISS, specdiff 1/2 | 258.98 + 11,276.66 = 11,535.64 |
 
 - **Every row reads as the counted runs do:**
   - control rc 7;
@@ -11969,14 +11971,16 @@ readback, and the payloads from the hash the runner logged at load.
   - makerand.out = SPEC's;
   - test.out `d9e88cdc`, whose diff from SPEC's is the leaky-magic.t lines;
   - one faulting pid, cause 28.
-- **The stacked image faults at 0x3ff7c01780, as its twin did.** The stock rows fault at 0x3ff7c01498.
-- **Stacked against stock** on the same seal, board and session, one boot each: makerand +3.46 %, test.pl −0.45 %,
-  total −0.37 %.
-  - Runtime places this inside the placement band for a relinked perl: it cites a relink alone moving perl by 4.1 % on
+- **Both stacked images fault at 0x3ff7c01780, as their twins did.** The stock rows fault at 0x3ff7c01498.
+- **Stacked against stock**, one boot each:
+  - nb-full (same seal, board and session): makerand +3.46 %, test.pl −0.45 %, total −0.37 %;
+  - nb-spatial (same seal and board, consecutive sessions nsP1 and nsP2, each with its own flash): makerand +1.35 %,
+    test.pl −0.32 %, total −0.29 %.
+  - The two pairs have the same shape: makerand slower, test.pl a little faster.
+  - Runtime places both inside the placement band for a relinked perl: it cites a relink alone moving perl by 4.1 % on
     Line B. This lane has not re-read that figure.
   - Either way, no gain is established at N=1. The two levers (the dev SDK and libc's flags) are
     not separable from placement.
-- The nb-spatial row (pay-kcs-dcj) has not run yet.
 
 ## The security corpus on Line B (2026-12-01; instruments and result lines in `tests/corpus-lineb/`)
 
