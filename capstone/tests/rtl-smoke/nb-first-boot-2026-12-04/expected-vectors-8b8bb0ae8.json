@@ -1,0 +1,673 @@
+{
+ "_comment": "nb-first-boot-2026-12-04 expected board vectors for 8b8bb0ae8, from image sims of this kit's ELFs on 8b8bb0ae8 (dirty=no, run nbf-wt/.sup/kitnbf). Positions are 1-based; class U positions are not graded (PREREG.md).",
+ "sublet-life": {
+  "sha256": "ecbfe9171c0dbbbf9e32db48b6eb4c0c2f2b99eae0b4529c5feb46660e7227a9",
+  "board_rec": "0x80003200",
+  "sr": 35,
+  "vector": [
+   "0x0",
+   "0x0",
+   "0x0",
+   "0x19",
+   "0x0",
+   "0x0",
+   "0x19",
+   "0x0",
+   "0x0",
+   "0x0",
+   "0x19",
+   "0x19",
+   "0x2",
+   "0x2",
+   "0x8000000000010000",
+   "0x6",
+   "0x300000003",
+   "0x8",
+   "0x0",
+   "0x0",
+   "0x1000000000",
+   "0x100000000",
+   "0x1400000000",
+   "0x400000000",
+   "0x0",
+   "0x200000000",
+   "0x0",
+   "0x0",
+   "0x0",
+   "0x0",
+   "0x0",
+   "0x0",
+   "0x0",
+   "0x0",
+   "0x6"
+  ],
+  "sim_rtl": "8b8bb0ae8 (dirty=no)",
+  "sim_retired": 9974201,
+  "class_u_positions_1based": [
+   25,
+   26,
+   27,
+   28,
+   29,
+   30,
+   31,
+   32,
+   33,
+   34
+  ],
+  "class_u_basis": "the sibling column (8cce17865) kept: the unit write trail (SLU-W, sim) writes pool idx 2-5 only, so slots 6-9 (positions 27-34) have no writer; slot 5 (25-26) is written and reads exact in sim, kept U to equal the sibling grading"
+ },
+ "b5b2-f1hazard": {
+  "sha256": "52d762b8ed5ebc2a6ee9fb9fb74b27992f7f0d4ed8a1c9b04cdd09f1ff364cb0",
+  "board_rec": "0x80005000",
+  "sr": 15,
+  "vector": [
+   "0x80004000",
+   "0x1111",
+   "0x55",
+   "0x80004000",
+   "0x80004008",
+   "0x2222",
+   "0x3333",
+   "0x80004000",
+   "0x4444",
+   "0x3333",
+   "0x80004008",
+   "0x4444",
+   "0x77",
+   "0x108",
+   "0x0"
+  ],
+  "sim_rtl": "8b8bb0ae8 (dirty=no)",
+  "sim_retired": 9952748
+ },
+ "b5b2-f2ldc": {
+  "sha256": "79ca213659b07f2941d25c87d637d9499973c540464cc8c73df66d9c6a57dd2b",
+  "board_rec": "0x80005000",
+  "sr": 9,
+  "vector": [
+   "0xa0",
+   "0xa1",
+   "0x80004120",
+   "0x0",
+   "0xa3",
+   "0x80004148",
+   "0x479",
+   "0x0",
+   "0x0"
+  ],
+  "sim_rtl": "8b8bb0ae8 (dirty=no)",
+  "sim_retired": 9952925
+ },
+ "b5b2-auipcgp-smoke": {
+  "sha256": "4bbd893fa6afc023e20bc5e626f3f12cbf2755bf137b5ffddba65f127ed7a062",
+  "board_rec": "0x80005000",
+  "sr": 6,
+  "vector": [
+   "0x800042b8",
+   "0x0",
+   "0x80004000",
+   "0x2b8",
+   "0x0",
+   "0x0"
+  ],
+  "sim_rtl": "8b8bb0ae8 (dirty=no)",
+  "sim_retired": 9954653
+ },
+ "crvc": {
+  "sha256": "99b30442d10b31f7f4d26f8b6b1052b2b9af274cba3aa34d0c8085baed018b5d",
+  "board_rec": "0x8000c000",
+  "sr": 5,
+  "vector": [
+   "0x0",
+   "0x3",
+   "0x2",
+   "0x40",
+   "0x1"
+  ],
+  "sim_rtl": "8b8bb0ae8",
+  "sim_retired": 9874076,
+  "sim_run": "kitnbf"
+ },
+ "crvc-sret": {
+  "sha256": "8e501ceef3965d78e5297ca554f68e62d3155b28acfbc47b07505376d8b35ff4",
+  "board_rec": "0x8000c000",
+  "sr": 5,
+  "vector": [
+   "0x0",
+   "0x3",
+   "0x2",
+   "0x40",
+   "0x1"
+  ],
+  "sim_rtl": "8b8bb0ae8",
+  "sim_retired": 1873772,
+  "sim_run": "kitnbf3"
+ },
+ "crvc-off": {
+  "sha256": "481371a967a7dd68157d57a6f81327f7e571632dfd74f7f21f6c3fb5f46439ec",
+  "board_rec": "0x8000c000",
+  "sr": 5,
+  "vector": [
+   "0x0",
+   "0xa",
+   "0x2",
+   "0x0",
+   "0x0"
+  ],
+  "sim_rtl": "8b8bb0ae8",
+  "sim_retired": 1876467,
+  "sim_run": "kitnbf3"
+ },
+ "crvc-smode": {
+  "sha256": "4edd3e40eba5fb92c9095a07518fc619a113dddf19503e74accdfdbb1c5624d0",
+  "board_rec": "0x8000c000",
+  "sr": 5,
+  "vector": [
+   "0x0",
+   "0xa",
+   "0x2",
+   "0x0",
+   "0x1"
+  ],
+  "sim_rtl": "8b8bb0ae8",
+  "sim_retired": 1876313,
+  "sim_run": "kitnbf3"
+ },
+ "sstc-board": {
+  "sha256": "b91a982d912c14581157eac25f8beeb6520862fc84a01813cab7d6c06af9f4ac",
+  "board_rec": "0x80003000",
+  "sr": 3,
+  "vector": [
+   "0x600d",
+   "0xd",
+   "0x1"
+  ],
+  "sim_rtl": "8b8bb0ae8",
+  "sim_retired": 9983455,
+  "sim_run": "kitnbf3",
+  "range": {
+   "3": [
+    "0x0",
+    "0x3f"
+   ]
+  }
+ },
+ "ik-probe": {
+  "sha256": "a4eb7a88ad04eb36ff9c254fb66b65b328628c4ec733ee06c01617892b7f982b",
+  "board_rec": "0x800130c0",
+  "sr": 21,
+  "vector": [
+   "0x76110",
+   "0xc030",
+   "0xc00",
+   "0x73878",
+   "0x60068",
+   "0x18048",
+   "0xc030",
+   "0x8",
+   "0xc478",
+   "0x420",
+   "0xc462f",
+   "0x14030",
+   "0x1403",
+   "0xc0a16",
+   "0xa01d7",
+   "0x60646",
+   "0x14030",
+   "0x714",
+   "0x51d5d",
+   "0x396b8",
+   "0x8"
+  ],
+  "sim_rtl": "8b8bb0ae8",
+  "sim_retired": 3344960,
+  "sim_run": "kitnbf3",
+  "class_r_positions_1based": [
+   1,
+   4,
+   5,
+   6,
+   9,
+   10,
+   11,
+   13,
+   14,
+   15,
+   16,
+   18,
+   19,
+   20
+  ],
+  "range": {
+   "3": [
+    "0xc00",
+    "0xd00"
+   ],
+   "8": [
+    "0x0",
+    "0x20"
+   ]
+  },
+  "rule_basis": "ik-probe-bare-2026-12-04: instret sums (p2, p7, p12, p17) and REPS (p21) exact; C24 misses in [384, 416] per rep x 8 at a 64-byte line (p3); W24 misses <= 4 per rep x 8 (p8). P and k come from that kit's grade-ik-probe.py."
+ },
+ "crevx1": {
+  "sha256": "ba33d6fcb8884b82920f6e8581b48e835a7bbef6d6c7366a4c178a8b61745c08",
+  "board_rec": "0x80007000",
+  "sr": 15,
+  "vector": [
+   "0x1d",
+   "0xf67",
+   "0x1",
+   "0x91",
+   "0x0",
+   "0x1",
+   "0x0",
+   "0x0",
+   "0x0",
+   "0x80000094",
+   "0x80000095",
+   "0x80000096",
+   "0x0",
+   "0x535c9b2521cadb5",
+   "0x1"
+  ],
+  "sim_rtl": "8b8bb0ae8",
+  "sim_retired": 1605777,
+  "sim_run": "kitnbf3",
+  "class_r_positions_1based": [
+   2,
+   3,
+   6
+  ],
+  "rule_basis": "crevoke-sstc-exp-2026-12-01 PREREG #3-#6: p2 cycles, p3 record-table walks, p6 L1D recorded"
+ },
+ "crevx2": {
+  "sha256": "4ee5fda99421710f493478131d74bb4d88a00f4466bd64ae814f784407817ff3",
+  "board_rec": "0x80007000",
+  "sr": 15,
+  "vector": [
+   "0x1d",
+   "0xf67",
+   "0x1",
+   "0x90",
+   "0x0",
+   "0x1",
+   "0x0",
+   "0x0",
+   "0x0",
+   "0x80000094",
+   "0x80000095",
+   "0x80000096",
+   "0x0",
+   "0x535c9b2521cac97",
+   "0x1"
+  ],
+  "sim_rtl": "8b8bb0ae8",
+  "sim_retired": 1605776,
+  "sim_run": "kitnbf3",
+  "class_r_positions_1based": [
+   2,
+   3,
+   6
+  ],
+  "rule_basis": "crevoke-sstc-exp-2026-12-01 PREREG #3-#6: p2 cycles, p3 record-table walks, p6 L1D recorded"
+ },
+ "crevx3": {
+  "sha256": "5a067d55e0176e5e0707ca75f9881d685445a16f06a86441f172a9231084349b",
+  "board_rec": "0x80007000",
+  "sr": 15,
+  "vector": [
+   "0x1d",
+   "0x1006",
+   "0x2",
+   "0x91",
+   "0x0",
+   "0x2",
+   "0x0",
+   "0x0",
+   "0x0",
+   "0x80000094",
+   "0x80000095",
+   "0x80000096",
+   "0x0",
+   "0x535c9b2521c8b89",
+   "0x1"
+  ],
+  "sim_rtl": "8b8bb0ae8",
+  "sim_retired": 1605794,
+  "sim_run": "kitnbf3",
+  "class_r_positions_1based": [
+   2,
+   3,
+   6
+  ],
+  "rule_basis": "crevoke-sstc-exp-2026-12-01 PREREG #3-#6: p2 cycles, p3 record-table walks, p6 L1D recorded"
+ },
+ "crevx4": {
+  "sha256": "afae103d43ad31704af21675450b2c2cc39c89d86d71c154ddcd3a5df04b6ae4",
+  "board_rec": "0x80007000",
+  "sr": 15,
+  "vector": [
+   "0x1d",
+   "0x13b",
+   "0x1",
+   "0x10",
+   "0x0",
+   "0x1",
+   "0x0",
+   "0x0",
+   "0x0",
+   "0xd0",
+   "0xd1",
+   "0xd2",
+   "0x0",
+   "0x915a34c62d5ffeac",
+   "0x1"
+  ],
+  "sim_rtl": "8b8bb0ae8",
+  "sim_retired": 1607348,
+  "sim_run": "kitnbf3",
+  "class_r_positions_1based": [
+   2,
+   3,
+   6
+  ],
+  "rule_basis": "crevoke-sstc-exp-2026-12-01 PREREG #3-#6: p2 cycles, p3 record-table walks, p6 L1D recorded"
+ },
+ "crevwin-w0": {
+  "sha256": "14c9deb2217adf23e9dd3a2c42f59e85137f2c1a0e0b13df68bedace738bcaaa",
+  "board_rec": "0x80008000",
+  "sr": 21,
+  "vector": [
+   "0x0",
+   "0x1",
+   "0x1",
+   "0x0",
+   "0x0",
+   "0x0",
+   "0x0",
+   "0x6",
+   "0x186b000006ba48",
+   "0x1",
+   "0x1",
+   "0x19",
+   "0x19",
+   "0x19",
+   "0x19",
+   "0x18",
+   "0x18",
+   "0x18",
+   "0x0",
+   "0x0",
+   "0x7"
+  ],
+  "sim_rtl": "8b8bb0ae8",
+  "sim_retired": 1706454,
+  "sim_run": "kitnbf3",
+  "void_unless": {
+   "3": "0x1"
+  },
+  "min": {
+   "2": "0x1"
+  },
+  "oneof": {
+   "16": [
+    "0x18",
+    "0x19"
+   ],
+   "17": [
+    "0x18",
+    "0x19"
+   ],
+   "18": [
+    "0x18",
+    "0x19"
+   ]
+  },
+  "class_r_positions_1based": [
+   4,
+   5,
+   6,
+   7,
+   21
+  ],
+  "rule_basis": "crevoke-sstc-exp-2026-12-01 PREREG #7-#11 and crevx-grade.py grade_w: p3 not 1 = arm VOID; p4-p7, p21 and p16-p18's choice between 0x18 and 0x19 depend on where the timer stop fell"
+ },
+ "crevwin-w1": {
+  "sha256": "cec36f7dd8f741f40335a620caac304814b3c5f57dc40da7b222e324f9b54ed8",
+  "board_rec": "0x80008000",
+  "sr": 21,
+  "vector": [
+   "0x0",
+   "0x1",
+   "0x1",
+   "0x0",
+   "0x0",
+   "0x0",
+   "0x0",
+   "0x6",
+   "0x186b000006ba48",
+   "0x1",
+   "0x1",
+   "0x19",
+   "0x19",
+   "0x19",
+   "0x19",
+   "0x19",
+   "0x18",
+   "0x18",
+   "0x0",
+   "0x0",
+   "0x7"
+  ],
+  "sim_rtl": "8b8bb0ae8",
+  "sim_retired": 1706214,
+  "sim_run": "kitnbf3",
+  "void_unless": {
+   "3": "0x1"
+  },
+  "min": {
+   "2": "0x1"
+  },
+  "oneof": {
+   "16": [
+    "0x18",
+    "0x19"
+   ],
+   "17": [
+    "0x18",
+    "0x19"
+   ],
+   "18": [
+    "0x18",
+    "0x19"
+   ]
+  },
+  "class_r_positions_1based": [
+   4,
+   5,
+   6,
+   7,
+   21
+  ],
+  "rule_basis": "crevoke-sstc-exp-2026-12-01 PREREG #7-#11 and crevx-grade.py grade_w: p3 not 1 = arm VOID; p4-p7, p21 and p16-p18's choice between 0x18 and 0x19 depend on where the timer stop fell"
+ },
+ "crevwin-w2": {
+  "sha256": "d77773bee984e45a6966f514db92791868b8b93545fa48f09c57810052e5f11d",
+  "board_rec": "0x80008000",
+  "sr": 21,
+  "vector": [
+   "0x0",
+   "0x1",
+   "0x1",
+   "0x0",
+   "0x0",
+   "0x0",
+   "0x0",
+   "0x6",
+   "0x186b000006ba48",
+   "0x1",
+   "0x1",
+   "0x19",
+   "0x19",
+   "0x19",
+   "0x19",
+   "0x18",
+   "0x19",
+   "0x18",
+   "0x0",
+   "0x0",
+   "0x7"
+  ],
+  "sim_rtl": "8b8bb0ae8",
+  "sim_retired": 1706264,
+  "sim_run": "kitnbf3",
+  "void_unless": {
+   "3": "0x1"
+  },
+  "min": {
+   "2": "0x1"
+  },
+  "oneof": {
+   "16": [
+    "0x18",
+    "0x19"
+   ],
+   "17": [
+    "0x18",
+    "0x19"
+   ],
+   "18": [
+    "0x18",
+    "0x19"
+   ]
+  },
+  "class_r_positions_1based": [
+   4,
+   5,
+   6,
+   7,
+   21
+  ],
+  "rule_basis": "crevoke-sstc-exp-2026-12-01 PREREG #7-#11 and crevx-grade.py grade_w: p3 not 1 = arm VOID; p4-p7, p21 and p16-p18's choice between 0x18 and 0x19 depend on where the timer stop fell"
+ },
+ "crevwin-w4": {
+  "sha256": "a499d5c31dff1f6b238323c7539b636310d59c35da9c4c4ac7f153eca29bb4fb",
+  "board_rec": "0x80008000",
+  "sr": 21,
+  "vector": [
+   "0x0",
+   "0x1",
+   "0x1",
+   "0x0",
+   "0x0",
+   "0x0",
+   "0x19",
+   "0x6",
+   "0x186b000006ba48",
+   "0x1",
+   "0x1",
+   "0x19",
+   "0x19",
+   "0x19",
+   "0x19",
+   "0x18",
+   "0x18",
+   "0x18",
+   "0x0",
+   "0x0",
+   "0x8"
+  ],
+  "sim_rtl": "8b8bb0ae8",
+  "sim_retired": 1706417,
+  "sim_run": "kitnbf3",
+  "void_unless": {
+   "3": "0x1"
+  },
+  "min": {
+   "2": "0x1"
+  },
+  "oneof": {
+   "16": [
+    "0x18",
+    "0x19"
+   ],
+   "17": [
+    "0x18",
+    "0x19"
+   ],
+   "18": [
+    "0x18",
+    "0x19"
+   ]
+  },
+  "class_r_positions_1based": [
+   4,
+   5,
+   6,
+   7,
+   21
+  ],
+  "rule_basis": "crevoke-sstc-exp-2026-12-01 PREREG #7-#11 and crevx-grade.py grade_w: p3 not 1 = arm VOID; p4-p7, p21 and p16-p18's choice between 0x18 and 0x19 depend on where the timer stop fell"
+ },
+ "crevwin-w7": {
+  "sha256": "3c46481729c3b674a91eeedb372fd7daf10fbb374221f79d712d445a5bf28ee0",
+  "board_rec": "0x80008000",
+  "sr": 21,
+  "vector": [
+   "0x0",
+   "0x1",
+   "0x1",
+   "0x0",
+   "0x0",
+   "0x19",
+   "0x19",
+   "0x6",
+   "0x186b000006ba48",
+   "0x1",
+   "0x1",
+   "0x19",
+   "0x19",
+   "0x19",
+   "0x19",
+   "0x19",
+   "0x18",
+   "0x18",
+   "0x0",
+   "0x0",
+   "0x9"
+  ],
+  "sim_rtl": "8b8bb0ae8",
+  "sim_retired": 1705613,
+  "sim_run": "kitnbf3",
+  "void_unless": {
+   "3": "0x1"
+  },
+  "min": {
+   "2": "0x1"
+  },
+  "oneof": {
+   "16": [
+    "0x18",
+    "0x19"
+   ],
+   "17": [
+    "0x18",
+    "0x19"
+   ],
+   "18": [
+    "0x18",
+    "0x19"
+   ]
+  },
+  "class_r_positions_1based": [
+   4,
+   5,
+   6,
+   7,
+   21
+  ],
+  "rule_basis": "crevoke-sstc-exp-2026-12-01 PREREG #7-#11 and crevx-grade.py grade_w: p3 not 1 = arm VOID; p4-p7, p21 and p16-p18's choice between 0x18 and 0x19 depend on where the timer stop fell"
+ }
+}
