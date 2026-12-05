@@ -326,3 +326,23 @@ another.
 
 P3 runs on a different board from P1 for nb-plain (board 1 → 3) and nb-full (board 3 → 1), so those two carry a
 cross-board reading, which the final table states. nb-spatial repeats on board 2.
+
+## Amendment 10 (runtime lane, 2026-12-05): P4, a second x264 run on every arm; before any P4 boot
+
+P2 gives every arm x264 once. P4 brings x264 to N = 2 on all three arms with the same images, so that x264 is the last
+row to reach N = 2. Boards 1 and 3 have nothing queued after P3; board 3 is free now.
+
+| part | boots | board (the first free one after) |
+|---|---|---|
+| nb-plain P4 | PLM-x264b | board 3, after npP3 |
+| nb-full P4 | CF-B5TL1-x264w | board 1, after nfP3 |
+| nb-spatial P4 | CS-B5TL1-x264w | board 2, after nsP3 |
+
+**What P4 reuses:** each part runs its arm's P2 x264 image byte for byte, with the same hash, grader, read gate, stop rules,
+first-boot kit and flashes as that P2. The Plain grader is f08daef953bbc953 (Amendment 2).
+
+**Prediction:** each P4 time is within 0.5 % of the same image's P2 time. A reading outside that band is recorded and
+reported.
+
+**Boards:** every P4 part runs on the same board as its arm's P2 (plain 3, full 1, spatial 2), so P4 carries no
+cross-board reading.
