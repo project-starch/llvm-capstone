@@ -77,6 +77,12 @@ How the merges went (each a throwaway trial first, then rebuilt with messages; t
    - Break-even is k ≈ 3.4 for Full and 4.8 for the excess (`2026-12-03-icache-64b-lineb.md`).
    - The first boot should time an I-side probe on the new seals and on the previous ones, so that k is a paired
      reading.
+   - **Outcome (2026-12-05):** the paired reading could not measure k.
+     - The probe's cycles per refill are the exposed stall: the latency minus what the instruction queue hides, and
+       the hiding differs by line width.
+     - The break-even figures above were withdrawn on dev at 8922caae5c32.
+     - Simulated hiding applied to the silicon readings estimates k ≈ 0.94-0.99. This is an estimate, not a silicon
+       reading; see `ik-probe-bare-2026-12-04/RESULTS.md`.
 3. **The largest single Vivado process is already at 8.79-8.83 GB on gbf/gbs and 8.57 GB on Plain,** against the
    9 GB alarm, and every addition grows synthesis.
    - Crossing 9 GB is reported, not a failure: the run is killed only by the RSS ceiling.
@@ -500,3 +506,10 @@ inside has the same hash.
 
 **All three next-bitstream seals pass every build key.** clk_out1 WNS: nb-plain +12.328, nb-full +2.512,
 nb-spatial +0.873.
+
+**First boots (2026-12-04/05): all three seals boot and read as predicted.** Risk 1's dead banner did not occur.
+- nb-full: the full 19-image list passed on board 3, and the minimum four on board 1.
+- nb-spatial: the minimum four passed on board 2. The campaign's Amendment 8 (runtime lane 5c09212babfc) kept it on
+  the minimum set.
+- nb-plain: ik-probe and sstc-board passed on board 3.
+- The grades, sessions and image-hash checks are in `capstone/tests/rtl-smoke/nb-first-boot-2026-12-04/RESULTS.md`.
