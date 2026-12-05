@@ -76,6 +76,14 @@ reading. imagick is +0.003 s and val −0.000 s.
 - The .s hash line itself is intact and equals the reference on every boot (above), so rule 4 does not depend on which
   grader reads it.
 
+## Addendum (2026-12-05): the same pair on nb-full 8b8bb0ae8
+
+nb campaign Amendment 1 ran G-LSHOFFL-K then G-CRVCBN-K once each on nb-full (board 1, session nfP2). Its CR1, ON faster
+than OFF on gcc train01 by 1.0-3.5 %, holds: 1,797.59 s against 1,772.33 s, −25.26 s (−1.405 %). Every output equals the
+reference, and both boots pass the CRVC read gate. It is one boot per image, on a seal with 64-byte I$ lines; this kit
+read −2.195 % from three boots per image on seal N, which has 16-byte lines. The rows, captures and reader are in
+crvc-agp-gtr's RESULTS.
+
 ## What this does not show
 
 - The fetch saving on Line B's train01 was not measured, so the share of it that silicon realises is not computed.
