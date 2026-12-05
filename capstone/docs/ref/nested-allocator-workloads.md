@@ -3240,6 +3240,15 @@ traces. Instrument: `capstone/tests/record-trace/` (a patch to the twin QEMU a05
 **Traces**, all on slot 28 of the twin with the 2^20-record table unless stated, each named by the sha256 of the image
 its stage holds (`nested/rectrace/traces/INDEX.md` on the capstone work volume, with a `.meta` and `.stats` per trace):
 
+- **Disk cleanup, 2026-12-05.** The raw trace bodies of all three trace sets (v1 here, the Line B v2 and the v3/dc sets
+  below) were deleted, 521 GiB, with the lead's go-ahead.
+  - The rtl lane ruled that every number it took from them is committed: `tools/record-cache-model/README.md` and
+    `mcf-tick-thin/results.txt` (dev a7038b49974f), citing each trace by sha256, plus this document.
+  - Every `.stats`, `.meta`, `.ticks` and `INDEX.md` was kept, and each traces directory has a `DELETED.txt` listing
+    what went.
+  - The one trace kept is v3/dc `spec-mcf-ic7`, the RC residency input, which is still undecided.
+  - The traces can be regenerated with the committed tracers.
+
 | trace | image | input | words | protected instructions | validation |
 |---|---|---|---:|---:|---|
 | full-gcc-train01 | 58124bcc… (the paper's Full) | train01 | 1,072,847,462 | 12,221,817,514 | specdiff 1/1 |
@@ -11939,6 +11948,35 @@ its pre-registration are runtime's. Scripts, identities and the twin lines are i
 - **The leaky-magic fault's pc moved** from 0x3ff7c01498 to 0x3ff7c01780, because the image's code layout changed.
   Gates or readers keyed to the old pc must take the new one for this image.
 - Twin seconds follow host load and are not a cost reading.
+
+#### Board reading: the stacked row on nb-full, and two more full-test rows (written 2026-12-05 22:25 host time (+08), 14:25Z)
+
+The board sessions and their pre-registrations belong to the board and runtime lanes (gapbatch Amendment 5;
+nb-campaign Amendment 4). This lane regraded each capture itself, with grade-spec-chain-v2.py and then results-ft.py.
+The result lines are in `tests/perl-fulltest/results-board-extra.txt`. The seals come from each session's flash
+readback, and the payloads from the hash the runner logged at load.
+
+| row | board, seal | payload | verdict | makerand + test.pl (s) |
+|---|---|---|---|---|
+| CF gbF2 01 | 3, 8cce17865 | pay-kcf-1 (`d21ba0b5`) | MISS, specdiff 1/2 | 264.64 + 13,202.24 |
+| CS gbS3 01 | 1, 56a2b305f | pay-kcs-1 (`c690e2a8`) | MISS, specdiff 1/2 | 271.05 + 12,749.89 |
+| CF nfP2 01 | 1, 8b8bb0ae8 | pay-kcf-1 (`d21ba0b5`) | MISS, specdiff 1/2 | 255.21 + 11,750.69 = 12,005.90 |
+| CF nfP2 06, stacked | 1, 8b8bb0ae8 | pay-kcf-dcj (`36071a8b`) | MISS, specdiff 1/2 | 264.03 + 11,697.68 = 11,961.71 |
+
+- **Every row reads as the counted runs do:**
+  - control rc 7;
+  - pselect: protected = native, rc 138 / 138;
+  - makerand.out = SPEC's;
+  - test.out `d9e88cdc`, whose diff from SPEC's is the leaky-magic.t lines;
+  - one faulting pid, cause 28.
+- **The stacked image faults at 0x3ff7c01780, as its twin did.** The stock rows fault at 0x3ff7c01498.
+- **Stacked against stock** on the same seal, board and session, one boot each: makerand +3.46 %, test.pl −0.45 %,
+  total −0.37 %.
+  - Runtime places this inside the placement band for a relinked perl: it cites a relink alone moving perl by 4.1 % on
+    Line B. This lane has not re-read that figure.
+  - Either way, no gain is established at N=1. The two levers (the dev SDK and libc's flags) are
+    not separable from placement.
+- The nb-spatial row (pay-kcs-dcj) has not run yet.
 
 ## The security corpus on Line B (2026-12-01; instruments and result lines in `tests/corpus-lineb/`)
 
