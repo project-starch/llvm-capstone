@@ -12,6 +12,23 @@ Last updated 2026-10-16 (audit pass over the headings against caplifive_sublet_d
 
 ---
 
+## Deleted raw evidence (2026-12-05) — the run directories below no longer exist; their recorded readings stand
+
+A disk cleanup on 2026-12-05 deleted three rtl sweep run directories that this registry and two plans cite as the raw
+data behind recorded readings. The readings and the committed trace stand as written. The raw sweep outputs (`.sup/batch`,
+`*.log`, `*.log.iss`) can no longer be re-read.
+
+| directory | cited at |
+|---|---|
+| sup-run8 | ISSUES S-entry "before the fix (sup-run8) 0 or the stale 0x5050 on every unfenced arm" |
+| sup-run16 | ISSUES "Re-read from the same directories (sup-run16 -> sup-run18/19)" and "(sup-run12 -> sup-run16)"; current-next-step.md, the same text |
+| sup-run20 | plans/b0-silicon-delegated-runtime.md, "Pinned 2026-10-10 from the RTL lane's run on 0568f93a9 (sup-run20 .sup/batch)" |
+
+- **What was kept:** each directory's modified and untracked source files are in `<hdd>/capstone/attic/dirty-2026-12-05/`.
+- **How it happened:** the cleanup's skip rule matched tool-default path citations but not evidence citations, and those
+  three were queued before the rule was widened. Every candidate named anywhere in dev was skipped after that.
+- **Re-reading a cited result:** re-run the sweep at the recorded RTL revision.
+
 ## S-04 — SQLite returns SQLITE_NOMEM from `sqlite3_open` on silicon · `WORKED AROUND 2026-08-10 with NO second defect in play: memcpy alone at -O0 via BEEBS_MEMCPY_OPTNONE. Board-confirmed by a matched pair. Underlying silicon defect still OPEN.`
 
 > **Sweep 2026-09-05, boot sw22 (19:21) — the blamed -O1 memcpy form does NOT reproduce S-04 on `5097eb166`.**
