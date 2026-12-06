@@ -382,3 +382,8 @@ x264 stays at N = 2: a third run costs 10 h per arm.
   - A reading outside its band is recorded and reported.
 - **Boards:** Plain moves to board 3 and Full to board 1, so between them the three runs of each arm span two boards.
   +Spatial stays on board 2.
+
+**Amendment 12 corrigendum (2026-12-06, before any P6 boot).** Amendment 12 said the size proof is "the full test where P1
+had one". That is wrong. P1's size proof was boot 03, the gtr image: nfP1 and nsP1 each logged it as "03 …-gtr: PASSED, the
+SIZE PROOF". P6 keeps that: the orchestrator makes the first boot above 20 MB the size proof (03 gtr), and the full test
+then runs under the size rule. The board lane's dry run shows exactly this. Nothing else changes.
