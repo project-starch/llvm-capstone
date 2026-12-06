@@ -346,3 +346,17 @@ reported.
 
 **Boards:** every P4 part runs on the same board as its arm's P2 (plain 3, full 1, spatial 2), so P4 carries no
 cross-board reading.
+
+## Amendment 11 (runtime lane, 2026-12-06): P5, a second (a) full test on nb-full; before any P5 boot
+
+The +Spatial full-test row is variant (a) (CS ft pay-kcs-1), while Full's main row is (b) (CF-AGP-ft). Full's (a) twin,
+pay-kcf-1, has N = 1 (nfP2 01, board 1). P5 runs it a second time, so the final table can print Full and +Spatial on the
+same variant at N = 2.
+
+| part | boots | board (the first free one after) |
+|---|---|---|
+| nb-full P5 | CF ft (a) pay-kcf-1 | board 3, after npP4 |
+
+- **What P5 reuses:** nb-full P2's image, grade, read gate, stop rules, kit (the minimum four) and flashes, unchanged. The
+  board differs from P2's (board 1).
+- **Prediction:** within 1.0 % of nfP2 01's 12,005.90 s.
