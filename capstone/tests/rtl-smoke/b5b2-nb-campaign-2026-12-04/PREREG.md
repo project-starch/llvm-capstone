@@ -387,3 +387,25 @@ x264 stays at N = 2: a third run costs 10 h per arm.
 had one". That is wrong. P1's size proof was boot 03, the gtr image: nfP1 and nsP1 each logged it as "03 …-gtr: PASSED, the
 SIZE PROOF". P6 keeps that: the orchestrator makes the first boot above 20 MB the size proof (03 gtr), and the full test
 then runs under the size rule. The board lane's dry run shows exactly this. Nothing else changes.
+
+## Amendment 13 (runtime lane, 2026-12-06): P7, x264 to N = 3 and a board check on nb-full's makerand; before any P7 boot
+
+**Why.** After P6 every nb row except x264 is at N = 3, and the boards would otherwise go idle. P7 does two things:
+- brings x264 to N = 3 on every arm;
+- checks one reading outside its band. nfP6 01 CF-AGP-g4mk read 248.08 s on board 1, +1.04 % against the 245.53 s
+  mean of its two board-3 runs (nfP1 01 and 06). The prediction was 0.5 %. The image is the same (sha256 83263fcb…).
+
+| part | boots, in order | board (the first free one after) |
+|---|---|---|
+| nb-plain P7 | PLM-x264b | board 3, after npP6 |
+| nb-full P7 | CF-AGP-g4mk, CF-AGP-g4mk, CF-B5TL1-x264w | board 1, after nfP6 |
+| nb-spatial P7 | CS-B5TL1-x264w | board 2, after nsP6 |
+
+- **What P7 reuses:** every image is P1's or P2's, byte for byte, with that part's grading, read gates, stop rules, kit and
+  flashes. Each part's first boot is its Linux Tier 1.
+- **x264 prediction:** each x264 reading is within 0.5 % of its arm's N = 2 mean.
+- **The g4mk check:** the two extra g4mk boots on board 1 decide between the two readings, and P7 records which one held:
+  - both within 0.5 % of 248.08 and above 247.0: board 1 reads this image about 1 % slower than board 3. It is a board
+    difference, and the final table states the board of each run;
+  - both within 0.5 % of 245.53: nfP6 01 was a single outlier. It stays in the N = 3 mean, flagged.
+  - Any other result is recorded as it reads, and nothing is concluded from it.
