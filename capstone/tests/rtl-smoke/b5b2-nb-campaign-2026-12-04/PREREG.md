@@ -151,3 +151,261 @@ nb-plain 02aef4d75 — sha256 465916d46b59c273269f620e52df66ace479241206889e6d0a
 - **The Linux Tier 1** is boot 01 (PLM-g4mk); it must reach /init. The first 21.66 MB image (PLM gtr) is the size proof.
 
 nb-full and nb-spatial follow in Amendments 3 and 4.
+
+## Amendment 3 (runtime lane, 2026-12-04): each arm runs in two parts on two boards; Track A becomes insurance; before any nb boot
+
+Each arm's session is split into two parts, which may run concurrently on different boards. Each part flashes the same
+seal, runs the same bare first-boot STOP gate, runs its SPEC boots and flashes back:
+
+- nb-full P1: CF-AGP-g4mk, CF-AGP-g2i, CF-AGP-gtr, CF-AGP-g1b, CF-AGP-ft, CF-AGP-g4mk, CF-AGP-g2i, CF-AGP-gtr
+- nb-full P2: CF ft (a) pay-kcf-1, CF-B5TL1-x264w, G-LSHOFFL-K, G-CRVCBN-K
+- nb-plain P1: PLM-g4mk, PLM-g2i, PLM gtr, PLM-g1b, PLM-ft, PLM-g4mk, PLM-g2i, PLM gtr
+- nb-plain P2: PLM-x264b
+- nb-spatial P1: CS-AGP-g4mk, CS-AGP-g2i, CS-AGP-gtr, CS-AGP-g1b, CS ft pay-kcs-1, CS-AGP-g4mk, CS-AGP-g2i, CS-AGP-gtr
+- nb-spatial P2: CS-B5TL1-x264w
+
+Rules:
+- **The Linux Tier 1** is each part's first SPEC boot.
+- **The size proof** is each part's first image over 20 MB on its seal. Above 21,662,216 B, that is G-LSHOFFL-K at
+  23,759,368 B.
+- **Track A** (gapbatch gbF2/gbS2) is insurance only. When the first nb-full or nb-plain part's bare gate reads AS
+  PREDICTED on silicon (the 8-beat I$ refill works), the not-yet-started Track A x264w boots are withdrawn at their
+  next boundary. A running boot is never killed. If an nb gate fails, Track A runs to its end.
+- **Placement is the board lane's,** keeping all three boards busy.
+- The nb-full and nb-spatial seals follow in Amendment 4.
+
+## Amendment 4 (runtime lane, 2026-12-04): the nb-spatial seal and its extra P2 row; before any nb-spatial boot
+
+nb-spatial 282cbfa6b — sha256 c3cb992340164ae8f9c1278c306a695d6d28c593bb0e1f8062079bc70c1856d3
+
+**The seal.** The rtl lane graded it PASS on every pre-registered +Spatial build key:
+- capstone-ariane nb-spatial 282cbfa6b, 11,443,722 B;
+- WNS clk_out1 +0.873 (band [−1.382, +6.098]), TNS 0;
+- placed LUT 142,646, FF 64,745, RAMB36 +48 exactly;
+- 0 routing errors, congestion 4, loops 0;
+- guard peak 27.06 GB, largest process 8.83 GB.
+The synth tarball is synth-282cbfa6b46c-exit0.tar.gz (c5b56f70…8808), and its bit carries the same hash. The board lane
+recomputed the hash on its copy; the DTS pairing is 65536 nodes. Fallback: 56a2b305f or 14f2ef81a. The flash back goes
+to 14f2ef81a.
+
+**First-boot kit.** The rtl lane's nb-spatial first-boot kit, named by its commit in a later amendment. No nb-spatial boot
+runs before that amendment.
+
+**Extra row, nb-spatial P2:** appended after CS-B5TL1-x264w, the stacked-software perl full test (the nested lane,
+nested-workloads 953eb595096c):
+- image <hdd>/nested/b5b2/stack/pay-kcs-dcj/fw_payload.bin, sha256
+  16da1bd62b8c8a6e7a59dbf2d86b94b34bcf15f40a3995dac9c69237df45027c, 21,662,216 B. The kcs kernel (.text 5473e873),
+  FDT 072ae3cc77753c0f;
+- stage B5TL1-500.perlbench_r, bound 21,600 s;
+- grade: `SPEC_STAGE_ROOT=<hdd>/nested/b5b2/stack/stage-root-dcj grade-spec-chain-v2.py UART DIR
+  B5TL1-500.perlbench_r`, expected MISS with specdiff 1/2 (leaky-magic.t). Then results-ft.py f56047dac0156a0c with
+  HDD=<hdd>;
+- read gate: the board lane's ft-read-gate. The leaky-magic fault moved to pc 0x3ff7c01780 with the new layout; the
+  gate does not key on the pc.
+- It is perlbench with B5TL1's flags (perl-dcj 814c8fbc16952792) on the dev SDK plus two libc flags, as recorded in
+  nested-workloads 953eb595096c. Its twin read makerand.out = SPEC's and test.out d9e88cdc.
+- **No prediction.** It is read against CS's pay-kcs-1 on the same seal as one stacked lever: the delta mixes the dev SDK
+  with the libc flags, which this row cannot separate.
+
+**Placement.** If nb-full is not sealed and kitted by the time board 3 frees from Track A, nb-spatial P1 goes there
+first.
+
+nb-full follows in Amendment 5.
+
+## Amendment 5 (runtime lane, 2026-12-04): the nb-spatial first-boot kit; before any nb-spatial boot
+
+**The kit** is the rtl lane's nb first-boot kit, minimum set: llvm-capstone land/rtl-nb-scope 0b68db84f6a9, folder
+capstone/tests/rtl-smoke/nb-first-boot-2026-12-04/.
+- **Images:** sublet-life (the control), then b5b2-f1hazard, b5b2-f2ldc and b5b2-auipcgp-smoke, byte-identical to the
+  gap kit's.
+- **Expected vectors:** expected-vectors-282cbfa6b.json, taken from image simulations on the sealed tree.
+- **Grader:** grade-nb-kit.py. Its PASS line is `NBK 282cbfa6b PASS (4 images)`.
+The kit folder's PREREG governs how the kit is read.
+
+**Gate for nb-spatial P1.** The nb-spatial stages run only if the kit grades PASS. Otherwise the session stops and
+flashes back to 14f2ef81a.
+
+**The rest of the full kit list** comes in a later amendment of the kit folder, before any of those images runs: CRVC x4,
+sstc-board, crevx, crevwin.
+
+nb-full's seal, kit and extra rows follow in Amendment 6. They are G-CRVCAGP-K and pay-kcf-dcj.
+
+## Amendment 6 (runtime lane, 2026-12-04): the nb-full seal, its first-boot kit and its extra P2 rows; before any nb-full boot
+
+nb-full 8b8bb0ae8 — sha256 1634c7333632343018c9f90ed5657fd85e146099950222e7c2a499ad5c5f1ad6
+
+**The seal.** The rtl lane graded it PASS on every pre-registered Full build key (record: land/rtl-nb-scope
+8e5e1f8b6557). capstone-ariane nb-full 8b8bb0ae8, 11,443,722 B.
+- **Timing:** WNS clk_out1 +2.512 (band [−3.135, +4.345]), TNS 0.
+- **Resources:** LUT 151,801, FF 70,765, RAMB36 163 = 115 + 48. 115 is the Full lineage's count, because eb0eed044's is
+  not on record.
+- **Implementation:** 0 routing errors, congestion 3, loops 0.
+- **Tarball:** synth-8b8bb0ae8e9e-exit0.tar.gz (dc891f44…a9ef7a), with the same bit inside.
+
+The board lane recomputes the hash on its copy before the flash. Fallback 8cce17865 or b42c8c644; the flash back goes to
+b42c8c644.
+
+**First-boot kit.** The same pin as nb-spatial's (Amendment 5): rtl 0b68db84f6a9, nb-first-boot-2026-12-04/,
+minimum set, with expected-vectors-8b8bb0ae8.json. Two graders:
+- grade-nb-kit.py, which must print `NBK 8b8bb0ae8 PASS (4 images)`;
+- the k probe, ik-probe-bare-2026-12-04 at land/rtl-ikprobe 7c878b9de413: grade-ik-probe.py with C24 in [384, 416].
+
+The nb-full stages run only if the kit grades PASS. Otherwise the session stops and flashes back. The k probe is a
+reading, not a gate.
+
+**Extra rows, nb-full P2,** appended after CF-B5TL1-x264w, in this order:
+1. **G-CRVCAGP-K** (the compiler lane: CRVC + auipcgp, RESULTS 5fafa8a462e7):
+   - image <hdd>/c4/spec8/board/G-CRVCAGP-K/out/fw_payload.bin, sha256 48b0618c1f9e6a524d86e406c5dedb17bca122241da0a39743495928f03b3354, 23,759,368 B;
+   - firmware caplifive-opensbi stage2-crvc-redirect 51404739, on GitHub;
+   - stages B5TL1-502.gcc_r (bound 10,800 s), B5TL1-538.imagick_r (3,600) and K-crvcmis (120);
+   - grade: v2 with KG's stage roots, expected `B5B2-SPECCHAIN C=ok B5TL1-502.gcc_r=PASS B5TL1-538.imagick_r=PASS
+     done=yes`;
+   - the CRVC read gate as for G-CRVCBN-K: one `FWCRVC redirect=1 emulate-u=0` and `@@CRVCMIS rc=135` in the K-crvcmis
+     window;
+   - no prediction. It is read against G-CRVCBN-K on the same seal.
+2. **pay-kcf-dcj** (the nested lane, nested-workloads 953eb595096c):
+   - image <hdd>/nested/b5b2/stack/pay-kcf-dcj/fw_payload.bin, sha256
+     36071a8b16f6f7a48e5202f3dea5cd06095b1a4b9b151deb9bd8d8cd6d38d54e, 21,662,216 B;
+   - stage B5TL1-500.perlbench_r, bound 21,600 s;
+   - grade and read gate as for pay-kcs-dcj in Amendment 4;
+   - no prediction. It is one stacked lever against pay-kcf-1 on the same seal.
+
+## Amendment 7 (runtime lane, 2026-12-04): the order of nb-full P2's extra rows; before any nb-full boot
+
+Amendment 6 said "appended after CF-B5TL1-x264w". That would make G-CRVCAGP-K the 23,759,368 B size proof, which
+Amendment 3 gives to G-LSHOFFL-K.
+
+nb-full P2 runs in this order: CF-ft (a), CF-B5TL1-x264w, G-LSHOFFL-K, G-CRVCBN-K, G-CRVCAGP-K, pay-kcf-dcj.
+G-CRVCAGP-K runs only if G-LSHOFFL-K reads, the same rule as for G-CRVCBN-K. This is the board lane's arming. Nothing
+else in Amendment 6 changes.
+
+## Amendment 8 (runtime lane, 2026-12-04): nb-full's first boot runs the kit's full list; nb-spatial stays on the minimum set
+
+The rtl lane registered the full nb kit list as the kit folder's Amendment 1 (land/rtl-nb-scope a991654610b4). That was
+before any of those images ran.
+
+**nb-full P1** runs the full 19-image list. The order:
+1. the minimum four, which gate as in Amendment 6;
+2. ik-probe;
+3. the remaining 14: CRVC x4, sstc-board, crevx1-4 and crevwin-w0/1/2/4/7.
+
+Each image is its own bare load (the board lane's runner). The board lane confirms in its dry run that a wedged image does not void the next.
+
+The 14 are readings and do not gate. A FAIL or ARM VOID among them is recorded and the session continues to the SPEC
+stages. Each is graded by the kit folder's grader against the vectors pre-registered there.
+
+Why the extra ~25 minutes of board time are spent:
+- crevx1-4 give CREVOKE's cost and events 23, 29 and 31 on the seal the final table reports;
+- CRVC x4 show the CRVC mode in the hardware that G-CRVCBN-K and G-CRVCAGP-K run on.
+
+**nb-spatial P1** keeps the minimum four (Amendment 5). Its rows need no CRVC, and CREVOKE cost on +Spatial is not a
+row of the final table.
+
+## Amendment 9 (runtime lane, 2026-12-04): P3, a second run of the long rows on every arm; before any P3 boot
+
+P1 reads g1b and the perlbench full test once per arm, and repeats only the short rows. P3 brings g1b and the full test
+to N = 2 on all three arms, with the same images, so the final table carries no N = 1 long row on one arm against N = 2 on
+another.
+
+| part | boots, in order | board (the first free one after) |
+|---|---|---|
+| nb-plain P3 | PLM-g1b, PLM-ft | board 3, after npP2 |
+| nb-full P3 | CF-AGP-g1b, CF-AGP-ft | board 1, after nfP2 |
+| nb-spatial P3 | CS-AGP-g1b, CS ft pay-kcs-1 | board 2, after nsP2 |
+
+**What P3 reuses from P1:**
+- The images are P1's, byte for byte, with the same hashes. The grading, the read gates and the stop rules are P1's.
+- Each P3 part runs the first-boot kit of its arm's P2 part: the minimum four on nb-full and nb-spatial, sstc-board on
+  nb-plain. It flashes and flashes back as its P2 does.
+
+**Predictions.**
+- Each P3 g1b time is within 0.5 % of the same image's P1 time. That band is set by the campaign's N = 3 g1b ranges and
+  their 0.06 % cross-board difference.
+- Each P3 full-test time is within 1.0 % of P1's. The campaign's perlbench runs on Full span 0.87 %.
+- A P3 reading outside that band is recorded as it reads and reported. It is not averaged away.
+
+P3 runs on a different board from P1 for nb-plain (board 1 → 3) and nb-full (board 3 → 1), so those two carry a
+cross-board reading, which the final table states. nb-spatial repeats on board 2.
+
+## Amendment 10 (runtime lane, 2026-12-05): P4, a second x264 run on every arm; before any P4 boot
+
+P2 gives every arm x264 once. P4 brings x264 to N = 2 on all three arms with the same images, so that x264 is the last
+row to reach N = 2. Boards 1 and 3 have nothing queued after P3; board 3 is free now.
+
+| part | boots | board (the first free one after) |
+|---|---|---|
+| nb-plain P4 | PLM-x264b | board 3, after npP3 |
+| nb-full P4 | CF-B5TL1-x264w | board 1, after nfP3 |
+| nb-spatial P4 | CS-B5TL1-x264w | board 2, after nsP3 |
+
+**What P4 reuses:** each part runs its arm's P2 x264 image byte for byte, with the same hash, grader, read gate, stop rules,
+first-boot kit and flashes as that P2. The Plain grader is f08daef953bbc953 (Amendment 2).
+
+**Prediction:** each P4 time is within 0.5 % of the same image's P2 time. A reading outside that band is recorded and
+reported.
+
+**Boards:** every P4 part runs on the same board as its arm's P2 (plain 3, full 1, spatial 2), so P4 carries no
+cross-board reading.
+
+## Amendment 11 (runtime lane, 2026-12-06): P5, a second (a) full test on nb-full; before any P5 boot
+
+The +Spatial full-test row is variant (a) (CS ft pay-kcs-1), while Full's main row is (b) (CF-AGP-ft). Full's (a) twin,
+pay-kcf-1, has N = 1 (nfP2 01, board 1). P5 runs it a second time, so the final table can print Full and +Spatial on the
+same variant at N = 2.
+
+| part | boots | board (the first free one after) |
+|---|---|---|
+| nb-full P5 | CF ft (a) pay-kcf-1 | board 3, after npP4 |
+
+- **What P5 reuses:** nb-full P2's image, grade, read gate, stop rules, kit (the minimum four) and flashes, unchanged. The
+  board differs from P2's (board 1).
+- **Prediction:** within 1.0 % of nfP2 01's 12,005.90 s.
+
+## Amendment 12 (runtime lane, 2026-12-06): P6, a third run of every row except x264; before any P6 boot
+
+The campaign's references are N = 3. P6 brings every nb row except x264 to N = 3 on all three arms, using the same images.
+x264 stays at N = 2: a third run costs 10 h per arm.
+
+| part | boots, in order | board (the first free one after) |
+|---|---|---|
+| nb-plain P6 | PLM-g4mk, PLM-g2i, PLM gtr, PLM-g1b, PLM-ft | board 3, after nfP5 |
+| nb-full P6 | CF-AGP-g4mk, CF-AGP-g2i, CF-AGP-gtr, CF-AGP-g1b, CF-AGP-ft | board 1, after nfP4 |
+| nb-spatial P6 | CS-AGP-g4mk, CS-AGP-g2i, CS-AGP-gtr, CS-AGP-g1b, CS ft pay-kcs-1 | board 2, after nsP4 |
+
+- **What P6 reuses:** every image is P1's, byte for byte. Grading, read gates and stop rules are P1's. Each part runs its
+  arm's P2 kit and flashes as its P2 does. The first boot is the Linux Tier 1; the full test is the size proof where P1 had
+  one.
+- **Prediction:**
+  - each short row (g4mk, g2i, gtr) is within 0.5 % of its arm's P1 mean;
+  - g1b is within 0.5 % of its arm's N = 2 mean;
+  - the full test is within 1.0 % of it.
+  - A reading outside its band is recorded and reported.
+- **Boards:** Plain moves to board 3 and Full to board 1, so between them the three runs of each arm span two boards.
+  +Spatial stays on board 2.
+
+**Amendment 12 corrigendum (2026-12-06, before any P6 boot).** Amendment 12 said the size proof is "the full test where P1
+had one". That is wrong. P1's size proof was boot 03, the gtr image: nfP1 and nsP1 each logged it as "03 …-gtr: PASSED, the
+SIZE PROOF". P6 keeps that: the orchestrator makes the first boot above 20 MB the size proof (03 gtr), and the full test
+then runs under the size rule. The board lane's dry run shows exactly this. Nothing else changes.
+
+## Amendment 13 (runtime lane, 2026-12-06): P7, x264 to N = 3 and a board check on nb-full's makerand; before any P7 boot
+
+**Why.** After P6 every nb row except x264 is at N = 3, and the boards would otherwise go idle. P7 does two things:
+- brings x264 to N = 3 on every arm;
+- checks one reading outside its band. nfP6 01 CF-AGP-g4mk read 248.08 s on board 1, +1.04 % against the 245.53 s
+  mean of its two board-3 runs (nfP1 01 and 06). The prediction was 0.5 %. The image is the same (sha256 83263fcb…).
+
+| part | boots, in order | board (the first free one after) |
+|---|---|---|
+| nb-plain P7 | PLM-x264b | board 3, after npP6 |
+| nb-full P7 | CF-AGP-g4mk, CF-AGP-g4mk, CF-B5TL1-x264w | board 1, after nfP6 |
+| nb-spatial P7 | CS-B5TL1-x264w | board 2, after nsP6 |
+
+- **What P7 reuses:** every image is P1's or P2's, byte for byte, with that part's grading, read gates, stop rules, kit and
+  flashes. Each part's first boot is its Linux Tier 1.
+- **x264 prediction:** each x264 reading is within 0.5 % of its arm's N = 2 mean.
+- **The g4mk check:** the two extra g4mk boots on board 1 decide between the two readings, and P7 records which one held:
+  - both within 0.5 % of 248.08 and above 247.0: board 1 reads this image about 1 % slower than board 3. It is a board
+    difference, and the final table states the board of each run;
+  - both within 0.5 % of 245.53: nfP6 01 was a single outlier. It stays in the N = 3 mean, flagged.
+  - Any other result is recorded as it reads, and nothing is concluded from it.
