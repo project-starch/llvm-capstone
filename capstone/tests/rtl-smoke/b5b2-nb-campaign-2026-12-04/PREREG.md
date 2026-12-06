@@ -360,3 +360,25 @@ same variant at N = 2.
 - **What P5 reuses:** nb-full P2's image, grade, read gate, stop rules, kit (the minimum four) and flashes, unchanged. The
   board differs from P2's (board 1).
 - **Prediction:** within 1.0 % of nfP2 01's 12,005.90 s.
+
+## Amendment 12 (runtime lane, 2026-12-06): P6, a third run of every row except x264; before any P6 boot
+
+The campaign's references are N = 3. P6 brings every nb row except x264 to N = 3 on all three arms, using the same images.
+x264 stays at N = 2: a third run costs 10 h per arm.
+
+| part | boots, in order | board (the first free one after) |
+|---|---|---|
+| nb-plain P6 | PLM-g4mk, PLM-g2i, PLM gtr, PLM-g1b, PLM-ft | board 3, after nfP5 |
+| nb-full P6 | CF-AGP-g4mk, CF-AGP-g2i, CF-AGP-gtr, CF-AGP-g1b, CF-AGP-ft | board 1, after nfP4 |
+| nb-spatial P6 | CS-AGP-g4mk, CS-AGP-g2i, CS-AGP-gtr, CS-AGP-g1b, CS ft pay-kcs-1 | board 2, after nsP4 |
+
+- **What P6 reuses:** every image is P1's, byte for byte. Grading, read gates and stop rules are P1's. Each part runs its
+  arm's P2 kit and flashes as its P2 does. The first boot is the Linux Tier 1; the full test is the size proof where P1 had
+  one.
+- **Prediction:**
+  - each short row (g4mk, g2i, gtr) is within 0.5 % of its arm's P1 mean;
+  - g1b is within 0.5 % of its arm's N = 2 mean;
+  - the full test is within 1.0 % of it.
+  - A reading outside its band is recorded and reported.
+- **Boards:** Plain moves to board 3 and Full to board 1, so between them the three runs of each arm span two boards.
+  +Spatial stays on board 2.
