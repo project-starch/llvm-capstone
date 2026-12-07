@@ -1,6 +1,6 @@
 # Line B final results table (generated)
 
-Generated 2026-12-06T19:58:12Z by `gen-table.py` (sha16 91890191b9458d90), sessions.json 6335491175874ea3, references.json 957e6dcb471f95c1; captures under `$CAPSTONE_HDD/b5b2linux`. Regenerate: `python3 -I gen-table.py` in final-table/. Do not edit by hand.
+Generated 2026-12-07T05:33:01Z by `gen-table.py` (sha16 91890191b9458d90), sessions.json 6335491175874ea3, references.json 957e6dcb471f95c1; captures under `$CAPSTONE_HDD/b5b2linux`. Regenerate: `python3 -I gen-table.py` in final-table/. Do not edit by hand.
 
 Each cell: Full/Plain (F/P) or +Spatial/Plain (S/P) as a ratio of means, then (variant; N arm / N Plain). Variant a = the campaign B5TL1 build, b = the auipcgp build; a track takes gap: b>a, nb: b>a (first variant with data); (a) and (b) are never pooled, and both are listed in the detail tables. "—" = no reading.
 
@@ -16,7 +16,7 @@ Plain denominators: Line B campaign: Full b42c8c644, +Spatial 14f2ef81a, Plain 8
 | nab | 1.053 | 1.131 | 1.158 (N=3/3) | 1.152 (N=3/3) | 1.146 (b; N=1/3) | 1.142 (b; N=1/3) | 1.142 (b; N=3/3) | 1.136 (b; N=3/3) |
 | xz | 1.058 | 1.141 | 1.063 (N=3/3) | 1.062 (N=3/3) | 1.038 (b; N=1/3) | 1.036 (b; N=1/3) | 1.035 (b; N=3/3) | 1.034 (b; N=3/3) |
 | mcf | 1.219 | 1.325 | 1.372 (N=3/3) | 1.300 (N=3/3) | 1.348 (b; N=1/3) | 1.276 (b; N=1/3) | 1.343 (b; N=3/3) | 1.271 (b; N=3/3) |
-| x264 | 0.928 | 1.0089 | 1.045 (N=3/1) | 1.042 (N=3/1) | — | 1.021 (a; N=1/1) | 1.009 (a; N=2/2) | 1.005 (a; N=2/2) |
+| x264 | 0.928 | 1.0089 | 1.045 (N=3/1) | 1.042 (N=3/1) | — | 1.021 (a; N=1/1) | 1.009 (a; N=3/3) | 1.005 (a; N=3/3) |
 | **geomean, 8 paper stages** | 1.0864 | 1.1814 | **1.1933** | **1.1753** | incomplete: missing x264 | **1.1550** | **1.1595** | **1.1419** |
 
 The 8 paper stages are gcc train01, imagick, perlbench full test, lbm, nab, xz, mcf and x264 (perlbench makerand is shown, never averaged). A geomean is printed only when all 8 cells of its column are present.
@@ -83,9 +83,9 @@ Paper columns: capstone/docs/ref/fpga-silicon-measurements-for-paper.md @origin/
 | mcf | Full | b | 3 | 6,180.01 | 6,177.43–6,183.78 | 1.3429 | 4,601.92 (3) |
 | mcf | +Spatial | b | 3 | 5,849.19 | 5,847.74–5,851.65 | 1.2710 | 4,601.92 (3) |
 | mcf | Plain | - | 3 | 4,601.92 | 4,601.60–4,602.11 | — | 4,601.92 (3) |
-| x264 | Full | a | 2 | 30,794.45 | 30,783.60–30,805.30 | 1.0094 | 30,507.33 (2) |
-| x264 | +Spatial | a | 2 | 30,667.19 | 30,652.73–30,681.66 | 1.0052 | 30,507.33 (2) |
-| x264 | Plain | - | 2 | 30,507.33 | 30,503.98–30,510.68 | — | 30,507.33 (2) |
+| x264 | Full | a | 3 | 30,788.99 | 30,778.08–30,805.30 | 1.0092 | 30,506.89 (3) |
+| x264 | +Spatial | a | 3 | 30,666.05 | 30,652.73–30,681.66 | 1.0052 | 30,506.89 (3) |
+| x264 | Plain | - | 3 | 30,506.89 | 30,503.98–30,510.68 | — | 30,506.89 (3) |
 
 ## Campaign reference means (copied, never recomputed)
 
@@ -137,7 +137,6 @@ Sources, per mean:
 
 ## Notes
 
-- session `nsP7-b2-20261206T1217` (+Spatial, nb): configured, no image dir or grade file yet
 - reference +Spatial gcc_train01: constituents re-sum to 1884.1633, the copied mean is 1884.17: acknowledged in references.json (the RESULTS table prints 1,884.17, while its own three runs 1,883.63, 1,884.83, 1,884.03 average 1,884.163 (1,884.16); copied as printed, ratio effect < 0.00001)
 
 ## Excluded blocks and boots (with the reason) and pending boots
@@ -149,8 +148,6 @@ Sources, per mean:
 | nfP2-b1-20261204T1112 | 05-G-CRVCAGP-K | * | image not in the table allowlist (not a table stage image) |
 | nfP2-b1-20261204T1112 | 06-CF-ft-dcj | * | image not in the table allowlist (not a table stage image) |
 | nsP2-b2-20261204T1112 | 02-CS-ft-dcj | * | image not in the table allowlist (not a table stage image) |
-| npP7-b3-20261206T1217 | 01-PLM-x264b | * | PENDING: image dir present, no grade file yet (running, or not graded) |
-| nfP7-b1-20261206T1217 | 03-CF-B5TL1-x264w | * | PENDING: image dir present, no grade file yet (running, or not graded) |
 
 ## Appendix A: every time used from a session capture
 
@@ -226,6 +223,7 @@ Sources, per mean:
 | nb | nfP6-b1-20261206T0226 | Full | 8b8bb0ae8 | 05-CF-AGP-ft | b | perlbench full test | 11,894.25 | 2 | `b98a844f4cbcbc4d` | MISS + specdiff 1/2 + nfP6-b1-20261206T0226-05-CF-AGP-ft.ft-read-gate.txt: FT-READ-GATE PASS |
 | nb | nfP7-b1-20261206T1217 | Full | 8b8bb0ae8 | 01-CF-AGP-g4mk | b | perlbench makerand | 244.64 | 1 | `c079c86cbb7349fe` | PASS |
 | nb | nfP7-b1-20261206T1217 | Full | 8b8bb0ae8 | 02-CF-AGP-g4mk | b | perlbench makerand | 246.16 | 1 | `160d4ca0398b1c93` | PASS |
+| nb | nfP7-b1-20261206T1217 | Full | 8b8bb0ae8 | 03-CF-B5TL1-x264w | a | x264 | 30,778.08 | 1 | `8eb96c23eb98ac94` | PASS |
 | nb | npP2-b3-20261204T1112 | Plain | 02aef4d75 | 01-PLM-x264b | - | x264 | 30,510.68 | 1 | `419fd12ddf433160` | PASS |
 | nb | npP3-b3-20261204T2014 | Plain | 02aef4d75 | 01-PLM-g1b | - | lbm | 952.90 | 1 | `fffbc301dbccc613` | PASS |
 | nb | npP3-b3-20261204T2014 | Plain | 02aef4d75 | 01-PLM-g1b | - | nab | 624.23 | 1 | `fffbc301dbccc613` | PASS |
@@ -241,6 +239,7 @@ Sources, per mean:
 | nb | npP6-b3-20261206T0226 | Plain | 02aef4d75 | 04-PLM-g1b | - | xz | 4,378.24 | 12 | `1493c8c2f3ab42c7` | PASS |
 | nb | npP6-b3-20261206T0226 | Plain | 02aef4d75 | 04-PLM-g1b | - | mcf | 4,602.04 | 1 | `1493c8c2f3ab42c7` | PASS |
 | nb | npP6-b3-20261206T0226 | Plain | 02aef4d75 | 05-PLM-ft | - | perlbench full test | 9,149.02 | 2 | `cf58daf5a87306f0` | PASS |
+| nb | npP7-b3-20261206T1217 | Plain | 02aef4d75 | 01-PLM-x264b | - | x264 | 30,506.02 | 1 | `b63b85c8da4c788c` | PASS |
 | nb | nsP1-b2-20261204T1112 | +Spatial | 282cbfa6b | 01-CS-AGP-g4mk | b | perlbench makerand | 246.66 | 1 | `7bde45994ef177b8` | PASS |
 | nb | nsP1-b2-20261204T1112 | +Spatial | 282cbfa6b | 02-CS-AGP-g2i | b | imagick | 10.860 | 1 | `25a4262142aeb8e3` | PASS |
 | nb | nsP1-b2-20261204T1112 | +Spatial | 282cbfa6b | 03-CS-AGP-gtr | b | gcc train01 | 1,743.34 | 1 | `bc51a3828b896a61` | PASS |
@@ -267,6 +266,7 @@ Sources, per mean:
 | nb | nsP6-b2-20261206T0226 | +Spatial | 282cbfa6b | 04-CS-AGP-g1b | b | xz | 4,526.37 | 12 | `886b9571d6d70d54` | PASS |
 | nb | nsP6-b2-20261206T0226 | +Spatial | 282cbfa6b | 04-CS-AGP-g1b | b | mcf | 5,851.65 | 1 | `886b9571d6d70d54` | PASS |
 | nb | nsP6-b2-20261206T0226 | +Spatial | 282cbfa6b | 05-CS-ft | a | perlbench full test | 11,575.87 | 2 | `37d5c9103b9946f3` | MISS + specdiff 1/2 + nsP6-b2-20261206T0226-05-CS-ft.ft-read-gate.txt: FT-READ-GATE PASS |
+| nb | nsP7-b2-20261206T1217 | +Spatial | 282cbfa6b | 01-CS-B5TL1-x264w | a | x264 | 30,663.77 | 1 | `0528a5d5626aee6e` | PASS |
 
 uart path of each row: `$CAPSTONE_HDD/b5b2linux/<session>-<boot>/uart.txt`.
 

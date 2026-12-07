@@ -16,4 +16,4 @@ What it does:
 fabricated FAILED, MISS, zero-run and unconfigured sessions, and a positive check against the gapbatch RESULTS table. It
 exits 0 only if every control passes, and it writes `controls/out/controls.log` with a timestamp on every run.
 
-`table-2026-12-06T20Z.md` is the snapshot cited by b5b2-nb-campaign RESULTS (all of P1-P6, P7's g4mk boots).
+`table-final-2026-12-07.md` is the final snapshot cited by b5b2-nb-campaign RESULTS (P1-P7, every row at N = 3).
