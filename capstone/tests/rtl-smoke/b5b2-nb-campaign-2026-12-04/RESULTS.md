@@ -1,8 +1,7 @@
 # b5b2-nb-campaign-2026-12-04: RESULTS (runtime lane, 2026-12-06)
 
 The pre-registration is PREREG.md: the base text plus Amendments 1-13 and the Amendment 12 corrigendum. Each part was
-pushed before its first boot. This file records every part through P6 and P7's g4mk board check. P7's three x264 boots
-(one per arm) are still running and will be added.
+pushed before its first boot. This file records every part, P1 through P7. Every row is at N = 3 on every arm.
 
 **The seals.**
 
@@ -51,7 +50,9 @@ FT-READ-GATE PASS on the protected arms, and PASS with specdiff 2/2 on Plain.
 | nb-plain P6 | npP6-b3-20261206T0226 | 3 | g4mk d8fcffdce2dfe48a, g2i 7938480c6b15a98a, gtr f0387fcae4c08425, g1b 1493c8c2f3ab42c7, ft cf58daf5a87306f0 |
 | nb-full P6 | nfP6-b1-20261206T0226 | 1 | g4mk 7a7fd335def9fc25, g2i fbd940df8fa47b76, gtr bd41ecd897001cd5, g1b cd8b1f9846ed70bb, ft(b) b98a844f4cbcbc4d |
 | nb-spatial P6 | nsP6-b2-20261206T0226 | 2 | g4mk 7ab02eec7f51b7f2, g2i 467e00e8bed3024b, gtr 4c9f6c10c56a7535, g1b 886b9571d6d70d54, ft(a) 37d5c9103b9946f3 |
-| nb-full P7 (part) | nfP7-b1-20261206T1217 | 1 | g4mk c079c86cbb7349fe, g4mk 160d4ca0398b1c93 (x264w running) |
+| nb-plain P7 | npP7-b3-20261206T1217 | 3 | x264b b63b85c8da4c788c |
+| nb-full P7 | nfP7-b1-20261206T1217 | 1 | g4mk c079c86cbb7349fe, g4mk 160d4ca0398b1c93, x264w 8eb96c23eb98ac94 |
+| nb-spatial P7 | nsP7-b2-20261206T1217 | 2 | x264w 0528a5d5626aee6e |
 
 **The full-test MISS is deterministic per image.** All 12 protected-arm full tests read the same output:
 - makerand.out is SPEC's (539d02dc10fabf70);
@@ -70,7 +71,7 @@ Only the pid differs between runs (254 or 256).
 
 ## The table: arm / Plain on the nb seals
 
-The final-table generator (capstone/tests/rtl-smoke/b5b2-final-table) reads every capture above. Times are in seconds.
+The final-table generator (capstone/tests/rtl-smoke/b5b2-final-table, snapshot table-final-2026-12-07.md) reads every capture above. Times are in seconds.
 
 | stage | Full (variant; N) | +Spatial (variant; N) | Plain (N) | Full/Plain | +Spatial/Plain |
 |---|---|---|---|---|---|
@@ -81,7 +82,7 @@ The final-table generator (capstone/tests/rtl-smoke/b5b2-final-table) reads ever
 | nab | 712.94 (b; 3) | 709.34 (b; 3) | 624.19 (3) | 1.142 | 1.136 |
 | xz | 4,531.55 (b; 3) | 4,525.49 (b; 3) | 4,378.33 (3) | 1.035 | 1.034 |
 | mcf | 6,180.01 (b; 3) | 5,849.19 (b; 3) | 4,601.92 (3) | 1.343 | 1.271 |
-| x264 (run phase) | 30,794.45 (a; 2) | 30,667.19 (a; 2) | 30,507.33 (2) | 1.009 | 1.005 |
+| x264 (run phase) | 30,788.99 (a; 3) | 30,666.05 (a; 3) | 30,506.89 (3) | 1.009 | 1.005 |
 | **geomean, the paper's 8 stages** | | | | **1.1595** | **1.1419** |
 | perlbench makerand (not in the geomean) | 245.99 (b; 5) | 246.61 (b; 3) | 224.02 (3) | 1.098 | 1.101 |
 
@@ -110,6 +111,7 @@ The final-table generator (capstone/tests/rtl-smoke/b5b2-final-table) reads ever
 | A12, P6 short rows | ≤ 0.5 % of the arm's P1 mean | 8 of 9 within 0.10 %. **Full g4mk +1.04 % (248.08 s against 245.53 s) — MISSED** | 8 hold, 1 missed |
 | A12, P6 g1b and full test | ≤ 0.5 % / ≤ 1.0 % | all within 0.1 % / 0.14 % | holds |
 | A13, P7 board check | two board-1 CF-AGP-g4mk boots | 244.64 and 246.16, −0.36 % and +0.26 % against 245.53 | the "single outlier" branch |
+| A13, P7 x264 | ≤ 0.5 % of the N = 2 mean | Plain −0.00 %, Full −0.05 %, +Spatial −0.01 % | holds |
 
 So board 1 does not read this image slower than board 3, and nfP6 01's 248.08 s stays in the N = 5 mean, flagged as the
 one outlier. The image was identical in all five boots (sha256 83263fcb…). The outlier is not explained.
@@ -159,7 +161,6 @@ one outlier. The image was identical in all five boots (sha256 83263fcb…). The
 
 ## Does not establish
 
-- x264 at N = 3: P7 is running.
 - What caused nfP6 01's makerand outlier.
 - Which of the nb seal's components (gap batch, I$ line, CRVC, Sstc-capable base) carries how much of the Full/Plain
   change. The nb seals carry them together. The gap seals isolate the gap batch only (b5b2-gapbatch RESULTS).
