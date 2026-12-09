@@ -282,3 +282,66 @@ Predictions:
 What it decides: a pass on 1-3 shows (b)'s per-tick flush can be removed in RTL by a gate rather than by the DTB. The
 4,096-id row above then has a route that does not depend on (c). It stays a lever ranking, not a build: the BRAM
 lookup cost is still unestablished, and the build and the timer configuration are the lead's.
+
+### Readings, Amendment 3 (2026-12-09, 10:43-12:05Z)
+
+Runs:
+- base f5ba46198: nbfnsb-wt `.sup/nsb`, PROVENANCE `rtl_dirty=no`.
+- nstag e919fa460: nbfns-wt `.sup/nst`, the same; `.sup/nsx` is the NS_SIM_NOTAG mutant.
+- Values come from the retirement traces (`capprint-readings-fixed.py`, the lane's grader).
+- The readings, the corrected header and a comment-only correction are on capstone-ariane `nb-full-nstag` 5fdcc1df0.
+
+| item | pre-registered | read | |
+|---|---|---|---|
+| 1 nsmtrip, base | R 0 0 0 0 0x19; d1 >= 2, d2-d4 >= 1; traps 1 | R 0 0 0 0 0x19; d 2 1 1 1; traps 1 | PASS |
+| 1 nsmtrip, nstag | R 0 0 0 0 0x19; d2 = d3 = 0, d4 >= 1 | R 0 0 0 0 0x19; d 2 0 0 1; traps 1 | PASS |
+| 1 nsmtrip, NOTAG mutant | R 0 0 0x19 0 0; d2-d4 = 0 | R 0 0 0x19 0 0; d 2 0 0 0; traps 1 | PASS (the mutant fires on R2 and R4) |
+| 2 nsedge | nstag = base | both 0 0x19 0 0 0 / 0x19 0 / 0x19 0 0x19 0 / 0 0x19 0x19 0 / 6 | PASS |
+| 3 CAPB base, vs eb0eed044 | within 1 %, ticks within 1 | B 14,763 / 448 (old 14,934 / 453), F 14,751 / 447; C and N 0 / 0 | **MISS by the letter** |
+| 3 CAPB nstag N, C | = base | identical in all nine values | PASS |
+| 3 CAPB nstag B | ev23 <= 40, ev29 <= 40 | **0, 0** (base 14,763 / 448) | PASS |
+| 3 CAPB nstag F (srevroot edges) | within 1 % of base F | identical in all nine values (14,751 / 447) | PASS |
+| 3 CAPB nstag B above C | <= 25 % of base's gap | cycles 8,321 vs 411,344 (2.0 %); L1I misses 68 vs 3,396 (2.0 %) | PASS |
+| 4 lint e919fa460 | nb-full's counters, 39 loop names | LATCH 44, MULTIDRIVEN 3, UNOPTFLAT 39, UNDRIVEN 24, UNUSEDSIGNAL 831, gate PASS, names identical | PASS |
+
+Notes on the readings:
+- **The CAPB base miss.** I banded absolute counts across two trees. 8b8bb0ae8 runs 448 ticks in the window where
+  eb0eed044 ran 453, while replays per tick are 32.95 against 32.97. The band should have been per tick. Every nstag
+  item is graded against the same-tree base and holds.
+- **Why R4 still tests the physical-live install.** In the nsmtrip run, x17's stored word 1 reads 0x100000007: the
+  pool recycled slot 3 as {1,3}. T1 holds slot 3 at generation 0, so the case is a physical live install of an index
+  that T1 holds live at another generation.
+
+**Audit (claim-auditor, static, before the readings):**
+- SUPPORTED:
+  - no lookup in the physical namespace under the Sublet format (sup_active stuck at 0, csupctl deleted, dynlt off, the
+    PC verdict never reads the array);
+  - every record write is tagged with the namespace its address went to (one vctx_rev_q flop selects both, and
+    rev_busy covers every write cycle);
+  - the born-dead install and the invalidate are gated by one bit;
+  - ungated probe resolution is no worse than the base.
+- REFUTED: my "(c) as in S before". Under timer (b) the base met the LSU's record-writer contract by the per-tick M
+  edge (load_store_unit.sv, PRECONDITION -- WHO WRITES NODE RECORDS). Without that edge, only an srevroot change the
+  held copy sees empties the array, and under the Sublet format the csupctl strobe does not exist.
+  - That is exactly the base's exposure under (c).
+  - The runtime lane read the Line B kernel patches (a reading, not a run):
+    - switch_mm writes srevroot on every mm switch, and a dead table's root page is reused only after a switch to a
+      task whose root differs;
+    - the kernel's plain stores touch only the header, directory entries and freshly zeroed record pages.
+  - The runtime lane offered to harden the first point (srevroot = 0 before a table's root page is freed).
+  - The RTL alternative, independent of scheduling, is a candidate and is not in e919fa460: a sticky "srevroot written"
+    bit, consumed as an array flush on the next idle cycle.
+- Two pre-existing routes are identical in the base and nstag, and neither is opened by the change:
+  - back-to-back lifetime operations across a privilege change run in the previous namespace;
+  - a drained wrong-path operation after MRET can set the ALLOW record from pool liveness.
+  Both need a lifetime operation in M, and the campaign firmware runs none.
+
+**Conclusion.** (b)'s per-tick flush can be removed in RTL by a one-bit gate, with no dependence on the DTB. In sim:
+- B's replays and walks go to 0;
+- B's cycles and I$ misses come within 2 % of (c)'s shape;
+- srevroot edges still flush;
+- both hazards the gate exists for are shown to fire without it.
+
+So the 4,096-id row (Amendment 1) has a route that does not depend on (c). At 64x4 alone the lever is about
+3.6 M misses, under 0.1 % of mcf's cycles. This ranks the lever only: the BRAM lookup cost of a 4,096-id array is still
+unestablished, and a build and the timer configuration are the lead's.
