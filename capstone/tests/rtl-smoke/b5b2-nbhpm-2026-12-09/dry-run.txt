@@ -1,0 +1,89 @@
+== dry run F (exit=0)
+2026-12-09T02:10:40Z armed dry=1 board 1 nbhpm arm F on 8b8bb0ae8 (PREREG 7e5257be6567; flash back b42c8c644); boots g4mk g2i gtr g1b
+2026-12-09T02:10:40Z gates PASS: PREREG 7e5257be6567 on nbhpm-dry with all four HPMF rows, graders, hpm-stage.py, preflight 18a42a151b49, seal caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoc
+2026-12-09T02:10:40Z IDLE: board free after 0 s
+2026-12-09T02:10:41Z FLASH-NB: rc=0: FLASH END caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16 READBACK after flash = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass
+2026-12-09T02:10:41Z FLASH-NB: 8b8bb0ae8 RESIDENT
+2026-12-09T02:10:42Z 01 HPMF-g4mk: PREFLIGHT exit 0 GO at 02:10:42Z; bound 4500 s
+2026-12-09T02:10:47Z IDLE: board free after 5 s
+2026-12-09T02:11:12Z 01 HPMF-g4mk: 12 RUN END rc=0 [lx 10:11:12] end: TRAPTEST: done seen; 74527 chars 12 READBACK after = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16k-merge-f2
+2026-12-09T02:11:12Z 01 HPMF-g4mk: READ: B5B2-SPECCHAIN C=ok B5TL1-500.perlbench_r=PASS done=yes; HPM rc=0 ($CAPSTONE_HDD/nbhpm/dryrun/F-01-HPMF-g4mk.hpm.txt): $CAPSTONE_HDD/nbhpm/dryrun/F-01-HPMF-g4mk/uart.txt: HPMFW ev=1,2,22,28,30,31 inh
+2026-12-09T02:11:12Z 02 HPMF-g2i: PREFLIGHT exit 0 GO at 02:11:12Z; bound 4500 s
+2026-12-09T02:11:17Z IDLE: board free after 5 s
+2026-12-09T02:11:42Z 02 HPMF-g2i: 42 RUN END rc=0 [lx 10:11:42] end: TRAPTEST: done seen; 11530 chars 42 READBACK after = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16k-merge-f2-
+2026-12-09T02:11:42Z 02 HPMF-g2i: READ: B5B2-SPECCHAIN C=ok B5TL1-538.imagick_r=PASS done=yes; HPM rc=0 ($CAPSTONE_HDD/nbhpm/dryrun/F-02-HPMF-g2i.hpm.txt): $CAPSTONE_HDD/nbhpm/dryrun/F-02-HPMF-g2i/uart.txt: HPMFW ev=1,2,22,28,30,31 inh=0x0 
+2026-12-09T02:11:42Z 03 HPMF-gtr: PREFLIGHT exit 1 BLOCKED at 02:11:42Z by C10's 20 MB working budget only: 21662216 B, within the 21,662,216 B the nb campaign ran on 8b8bb0ae8; bound 11700 s
+2026-12-09T02:11:47Z IDLE: board free after 5 s
+2026-12-09T02:12:13Z 03 HPMF-gtr: 12 RUN END rc=0 [lx 10:12:12] end: TRAPTEST: done seen; 104118 chars 12 READBACK after = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16k-merge-f2
+2026-12-09T02:12:13Z 03 HPMF-gtr: READ: B5B2-SPECCHAIN C=ok B5TL1-502.gcc_r=PASS done=yes; HPM rc=0 ($CAPSTONE_HDD/nbhpm/dryrun/F-03-HPMF-gtr.hpm.txt): $CAPSTONE_HDD/nbhpm/dryrun/F-03-HPMF-gtr/uart.txt: HPMFW ev=1,2,22,28,30,31 inh=0x0 scen
+2026-12-09T02:12:13Z 04 HPMF-g1b: PREFLIGHT exit 0 GO at 02:12:13Z; bound 45300 s
+2026-12-09T02:12:18Z IDLE: board free after 5 s
+2026-12-09T02:12:44Z 04 HPMF-g1b: 43 RUN END rc=0 [lx 10:12:43] end: TRAPTEST: done seen; 33761 chars 43 READBACK after = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16k-merge-f2-
+2026-12-09T02:12:44Z 04 HPMF-g1b: READ: B5B2-SPECCHAIN C=ok B5TL1-519.lbm_r=PASS B5TL1-544.nab_r=PASS B5TL1-557.xz_r=PASS B5TL1-505.mcf_r=PASS done=yes; HPM rc=0 ($CAPSTONE_HDD/nbhpm/dryrun/F-04-HPMF-g1b.hpm.txt): $CAPSTONE_HDD/nbhpm/dryrun
+2026-12-09T02:12:45Z FLASH-BACK: rc=0: FLASH END caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16 READBACK after flash = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypa
+2026-12-09T02:12:45Z FLASH-BACK: b42c8c644 RESIDENT
+2026-12-09T02:12:45Z NBHPM F SESSION END: board 1, b42c8c644 resident; no reading: none
+== dry run S (exit=0)
+2026-12-09T02:05:02Z armed dry=1 board 2 nbhpm arm S on 282cbfa6b (PREREG 7e5257be6567; flash back 14f2ef81a); boots g4mk g2i gtr g1b
+2026-12-09T02:05:03Z gates PASS: PREREG 7e5257be6567 on nbhpm-dry with all four HPMS rows, graders, hpm-stage.py, preflight 18a42a151b49, seal caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoc
+2026-12-09T02:05:03Z IDLE: board free after 0 s
+2026-12-09T02:05:04Z FLASH-NB: rc=0: FLASH END caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16 READBACK after flash = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass
+2026-12-09T02:05:04Z FLASH-NB: 282cbfa6b RESIDENT
+2026-12-09T02:05:04Z 01 HPMS-g4mk: PREFLIGHT exit 0 GO at 02:05:04Z; bound 4500 s
+2026-12-09T02:05:09Z IDLE: board free after 5 s
+2026-12-09T02:05:34Z 01 HPMS-g4mk: 34 RUN END rc=0 [lx 10:05:34] end: TRAPTEST: done seen; 74524 chars 34 READBACK after = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16k-merge-f2
+2026-12-09T02:05:34Z 01 HPMS-g4mk: READ: B5B2-SPECCHAIN C=ok B5TL1-500.perlbench_r=PASS done=yes; HPM rc=0 ($CAPSTONE_HDD/nbhpm/dryrun/S-01-HPMS-g4mk.hpm.txt): $CAPSTONE_HDD/nbhpm/dryrun/S-01-HPMS-g4mk/uart.txt: HPMFW ev=1,2,22,28,5,4 inh=0
+2026-12-09T02:05:35Z 02 HPMS-g2i: PREFLIGHT exit 0 GO at 02:05:35Z; bound 4500 s
+2026-12-09T02:05:40Z IDLE: board free after 5 s
+2026-12-09T02:06:05Z 02 HPMS-g2i: 05 RUN END rc=0 [lx 10:06:05] end: TRAPTEST: done seen; 11527 chars 05 READBACK after = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16k-merge-f2-
+2026-12-09T02:06:05Z 02 HPMS-g2i: READ: B5B2-SPECCHAIN C=ok B5TL1-538.imagick_r=PASS done=yes; HPM rc=0 ($CAPSTONE_HDD/nbhpm/dryrun/S-02-HPMS-g2i.hpm.txt): $CAPSTONE_HDD/nbhpm/dryrun/S-02-HPMS-g2i/uart.txt: HPMFW ev=1,2,22,28,5,4 inh=0x0 sc
+2026-12-09T02:06:05Z 03 HPMS-gtr: PREFLIGHT exit 1 BLOCKED at 02:06:05Z by C10's 20 MB working budget only: 21662216 B, within the 21,662,216 B the nb campaign ran on 282cbfa6b; bound 11700 s
+2026-12-09T02:06:10Z IDLE: board free after 5 s
+2026-12-09T02:06:35Z 03 HPMS-gtr: 35 RUN END rc=0 [lx 10:06:35] end: TRAPTEST: done seen; 104092 chars 35 READBACK after = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16k-merge-f2
+2026-12-09T02:06:35Z 03 HPMS-gtr: READ: B5B2-SPECCHAIN C=ok B5TL1-502.gcc_r=PASS done=yes; HPM rc=0 ($CAPSTONE_HDD/nbhpm/dryrun/S-03-HPMS-gtr.hpm.txt): $CAPSTONE_HDD/nbhpm/dryrun/S-03-HPMS-gtr/uart.txt: HPMFW ev=1,2,22,28,5,4 inh=0x0 scen=0
+2026-12-09T02:06:35Z 04 HPMS-g1b: PREFLIGHT exit 0 GO at 02:06:35Z; bound 45300 s
+2026-12-09T02:06:41Z IDLE: board free after 5 s
+2026-12-09T02:07:07Z 04 HPMS-g1b: 06 RUN END rc=0 [lx 10:07:06] end: TRAPTEST: done seen; 33686 chars 06 READBACK after = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16k-merge-f2-
+2026-12-09T02:07:07Z 04 HPMS-g1b: READ: B5B2-SPECCHAIN C=ok B5TL1-519.lbm_r=PASS B5TL1-544.nab_r=PASS B5TL1-557.xz_r=PASS B5TL1-505.mcf_r=PASS done=yes; HPM rc=0 ($CAPSTONE_HDD/nbhpm/dryrun/S-04-HPMS-g1b.hpm.txt): $CAPSTONE_HDD/nbhpm/dryrun
+2026-12-09T02:07:08Z FLASH-BACK: rc=0: FLASH END caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16 READBACK after flash = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypa
+2026-12-09T02:07:08Z FLASH-BACK: 14f2ef81a RESIDENT
+2026-12-09T02:07:08Z NBHPM S SESSION END: board 2, 14f2ef81a resident; no reading: none
+== dry run P (exit=0)
+2026-12-09T02:08:06Z armed dry=1 board 3 nbhpm arm P on 02aef4d75 (PREREG 7e5257be6567; flash back 8db8f9cda); boots g4mk g2i gtr g1b
+2026-12-09T02:08:06Z gates PASS: PREREG 7e5257be6567 on nbhpm-dry with all four HPMP rows, graders, hpm-stage.py, preflight 18a42a151b49, seal caplifive_rvbase-matched-ic32k-dtlb64-sstc-ic64b_02aef4d75 sha256 465916d46b59c273269f620e52df66a
+2026-12-09T02:08:06Z IDLE: board free after 0 s
+2026-12-09T02:08:07Z FLASH-NB: rc=0: FLASH END caplifive_rvbase-matched-ic32k-dtlb64-sstc-ic64b_02aef4d75.bit rc=0 READBACK after flash = caplifive_rvbase-matched-ic32k-dtlb64-sstc-ic64b_02aef4d75.bit rc=0 RESULT 02aef4d75 RESIDENT on board
+2026-12-09T02:08:07Z FLASH-NB: 02aef4d75 RESIDENT
+2026-12-09T02:08:07Z 01 HPMP-g4mk: PREFLIGHT exit 0 GO at 02:08:07Z; bound 4500 s
+2026-12-09T02:08:13Z IDLE: board free after 5 s
+2026-12-09T02:08:38Z 01 HPMP-g4mk: 38 RUN END rc=0 [lx 10:08:38] end: TRAPTEST: done seen; 73562 chars 38 READBACK after = caplifive_rvbase-matched-ic32k-dtlb64-sstc-ic64b_02aef4d75.bit rc=0 (0: name and sha256 match; 3: name matches, the c
+2026-12-09T02:08:38Z 01 HPMP-g4mk: READ: B5B2-SPECCHAIN C=ok PLM-500.perlbench_r=PASS done=yes; HPM rc=0 ($CAPSTONE_HDD/nbhpm/dryrun/P-01-HPMP-g4mk.hpm.txt): $CAPSTONE_HDD/nbhpm/dryrun/P-01-HPMP-g4mk/uart.txt: HPMFW ev=1,2,22,5,4,3 inh=0x0 
+2026-12-09T02:08:38Z 02 HPMP-g2i: PREFLIGHT exit 0 GO at 02:08:38Z; bound 4500 s
+2026-12-09T02:08:43Z IDLE: board free after 5 s
+2026-12-09T02:09:08Z 02 HPMP-g2i: 08 RUN END rc=0 [lx 10:09:08] end: TRAPTEST: done seen; 10563 chars 08 READBACK after = caplifive_rvbase-matched-ic32k-dtlb64-sstc-ic64b_02aef4d75.bit rc=0 (0: name and sha256 match; 3: name matches, the co
+2026-12-09T02:09:08Z 02 HPMP-g2i: READ: B5B2-SPECCHAIN C=ok PLM-538.imagick_r=PASS done=yes; HPM rc=0 ($CAPSTONE_HDD/nbhpm/dryrun/P-02-HPMP-g2i.hpm.txt): $CAPSTONE_HDD/nbhpm/dryrun/P-02-HPMP-g2i/uart.txt: HPMFW ev=1,2,22,5,4,3 inh=0x0 scen=
+2026-12-09T02:09:08Z 03 HPMP-gtr: PREFLIGHT exit 1 BLOCKED at 02:09:08Z by C10's 20 MB working budget only: 21661704 B, within the 21,662,216 B the nb campaign ran on 02aef4d75; bound 11700 s
+2026-12-09T02:09:13Z IDLE: board free after 5 s
+2026-12-09T02:09:39Z 03 HPMP-gtr: 38 RUN END rc=0 [lx 10:09:38] end: TRAPTEST: done seen; 103059 chars 38 READBACK after = caplifive_rvbase-matched-ic32k-dtlb64-sstc-ic64b_02aef4d75.bit rc=0 (0: name and sha256 match; 3: name matches, the c
+2026-12-09T02:09:39Z 03 HPMP-gtr: READ: B5B2-SPECCHAIN C=ok PLM-502.gcc_r=PASS done=yes; HPM rc=0 ($CAPSTONE_HDD/nbhpm/dryrun/P-03-HPMP-gtr.hpm.txt): $CAPSTONE_HDD/nbhpm/dryrun/P-03-HPMP-gtr/uart.txt: HPMFW ev=1,2,22,5,4,3 inh=0x0 scen=0x1f
+2026-12-09T02:09:39Z 04 HPMP-g1b: PREFLIGHT exit 0 GO at 02:09:39Z; bound 45300 s
+2026-12-09T02:09:44Z IDLE: board free after 5 s
+2026-12-09T02:10:10Z 04 HPMP-g1b: 09 RUN END rc=0 [lx 10:10:09] end: TRAPTEST: done seen; 29847 chars 09 READBACK after = caplifive_rvbase-matched-ic32k-dtlb64-sstc-ic64b_02aef4d75.bit rc=0 (0: name and sha256 match; 3: name matches, the co
+2026-12-09T02:10:10Z 04 HPMP-g1b: READ: B5B2-SPECCHAIN C=ok PLM-519.lbm_r=PASS PLM-544.nab_r=PASS PLM-557.xz_r=PASS PLM-505.mcf_r=PASS done=yes; HPM rc=0 ($CAPSTONE_HDD/nbhpm/dryrun/P-04-HPMP-g1b.hpm.txt): $CAPSTONE_HDD/nbhpm/dryrun/P-04-HP
+2026-12-09T02:10:11Z FLASH-BACK: rc=0: FLASH END caplifive_rvbase-matched-ic32k-dtlb64_8db8f9cda.bit rc=0 READBACK after flash = caplifive_rvbase-matched-ic32k-dtlb64_8db8f9cda.bit rc=0 RESULT 8db8f9cda RESIDENT on board 3 (caplifive_rvbase
+2026-12-09T02:10:11Z FLASH-BACK: 8db8f9cda RESIDENT
+2026-12-09T02:10:11Z NBHPM P SESSION END: board 3, 8db8f9cda resident; no reading: none
+== dry run Pneg (exit=1)
+2026-12-09T02:12:55Z armed dry=1 board 3 nbhpm arm P on 02aef4d75 (PREREG 7e5257be6567; flash back 8db8f9cda); boots g4mk g2i gtr g1b
+2026-12-09T02:12:56Z gates PASS: PREREG 7e5257be6567 on nbhpm-dry with all four HPMP rows, graders, hpm-stage.py, preflight 18a42a151b49, seal caplifive_rvbase-matched-ic32k-dtlb64-sstc-ic64b_02aef4d75 sha256 465916d46b59c273269f620e52df66a
+2026-12-09T02:12:56Z IDLE: board free after 0 s
+2026-12-09T02:12:57Z FLASH-NB: rc=0: FLASH END caplifive_rvbase-matched-ic32k-dtlb64-sstc-ic64b_02aef4d75.bit rc=0 READBACK after flash = caplifive_rvbase-matched-ic32k-dtlb64-sstc-ic64b_02aef4d75.bit rc=0 RESULT 02aef4d75 RESIDENT on board
+2026-12-09T02:12:57Z FLASH-NB: 02aef4d75 RESIDENT
+2026-12-09T02:12:57Z 01 HPMP-g4mk: PREFLIGHT exit 0 GO at 02:12:57Z; bound 4500 s
+2026-12-09T02:13:02Z IDLE: board free after 5 s
+2026-12-09T02:15:20Z 01 HPMP-g4mk: 20 RUN END rc=3 [lx 10:15:20] end: SILENCE 60 s without a new byte; 0 chars 20 READBACK after = caplifive_rvbase-matched-ic32k-dtlb64-sstc-ic64b_02aef4d75.bit rc=0 (0: name and sha256 match; 3: name matche
+2026-12-09T02:15:20Z 01 HPMP-g4mk: VOID (the start failed twice), NO READING
+2026-12-09T02:15:20Z STOP: the Tier 1 HPMP-g4mk did not read (the start failed twice); no further boot
+2026-12-09T02:15:21Z FLASH-BACK: rc=0: FLASH END caplifive_rvbase-matched-ic32k-dtlb64_8db8f9cda.bit rc=0 READBACK after flash = caplifive_rvbase-matched-ic32k-dtlb64_8db8f9cda.bit rc=0 RESULT 8db8f9cda RESIDENT on board 3 (caplifive_rvbase
+2026-12-09T02:15:21Z FLASH-BACK: 8db8f9cda RESIDENT
+2026-12-09T02:15:21Z FLASH-BACK after the stop: 8db8f9cda restored
