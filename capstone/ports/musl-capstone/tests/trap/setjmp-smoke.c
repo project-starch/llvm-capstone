@@ -3,8 +3,13 @@
 #include <stddef.h>
 #include <unistd.h>
 
+#ifdef __capstone_float_abi_double
+_Static_assert(offsetof(struct __jmp_buf_tag, __fl) == 320, "mask flag offset");
+_Static_assert(offsetof(struct __jmp_buf_tag, __ss) == 328, "mask offset");
+#else
 _Static_assert(offsetof(struct __jmp_buf_tag, __fl) == 224, "mask flag offset");
 _Static_assert(offsetof(struct __jmp_buf_tag, __ss) == 232, "mask offset");
+#endif
 extern int jump_register(jmp_buf, void *, int);
 static sigjmp_buf env;
 static int value = 42;

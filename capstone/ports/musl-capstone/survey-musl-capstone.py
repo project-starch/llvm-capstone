@@ -229,14 +229,22 @@ def main() -> int:
         keep = os.environ.get("CAPSTONE_VIRTUAL_MOVC_KEEP", "ON").upper() not in ("OFF", "0", "FALSE", "NO")
         return ("+" if keep else "-") + "movc-keeps-integer-source"
 
+    def float_abi() -> str:
+        """runtime/cmake/VirtualCodegen.cmake's CAPSTONE_VIRTUAL_FLOAT_ABI, from the environment (default lp64)."""
+        abi = os.environ.get("CAPSTONE_VIRTUAL_FLOAT_ABI", "lp64")
+        if abi not in ("lp64", "lp64d"):
+            raise SystemExit(f"CAPSTONE_VIRTUAL_FLOAT_ABI is lp64 or lp64d, not {abi!r}")
+        return abi
+
     if virtual:
         # The virtual code generation of runtime/cmake/VirtualCodegen.cmake: libm
-        # and the rest run F and D in hardware under the lp64 calling convention,
-        # and MOVC keeps an untagged source (+movc-keeps-integer-source, Q-04).
+        # and the rest run F and D in hardware under the profile's calling
+        # convention (CAPSTONE_VIRTUAL_FLOAT_ABI, lp64 or lp64d), and MOVC keeps
+        # an untagged source (+movc-keeps-integer-source, Q-04).
         flags += ["-mllvm", "-capstone-gp-free", "-mllvm", "-capstone-image-gp",
                   "-Xclang", "-target-feature", "-Xclang", "+f",
                   "-Xclang", "-target-feature", "-Xclang", "+d",
-                  "-Xclang", "-target-abi", "-Xclang", "lp64",
+                  "-Xclang", "-target-abi", "-Xclang", float_abi(),
                   "-Xclang", "-target-feature", "-Xclang", movc_feature(),
                   "-DCAPSTONE_MUSL_MALLOC=1", "-DCAPSTONE_RUNTIME_TRAP=1"]
 
