@@ -209,3 +209,26 @@ where it found errors:
 **The cheapest settling readings:**
 - an mcf-stage HPM boot under (c) on nb-full, reading ev23 and ev29;
 - a firmware tally of M-mode traps under (c), to bound residual flushes against the tolerance above.
+
+## Amendment 2 (2026-12-09, before the runtime lane's (c) HPM boot on board 1, ~19:30): how its mcf reading grades this note
+
+The boot is the runtime lane's, pre-registered by them. It uses HPM-firmware images with the (c) DTB, Full events
+1, 2, 23, 29, 30, 31, on board 1, and is compared with nbhpm's (b) readings from the same board. This amendment fixes
+only how this lane reads its mcf row.
+
+- **ev23 (R-43 replays ≈ verdict-cache misses) cannot settle the tolerance on mcf.** mcf's 64x4 misses are capacity
+  misses; P1 removes only 2.08 M of 182.5 M. The prediction is ev23(c) / ev23(b) in [0.975, 0.995], a silicon check of
+  P1. perl's −99.7 % was possible because perl's misses are flush-dominated; mcf's are not.
+- **ev29 (record-TLB walks started) is the flush proxy.** The replay's record-TLB misses are 2,325,014 with ticks (R0)
+  and 5,864 without (R1), so they track flushes. The residual-flush fraction is f = ev29(c) / ev29(b), same stage and
+  same board. Against the audit's tolerance (45 k / 90 k residual flushes over about 660 k ticks):
+  - f ≤ 0.068: 512x8 and 1024x4 both stay BUILD-eligible (conditions as above);
+  - 0.068 < f ≤ 0.136: 1024x4 only;
+  - f > 0.136: neither; 4,096 ids is UNDECIDED.
+- **Limits:**
+  - walks per flush on silicon are assumed equal to the twin's;
+  - the no-flush floor is taken as the twin's (0.25 % of R0's);
+  - if ev29(b) on mcf is under 100,000, f is not read (too few walks to resolve 0.068), and the row is reported as NO
+    READING for this purpose.
+- **Not changed by this amendment:** the RTL cost of a block-RAM LB, the gcc train and perl rows, and the lead's
+  decision on (c).
