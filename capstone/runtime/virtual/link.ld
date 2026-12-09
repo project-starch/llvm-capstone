@@ -137,8 +137,19 @@ SECTIONS {
   ASSERT(ADDR(.data) == ADDR(.text_end) + SIZEOF(.text_end),
          "data segment does not start where the text segment ends")
 
+  /* THE SMALL-DATA BLOCK AND __global_pointer$. gp's cursor is __global_pointer$
+   * (start.S), and lld --relax-gp rebases a marked global access on gp when the
+   * global lies within 2 KiB of it (-capstone-mark-gp-relaxable;
+   * -capstone-small-data-limit puts small defined variables in .sdata/.sbss).
+   * Both small sections therefore form one block at the head of .data, .sbss
+   * included (its zeros become file bytes, at most the block's size), and
+   * __global_pointer$ is 0x800 into it: the block's first 4 KiB are reachable.
+   * With no small data the block is empty and nothing moves. */
   .data : ALIGN(4096) {
+    __capstone_sdata_start = .;
     *(.sdata .sdata.*)
+    *(.sbss .sbss.*)
+    __global_pointer$ = __capstone_sdata_start + 0x800;
     *(.data .data.*)
   } :data
 
@@ -185,11 +196,12 @@ SECTIONS {
 
   /* .bss last in the data segment: NOBITS, so it adds to p_memsz only. */
   .bss (NOLOAD) : ALIGN(16) {
-    *(.sbss .sbss.*)
     *(.bss .bss.*)
     *(COMMON)
     . = ALIGN(16);
   } :data
+  ASSERT(__global_pointer$ < ADDR(.bss) + SIZEOF(.bss),
+         "__global_pointer$ (gp's cursor) must lie inside the image")
 
 
   /DISCARD/ : {

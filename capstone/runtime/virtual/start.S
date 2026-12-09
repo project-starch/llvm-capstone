@@ -1,9 +1,22 @@
 /* Linux exec entry. sp and gp are references supplied by the kernel.
- * The first 16-byte stack cell holds argc, followed by tagged argv cells. */
+ * The first 16-byte stack cell holds argc, followed by tagged argv cells.
+ *
+ * gp's cursor is __global_pointer$ (the image link script: 0x800 into the
+ * small-data block) from the first instruction on. Global accesses relaxed by
+ * lld --relax-gp (-capstone-mark-gp-relaxable) read it, as
+ * `ld rd, x - __global_pointer$(gp)`; a clone copies gp, and nothing on this
+ * route moves it again. Unrelaxed code never reads gp's own cursor (every
+ * derivation is an scc or an auipcgp). The lla is not relaxable (no
+ * R_Capstone_GP_SCC marker), and norelax keeps it so. */
 .section .text.entry,"ax"
 .global _start
 .type _start, @function
 _start:
+    .option push
+    .option norelax
+    lla t0, __global_pointer$
+    .option pop
+    scc gp, gp, t0
     movc a0, sp
     call __capstone_linux_start
     ebreak
