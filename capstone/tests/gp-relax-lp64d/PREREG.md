@@ -173,3 +173,44 @@ options are counted on gcc train01 too. Built with the same arm recipe and compi
   tree_estimate_probability +7, mpz_cmp_d −2, spec_qsort −1), LPE 2,244,813 (8 functions).
 - **Prediction:** LUD/LP64D and LPE/LP64D on gcc train01 within ±0.02 %; outputs SAME. The perl full test is not
   counted (see the runtime lane's rule: only if gcc shows a ratio gain of 0.3 % or more).
+
+## Addendum 2 (2026-12-10, after the controls below, before any treatment count): the perl full test
+
+The runtime lane asked for the full test if cheap. It is cheap: about 28 min of twin time for each Capstone arm and 8.5
+min for each Plain arm. An earlier estimate of ~16 h for each arm, sent to the runtime lane, priced lock waits and was corrected
+the same evening.
+- **Workload:** SPEC perlbench's test input, makerand.pl then test.pl under the natperl harness (each script a
+  domain leaf through `../sw/perl`). The overlay is the nested lane's (tests/perl-fulltest, 9f6d4b4fb6cc), with only
+  `perlbench_r_base.native` replaced.
+- **Footing:** each arm boots on its census run's own QEMU, Image, firmware, -cpu and window (run-ft.sh), as the
+  makerand counts did. That Image has no pselect6 sigset loader: protected `select` returns ENOSYS, so
+  `op/sselect.t` fails at test 14. LGC's test.out differs from the board-era twin's (nested lane, twin-ft1cf) only at
+  that line; leaky-magic fails as it does on the board. PLM's test.out equals SPEC's. The twin's workload is the
+  board's except for op/sselect.t's tail.
+- **Plain's window holds natperl too:** natperl is a native perl linked at 0x10000, like Plain's perl. Capstone's
+  window holds only the domains. mixpc counts per address, so it merges the two programs.
+  - Plain arms are therefore counted with mixpcw.so, which counts per (address, bytes), and filtered to perl's rows
+    by perlonly.py. Rows whose bytes are both programs' are kept and reported.
+  - Positive control for mixpcw: on Plain makerand it reproduces mixpc's per-address totals exactly (IN
+    2,758,003,693).
+- **Controls (taken):**
+  - LGC 82,520,048,426 (mixpc).
+  - PLM 77,935,378,191 in the window, of which perl is 74,890,826,690 (95,696 ambiguous) and natperl 3,044,551,501.
+  - An earlier PLM boot with mixpc read 77,936,551,304 in the window, a 1.5×10⁻⁵ spread, so test.pl's count is
+    not exactly deterministic.
+- **Estimates (gpest, as above; Plain on the perl-only profile):**
+  - Capstone LGR removed 1.300 % (upper 1.450 %);
+  - Plain PGP removed 2.362 % (upper 2.390 %);
+  - LGM and PGM 0 (not counted).
+- **Arms and order:** LGR (mixpc), PGP (mixpcw, then perlonly), then a repeat of LGC to measure Capstone's
+  run-to-run spread.
+- **Predictions:**
+  - LGR/LGC in [0.982, 0.990]. The estimate is 0.987; on makerand the measured gain was 1.06× the estimate.
+  - PGP/PLM (perl only) in [0.973, 0.979]; the estimate is 0.976.
+  - The ratio is in [1.003, 1.017], a loss for Capstone.
+  - test.out equals LGC's (resp. PLM's), and makerand.out equals SPEC's, on every arm.
+  - The LGC repeat is within 10⁻⁴ of LGC.
+- **Tools, by sha256 prefix:**
+  - mixpcw.c 0ef89362f8442f58 (mixpc.c keyed by address and bytes), mixpcw.so 4773025923b116b4;
+  - perlonly.py 2c54367e8e385789, run-ft.sh f1d0ea91ccd06be9;
+  - run-pc3w.sh c6b63882e333a171 (run-pc3.sh with a plugin and tag override, used for the control).
