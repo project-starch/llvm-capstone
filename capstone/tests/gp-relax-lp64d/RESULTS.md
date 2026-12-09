@@ -1,7 +1,8 @@
 # gp relaxation on the lp64d footing, and the pool-base re-grade: twin results (2026-12-09)
 
-Pre-registration: PREREG.md in this folder, pushed before any count (a384122b707d; addendum 1, 91b8e98ce7b8). Readings
-are twin (QEMU) instruction totals in the stage's window, from run-pc3.sh. Each arm's booted native was checked against
+Pre-registration: PREREG.md in this folder, pushed before any count (a384122b707d; addendum 1, 91b8e98ce7b8; addendum 2,
+039f11702379). Readings are twin (QEMU) instruction totals in the stage's window, from run-pc3.sh (the perl full test:
+run-ft.sh). Each arm's booted native was checked against
 the arm's executable by hash, and every arm's outputs against its control with outcmp.py. Every SPEC-END exit code is
 0 except LGN's.
 
@@ -40,8 +41,40 @@ moves by up to ~7×10⁻⁵ between boots of one image (PREREG), which is below 
 | gcc train01 | 1.00498 | 0.99599 | **1.0090** (a loss for Capstone) | [1.000, 1.010] |
 
 Neither row shows a ratio gain, so under the agreed rule (a board pair only for a twin ratio gain of 0.3 % or more on
-a row) gp relaxation gets **no board pair**. The perl full test was not counted: the rule makes it conditional on a gcc
-gain, and there is none.
+a row) gp relaxation gets **no board pair**. The perl full test, counted under addendum 2 below, is a loss too (ratio
+1.0102).
+
+## The perl full test (addendum 2)
+
+makerand.pl then test.pl under the natperl harness, each arm on its census run's own footing (run-ft.sh). Plain's
+window also holds natperl, so the Plain arms were counted per (address, bytes) with mixpcw.so and cut to perl's rows
+with perlonly.py. Each booted native matched its arm's executable by hash; every SPEC-END reads rc=0.
+
+| arm | control | control count | arm count | arm/control | outputs |
+|---|---|---:|---:|---:|---|
+| LGR | LGC | 82,520,048,426 | 81,293,093,729 | 0.98513 (−1.487 %) | SAME |
+| LGC repeat | LGC | 82,520,048,426 | 82,520,048,059 | −367 instructions (4.4×10⁻⁹) | SAME |
+| PGP (perl only) | PLM (perl only) | 74,890,826,690 | 73,032,795,740 | 0.97519 (−2.481 %) | SAME |
+
+- **Ratio:** 0.98513 / 0.97519 = **1.0102**, a loss for Capstone, so no board pair. Plain's relaxation removes 2.5 %
+  of perl's instructions on this workload, Capstone's 1.5 %.
+- **Outputs:**
+  - Every boot's four dumps (makerand.out, makerand.err, test.out, test.err) equal its control's (outcmp.py).
+  - makerand.out is the same 213 lines on all four boots.
+  - The Plain dumps hash the same as the nested lane's twin-ft1plm boot, whose files equal SPEC's.
+  - The Capstone test.out keeps LGC's op/sselect line (addendum 2's footing).
+- **The Plain split:**
+  - PGP's window was 76,073,091,339 instructions: 73,032,520,836 perl's alone, 274,904 shared by both programs (kept, at
+    most 3.8×10⁻⁶ of perl's count), 3,040,294,505 natperl's and 1,094 neither's.
+  - natperl ran 4.26 M (0.14 %) fewer instructions than in PLM's boot. That is the harness, which is not exactly
+    deterministic (PREREG); it lies outside perl's rows.
+
+Graded (addendum 2):
+- LGR/LGC in [0.982, 0.990]: **held** (0.98513; estimate 0.987, so measured removal 1.14× the estimate).
+- PGP/PLM perl-only in [0.973, 0.979]: **held** (0.97519; estimate 0.976, 1.05× the estimate).
+- Ratio in [1.003, 1.017]: **held** (1.0102).
+- Outputs SAME and makerand.out equal to SPEC's on every arm: **held**.
+- LGC repeat within 10⁻⁴: **held** (4.4×10⁻⁹).
 
 ## Predictions, graded
 
@@ -78,13 +111,15 @@ PGM) gives gcc −0.047 % on Capstone and −0.429 % on Plain: Plain gains more 
 - LUD (`-capstone-pool-base-at-use-dominator`): imagick −1.148 %, nab +0.202 %, perl, gcc and mcf unchanged.
   Under lp64 it read nab +0.382 %, imagick −1.164 %, perl 0 (spec8-udom, 31cce656db60), so lp64d halves its nab
   cost.
-- LPE (`-capstone-pool-base-at-entry`) equals LUD on nab and imagick, and costs perl +0.332 %. LUD dominates it.
-- Neither moves a stage above Full/Plain 1.30 (mcf, gcc train01, the perl full test, which was not counted). LUD's
-  gain is on imagick alone.
+- LPE (`-capstone-pool-base-at-entry`) equals LUD on nab and imagick, and costs perl +0.332 %. LUD dominates it. The
+  nab tie is exact in kind: of the 9 nab functions in which LUD and LPE differ, only makebonds executes (32,547 times),
+  and it has 112 instructions in both.
+- Neither moves a stage above Full/Plain 1.30 (mcf, gcc train01; the perl full test was not counted under either
+  option). LUD's gain is on imagick alone.
 
 ## Does not establish
 
 - Silicon behaviour: no board run was made. Instruction counts do not price the cycles a deleted instruction saves.
-- The perl full test under either option, and any stage not listed above.
+- The perl full test under LUD or LPE, and any stage not listed above.
 - Whether another small-data policy, or keeping LLVM's GlobalMerge default with the relaxation on, would recover
   gcc for Capstone. The relaxation alone (LGR against LGM) moves gcc by −0.047 %, so the room is small.
