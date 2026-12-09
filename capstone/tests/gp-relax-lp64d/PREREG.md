@@ -162,3 +162,14 @@ are outside them (LGM and PGM measure those).
 - The full perl test, mcf, lbm, x264, xz and nab under gp relaxation: not counted here.
 - The gp-cursor convention beyond the trap route: the delegated route keeps its identity scheme in gp's cursor, so
   this runtime commit is for the trap route only.
+
+## Addendum 1 (2026-12-09, after the chain above, before these counts): LUD and LPE on gcc train01 and mcf
+
+The lead ranks the stages above Full/Plain 1.30 first (mcf, gcc train01, the perl full test), so the two pool-base
+options are counted on gcc train01 too. Built with the same arm recipe and compiler as LUD and LPE above.
+- **mcf:** `mcf_r` is byte-identical to LP64D's under both flags (strip.dom 29800a788c58d004), so its count cannot
+  move; it is not counted.
+- **gcc static:** LP64D 2,244,807 instructions, LUD 2,244,804 (4 functions change: mcf_smooth_cfg −7,
+  tree_estimate_probability +7, mpz_cmp_d −2, spec_qsort −1), LPE 2,244,813 (8 functions).
+- **Prediction:** LUD/LP64D and LPE/LP64D on gcc train01 within ±0.02 %; outputs SAME. The perl full test is not
+  counted (see the runtime lane's rule: only if gcc shows a ratio gain of 0.3 % or more).
