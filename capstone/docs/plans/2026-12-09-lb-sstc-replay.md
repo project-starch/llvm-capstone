@@ -122,3 +122,46 @@ ordinary stores to the table. Where to look first:
   - 512 entries (128x4) remove under 25 %.
   - Each size is graded on the same rule (BUILD-eligible at n ≥ 105.8 M on 165.03 G / 99.0 M on 154.4 G) and reported,
     whichever band it lands in.
+
+## Readings, Amendment 1 (2026-12-09, 08:22-08:27Z, `perf/rvcm/lbsstc/S-<geometry>.out`, all rc 0)
+
+Every arm reads LB0 180,461,677 (the gate) and R1's thin line exactly. Misses are non-increasing in total entries
+within each way count (the gate).
+
+| geometry | ids | LB misses | removed n | share at warm 15.6 / cold 40.4, of 165.03 G | of 154.4 G (nb-full) | rule |
+|---|---:|---:|---:|---|---|---|
+| 128x4 | 512 | 178,254,211 | 2,207,466 | 0.021 / 0.054 % | 0.022 / 0.058 % | NO BUILD |
+| 256x4 | 1,024 | 172,331,010 | 8,130,667 | 0.077 / 0.199 % | 0.082 / 0.213 % | NO BUILD |
+| 128x8 | 1,024 | 172,731,423 | 7,730,254 | 0.073 / 0.189 % | 0.078 / 0.202 % | NO BUILD |
+| 256x8 | 2,048 | 152,534,360 | 27,927,317 | 0.264 / 0.684 % | 0.282 / 0.731 % | NO BUILD |
+| 512x4 | 2,048 | 149,844,480 | 30,617,197 | 0.289 / 0.750 % | 0.309 / 0.801 % | NO BUILD |
+| 512x8 | 4,096 | 60,969,409 | 119,492,268 | 1.130 / 2.925 % | 1.207 / 3.127 % | BUILD-eligible |
+| 1024x4 | 4,096 | 55,327,898 | 125,133,779 | 1.183 / 3.063 % | 1.264 / 3.274 % | BUILD-eligible |
+| 1024x8 (R1) | 8,192 | 667,282 | 179,794,395 | 1.700 / 4.401 % | 1.817 / 4.704 % | BUILD-eligible |
+| 2048x8 | 16,384 | 667,282 | 179,794,395 | as 1024x8 | as 1024x8 | (floor) |
+
+- **Prediction:**
+  - "512 entries remove under 25 %": PASS (1.2 %).
+  - "2,048 entries remove at least 50 %": **MISS** (15.5 % and 17.0 %).
+  - The working set lies between 2,048 and 8,192 ids. 8,192 already reaches the compulsory floor, since 16,384 reads the
+    same 667,282.
+- **The smallest BUILD-eligible size is 4,096 ids, 16x the RTL's 256.** It is eligible only under configuration (c).
+  Under (b), every size is NO BUILD (a7038).
+- **The no-flush tick is MEASURED in simulation, not only read from source.**
+  - Source: b5b2-sstci.S's CAPB arm (lint-wt `.sup/sstcap`, eb0eed044's core, 2026-12-03, in that file's header).
+  - Kernel re-arming through SBI, (b)'s shape: 14,934 R-43 replays over 453 ticks, about 33 per tick, one per id after
+    each flush.
+  - Kernel writing stimecmp itself, (c)'s shape: 0 replays and 0 walks over 410 ticks.
+  - Not re-run on 8b8bb0ae8. nb-full's vctx_table key (`csr_regfile.sv:3052-3055`) is the one that read cites.
+
+**What a BUILD would still need, none of it read here:**
+- **RTL cost of a 4,096-id verdict cache.** Today's 64x4 holds full-id tags in flops. 4,096 × (id tag + live) is about
+  130 Kbit, so it needs block RAM. A block-RAM lookup is registered, so a capability access's verdict could arrive a
+  cycle later. That is a timing and pipeline question for the LSU, which this replay cannot see.
+- **The other programs.** The README's rule asks for a gain on one program and no loss on any. A larger LB adds no new
+  miss type, but a slower lookup would add cost on every program. Line B's gcc row on record is gcc TEST (8,921 misses),
+  which the standing rule excludes. A gcc train row, and perl's, are owed under (c).
+- **Configuration (c) itself.** It is the lead's decision for both arms. Perlbench read +3.0 % under (c) on eb0eed044,
+  unattributed (204c90d8b94e).
+- **The cost per removed miss on nb-full.** The shares above use the README's b42c8c644 pair: warm 15.6 and cold
+  40.4. The runtime lane's 33.6 cycles is a per-L1D-miss figure, not a per-verdict-miss one.
