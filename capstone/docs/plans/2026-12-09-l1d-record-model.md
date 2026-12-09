@@ -100,3 +100,10 @@ at 8 ways and 0.0124 G at 16 ways. Doubling the L1D removes 4.8 M record misses 
 record traffic's extra misses go UP slightly with capacity. The F−S step is not capacity-sensitive at 16 ways. Together
 with E2's ratio-neutral data side, this gives no case for an L1D build. Reuse sits beyond the L1D: the RCM line of the
 same run gives 1024x2 record-cache misses of 1.84 M against 180.6 M.
+
+**That 1.84 M is NOT a record-cache candidate.** 1024x2 of 64-byte lines is 128 KiB of records, a reuse bound. Its
+misses equal the run's per-window distinct lines exactly (`RCM windows 32512 lines 1843053`), so all are compulsory. The
+run's 32,512 flush windows are the E2-era twin's (icount shift 0, about 27 s guest time), far fewer than silicon's
+about 664 k ticks. At the paper's 8 KiB (64x2) the same run misses 47.9 M (73.5 % hit). That agrees with rcm-lb's
+write-coherent RC on the ic7 Line B trace (44.8 M of 184.0 M) and with B5's silicon calibration (74.5 %). The RC's
+status is the record-cache-model README's: UNDECIDED, pending a bound on its miss cost.
