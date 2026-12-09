@@ -91,13 +91,15 @@ def check_toolchain(cc: str, codegen: list[str] | tuple[str, ...] = ()) -> None:
 
 # ---- the profile ----------------------------------------------------------
 # sdk.json names its profile, and its codegen fixes the profile's code
-# generation: virtual C runs F and D in hardware under lp64 and is gp-free;
+# generation: virtual C runs F and D in hardware under lp64 or lp64d
+# (runtime/cmake/VirtualCodegen.cmake's CAPSTONE_VIRTUAL_FLOAT_ABI) and is gp-free;
 # physical has none of these. A caller may repeat a setting, never change it.
 PROFILES = ("physical", "virtual")
 # Features that select the floating-point or vector unit. Virtual C decodes F
 # and D only; physical, none of them.
 FP_FEATURE = re.compile(r"^(f|d|q|zfh|zfhmin|zfa|zfbfmin|zfinx|zdinx|zhinx|zhinxmin|v|zv.*)$")
 PROFILE_LLVM_OPTIONS = ("capstone-gp-free", "capstone-image-gp")
+VIRTUAL_FLOAT_ABIS = ("lp64", "lp64d")
 # Every gp ABI option (gp-free, image-gp, gp-captable ...) is the profile's:
 # absent from its codegen means off.
 PROFILE_LLVM_OPTION = re.compile(r"^capstone-(gp-.*|image-gp)$")
@@ -178,7 +180,7 @@ def check_profile(config: dict) -> tuple[dict, str | None, dict]:
     features, abi, options = parse_codegen(config.get("codegen", []), "sdk.json codegen")
     virtual = profile == "virtual"
     want = {"features": {"f": "+", "d": "+"} if virtual else {},
-            "abi": "lp64" if virtual else None,
+            "abi": (abi if abi in VIRTUAL_FLOAT_ABIS else "lp64") if virtual else None,
             "options": {name: True for name in PROFILE_LLVM_OPTIONS} if virtual else {}}
     got = {"features": {k: v for k, v in features.items() if FP_FEATURE.match(k)},
            "abi": abi, "options": options}
@@ -279,6 +281,7 @@ def check_arguments(arguments: list[str], config: dict) -> None:
 # not every incompatible object.
 EM_CAPSTONE = 259
 EF_FLOAT_ABI = 0x6
+EF_FLOAT_ABI_DOUBLE = 0x4
 EF_RVE = 0x8
 # Called by soft-float code for binary32 and binary64; hardware F and D code
 # never needs them. binary128 helpers (__addtf3 ...) stay legitimate.
@@ -353,9 +356,9 @@ def arch_extensions(arch: str, what: str) -> set[str]:
 
 
 def check_object(data: bytes, what: str, virtual: bool, helpers_allowed: bool = False,
-                 archive_defines: frozenset[str] = frozenset()) -> None:
+                 archive_defines: frozenset[str] = frozenset(), float_abi: int = 0) -> None:
     try:
-        check_elf(data, what, virtual, helpers_allowed, archive_defines)
+        check_elf(data, what, virtual, helpers_allowed, archive_defines, float_abi)
     except (IndexError, struct.error, UnicodeDecodeError) as error:
         raise ValueError(f"{what}: malformed ELF object ({error})") from None
 
@@ -364,7 +367,7 @@ SHT_SYMTAB, SHT_NOBITS, SHT_LLVM_DEPENDENT_LIBRARIES = 2, 8, 0x6FFF4C04
 
 
 def check_elf(data: bytes, what: str, virtual: bool, helpers_allowed: bool,
-              archive_defines: frozenset[str] = frozenset()) -> None:
+              archive_defines: frozenset[str] = frozenset(), float_abi: int = 0) -> None:
     if data[:4] == b"BC\xc0\xde" or data[:4] == b"\xde\xc0\x17\x0b":
         raise ValueError(f"{what}: LLVM bitcode (LTO) is not a supported link input")
     if data[:4] != b"\x7fELF":
@@ -377,10 +380,14 @@ def check_elf(data: bytes, what: str, virtual: bool, helpers_allowed: bool,
     e_shentsize, e_shnum, e_shstrndx = struct.unpack_from("<HHH", data, 58)
     if e_type != 1 or e_machine != EM_CAPSTONE:
         raise ValueError(f"{what}: not a Capstone relocatable object (type {e_type}, machine {e_machine})")
-    if e_flags & EF_FLOAT_ABI:
-        raise ValueError(f"{what}: built for a hardware-float calling convention; the SDK's is lp64")
+    # float_abi is the SDK's e_flags float-ABI field: 0 for lp64, EF_FLOAT_ABI_DOUBLE for lp64d.
+    # Objects of the other convention would pass doubles in the wrong registers.
+    if (e_flags & EF_FLOAT_ABI) != float_abi:
+        sdk = "lp64d" if float_abi == EF_FLOAT_ABI_DOUBLE else "lp64"
+        raise ValueError(f"{what}: built for another floating-point calling convention "
+                         f"(e_flags 0x{e_flags & EF_FLOAT_ABI:x}); the SDK's is {sdk}")
     if e_flags & EF_RVE:
-        raise ValueError(f"{what}: built for the E base ISA (lp64e); the SDK's is lp64")
+        raise ValueError(f"{what}: built for the E base ISA (lp64e); the SDK's is not")
     if e_shentsize != 64 or not e_shnum or e_shoff + e_shnum * 64 > len(data) or e_shstrndx >= e_shnum:
         raise ValueError(f"{what}: malformed section headers")
     sections = [struct.unpack_from("<IIQQQQIIQQ", data, e_shoff + i * 64) for i in range(e_shnum)]
@@ -458,11 +465,11 @@ def defined_symbols(data: bytes) -> frozenset[str]:
         return frozenset()
 
 
-def check_archive(path: Path, virtual: bool, helpers_allowed: bool = False) -> None:
+def check_archive(path: Path, virtual: bool, helpers_allowed: bool = False, float_abi: int = 0) -> None:
     members = archive_members(path)
     defines = frozenset().union(*(defined_symbols(body) for _, body in members))
     for name, body in members:
-        check_object(body, f"{path}({name})", virtual, helpers_allowed, defines)
+        check_object(body, f"{path}({name})", virtual, helpers_allowed, defines, float_abi)
 
 
 def archive_members(path: Path) -> list[tuple[str, bytes]]:
@@ -498,8 +505,17 @@ def archive_members(path: Path) -> list[tuple[str, bytes]]:
     return members
 
 
+def sdk_float_abi(config: dict) -> int:
+    """The e_flags float-ABI field every object of this SDK's links must carry."""
+    if config.get("profile") != "virtual":
+        return 0
+    _, abi, _ = parse_codegen(config.get("codegen", []), "sdk.json codegen")
+    return EF_FLOAT_ABI_DOUBLE if abi == "lp64d" else 0
+
+
 def check_link_inputs(paths: list[Path], config: dict) -> None:
     virtual = config["profile"] == "virtual"
+    float_abi = sdk_float_abi(config)
     # The SDK's builtins archive defines the soft-float helpers, and some call
     # each other (__subdf3 calls __adddf3); only its ISA and ABI are checked.
     provider = Path(config["builtins"]).resolve() if config.get("builtins") else None
@@ -508,9 +524,9 @@ def check_link_inputs(paths: list[Path], config: dict) -> None:
         with open(path, "rb") as stream:
             magic = stream.read(8)
         if magic.startswith(b"!<arch>\n") or magic.startswith(b"!<thin>\n"):
-            check_archive(path, virtual, helpers_allowed)
+            check_archive(path, virtual, helpers_allowed, float_abi)
         else:
-            check_object(path.read_bytes(), str(path), virtual, helpers_allowed)
+            check_object(path.read_bytes(), str(path), virtual, helpers_allowed, float_abi=float_abi)
 
 
 # Linker options a caller may pass (-Wl, -Xlinker): none of them adds an

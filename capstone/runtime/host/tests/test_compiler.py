@@ -47,6 +47,9 @@ VIRTUAL = {"profile": "virtual", "codegen": [
     "-Xclang", "-target-abi", "-Xclang", "lp64",
     "-Xclang", "-target-feature", "-Xclang", "+movc-keeps-integer-source"]}
 PHYSICAL = {"profile": "physical", "codegen": []}
+# The same profile under CAPSTONE_VIRTUAL_FLOAT_ABI=lp64d: f registers carry arguments and fs0-fs11 are callee-saved.
+VIRTUAL_D = {"profile": "virtual", "codegen": [
+    "lp64d" if word == "lp64" else word for word in VIRTUAL["codegen"]]}
 
 
 def attributes(arch: str) -> bytes:
@@ -113,7 +116,12 @@ class ProfileArgumentTests(unittest.TestCase):
 
     def test_profile_codegen_must_match(self):
         check_profile(VIRTUAL)
+        check_profile(VIRTUAL_D)
         check_profile(PHYSICAL)
+        for abi in ("lp64f", "lp64e", "ilp32d"):  # not a virtual float ABI
+            with self.assertRaises(ValueError):
+                check_profile({"profile": "virtual", "codegen": [
+                    abi if word == "lp64" else word for word in VIRTUAL["codegen"]]})
         # A physical SDK may never carry the virtual MOVC rule, opt-in or not.
         with patch.dict(os.environ, {"CAPSTONE_ALLOW_UNSAFE_MOVC_PROBE": "1"}):
             with self.assertRaises(ValueError):
@@ -169,6 +177,8 @@ class ProfileArgumentTests(unittest.TestCase):
             self.refused(config, "-c", "a.c", "-Xclang", "-target-feature", "-Xclang", feature)
             self.refused(config, "-c", "a.c", "-Xclang=-target-feature", "-Xclang=" + feature)
         self.refused(VIRTUAL, "-c", "a.c", "-Xclang", "-target-abi", "-Xclang", "lp64d")
+        self.refused(VIRTUAL_D, "-c", "a.c", "-Xclang", "-target-abi", "-Xclang", "lp64")
+        check_arguments(["-c", "a.c", "-Xclang", "-target-abi", "-Xclang", "lp64d"], VIRTUAL_D)
         for config in (VIRTUAL, PHYSICAL):
             for feature in ("+e", "+c", "+relax", "-m", "-a"):
                 self.refused(config, "-c", "a.c", "-Xclang", "-target-feature", "-Xclang", feature)
@@ -324,6 +334,12 @@ class LinkInputTests(unittest.TestCase):
         self.refused(elf(self.HARD, ("__adddf3",)), VIRTUAL)
         self.check(elf(None, ("__muldf3",)), PHYSICAL)
         self.refused(elf(self.HARD, flags=0x4), VIRTUAL)  # lp64d
+        self.check(elf(self.HARD, flags=0x4), VIRTUAL_D)
+        self.check(elf(None, flags=0x4), VIRTUAL_D)       # assembly assembled for lp64d
+        self.refused(elf(self.HARD), VIRTUAL_D)           # lp64: doubles in the wrong registers
+        self.refused(elf(None), VIRTUAL_D)                # assembly with no ABI flag
+        self.refused(elf(self.HARD, flags=0x2), VIRTUAL_D)  # lp64f
+        self.refused(elf(self.HARD, flags=0x4 | 0x8), VIRTUAL_D)  # RVE
         self.refused(elf(self.HARD, flags=0x8), VIRTUAL)  # RVE
         self.refused(elf("rv64e2p0_m2p0"), PHYSICAL)
         self.refused(elf(None, machine=243), VIRTUAL)     # RISC-V
