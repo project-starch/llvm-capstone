@@ -264,6 +264,14 @@ waits for the simulation gates.
 
 **N2 on nb-full 8b8bb0ae8,** graded by value with `rcmp.py` (status, retired count and every CAPPRINT with its pc).
 - **(a)** 71 tests run on both eb0eed044 (`comb-wt .sup/eb0reg`) and nb-full (`nbf-wt .sup/nbreg`): 45 identical, 26 differ.
+  - **Correction (2026-12-09): 33 identical, not 45.** `rcmp.py` printed SAME without comparing the retired count.
+    12 of the 45 have the same status and every CAPPRINT value, but a different retired count:
+    - 11 retire one more instruction on nb-full: ctxport-edgem, raw, rule2, sbdrain-sret, the four sbfwd-hold arms,
+      scratch, sref and sref-gen. Their instruction streams are identical, and the extra one is the final `j pc + 0`
+      self-loop at the end of the simulation.
+    - sstc retires 8,340 against 8,346. The two streams part at its wait loop, where the timer interrupt comes in a
+      different iteration. That is the timing class.
+    - The tool now compares the retired count, and it names a difference that is only extra self-loop retires.
   Every one of the 26 differences is a cycle reading, a timer-tick count, or CRVC's designed change:
   - **cycle readings** (rdcycle windows, recorded and not graded): crevint, -ylcc and -yldc (1 each); crevint-lat (7:
     cycles, tick latencies and the calibration); crevcost-x1 to -x4 (1 each); sbdrain-cost and -cost0 (1 each);
