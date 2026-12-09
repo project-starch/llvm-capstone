@@ -91,22 +91,26 @@ ordinary stores to the table. Where to look first:
 | P2 1024x8 removed n | [130 M, 175 M] | 179,794,395 | **MISS, above the band** |
 
 - **G2:** four windows were still open when the next MTI arrived, so each merged into the next tick's window. closed +
-  reopened = dropped. The flush bits cleared are 4,005,428 = 4 × 1,001,357 exactly: MTI, MRET, ecall, MRET. So no flush
-  bit of any other edge was cleared, although 973,671 other traps and 8 srevroot writes fell inside the windows. The
-  over-clearing the note allowed for did not happen.
+  reopened = dropped. The flush bits cleared are 4,005,428, which equals 4 × 1,001,357 by coincidence (corrected after
+  the audit, below). Of the 973,671 other traps inside the windows, all are STIs (irq 5) and none carries a flush bit.
+  But all 8 srevroot writes inside the windows carried one, and the tool cleared them: they sit in the 4 reopened
+  windows, which lack an ecall 9 and a second MRET. Impact is zero: each cleared srevroot edge follows a T event, which
+  flushes LB unconditionally, with no record event between.
 - **P1, the verdict cache at its own size.** Without tick flushes, 64x4 removes 182,545,346 − 180,461,677 = 2,083,669
   misses against silicon's placement (a7038). That is 0.051 % of 165.03 G at the cold 40.4 cycles, and 0.055 % of
-  nb-full's timed mcf, 154.4 G (the runtime lane's figure, nbhpm g1b, 0883428f17bb). So it explains about 3 % of (c)'s
-  −1.55 % at most.
+  nb-full's timed mcf, 154.4 G (the runtime lane's figure, nbhpm g1b, 0883428f17bb). At the cold 40.4, the README's
+  AVERAGE cold miss and not a proven maximum, that is about 3 % of (c)'s −1.55 %.
 - **P2, 1024x8.** With no tick flushes, 1024x8 misses 667,282 times, against 1,963,116 installs. The 64x4 misses are
   almost all capacity misses of a working set that 8,192 ids hold. The curve saturates harder than predicted. The cold
   fraction of the removed misses is 0.9937 (residency bits recorded under the trace's own ticks; not graded).
 - **The rule:**
   - On 165.03 G: removed × warm 15.6 = 2.805 G = 1.70 %; at cold, 4.40 %. That is BUILD-eligible (n ≥ 105.8 M).
   - On nb-full's 154.4 G: 1.82 % / 4.70 % (BUILD-eligible at n ≥ 99.0 M).
-  - CONDITIONAL on configuration (c), the lead's call for both arms. The no-flush tick holds by RTL source and has not
-    been run in simulation or on silicon. The rule's residency and cost terms are the README's. LB's per-miss cost
-    applies, because an LB-size candidate adds no new miss type.
+  - CONDITIONAL on configuration (c), the lead's call for both arms, and on (c) leaving few residual flushes (the
+    audit's tolerance, below). The no-flush tick is measured in a directed simulation and seen on silicon for perl (both
+    below, eb0eed044), not on 8b8bb0ae8 and not for mcf. "BUILD-eligible" means only that the removed-miss term clears
+    the line. The README's premise that an LB-size candidate adds no new miss type was written for a flop LB. A
+    block-RAM LB's added cost (a later verdict) is not established.
 
 ## Amendment 1 (before the size sweep): which size captures it
 
@@ -165,3 +169,43 @@ within each way count (the gate).
   unattributed (204c90d8b94e).
 - **The cost per removed miss on nb-full.** The shares above use the README's b42c8c644 pair: warm 15.6 and cold
   40.4. The runtime lane's 33.6 cycles is a per-L1D-miss figure, not a per-verdict-miss one.
+
+## Audit (claim-auditor, 2026-12-09, after the readings and before the dev landing)
+
+Verdict: PLAUSIBLE-BUT-UNPROVEN. Every count and share recomputes, and the pre-registrations were pushed before their
+runs (remote reflog 08:16:13Z before START 08:16:21Z, and 08:21:55Z before 08:22:06Z). The readings above are corrected
+where it found errors:
+- **G2's "no flush bit of any other edge was cleared" was false** (corrected above). The 8 cleared srevroot edges change
+  no count.
+- **G3's pre-registered bound was mis-computed:** 4,013,054 − 4,005,428 + 100 = 7,726, not 8,726. The reading of 7,626
+  passes either bound.
+- **The non-tick flushes on the twin:** 3,821 flushing edges lie outside the windows (3,796 srevroot writes, 12 ecall 9,
+  12 MRET, 1 illegal-instruction trap). With the T flushes that is R1's 7,626 exactly.
+- **Silicon evidence, which the readings first said did not exist:** 204c90d8b94e's RESULTS (eb0eed044, perl's stage
+  window, HPM pass B) read, from (b) to (c):
+  - ev23 R-43 replays: 440,030 → 1,287 (−99.7 %);
+  - ev29 walks: 54,709 → 100.
+
+  That is the per-tick verdict-cache flush disappearing under (c) on silicon: perl, N = 1 per configuration, not mcf.
+  Checked here in that commit's diff.
+- **Residual-flush tolerance** (the auditor's runs, same tool, `--thin K:0` keeping every K-th tick as a stand-in for
+  residual flushes under (c); removed n recomputed here from its output files):
+
+| geometry | ticks still flushing | removed n | on 165.03 G (≥ 105.8 M) | on 154.4 G (≥ 99.0 M) |
+|---|---:|---:|---|---|
+| 512x8 | 10,013 | 116,849,160 | eligible | eligible |
+| 512x8 | 33,378 | 109,771,839 | eligible | eligible |
+| 512x8 | 111,261 | 88,836,451 | UNDECIDED | UNDECIDED |
+| 1024x4 | 33,378 | 119,736,688 | eligible | eligible |
+| 1024x4 | 111,261 | 100,781,961 | UNDECIDED | eligible |
+
+  On 165.03 G, 4,096 ids stays eligible up to about 45 k (512x8) or 90 k (1024x4) residual flush events over mcf's run,
+  interpolated. Against silicon's ~660 k ticks, (c) must remove about 93 % or 86 % of the per-tick flushes. perl's
+  −99.7 % suggests it does; no mcf reading exists.
+- **154.4 G** is the runtime lane's figure for nb-full's timed mcf (capture b63b41bcf29e242a, RESULTS runtime/b5b2-linux
+  0883428f17bb), as reported to this lane. The auditor did not find it in that commit's diff, so it is unverified here.
+  No verdict changes with 165.03 G, except 1024x4 at 111 k residual flushes.
+
+**The cheapest settling readings:**
+- an mcf-stage HPM boot under (c) on nb-full, reading ev23 and ev29;
+- a firmware tally of M-mode traps under (c), to bound residual flushes against the tolerance above.
