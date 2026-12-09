@@ -69,3 +69,34 @@ almost all record reads. Pollution (data lines evicted by record fills) is estim
    traffic IS capacity-sensitive, which reopens an L1D build for the temporal step. Between 0.70 and 0.85 is reported
    as partial, with no build.
 4. Record-read L1D hit rate under 10 % at 8 ways and under 15 % at 16 ways.
+
+## Readings (2026-12-09, mcf test, one run, 15:00-16:09 local)
+
+qemu-rvcm binary sha256 71d65b20… (the pre-registered build, recomputed after the run); the patch is kept beside the
+output (`perf/rvcm/rec1/qemu-rvcm-dcmf.patch`). The run passed: rc 0, specdiff 2/2, nodes 64,004, collections 0.
+
+**gcc was not run.** The lead's standing rule is "never gcc test, only gcc train", and the plan above named gcc test. The
+gcc step was dropped before it started. gcc train was not attempted: the runtime lane ruled that mcf alone settles the
+decision.
+
+| item | pre-registered | read | |
+|---|---|---|---|
+| C0 S8 / S16 / S32 / S8-LRU | = Nov 8 | 3,384,445,922 / 3,194,817,244 / 2,923,849,228 / 3,302,272,935 (Nov 8: …437,819 / …829,262 / …839,956 / …272,035) | MISS by the letter |
+| C1 64x4 vctx misses | 180,583,755 | 180,583,760 | MISS by the letter |
+| C2 F loads = S loads + R | exact | 9,078,777,610 = 8,898,193,850 + 180,583,760, all three instances | PASS |
+| C3 FC8 − S8 | < 0.01 G | 0.0005 G (FC8 record misses 440,028 of 180.6 M) | PASS |
+| P1 F8 − S8 | [0.17, 0.22] G | 0.1823 G | PASS |
+| P2 F16 − S16 | [0.16, 0.21] G | 0.1863 G | PASS |
+| P3 ratio | ≥ 0.85 = barely moves | 1.022 | **BARELY MOVES** |
+| P4 record hit rate | < 10 % / < 15 % | 0.98 % (8 ways) / 3.66 % (16 ways) | PASS |
+
+**C0 and C1 miss by the letter.** The vctx load count equals Nov 8's exactly (8,898,193,850). The miss counts differ by
+10^-6 relative. That includes S8-LRU (+900), which is deterministic given its input and uses no random state, so the
+address stream itself differs slightly between the two runs. The new instances did not cause it. As pre-registered, the
+grade stands on same-run differences.
+
+**Reading.** At 8 ways 99.0 % of the record reads miss the L1D, and at 16 ways 96.3 % do. Pollution is small: 0.0035 G
+at 8 ways and 0.0124 G at 16 ways. Doubling the L1D removes 4.8 M record misses and adds 8.9 M pollution misses, so the
+record traffic's extra misses go UP slightly with capacity. The F−S step is not capacity-sensitive at 16 ways. Together
+with E2's ratio-neutral data side, this gives no case for an L1D build. Reuse sits beyond the L1D: the RCM line of the
+same run gives 1024x2 record-cache misses of 1.84 M against 180.6 M.
