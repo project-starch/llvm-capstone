@@ -233,6 +233,13 @@ only how this lane reads its mcf row.
 - **Not changed by this amendment:** the RTL cost of a block-RAM LB, the gcc train and perl rows, and the lead's
   decision on (c).
 
+**Amendment 2, source corrected (2026-12-09, after Amendment 3's sim and before any (c) reading).** Above, "compared with
+nbhpm's (b) readings from the same board" cannot hold. nbhpm's Full firmware counted events 1, 2, 22, 28, 30 and 31, so
+it has no ev23 and no ev29. The (b) side of f is instead sstchpm's own last Full boot: HPMbF-mcf (mcf alone, base DTB,
+firmware events 1, 2, 23, 29, 30, 31, board 1; PREREG runtime/b5b2-linux 324803042d99). The rule, thresholds and
+NO-READING floor are unchanged. ev30 (walk cycles) from nbhpm board 1, mcf 0.0612 % of the window, stays a cross-check
+only. Correction relayed by the runtime lane.
+
 ## Amendment 3 (2026-12-09, before any run): keep the array across M instead of relying on (c), a sim check
 
 The runtime lane asked whether the verdict array could survive the M round trip of timer (b) itself, so that the
