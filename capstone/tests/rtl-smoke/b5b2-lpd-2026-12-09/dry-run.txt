@@ -1,0 +1,35 @@
+== dry run CF board 1 (exit=0), PREREG at a local commit
+2026-12-09T12:45:37Z armed dry=1 board 1 lpd arm CF (PREREG 156ee1bfa1ab; leaves b42c8c644); waits for $CAPSTONE_HDD/lp64dkit/dry/pred.done
+2026-12-09T12:45:37Z the previous session ended: ''
+2026-12-09T12:45:37Z gates PASS: PREREG 156ee1bfa1ab on runtime/b5b2-linux, three image rows, graders, ft gate, preflight, seals A 8b8bb0ae8 and B 1013fb95f
+2026-12-09T12:45:37Z IDLE: board free after 0 s
+2026-12-09T12:45:39Z FLASH-A: rc=0: FLASH END caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16 READBACK after flash = caplifive_ids55-native-tagcache-mlp-fpieee-
+2026-12-09T12:45:39Z FLASH-A: 8b8bb0ae8 RESIDENT
+2026-12-09T12:45:39Z 01 CF-LPD-g4mk: PREFLIGHT exit 0 GO at 12:45:39Z; bound 4500 s
+2026-12-09T12:45:44Z IDLE: board free after 5 s
+2026-12-09T12:46:09Z 01 CF-LPD-g4mk: 09 RUN END rc=0 [lx 20:46:09] end: TRAPTEST: done seen; 74143 chars 09 READBACK after = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcn
+2026-12-09T12:46:09Z 01 CF-LPD-g4mk: READ: B5B2-SPECCHAIN C=ok B5TL1-500.perlbench_r=PASS done=yes; run0: rc 0 248.08 s instret None cycles 
+2026-12-09T12:46:09Z 02 CF-LPD-g2i: PREFLIGHT exit 0 GO at 12:46:09Z; bound 4500 s
+2026-12-09T12:46:14Z IDLE: board free after 5 s
+2026-12-09T12:46:39Z 02 CF-LPD-g2i: 39 RUN END rc=0 [lx 20:46:39] end: TRAPTEST: done seen; 11150 chars 39 READBACK after = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcno
+2026-12-09T12:46:39Z 02 CF-LPD-g2i: READ: B5B2-SPECCHAIN C=ok B5TL1-538.imagick_r=PASS done=yes; run0: rc 0 10.92 s instret None cycles N
+2026-12-09T12:46:39Z 03 CF-LPD-gtr: PREFLIGHT exit 1 BLOCKED at 12:46:39Z by C10's 20 MB working budget only: 21662216 B, the size these images ran at on 8b8bb0ae8; bound 11700 s
+2026-12-09T12:46:45Z IDLE: board free after 5 s
+2026-12-09T12:47:10Z 03 CF-LPD-gtr: 10 RUN END rc=0 [lx 20:47:10] end: TRAPTEST: done seen; 103746 chars 10 READBACK after = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcn
+2026-12-09T12:47:10Z 03 CF-LPD-gtr: READ: B5B2-SPECCHAIN C=ok B5TL1-502.gcc_r=PASS done=yes; run0: rc 0 1784.75 s instret None cycles
+2026-12-09T12:47:10Z 04 CF-LPD-g1b: PREFLIGHT exit 0 GO at 12:47:10Z; bound 45300 s
+2026-12-09T12:47:15Z IDLE: board free after 5 s
+2026-12-09T12:47:41Z 04 CF-LPD-g1b: 40 RUN END rc=0 [lx 20:47:40] end: TRAPTEST: done seen; 32838 chars 40 READBACK after = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcno
+2026-12-09T12:47:41Z 04 CF-LPD-g1b: READ: B5B2-SPECCHAIN C=ok B5TL1-519.lbm_r=PASS B5TL1-544.nab_r=PASS B5TL1-557.xz_r=PASS B5TL1-505.mcf_r=PASS done=yes; run0: rc 0 987.55 s instret None cycles 
+2026-12-09T12:47:41Z 05 CF-LPD-ft: PREFLIGHT exit 1 BLOCKED at 12:47:41Z by C10's 20 MB working budget only: 21662216 B, the size these images ran at on 8b8bb0ae8; bound 25200 s
+2026-12-09T12:47:46Z IDLE: board free after 5 s
+2026-12-09T12:48:12Z 05 CF-LPD-ft: 12 RUN END rc=0 [lx 20:48:12] end: TRAPTEST: done seen; 136328 chars 12 READBACK after = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcno
+2026-12-09T12:48:12Z 05 CF-LPD-ft: ft-read-gate rc=0: FT-READ-GATE PASS
+2026-12-09T12:48:12Z 05 CF-LPD-ft: READ: B5B2-SPECCHAIN C=ok B5TL1-500.perlbench_r=MISS done=yes; run0: rc 0 241.54 s instret None cycles 
+2026-12-09T12:48:12Z 06 CF-LPD-x264w: PREFLIGHT exit 1 BLOCKED at 12:48:12Z by C10's 20 MB working budget only: 21662216 B, the size these images ran at on 8b8bb0ae8; bound 44100 s
+2026-12-09T12:48:17Z IDLE: board free after 5 s
+2026-12-09T12:48:42Z 06 CF-LPD-x264w: 42 RUN END rc=0 [lx 20:48:42] end: TRAPTEST: done seen; 18647 chars 42 READBACK after = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stc
+2026-12-09T12:48:42Z 06 CF-LPD-x264w: READ: B5B2-SPECCHAIN C=ok B5TL1-525.x264_r=PASS done=yes; run0: rc 0 30778.08 s instret None cycle
+2026-12-09T12:48:43Z FLASH-BACK: rc=0: FLASH END caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16 READBACK after flash = caplifive_ids55-native-tagcache-mlp-fpie
+2026-12-09T12:48:43Z FLASH-BACK: b42c8c644 RESIDENT
+2026-12-09T12:48:43Z LPD CF SESSION END: board 1, b42c8c644 resident; no reading: none
