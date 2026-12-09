@@ -78,3 +78,47 @@ ordinary stores to the table. Where to look first:
 - any CSMINT or collection emulation in firmware or the module (Line B's runtime never writes csupctl 0x7C4, per the
   README);
 - the capstone-qemu Line B tracer's store hook, to tell whether table-range plain stores could be traced at all.
+
+## Readings (2026-12-09, 08:16-08:21Z, `perf/rvcm/lbsstc/R0.out`, `R1.out`, tool sha256 2a1ce394… recomputed)
+
+| item | pre-registered | read | |
+|---|---|---|---|
+| G1 R0 = ic7 record | LB 176,901,864, LB0 184,032,220, flushes 4,013,054 | identical on all three | PASS |
+| G2 thin line | dropped = ticks = 1,001,357, closed = dropped, open_at_end 0 | dropped 1,001,357, closed 1,001,353, reopened 4, open_at_end 0 | MISS by the letter |
+| G3 R1 flushes | ≤ 8,726 | 7,626 (= 2 × 3,805 tables + 16) | PASS |
+| G4 ordering | LB ≤ LB0 ≤ 184,032,220 | 667,282 ≤ 180,461,677 ≤ 184,032,220 | PASS |
+| P1 64x4 without ticks | [179.5 M, 181.5 M] | 180,461,677 | PASS |
+| P2 1024x8 removed n | [130 M, 175 M] | 179,794,395 | **MISS, above the band** |
+
+- **G2:** four windows were still open when the next MTI arrived, so each merged into the next tick's window. closed +
+  reopened = dropped. The flush bits cleared are 4,005,428 = 4 × 1,001,357 exactly: MTI, MRET, ecall, MRET. So no flush
+  bit of any other edge was cleared, although 973,671 other traps and 8 srevroot writes fell inside the windows. The
+  over-clearing the note allowed for did not happen.
+- **P1, the verdict cache at its own size.** Without tick flushes, 64x4 removes 182,545,346 − 180,461,677 = 2,083,669
+  misses against silicon's placement (a7038). That is 0.051 % of 165.03 G at the cold 40.4 cycles, and 0.055 % of
+  nb-full's timed mcf, 154.4 G (the runtime lane's figure, nbhpm g1b, 0883428f17bb). So it explains about 3 % of (c)'s
+  −1.55 % at most.
+- **P2, 1024x8.** With no tick flushes, 1024x8 misses 667,282 times, against 1,963,116 installs. The 64x4 misses are
+  almost all capacity misses of a working set that 8,192 ids hold. The curve saturates harder than predicted. The cold
+  fraction of the removed misses is 0.9937 (residency bits recorded under the trace's own ticks; not graded).
+- **The rule:**
+  - On 165.03 G: removed × warm 15.6 = 2.805 G = 1.70 %; at cold, 4.40 %. That is BUILD-eligible (n ≥ 105.8 M).
+  - On nb-full's 154.4 G: 1.82 % / 4.70 % (BUILD-eligible at n ≥ 99.0 M).
+  - CONDITIONAL on configuration (c), the lead's call for both arms. The no-flush tick holds by RTL source and has not
+    been run in simulation or on silicon. The rule's residency and cost terms are the README's. LB's per-miss cost
+    applies, because an LB-size candidate adds no new miss type.
+
+## Amendment 1 (before the size sweep): which size captures it
+
+1024x8 is 8,192 ids, a size not yet costed in RTL. The size curve without ticks decides the candidate.
+- **Run:** R1's flags (`--thin 4294967295:0`) with `--lb` 128x4, 256x4, 128x8, 256x8, 512x8, 512x4, 1024x4 and 2048x8.
+- **Gates:**
+  - every arm's LB0 equals R1's 180,461,677;
+  - LB misses are non-increasing in total entries within each way count;
+  - 1024x8 is not re-run (R1 is the anchor).
+- **Prediction, written with low confidence:** misses fall steeply once the size exceeds the working set. 1,963,116
+  installs against 667,282 misses at 8,192 ids put the working set in the low thousands of ids.
+  - 2048 entries (256x8, 512x4) remove at least 50 % of 180.46 M;
+  - 512 entries (128x4) remove under 25 %.
+  - Each size is graded on the same rule (BUILD-eligible at n ≥ 105.8 M on 165.03 G / 99.0 M on 154.4 G) and reported,
+    whichever band it lands in.
