@@ -232,3 +232,53 @@ only how this lane reads its mcf row.
     READING for this purpose.
 - **Not changed by this amendment:** the RTL cost of a block-RAM LB, the gcc train and perl rows, and the lead's
   decision on (c).
+
+## Amendment 3 (2026-12-09, before any run): keep the array across M instead of relying on (c), a sim check
+
+The runtime lane asked whether the verdict array could survive the M round trip of timer (b) itself, so that the
+4,096-id result above would not depend on (c). Read from 8b8bb0ae8's source:
+- **Dropping the flag term alone is unsound.** Fills from the record unit carry no namespace (ex_stage.sv
+  revnode_fill_*), and the array is keyed by id alone. A lifetime operation M runs on the physical pool would install a
+  physical (g,i) that a virtual access then hits (a false ALLOW). The same operation's write of index i would also
+  clear a live virtual entry (a spurious 25). b5b2-nsedge's NS_SIM_NOFLUSH mutant already reads the first of these.
+- **Under the Sublet format a one-gate fix suffices.** The flag changes with srevroot unchanged only at M entry and
+  MRET: csupctl is deleted (csr_regfile.sv, step 8a), so M is always the physical pool, and CSSUPERVISE and CSRUNV
+  are illegal, so no supervised context exists. M and every mode with srevroot 0 are plain, so no lookup is ever made
+  in the physical namespace. The array can therefore take the virtual namespace's traffic only, and drop the flag term
+  from its own flush.
+- capstone-ariane `nb-full-nstag` e919fa460 does exactly that:
+  - `revnode_arr_flush` (srevroot change, strobe, pw_wr_drop);
+  - `revnode_tap_vctx_q` registered beside the fill taps;
+  - `rvc_ins_valid` and `rvc_inv_valid` gated by it.
+  - Every other consumer of the namespace flush is unchanged.
+- The base `nb-full-nstag-base` f5ba46198 = 8b8bb0ae8 + the tests only.
+- The campaign firmware (sbi-keep 25b14da6, keep-tags + FW_FAST_RDTIME) runs no lifetime operation in M; its STC/LDC
+  go to the M-private slots below scratch. The one condition not covered, plain stores into the current table's
+  records, is the same in S as before.
+
+Runs: `.sup/run-arm-l.sh`, S12_MEM_DELAY 12, +SUP_TRACE, the simulation mint; nbfnsb-wt (base) and nbfns-wt (nstag), each
+on a committed tree.
+
+Predictions:
+1. **b5b2-nsmtrip** (the header's table; cause readings R1 R1b R2 R3 R4, then replay deltas d1..d4):
+   - base: `0 0 0 0 0x19`, with d1 >= 2 and d2, d3, d4 >= 1.
+   - nstag: `0 0 0 0 0x19`, with d1 >= 2, d2 = d3 = 0 and d4 >= 1.
+   - nstag + NS_SIM_NOTAG: `0 0 0x19 0 0`, with d2 = d3 = d4 = 0.
+   - Traps 1 in all three.
+   - If the mutant leaves R2 and R4 at the build's values, the test is VOID as a hazard test.
+2. **b5b2-nsedge** (the build): nstag equals the base value for value, trap count included.
+3. **b5b2-sstci CAPB, FOOT 40, arms N/B/C/F**, with readings ev23 (replays) and ev29 (walks):
+   - Base: each arm's ev23/ev29 within 1 % of eb0eed044's (B 14,934 / 453; F 14,932 / 453; C and N 0 / 0), ticks
+     within 1.
+   - nstag:
+     - N and C equal the base's ev23 and ev29.
+     - **B: ev23 <= 40 and ev29 <= 40.**
+     - F, where srevroot edges still flush (the control that a real namespace change still empties the array): within
+       1 % of the base's F.
+     - B's cycles and L1I misses (ev1) above C fall to at most 25 % of the base's B-above-C gap.
+4. **Lint** (rtl-lint-gate) on e919fa460: every counter at nb-full's (LATCH 44, MULTIDRIVEN 3, UNOPTFLAT 39,
+   UNDRIVEN 24, UNUSEDSIGNAL 831), with the 39 loop names identical.
+
+What it decides: a pass on 1-3 shows (b)'s per-tick flush can be removed in RTL by a gate rather than by the DTB. The
+4,096-id row above then has a route that does not depend on (c). It stays a lever ranking, not a build: the BRAM
+lookup cost is still unestablished, and the build and the timer configuration are the lead's.
