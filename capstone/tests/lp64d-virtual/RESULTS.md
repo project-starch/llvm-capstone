@@ -3,7 +3,7 @@
 Pre-registration: PREREG.md, 2df7df0097f2, pushed before any lp64d SPEC image was counted or booted.
 
 **nab_r runs 8.3 % fewer instructions under lp64d, and its Full/Plain ratio falls from 1.140 to 1.045.** gcc_r and
-lbm_r are unchanged, as predicted. imagick_r falls by 0.38 %, inside its band. Every stage's outputs are identical
+lbm_r are unchanged, as predicted. imagick_r falls by 0.38 %, inside its band (Full/Plain 1.0090 → 1.0052). Every stage's outputs are identical
 between the arms. perlbench_r misses its band by 8,273 instructions above the upper edge: lp64d is neutral there, and
 the band had assumed the change could only remove instructions.
 
@@ -68,6 +68,7 @@ identical, 557 hash lines.
 - **x264, mcf, xz.** They were built (LP64D, and x264w in LP64DA) but not counted here.
 - **The ports, and the QEMU application gates under lp64d.** These were not run. A port with assembly sources would
   not link under lp64d yet (PREREG, "Does not establish").
-- **imagick_r against Plain.** The census window counts give Full/Plain 0.62 for this stage (Plain 152,737,812). The
-  runtime lane's census quotes 1.009, so the two do not normalise the same way, and the Full/Plain figure is not quoted
-  here.
+- **imagick_r against Plain** needs one correction to the raw window: Plain's window [0x10000, 0x800000) also holds
+  imagevalidate_538, which Full runs outside its .dom window. Less its 59,104,614 instructions (the runtime lane's second
+  window, nbhpm RESULTS on runtime/b5b2-linux 0883428f17bb), Plain's imagick is 93,633,198, and Full/Plain moves from
+  1.0090 to 1.0052. The raw windows alone give 0.62.
