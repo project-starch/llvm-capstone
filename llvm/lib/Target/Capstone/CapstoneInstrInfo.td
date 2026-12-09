@@ -2820,6 +2820,18 @@ def PseudoSCCGpRel : Pseudo<(outs GPCR:$rd),
                             (ins GPCR:$rs1, GPR:$rs2, gp_scc_symbol:$src), [],
                             "scc", "$rd, $rs1, $rs2, $src">;
 
+// The two together (cap-auipcgp with -capstone-mark-gp-relaxable): a marked
+// derivation formed as one auipcgp (CapstoneMergeBaseOffset.cpp, formAUIPCGP).
+// `auipcgp $rd, $imm20, $src` is AUIPCGP plus an R_Capstone_GP_SCC relocation
+// against its own label, $src (CapstoneMCCodeEmitter::expandAUIPCGPGpRel): the
+// same instruction, so the mark again adds relocations only. lld (--relax-gp)
+// deletes it when the global lies within 2 KiB of __global_pointer$.
+let hasSideEffects = 0, mayLoad = 0, mayStore = 0, Size = 4, Uses = [C3],
+    isCodeGenOnly = 0, Predicates = [HasCapAUIPCGP] in
+def PseudoAUIPCGPGpRel : Pseudo<(outs GPCR:$rd),
+                                (ins uimm20_auipc:$imm20, gp_scc_symbol:$src),
+                                [], "auipcgp", "$rd, $imm20, $src">;
+
 // MREV: Create revocation capability
 // hasSideEffects: allocates a revocation-tree node and deepens the source's, so
 // two MREVs of the same register are not interchangeable with one.

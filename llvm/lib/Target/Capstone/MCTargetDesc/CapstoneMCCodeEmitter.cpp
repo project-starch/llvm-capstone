@@ -64,6 +64,10 @@ public:
                       SmallVectorImpl<MCFixup> &Fixups,
                       const MCSubtargetInfo &STI) const;
 
+  void expandAUIPCGPGpRel(const MCInst &MI, SmallVectorImpl<char> &CB,
+                          SmallVectorImpl<MCFixup> &Fixups,
+                          const MCSubtargetInfo &STI) const;
+
   void expandAddTPRel(const MCInst &MI, SmallVectorImpl<char> &CB,
                       SmallVectorImpl<MCFixup> &Fixups,
                       const MCSubtargetInfo &STI) const;
@@ -275,6 +279,27 @@ void CapstoneMCCodeEmitter::expandSCCGpRel(const MCInst &MI,
   support::endian::write(CB, Binary, llvm::endianness::little);
 }
 
+// Expand PseudoAUIPCGPGpRel to AUIPCGP, with its %pcrel_hi fixup, plus an
+// R_Capstone_GP_SCC relocation against its own label (no bits).
+void CapstoneMCCodeEmitter::expandAUIPCGPGpRel(
+    const MCInst &MI, SmallVectorImpl<char> &CB,
+    SmallVectorImpl<MCFixup> &Fixups, const MCSubtargetInfo &STI) const {
+  MCInst TmpInst = MCInstBuilder(Capstone::AUIPCGP)
+                       .addOperand(MI.getOperand(0))
+                       .addOperand(MI.getOperand(1));
+  uint32_t Binary = getBinaryCodeForInstr(TmpInst, Fixups, STI);
+
+  MCOperand Label = MI.getOperand(2);
+  assert(Label.isExpr() && "Expected expression as third input to auipcgp gp_scc");
+  const auto *Expr = dyn_cast<MCSpecifierExpr>(Label.getExpr());
+  assert(Expr && Expr->getSpecifier() == ELF::R_Capstone_GP_SCC &&
+         "Expected gp_scc relocation on the auipcgp label");
+  addFixup(Fixups, 0, Expr, ELF::R_Capstone_GP_SCC);
+  if (STI.hasFeature(Capstone::FeatureRelax))
+    Fixups.back().setLinkerRelaxable();
+  support::endian::write(CB, Binary, llvm::endianness::little);
+}
+
 static unsigned getInvertedBranchOp(unsigned BrOp) {
   switch (BrOp) {
   default:
@@ -447,6 +472,10 @@ void CapstoneMCCodeEmitter::encodeInstruction(const MCInst &MI,
     return;
   case Capstone::PseudoSCCGpRel:
     expandSCCGpRel(MI, CB, Fixups, STI);
+    MCNumEmitted += 1;
+    return;
+  case Capstone::PseudoAUIPCGPGpRel:
+    expandAUIPCGPGpRel(MI, CB, Fixups, STI);
     MCNumEmitted += 1;
     return;
   case Capstone::PseudoAddTPRel:

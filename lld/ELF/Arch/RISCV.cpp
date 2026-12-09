@@ -924,7 +924,10 @@ static void relaxHi20Lo12(Ctx &ctx, const InputSection &sec, size_t i,
 // marker, and the scc is deleted with it. The compiler emits the marker only
 // where the auipc feeds nothing but the scc and the scc nothing but those
 // accesses (-capstone-mark-gp-relaxable); unmarked Capstone code, the runtime's
-// and libc's included, is left alone. The relaxed accesses read gp's own
+// and libc's included, is left alone. Under cap-auipcgp the derivation is one
+// instruction, `auipcgp cap, %pcrel_hi(x)`, and the marker sits on it, at the
+// HI20's own offset; that instruction alone is deleted. An unmarked auipcgp is
+// left alone like an unmarked auipc. The relaxed accesses read gp's own
 // value, so the program must keep gp (on Capstone: gp's cursor) at
 // __global_pointer$.
 //
@@ -971,6 +974,11 @@ static void findPcgp(Ctx &ctx, const InputSection &sec,
     hiOf[i] = j;
     Use &u = uses[j];
     if (!relaxable(relocs, i))
+      u.bad = true;
+    // A marker on the HI20's own instruction must be on an auipcgp (custom-1),
+    // whose result is the capability; an auipc's is an integer.
+    if (r.type == R_CAPSTONE_GP_SCC && r.offset == off &&
+        (read32le(sec.content().data() + off) & 0x7f) != 0x2b)
       u.bad = true;
     if (r.type == R_CAPSTONE_GP_SCC)
       ++u.mark;
@@ -1063,6 +1071,11 @@ static bool relax(Ctx &ctx, int pass, InputSection &sec) {
       if (it == pcgpHiOf.end() || !pcgpOk(it->second))
         break;
       if (r.type == R_CAPSTONE_GP_SCC) {
+        // A marker at its HI20's own offset is an auipcgp's (cap-auipcgp): one
+        // instruction, which the HI20 deletes. It stays a hint here; a second
+        // deletion at an offset already deleted would break finalizeRelax.
+        if (r.offset == relocs[it->second].offset)
+          break;
         aux.relocTypes[i] = R_RISCV_RELAX; // scc deleted
         remove = 4;
       } else {

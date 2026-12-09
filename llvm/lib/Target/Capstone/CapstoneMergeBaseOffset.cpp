@@ -858,6 +858,9 @@ bool CapstoneMergeBaseOffsetOpt::foldIntoCapGlobalMemoryOps(MachineInstr &Hi,
 // Lo:   addi  vreg2, vreg1, %pcrel_lo(1b)  -->   vcap = cincoffsetimm vtmp, %pcrel_lo(1b)
 // Base: vcap = PseudoCapGlobalBase vreg2
 //
+// A base marked for gp relaxation (PseudoCapGlobalBaseGpRel) becomes
+// PseudoAUIPCGPGpRel, the same auipcgp carrying the mark.
+//
 // auipcgp rd, imm20 is scc rd, gp, (pc + (imm20 << 12)): the same authority
 // (gp's), the same cursor, one instruction fewer. It is placed where the scc
 // was, so it reads the gp the scc would have read; the label moves with it,
@@ -892,7 +895,11 @@ bool CapstoneMergeBaseOffsetOpt::formAUIPCGP(MachineInstr &Hi) {
       return false;
     Use = &*MRI->use_instr_nodbg_begin(LoReg);
   }
-  if (Use->getOpcode() != Capstone::PseudoCapGlobalBase ||
+  // A base marked for gp relaxation stays marked: it was made only where the
+  // low part is folded into the accesses (no Lo), and its label is Hi's.
+  const bool Marked = Use->getOpcode() == Capstone::PseudoCapGlobalBaseGpRel;
+  if ((Use->getOpcode() != Capstone::PseudoCapGlobalBase && !Marked) ||
+      (Marked && Lo) ||
       Use->getOperand(1).getReg() != (Lo ? Lo->getOperand(0).getReg() : HiReg))
     return false;
   MachineInstr &Base = *Use;
@@ -902,9 +909,14 @@ bool CapstoneMergeBaseOffsetOpt::formAUIPCGP(MachineInstr &Hi) {
   Register CapReg = Base.getOperand(0).getReg();
   Register Dst = Lo ? MRI->createVirtualRegister(MRI->getRegClass(CapReg))
                     : CapReg;
-  MachineInstr *New =
-      BuildMI(MBB, Base, Base.getDebugLoc(), TII->get(Capstone::AUIPCGP), Dst)
+  MachineInstrBuilder NewMIB =
+      BuildMI(MBB, Base, Base.getDebugLoc(),
+              TII->get(Marked ? Capstone::PseudoAUIPCGPGpRel : Capstone::AUIPCGP),
+              Dst)
           .add(HiOp);
+  if (Marked)
+    NewMIB.add(Base.getOperand(2));
+  MachineInstr *New = NewMIB;
   New->setPreInstrSymbol(MF, Hi.getPreInstrSymbol());
   if (Lo)
     BuildMI(MBB, Base, Base.getDebugLoc(), TII->get(Capstone::CIncOffsetImm),
