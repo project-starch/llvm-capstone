@@ -1,0 +1,39 @@
+== dry run, board 1 order AB, PREREG at local commit a765a7c91e16 (exit=0)
+2026-12-09T04:52:54Z armed dry=1 board 1 nol3ab order AB (PREREG a765a7c91e16; leaves b42c8c644); waits for $CAPSTONE_HDD/nol3ab/dry/pred.done
+2026-12-09T04:52:54Z the previous session ended: ''
+2026-12-09T04:52:55Z gates PASS: PREREG a765a7c91e16 on nol3ab-dry, three image rows, graders, ft gate, preflight, seals A 8b8bb0ae8 and B 1013fb95f
+2026-12-09T04:52:55Z IDLE: board free after 0 s
+2026-12-09T04:52:56Z FLASH-A: rc=0: FLASH END caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16 READBACK after flash = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3
+2026-12-09T04:52:56Z FLASH-A: 8b8bb0ae8 RESIDENT
+2026-12-09T04:52:56Z 01 CF-AGP-mcf-A: PREFLIGHT exit 0 GO at 04:52:56Z; bound 12000 s
+2026-12-09T04:53:01Z IDLE: board free after 5 s
+2026-12-09T04:53:26Z 01 CF-AGP-mcf-A: 26 RUN END rc=0 [lx 12:53:26] end: TRAPTEST: done seen; 13245 chars 26 READBACK after = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16k-merge
+2026-12-09T04:53:26Z 01 CF-AGP-mcf-A: READ: B5B2-SPECCHAIN C=ok B5TL1-505.mcf_r=PASS done=yes; run0: rc 0 6178.82 s instret None cycles
+2026-12-09T04:53:26Z 02 CF-AGP-gtr-A: PREFLIGHT exit 1 BLOCKED at 04:53:26Z by C10's 20 MB working budget only: 21662216 B, the size these images ran at on 8b8bb0ae8; bound 11700 s
+2026-12-09T04:53:31Z IDLE: board free after 5 s
+2026-12-09T04:53:57Z 02 CF-AGP-gtr-A: 56 RUN END rc=0 [lx 12:53:56] end: TRAPTEST: done seen; 103746 chars 56 READBACK after = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16k-merg
+2026-12-09T04:53:57Z 02 CF-AGP-gtr-A: READ: B5B2-SPECCHAIN C=ok B5TL1-502.gcc_r=PASS done=yes; run0: rc 0 1784.75 s instret None cycles
+2026-12-09T04:53:57Z 03 CF-AGP-ft-A: PREFLIGHT exit 1 BLOCKED at 04:53:57Z by C10's 20 MB working budget only: 21662216 B, the size these images ran at on 8b8bb0ae8; bound 25200 s
+2026-12-09T04:54:02Z IDLE: board free after 5 s
+2026-12-09T04:54:27Z 03 CF-AGP-ft-A: 27 RUN END rc=0 [lx 12:54:27] end: TRAPTEST: done seen; 136328 chars 27 READBACK after = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16k-merge
+2026-12-09T04:54:27Z 03 CF-AGP-ft-A: ft-read-gate rc=0: FT-READ-GATE PASS
+2026-12-09T04:54:27Z 03 CF-AGP-ft-A: READ: B5B2-SPECCHAIN C=ok B5TL1-500.perlbench_r=MISS done=yes; run0: rc 0 241.54 s instret None cycles 
+2026-12-09T04:54:32Z IDLE: board free after 5 s
+2026-12-09T04:54:33Z FLASH-B: rc=0: FLASH END caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16 READBACK after flash = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3
+2026-12-09T04:54:33Z FLASH-B: 1013fb95f RESIDENT
+2026-12-09T04:54:33Z 04 CF-AGP-mcf-B: PREFLIGHT exit 0 GO at 04:54:33Z; bound 12000 s
+2026-12-09T04:54:38Z IDLE: board free after 5 s
+2026-12-09T04:55:04Z 04 CF-AGP-mcf-B: 03 RUN END rc=0 [lx 12:55:03] end: TRAPTEST: done seen; 13245 chars 03 READBACK after = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16k-merge
+2026-12-09T04:55:04Z 04 CF-AGP-mcf-B: READ: B5B2-SPECCHAIN C=ok B5TL1-505.mcf_r=PASS done=yes; run0: rc 0 6178.82 s instret None cycles
+2026-12-09T04:55:04Z 05 CF-AGP-gtr-B: PREFLIGHT exit 1 BLOCKED at 04:55:04Z by C10's 20 MB working budget only: 21662216 B, the size these images ran at on 8b8bb0ae8; bound 11700 s
+2026-12-09T04:55:09Z IDLE: board free after 5 s
+2026-12-09T04:55:34Z 05 CF-AGP-gtr-B: 34 RUN END rc=0 [lx 12:55:34] end: TRAPTEST: done seen; 103746 chars 34 READBACK after = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16k-merg
+2026-12-09T04:55:34Z 05 CF-AGP-gtr-B: READ: B5B2-SPECCHAIN C=ok B5TL1-502.gcc_r=PASS done=yes; run0: rc 0 1784.75 s instret None cycles
+2026-12-09T04:55:34Z 06 CF-AGP-ft-B: PREFLIGHT exit 1 BLOCKED at 04:55:34Z by C10's 20 MB working budget only: 21662216 B, the size these images ran at on 8b8bb0ae8; bound 25200 s
+2026-12-09T04:55:39Z IDLE: board free after 5 s
+2026-12-09T04:56:05Z 06 CF-AGP-ft-B: 04 RUN END rc=0 [lx 12:56:04] end: TRAPTEST: done seen; 136328 chars 04 READBACK after = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16k-merge
+2026-12-09T04:56:05Z 06 CF-AGP-ft-B: ft-read-gate rc=0: FT-READ-GATE PASS
+2026-12-09T04:56:05Z 06 CF-AGP-ft-B: READ: B5B2-SPECCHAIN C=ok B5TL1-500.perlbench_r=MISS done=yes; run0: rc 0 241.54 s instret None cycles 
+2026-12-09T04:56:06Z FLASH-BACK: rc=0: FLASH END caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16 READBACK after flash = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypa
+2026-12-09T04:56:06Z FLASH-BACK: b42c8c644 RESIDENT
+2026-12-09T04:56:06Z NOL3AB SESSION END: board 1, b42c8c644 resident; no reading: none
