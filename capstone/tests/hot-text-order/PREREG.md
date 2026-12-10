@@ -249,3 +249,34 @@ Rule (a) passed the instruction-ratio gate (−0.272 %) and failed the ITLB gate
   - Capstone instructions fall 0.35-0.45 % against LP64D, and Plain's 0.10-0.20 % against PLM.
   - L1I falls on both arms against FS; ITLB is within [−20 %, +10 %] of LP64D on Capstone.
   - Gate 2 passes (60 %), gate 3 about even, and all four about one in three.
+
+## Addendum 3 (2026-12-10, before any LFC build or boot): rule (b) on the parity compiler (LFC)
+
+**The ask** (runtime lane): the final Full configuration carries LPF, the two parity options
+(`-capstone-no-pre-lla`, `-capstone-cap-addr-trunc-free`; capstone-parity-gcc, RESULTS at 4168b5123577). On silicon,
+LPF alone reads gcc train01 at 0.9877 of LPC. So rule (b) is worth a board pair only on top of LPF, not against LP64D.
+
+- **LFFS (the FS arm):** perf/cclever/build-arm.sh with LPF's SDK copy (llvm-parity) and LPF's extra flags plus
+  `-ffunction-sections`, gcc only.
+- **LFC:** LFFS's objects relinked by cglink.sh with rule (b).
+  - The edges come from cgedges.py on LPF's own step-A twin profile (mixcen/ic/LPF, the boot counted in
+    capstone-parity-gcc) and LPF's `cpugcc_r.full`, by the method of Addendum 2.
+  - The link uses LPF's SDK copy with the two lld options allowed, as sdk-cg does for LFS.
+  - cglink.sh without the edges must reproduce LFFS byte for byte.
+- **Plain arm:** unchanged. PCG against PLM, the Addendum 2 boots; Plain is not built with llvm-parity.
+- **Boots:** LFFS, then LFC (run-ic.sh, r7-F gcc footing). Then LFC's three pad images, linked as LCG's were
+  (`.text.entry` pads of 1,040, 2,064 and 3,088 B): outputs SAME, IN against LFC's.
+- **Gates:**
+  1. Outputs SAME as LPF.
+  2. **Instruction ratio:** (LFC/LPF) / (PCG/PLM) − 1 ≤ −0.2 %.
+  3. **No Capstone regression against LPF:** L1I (64 B) at most 6.0969 + 0.015 per 1,000; ITLB at most
+     3.0169 + 0.0008.
+  4. **Relaxation only, against LFFS:** |ΔIN − Δ`auipc`| ≤ 1×10⁻⁵ of LFFS's count.
+  - A pass on all four makes LFC a board candidate. The pair itself is runtime's to pre-register.
+- **Predictions:**
+  - Gates 1 and 4 hold.
+  - LFC's instructions fall 0.45-0.65 % against LPF. That is LCG's 0.590 % less a share for the 2.42 M calls that
+    LPF already removes.
+  - Gate 2 passes (55 %). LCG cleared it by 0.04 points, and LPF has fewer calls to relax.
+  - ITLB falls 15-30 % against LPF and L1I falls against LFFS, so gate 3 passes (85 %).
+  - LFFS is within ±0.05 % of LPF's instructions.
