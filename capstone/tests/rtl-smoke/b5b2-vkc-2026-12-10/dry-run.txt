@@ -1,0 +1,138 @@
+# dry run of orch-vkc.sh (runtime lane, 2026-12-11 SGT): stubbed board calls (DRY=1, DRY_RS=b5b2linux/dry/fake, FAKE_LINES=1000000), PREREG 7dcfe322c755
+# consoles: dryF = lp64dkit/dry + lpfkit's CF x264w twin boot log; dryP = Dec-7 nbpP1 PLM g4mk/g2i/g1b, plainc/dry gtr/ft, plm4-b2 PLM-x264b;
+# the timer (c) line inserted after the kernel banner (these consoles were taken under (b) or on the twin). NEGA: g4mk without that line.
+# NEGB: the full-test console cut at 60 %. Attempts 1-2 (harness without DRY_RS, then FAKE_LINES 600) are kept beside it in vkc/dry-attempt{1,2}.
+
+== F1 (DONE rc=0 at 2026-12-10T16:19:25Z | last: 2026-12-10T16:19:25Z VKC F SESSION END: board 1, b42c8c644 resident; no reading: none)
+2026-12-10T16:16:39Z armed dry=1 board 1 vkc arm F (Full on e4040462f; groups g4mk ft gtr g1b g2i) (PREREG 7dcfe322c755; leaves b42c8c644); waits for $CAPSTONE_HDD/vkc/dry/pred.done
+2026-12-10T16:16:39Z the previous session ended: ''
+2026-12-10T16:16:40Z gates PASS: PREREG 7dcfe322c755 on runtime/b5b2-linux, image rows and (c) DTB daf7b7ffffc3afd2 for: g4mk ft gtr g1b g2i; graders and gates at the Dec-7 campaign's hashes; preflight 18a42a151b49; seal e4040462f
+2026-12-10T16:16:50Z IDLE: board free after 10 s
+2026-12-10T16:16:51Z FLASH-F: rc=0: FLASH END caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16 READBACK after flash = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-
+2026-12-10T16:16:51Z FLASH-F: e4040462f RESIDENT
+2026-12-10T16:16:51Z 01 CF-SC-LPF-g4mk: PREFLIGHT exit 0 GO at 16:16:51Z; bound 4500 s
+2026-12-10T16:16:56Z IDLE: board free after 5 s
+2026-12-10T16:17:21Z 01 CF-SC-LPF-g4mk: 21 RUN END rc=0 [lx 00:17:21] end: TRAPTEST: done seen; 74229 chars 21 READBACK after = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-
+2026-12-10T16:17:21Z 01 CF-SC-LPF-g4mk: READ: B5B2-SPECCHAIN C=ok B5TL1-500.perlbench_r=PASS done=yes; run0: rc 0 248.08 s instret None cycles 
+2026-12-10T16:17:21Z 02 CF-SC-LPF-ft: PREFLIGHT exit 1 BLOCKED at 16:17:21Z by C10's 20 MB working budget only: 21662216 B, the size the Dec-7 campaign's images ran at; bound 25200 s
+2026-12-10T16:17:26Z IDLE: board free after 5 s
+2026-12-10T16:17:52Z 02 CF-SC-LPF-ft: 51 RUN END rc=0 [lx 00:17:51] end: TRAPTEST: done seen; 136414 chars 51 READBACK after = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-t
+2026-12-10T16:17:52Z 02 CF-SC-LPF-ft: ft-read-gate rc=0: FT-READ-GATE PASS
+2026-12-10T16:17:52Z 02 CF-SC-LPF-ft: READ: B5B2-SPECCHAIN C=ok B5TL1-500.perlbench_r=MISS done=yes; run0: rc 0 241.54 s instret None cycles 
+2026-12-10T16:17:52Z 03 CF-SC-LPF-gtr: PREFLIGHT exit 1 BLOCKED at 16:17:52Z by C10's 20 MB working budget only: 21662216 B, the size the Dec-7 campaign's images ran at; bound 11700 s
+2026-12-10T16:17:57Z IDLE: board free after 5 s
+2026-12-10T16:18:22Z 03 CF-SC-LPF-gtr: 22 RUN END rc=0 [lx 00:18:22] end: TRAPTEST: done seen; 103832 chars 22 READBACK after = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-
+2026-12-10T16:18:22Z 03 CF-SC-LPF-gtr: READ: B5B2-SPECCHAIN C=ok B5TL1-502.gcc_r=PASS done=yes; run0: rc 0 1784.75 s instret None cycles
+2026-12-10T16:18:22Z 04 CF-SC-LPF-g1b: PREFLIGHT exit 0 GO at 16:18:22Z; bound 45300 s
+2026-12-10T16:18:27Z IDLE: board free after 5 s
+2026-12-10T16:18:54Z 04 CF-SC-LPF-g1b: 53 RUN END rc=0 [lx 00:18:53] end: TRAPTEST: done seen; 32924 chars 53 READBACK after = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-t
+2026-12-10T16:18:54Z 04 CF-SC-LPF-g1b: READ: B5B2-SPECCHAIN C=ok B5TL1-519.lbm_r=PASS B5TL1-544.nab_r=PASS B5TL1-557.xz_r=PASS B5TL1-505.mcf_r=PASS done=yes; run0: rc 0 987.55 s instret None cycles 
+2026-12-10T16:18:54Z 05 CF-SC-LPF-g2i: PREFLIGHT exit 0 GO at 16:18:54Z; bound 4500 s
+2026-12-10T16:18:59Z IDLE: board free after 5 s
+2026-12-10T16:19:24Z 05 CF-SC-LPF-g2i: 24 RUN END rc=0 [lx 00:19:24] end: TRAPTEST: done seen; 11236 chars 24 READBACK after = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-t
+2026-12-10T16:19:24Z 05 CF-SC-LPF-g2i: READ: B5B2-SPECCHAIN C=ok B5TL1-538.imagick_r=PASS done=yes; run0: rc 0 10.92 s instret None cycles N
+2026-12-10T16:19:25Z FLASH-BACK: rc=0: FLASH END caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16 READBACK after flash = caplifive_ids55-native-tagcache-mlp-fpieee-hpmrepl
+2026-12-10T16:19:25Z FLASH-BACK: b42c8c644 RESIDENT
+2026-12-10T16:19:25Z VKC F SESSION END: board 1, b42c8c644 resident; no reading: none
+
+== P1 (DONE rc=0 at 2026-12-10T16:22:06Z | last: 2026-12-10T16:22:06Z VKC P SESSION END: board 1, b42c8c644 resident; no reading: none)
+2026-12-10T16:19:25Z armed dry=1 board 1 vkc arm P (Plain on 02aef4d75; groups g4mk ft gtr g1b g2i) (PREREG 7dcfe322c755; leaves b42c8c644); waits for $CAPSTONE_HDD/vkc/dry/pred.done
+2026-12-10T16:19:25Z the previous session ended: ''
+2026-12-10T16:19:26Z gates PASS: PREREG 7dcfe322c755 on runtime/b5b2-linux, image rows and (c) DTB 270d7732324042ec for: g4mk ft gtr g1b g2i; graders and gates at the Dec-7 campaign's hashes; preflight 18a42a151b49; seal 02aef4d75
+2026-12-10T16:19:31Z IDLE: board free after 5 s
+2026-12-10T16:19:32Z FLASH-P: rc=0: FLASH END caplifive_rvbase-matched-ic32k-dtlb64-sstc-ic64b_02aef4d75.bit rc=0 READBACK after flash = caplifive_rvbase-matched-ic32k-dtlb64-sstc-ic64b_02aef4d75.bit rc=0 RESULT 02aef4d75 RESIDENT
+2026-12-10T16:19:32Z FLASH-P: 02aef4d75 RESIDENT
+2026-12-10T16:19:32Z 01 PLM-SC-g4mk: PREFLIGHT exit 0 GO at 16:19:32Z; bound 4500 s
+2026-12-10T16:19:37Z IDLE: board free after 5 s
+2026-12-10T16:20:02Z 01 PLM-SC-g4mk: 02 RUN END rc=0 [lx 00:20:02] end: TRAPTEST: done seen; 73271 chars 02 READBACK after = caplifive_rvbase-matched-ic32k-dtlb64-sstc-ic64b_02aef4d75.bit rc=0 (0: name and sha256 match; 3: name ma
+2026-12-10T16:20:03Z 01 PLM-SC-g4mk: READ: B5B2-SPECCHAIN C=ok PLM-500.perlbench_r=PASS done=yes; run0: rc 0 224.09 s instret None cycles 
+2026-12-10T16:20:03Z 02 PLM-SC-ft: PREFLIGHT exit 1 BLOCKED at 16:20:03Z by C10's 20 MB working budget only: 21661704 B, the size the Dec-7 campaign's images ran at; bound 25200 s
+2026-12-10T16:20:08Z IDLE: board free after 5 s
+2026-12-10T16:20:33Z 02 PLM-SC-ft: 33 RUN END rc=0 [lx 00:20:33] end: TRAPTEST: done seen; 78378 chars 33 READBACK after = caplifive_rvbase-matched-ic32k-dtlb64-sstc-ic64b_02aef4d75.bit rc=0 (0: name and sha256 match; 3: name matc
+2026-12-10T16:20:33Z 02 PLM-SC-ft: ft-read-gate rc=0: FT-READ-GATE-PLAIN PASS
+2026-12-10T16:20:33Z 02 PLM-SC-ft: READ: B5B2-SPECCHAIN C=ok PLM-500.perlbench_r=PASS done=yes; run0: rc 0 223.97 s instret None cycles 
+2026-12-10T16:20:33Z 03 PLM-SC-gtr: PREFLIGHT exit 1 BLOCKED at 16:20:33Z by C10's 20 MB working budget only: 21661704 B, the size the Dec-7 campaign's images ran at; bound 11700 s
+2026-12-10T16:20:38Z IDLE: board free after 5 s
+2026-12-10T16:21:04Z 03 PLM-SC-gtr: 03 RUN END rc=0 [lx 00:21:03] end: TRAPTEST: done seen; 103206 chars 03 READBACK after = caplifive_rvbase-matched-ic32k-dtlb64-sstc-ic64b_02aef4d75.bit rc=0 (0: name and sha256 match; 3: name ma
+2026-12-10T16:21:04Z 03 PLM-SC-gtr: READ: B5B2-SPECCHAIN C=ok PLM-502.gcc_r=PASS done=yes; run0: rc 0 1333.37 s instret None cycles
+2026-12-10T16:21:04Z 04 PLM-SC-g1b: PREFLIGHT exit 0 GO at 16:21:04Z; bound 45300 s
+2026-12-10T16:21:09Z IDLE: board free after 5 s
+2026-12-10T16:21:35Z 04 PLM-SC-g1b: 34 RUN END rc=0 [lx 00:21:34] end: TRAPTEST: done seen; 29029 chars 34 READBACK after = caplifive_rvbase-matched-ic32k-dtlb64-sstc-ic64b_02aef4d75.bit rc=0 (0: name and sha256 match; 3: name mat
+2026-12-10T16:21:35Z 04 PLM-SC-g1b: READ: B5B2-SPECCHAIN C=ok PLM-519.lbm_r=PASS PLM-544.nab_r=PASS PLM-557.xz_r=PASS PLM-505.mcf_r=PASS done=yes; run0: rc 0 952.76 s instret None cycles 
+2026-12-10T16:21:35Z 05 PLM-SC-g2i: PREFLIGHT exit 0 GO at 16:21:35Z; bound 4500 s
+2026-12-10T16:21:40Z IDLE: board free after 5 s
+2026-12-10T16:22:05Z 05 PLM-SC-g2i: 05 RUN END rc=0 [lx 00:22:05] end: TRAPTEST: done seen; 10276 chars 05 READBACK after = caplifive_rvbase-matched-ic32k-dtlb64-sstc-ic64b_02aef4d75.bit rc=0 (0: name and sha256 match; 3: name mat
+2026-12-10T16:22:05Z 05 PLM-SC-g2i: READ: B5B2-SPECCHAIN C=ok PLM-538.imagick_r=PASS done=yes; run0: rc 0 9.58 s instret None cycles No
+2026-12-10T16:22:06Z FLASH-BACK: rc=0: FLASH END caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16 READBACK after flash = caplifive_ids55-native-tagcache-mlp-fpieee-hpmrepl
+2026-12-10T16:22:06Z FLASH-BACK: b42c8c644 RESIDENT
+2026-12-10T16:22:06Z VKC P SESSION END: board 1, b42c8c644 resident; no reading: none
+
+== Fx (DONE rc=0 at 2026-12-10T16:22:45Z | last: 2026-12-10T16:22:45Z VKC F SESSION END: board 1, b42c8c644 resident; no reading: none)
+2026-12-10T16:22:06Z armed dry=1 board 1 vkc arm F (Full on e4040462f; groups x264) (PREREG 7dcfe322c755; leaves b42c8c644); waits for $CAPSTONE_HDD/vkc/dry/pred.done
+2026-12-10T16:22:06Z the previous session ended: ''
+2026-12-10T16:22:07Z gates PASS: PREREG 7dcfe322c755 on runtime/b5b2-linux, image rows and (c) DTB daf7b7ffffc3afd2 for: x264; graders and gates at the Dec-7 campaign's hashes; preflight 18a42a151b49; seal e4040462f
+2026-12-10T16:22:12Z IDLE: board free after 5 s
+2026-12-10T16:22:13Z FLASH-F: rc=0: FLASH END caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16 READBACK after flash = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-
+2026-12-10T16:22:13Z FLASH-F: e4040462f RESIDENT
+2026-12-10T16:22:13Z 01 CF-SC-LPF-x264w: PREFLIGHT exit 1 BLOCKED at 16:22:13Z by C10's 20 MB working budget only: 21662216 B, the size the Dec-7 campaign's images ran at; bound 44100 s
+2026-12-10T16:22:18Z IDLE: board free after 5 s
+2026-12-10T16:22:44Z 01 CF-SC-LPF-x264w: 44 RUN END rc=0 [lx 00:22:44] end: TRAPTEST: done seen; 13311 chars 44 READBACK after = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim
+2026-12-10T16:22:44Z 01 CF-SC-LPF-x264w: READ: B5B2-SPECCHAIN C=ok B5TL1-525.x264_r=PASS done=yes; run0: rc 0 4767.63 s instret None cycles
+2026-12-10T16:22:45Z FLASH-BACK: rc=0: FLASH END caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16 READBACK after flash = caplifive_ids55-native-tagcache-mlp-fpieee-hpmrepl
+2026-12-10T16:22:45Z FLASH-BACK: b42c8c644 RESIDENT
+2026-12-10T16:22:45Z VKC F SESSION END: board 1, b42c8c644 resident; no reading: none
+
+== Px (DONE rc=0 at 2026-12-10T16:23:23Z | last: 2026-12-10T16:23:23Z VKC P SESSION END: board 1, b42c8c644 resident; no reading: none)
+2026-12-10T16:22:45Z armed dry=1 board 1 vkc arm P (Plain on 02aef4d75; groups x264) (PREREG 7dcfe322c755; leaves b42c8c644); waits for $CAPSTONE_HDD/vkc/dry/pred.done
+2026-12-10T16:22:45Z the previous session ended: ''
+2026-12-10T16:22:45Z gates PASS: PREREG 7dcfe322c755 on runtime/b5b2-linux, image rows and (c) DTB 270d7732324042ec for: x264; graders and gates at the Dec-7 campaign's hashes; preflight 18a42a151b49; seal 02aef4d75
+2026-12-10T16:22:50Z IDLE: board free after 5 s
+2026-12-10T16:22:51Z FLASH-P: rc=0: FLASH END caplifive_rvbase-matched-ic32k-dtlb64-sstc-ic64b_02aef4d75.bit rc=0 READBACK after flash = caplifive_rvbase-matched-ic32k-dtlb64-sstc-ic64b_02aef4d75.bit rc=0 RESULT 02aef4d75 RESIDENT
+2026-12-10T16:22:51Z FLASH-P: 02aef4d75 RESIDENT
+2026-12-10T16:22:52Z 01 PLM-SC-x264b: PREFLIGHT exit 1 BLOCKED at 16:22:52Z by C10's 20 MB working budget only: 21661704 B, the size the Dec-7 campaign's images ran at; bound 44100 s
+2026-12-10T16:22:57Z IDLE: board free after 5 s
+2026-12-10T16:23:22Z 01 PLM-SC-x264b: 22 RUN END rc=0 [lx 00:23:22] end: TRAPTEST: done seen; 17911 chars 22 READBACK after = caplifive_rvbase-matched-ic32k-dtlb64-sstc-ic64b_02aef4d75.bit rc=0 (0: name and sha256 match; 3: name m
+2026-12-10T16:23:22Z 01 PLM-SC-x264b: READ: B5B2-SPECCHAIN C=ok PLM-525.x264_r=PASS done=yes; run0: rc 0 31374.97 s instret None cycle
+2026-12-10T16:23:23Z FLASH-BACK: rc=0: FLASH END caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16 READBACK after flash = caplifive_ids55-native-tagcache-mlp-fpieee-hpmrepl
+2026-12-10T16:23:23Z FLASH-BACK: b42c8c644 RESIDENT
+2026-12-10T16:23:23Z VKC P SESSION END: board 1, b42c8c644 resident; no reading: none
+
+== NEGA (STOP rc=1 at 2026-12-10T16:24:01Z | last: 2026-12-10T16:24:01Z FLASH-BACK after the stop: b42c8c644 restored)
+2026-12-10T16:23:23Z armed dry=1 board 1 vkc arm F (Full on e4040462f; groups g4mk ft) (PREREG 7dcfe322c755; leaves b42c8c644); waits for $CAPSTONE_HDD/vkc/dry/pred.done
+2026-12-10T16:23:23Z the previous session ended: ''
+2026-12-10T16:23:24Z gates PASS: PREREG 7dcfe322c755 on runtime/b5b2-linux, image rows and (c) DTB daf7b7ffffc3afd2 for: g4mk ft; graders and gates at the Dec-7 campaign's hashes; preflight 18a42a151b49; seal e4040462f
+2026-12-10T16:23:29Z IDLE: board free after 5 s
+2026-12-10T16:23:30Z FLASH-F: rc=0: FLASH END caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16 READBACK after flash = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-
+2026-12-10T16:23:30Z FLASH-F: e4040462f RESIDENT
+2026-12-10T16:23:30Z 01 CF-SC-LPF-g4mk: PREFLIGHT exit 0 GO at 16:23:30Z; bound 4500 s
+2026-12-10T16:23:35Z IDLE: board free after 5 s
+2026-12-10T16:24:00Z 01 CF-SC-LPF-g4mk: 00 RUN END rc=0 [lx 00:24:00] end: TRAPTEST: done seen; 74143 chars 00 READBACK after = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-
+2026-12-10T16:24:00Z 01 CF-SC-LPF-g4mk: VOID (the console does not show timer (c) (no riscv-timer sstc line)), NO READING
+2026-12-10T16:24:00Z STOP: the Tier 1 CF-SC-LPF-g4mk did not read (the console does not show timer (c) (no riscv-timer sstc line))
+2026-12-10T16:24:01Z FLASH-BACK: rc=0: FLASH END caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16 READBACK after flash = caplifive_ids55-native-tagcache-mlp-fpieee-hpmrepl
+2026-12-10T16:24:01Z FLASH-BACK: b42c8c644 RESIDENT
+2026-12-10T16:24:01Z FLASH-BACK after the stop: b42c8c644 restored
+
+== NEGB (STOP rc=3 at 2026-12-10T16:45:22Z | last: 2026-12-10T16:45:22Z VKC F SESSION END: board 1, b42c8c644 resident; no reading: 02-CF-SC-LPF-ft)
+2026-12-10T16:24:01Z armed dry=1 board 1 vkc arm F (Full on e4040462f; groups g4mk ft gtr) (PREREG 7dcfe322c755; leaves b42c8c644); waits for $CAPSTONE_HDD/vkc/dry/pred.done
+2026-12-10T16:24:01Z the previous session ended: ''
+2026-12-10T16:24:02Z gates PASS: PREREG 7dcfe322c755 on runtime/b5b2-linux, image rows and (c) DTB daf7b7ffffc3afd2 for: g4mk ft gtr; graders and gates at the Dec-7 campaign's hashes; preflight 18a42a151b49; seal e4040462f
+2026-12-10T16:24:07Z IDLE: board free after 5 s
+2026-12-10T16:24:08Z FLASH-F: rc=0: FLASH END caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16 READBACK after flash = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-
+2026-12-10T16:24:08Z FLASH-F: e4040462f RESIDENT
+2026-12-10T16:24:08Z 01 CF-SC-LPF-g4mk: PREFLIGHT exit 0 GO at 16:24:08Z; bound 4500 s
+2026-12-10T16:24:13Z IDLE: board free after 5 s
+2026-12-10T16:24:39Z 01 CF-SC-LPF-g4mk: 38 RUN END rc=0 [lx 00:24:38] end: TRAPTEST: done seen; 74229 chars 38 READBACK after = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-
+2026-12-10T16:24:39Z 01 CF-SC-LPF-g4mk: READ: B5B2-SPECCHAIN C=ok B5TL1-500.perlbench_r=PASS done=yes; run0: rc 0 248.08 s instret None cycles 
+2026-12-10T16:24:39Z 02 CF-SC-LPF-ft: PREFLIGHT exit 1 BLOCKED at 16:24:39Z by C10's 20 MB working budget only: 21662216 B, the size the Dec-7 campaign's images ran at; bound 25200 s
+2026-12-10T16:24:44Z IDLE: board free after 5 s
+2026-12-10T16:44:50Z 02 CF-SC-LPF-ft: 50 RUN END rc=3 [lx 00:44:50] end: SILENCE 1200 s without a new byte; 81791 chars 50 READBACK after = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72
+2026-12-10T16:44:51Z 02 CF-SC-LPF-ft: ft-read-gate rc=1: FT-READ-GATE FAIL: results-ft.py rc=0; makerand.out 539d02dc; test.out d9e88cdc
+2026-12-10T16:44:51Z 02 CF-SC-LPF-ft: NO READING: the full test's read gate failed (FT-READ-GATE FAIL: results-ft.py rc=0; makerand.out 539d02dc; test.out d9e88cdc)
+2026-12-10T16:44:51Z 03 CF-SC-LPF-gtr: PREFLIGHT exit 1 BLOCKED at 16:44:51Z by C10's 20 MB working budget only: 21662216 B, the size the Dec-7 campaign's images ran at; bound 11700 s
+2026-12-10T16:44:56Z IDLE: board free after 5 s
+2026-12-10T16:45:21Z 03 CF-SC-LPF-gtr: 21 RUN END rc=0 [lx 00:45:21] end: TRAPTEST: done seen; 103832 chars 21 READBACK after = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-
+2026-12-10T16:45:21Z 03 CF-SC-LPF-gtr: READ: B5B2-SPECCHAIN C=ok B5TL1-502.gcc_r=PASS done=yes; run0: rc 0 1784.75 s instret None cycles
+2026-12-10T16:45:22Z FLASH-BACK: rc=0: FLASH END caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16 READBACK after flash = caplifive_ids55-native-tagcache-mlp-fpieee-hpmrepl
+2026-12-10T16:45:22Z FLASH-BACK: b42c8c644 RESIDENT
+2026-12-10T16:45:22Z VKC F SESSION END: board 1, b42c8c644 resident; no reading: 02-CF-SC-LPF-ft
