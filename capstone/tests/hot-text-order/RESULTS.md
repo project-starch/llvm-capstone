@@ -230,3 +230,96 @@ both arms, so Full/Plain moves only by what Capstone gains beyond that.
   - Plain: a `.rodata` pad, since the text segment follows `.rodata` directly.
   - The step-2 pad sizes are used: 1,040, 2,064 and 3,088 B.
 - **A held-out input.** The order is trained on train01, the input the board measures.
+
+### Step C placement check on the twin: the pads
+
+Each pad image is linked as its arm's was, with a pad that precedes all code: a `.text.entry` pad on Capstone, a
+`.rodata` pad on Plain (1,040, 2,064 and 3,088 B). One run-ic.sh boot each, r7-F gcc footing. Every pad's outputs are
+SAME as its unpadded image's (outcmp rc 0 on all 12). Capstone's pads execute within 28 instructions of their unpadded
+image. Plain's move more: PLM's by up to 4.2×10⁻⁵ and PCG's by up to 1.3×10⁻⁴, beyond the 7×10⁻⁵ seen between
+boots of one Plain image. Those shifts are not explained here.
+
+| pad | LP64D | LCG | change | PLM | PCG | change | instruction ratio (gate 2) |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 1,040 B | 12,063,094,447 | 11,991,891,898 | −0.590 % | 10,845,835,020 | 10,807,615,073 | −0.352 % | −0.239 % |
+| 2,064 B | 12,063,094,451 | 11,991,891,906 | −0.590 % | 10,846,172,885 | 10,806,919,875 | −0.362 % | −0.229 % |
+| 3,088 B | 12,063,094,447 | 11,991,891,906 | −0.590 % | 10,846,005,747 | 10,806,872,252 | −0.361 % | −0.230 % |
+
+Misses per 1,000 instructions (window):
+
+| pad | LP64D L1I / ITLB | LCG L1I / ITLB | PLM L1I / ITLB | PCG L1I / ITLB |
+|---|---|---|---|---|
+| none | 6.3358 / 2.9171 | 5.9919 / 2.2046 | 3.7765 / 2.5614 | 3.6517 / 1.8764 |
+| 1,040 B | 6.3236 / 3.0441 | 6.0260 / 2.0938 | 3.8641 / 2.6876 | 3.6093 / 1.8986 |
+| 2,064 B | 6.3356 / 3.1084 | 5.9911 / 2.1129 | 3.8641 / 2.8573 | 3.6284 / 1.8684 |
+| 3,088 B | 6.3102 / 2.8473 | 5.9923 / 2.2025 | 3.8571 / 2.6486 | 3.6135 / 1.9576 |
+
+**Rule (b)'s gains hold at every placement.** Gate 2 passes at each pad, and LCG's L1I and ITLB stay below LP64D's at
+each. On Capstone the instruction cut is the same at every placement (−0.590 %).
+
+**perl, for the record** (makerand, pads on LP64C and LP64D, no order applied). The 16-entry ITLB model has a capacity
+cliff on perl's hot text: window misses read about 0.06 per 1,000 at 12-16 hot pages (pages with at least 10⁷
+executions) and about 6 at 16-17. Three of the six pads fall off it. Sweeping a synthetic shift of the unpadded
+profile over one page reproduces the pads' page counts exactly. So the model's perl ITLB figure is a placement figure,
+and a perl ITLB comparison needs pads. Whether silicon's ITLB has the same cliff is not established.
+
+## Addendum 3: rule (b) on the parity compiler, LFC (pre-registered at 2d3d5d89a079)
+
+**LFC passes all four gates, so it is a board candidate on top of LPF.**
+
+| arm | native sha256 | instructions | vs LPF | vs LFFS | L1I (64 B) /ki | ITLB /ki | outputs |
+|---|---|---:|---:|---:|---:|---:|---|
+| LPF (capstone-parity-gcc) | f4177e47e7f5dfbe | 11,907,336,552 | | | 6.0969 | 3.0169 | |
+| LFFS | cdc48c3ba1c3b100 | 11,902,853,281 | −0.038 % | | 6.1748 | 3.0619 | SAME |
+| LFC | d8f3326d52df386b | 11,836,844,624 | **−0.592 %** | −0.555 % | **5.9436** | **2.3133** | SAME |
+
+- **The relink is faithful:** cglink.sh without the edges reproduces LFFS's `cpugcc_r` byte for byte
+  (efa3edc7af31757e).
+- **The edges** come from LPF's own twin profile (order file hash 16df41b3147c8661).
+
+### Gates
+
+1. **Outputs SAME as LPF: held.**
+2. **Instruction ratio: PASS.** (LFC/LPF) / (PCG/PLM) − 1 = **−0.243 %**, against ≤ −0.2 %. PCG/PLM are the Addendum 2
+   boots (−0.350 %).
+3. **No Capstone regression against LPF: PASS.**
+   - L1I 5.9436/ki, against the bar of 6.1119.
+   - ITLB 2.3133/ki, against the bar of 3.0177: 23.3 % below LPF.
+4. **Call relaxation only, against LFFS: PASS.** ΔIN = −66,008,657 and Δ`auipc` = −66,008,678 (sppar.py, 0 decode
+   mismatches), a difference of 21 instructions (1.8×10⁻⁹).
+
+LPF's own call cut does not shrink rule (b)'s gain: LFC saves 0.555 % against its FS arm, LCG 0.554 % against its own.
+
+### Predictions, graded
+
+| prediction | reading | grade |
+|---|---|---|
+| Gates 1 and 4 hold | both hold | held |
+| LFC's instructions fall 0.45-0.65 % against LPF | 0.592 % | held |
+| Gate 2 passes (55 %) | −0.243 % | held |
+| ITLB falls 15-30 % against LPF | 23.3 % | held |
+| L1I falls against LFFS | 6.1748 → 5.9436 | held |
+| Gate 3 passes (85 %) | passes | held |
+| LFFS within ±0.05 % of LPF | −0.038 % | held |
+
+### LFC's pads
+
+Linked as LCG's pads were (`.text.entry` pads), one run-ic.sh boot each. All three are SAME as LFC (outcmp rc 0) and
+execute within 40 instructions of it.
+
+| pad | sha256 (`strip.dom`) | instructions | L1I (64 B) /ki | ITLB /ki | instruction ratio (gate 2, Plain at the same pad) |
+|---|---|---:|---:|---:|---:|
+| none | d8f3326d52df386b | 11,836,844,624 | 5.9436 | 2.3133 | −0.243 % |
+| 1,040 B | e3a9f34cca4dd96f | 11,836,844,612 | 6.0534 | 2.0318 | −0.241 % |
+| 2,064 B | 37646c73d55396d8 | 11,836,844,588 | 6.0544 | 2.1702 | −0.231 % |
+| 3,088 B | 38e2f41273f87ab3 | 11,836,844,584 | 6.0576 | 2.1970 | −0.232 % |
+
+- Gate 2 passes at every pad. Since LPF has no pads, each pad's ratio uses LPF's unpadded count; Capstone's counts move
+  by at most 40 instructions with placement.
+- ITLB stays 27-33 % below LPF's unpadded 3.0169 at every pad.
+- L1I reads 6.05-6.06 at the pads, against 5.94 unpadded. That is above LFC's own unpadded figure, but below the gate-3
+  bar of 6.1119. On this model the unpadded LFC reads lower than all three of its pads.
+
+**The board image.** For runtime's LFC pair, lpfkit-sc/CF-SC-LFC-gtr is lpfkit-sc's CF-SC-LPF-gtr with only
+`cpugcc_r_base.native` swapped to LFC: 1 of 15 overlay members differs, and 1 of 471 initramfs members. Its software
+replays on the kit twin as lpfkit's gtr does: gcc PASS.
