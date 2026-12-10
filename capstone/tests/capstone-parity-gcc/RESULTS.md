@@ -110,3 +110,37 @@ are the model's 16-entry figures. Whether they matter in cycles is unmeasured.
 - **sppar.py:** executed-class counts from a mixpc profile, decoded with llvm-objdump. It takes the directory of the
   mixpc profile reader (`pcfunc_lib.py`) and an LLVM bin directory as arguments.
 - **remdiff.py:** per-caller inline-decision diff between two remark directories.
+
+## perl (Amendment 2): LPF against LPC
+
+Two boots per arm on the twin, one after the other:
+- makerand: run-ic.sh, run-F footing;
+- the full test: run-ft.sh, ovl1/cf overlay, census footing.
+
+LPC's perl equals LP64D's byte for byte (2186c397ab17b50b; perl records no compiler version). LPF's is ba409ffa4881319e.
+
+| stage | LPC instructions | LPF instructions | change | outputs |
+|---|---:|---:|---:|---|
+| makerand | 2,862,681,263 | 2,851,275,465 | **−0.398 %** (−11.4 M) | SAME (outcmp), makerand.out 539d02dc |
+| full test | 82,520,048,109 | 81,633,677,458 | **−1.074 %** (−886.4 M) | SAME (outcmp, 560/560 hash lines); test.out 5c09361d on both |
+
+**test.out on this footing** is 5c09361d, not silicon's d9e88cdc. The difference is t/op/sselect, which fails on this twin
+footing for any perl image, the shipped lp64 build included (c4/spec8/board/G-CRVCLPD-KL-sstc/TWIN-CTL.txt). The kit
+twin's footing passes it.
+
+**Predictions, graded:**
+
+| prediction | reading | verdict |
+|---|---|---|
+| LPF −0.2 % to −1.5 % on both stages | −0.398 % and −1.074 % | held |
+| makerand.out SAME | SAME | held |
+| test.out equal to LPC's | equal | held |
+| makerand L1I within ±5 % of LPC's | 0.0584 → 0.0797 per 1,000 (+36 %) | missed |
+
+**The L1I miss is placement noise at a tiny level.** makerand misses about 0.06 per 1,000 instructions. Six pad-shifted
+LP64C/LP64D images of the same code span 0.057 to 0.113, so a link change moves it by more than ±5 % either way.
+The same holds for the 16-entry ITLB model, more sharply. LPF's makerand reads 17.2 M window misses against LPC's 0.17 M,
+the capacity cliff that three of those six pads also hit (16-17 hot text pages). Neither model figure says anything about
+LPF's code.
+
+**Does not establish:** cycles, as for gcc.
