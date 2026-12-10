@@ -179,3 +179,54 @@ The Capstone-favourable part is real:
 | L1I within ±10 % on both arms | −1.4 % and +6.7 % | held |
 | ITLB within [−30 %, +15 %] | +5.8 % and +13.1 % | held |
 | Gate 3 better than even | it fails | MISSED |
+
+## Addendum 2: rule (b), lld's call-graph order (pre-registered at e922e534be8e)
+
+**Rule (b) passes all four gates, so it goes to step C, the board.**
+
+| arm | native sha256 | instructions | vs control | vs its FS arm | L1I (64 B) /ki | ITLB /ki | outputs |
+|---|---|---:|---:|---:|---:|---:|---|
+| LP64D (step A) | 7a118d100a49b69e | 12,063,094,435 | | | 6.3358 | 2.9171 | |
+| LFS (step B) | 9333587c5f26e00c | 12,058,709,142 | −0.036 % | | 6.1764 | 3.0710 | SAME |
+| LCG | 8ca00740cf8e59b4 | 11,991,891,878 | **−0.590 %** | −0.554 % | **5.9919** | **2.2046** | SAME |
+| PLM (step A) | d11c11ae6c4a2727 | 10,846,285,134 | | | 3.7765 | 2.5614 | |
+| PFS (step B) | 19dd91c9049809f2 | 10,846,209,692 | −0.0007 % | | 3.8559 | 2.8167 | SAME |
+| PCG | 42ff05a80a92e5f3 | 10,808,303,231 | **−0.350 %** | −0.349 % | **3.6517** | **1.8764** | SAME |
+
+### Gates
+
+1. **Outputs SAME: held.**
+2. **Instruction ratio: PASS.** (LCG/LP64D) / (PCG/PLM) − 1 = **−0.241 %**, against ≤ −0.2 %.
+3. **No Capstone regression: PASS.**
+   - L1I 5.9919/ki, against the bar of 6.3508: 5.4 % below LP64D.
+   - ITLB 2.2046/ki, against the bar of 2.9179: 24.4 % below LP64D.
+4. **Call relaxation only, against the FS arm: PASS.**
+   - Capstone: ΔIN − Δ`auipc` = −20 instructions (1.7×10⁻⁹).
+   - Plain: +977,995 (9.0×10⁻⁵), just inside the 1×10⁻⁴ bound. Plain's boots of one image move by up to 7×10⁻⁵.
+
+The order also helps Plain: its instructions fall 0.35 %, L1I 3.3 % and ITLB 27 %. The rule is applied identically to
+both arms, so Full/Plain moves only by what Capstone gains beyond that.
+
+### Predictions, graded
+
+| prediction | reading | grade |
+|---|---|---|
+| Gates 1 and 4 hold | both hold | held |
+| Capstone instructions fall 0.35-0.45 % | 0.590 % | MISSED, larger |
+| Plain instructions fall 0.10-0.20 % | 0.350 % | MISSED, larger |
+| L1I falls against FS on both arms | 6.18 → 5.99 and 3.86 → 3.65 | held |
+| Capstone ITLB within [−20 %, +10 %] of LP64D | −24.4 % | MISSED, better |
+| Gate 2 passes (60 %) | it passes | |
+| Gate 3 about even | it passes | |
+
+### What step C has to settle
+
+- **Cycles.** The models price no miss, and CVA6 is not LRU. The pairs read time, and runtime's HPM images read L1I
+  (event 1), ITLB (event 3) and DTLB (event 4).
+- **Placement.** perl's relink band is 4.1 %, and gcc's is unmeasured. A pad that comes first among the input objects
+  would not shift an ordered link, because lld places the ordered sections ahead of it. So the pads go where they
+  precede all code in each layout:
+  - Capstone: a `.text.entry` pad, which the linker script places right after `_start`;
+  - Plain: a `.rodata` pad, since the text segment follows `.rodata` directly.
+  - The step-2 pad sizes are used: 1,040, 2,064 and 3,088 B.
+- **A held-out input.** The order is trained on train01, the input the board measures.
