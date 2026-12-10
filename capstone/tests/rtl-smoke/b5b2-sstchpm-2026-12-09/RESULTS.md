@@ -53,11 +53,17 @@ The pre-registration is PREREG.md (324803042d99).
   | counter | (c) | (b) | ratio | band | verdict |
   |---|---|---|---|---|---|
   | ev23 | 180,444,365 | 182,745,040 | 0.9874 | [0.975, 0.995] | **held** |
-  | ev29 | 431,415 | 1,913,502 | f = 0.2255 | f ≤ 0.068 | **MISSED** |
+  | ev29 | 431,415 | 1,913,502 | f = 0.2255 | f ≤ 0.068 | **NO READING** (proxy withdrawn) |
 
-  - **ev29:** (c) removes 77 % of nb-full's events, not the ≥93 % predicted. 431 k remain over the run.
-  - **This is nb-full, which has no nstag.** Whether those events are M-entry flushes that nstag removes, or another
-    class, is rtl's reading.
+  - **ev29 does not count flushes.** At 8b8bb0ae8 it is the record walker's "walk started", LOOK → WALK
+    (core/ex_stage.sv, `pw_perf_q` bit 29). That is a miss in the 16-entry record TLB. runtime checked the
+    source.
+  - **rtl withdrew Amendment 2's proxy** f = ev29(c)/ev29(b) after these readings. rtl had calibrated it on the twin's
+    1024x8 (LB) stream, whose TLB misses track its flushes; nb-full runs the 64x4 stream, where they do not.
+  - **What the 431 k agrees with.** The twin's flush-free 64x4 streams read 452-498 k record-TLB misses (LRU, against
+    the RTL's round-robin), the same level as the 431 k.
+  - **Recorded as NO READING, not as a missed prediction about flushes.** The band was set and missed, and the
+    instrument was then shown not to measure flushes.
   - The vc4kab A/B measures the effect on mcf time directly.
 
 ## What it means
