@@ -1,0 +1,139 @@
+# Hot-text order on gcc train01: results (2026-12-10)
+
+Pre-registration: PREREG.md in this folder (587a1577b122), pushed before any boot.
+
+**The count-order rule fails. The order RAISES both arms' I$ and ITLB misses in the model, so there is no board
+pair (step C).**
+- What it does produce is a linker effect that favours Capstone. The order brings hot callers within `jal` range of
+  their callees, so more calls relax:
+  - Capstone's instruction count falls 0.394 %, Plain's 0.153 %.
+- What it costs is phase locality. Today gcc's passes sit together by source file; sorted by total count, each
+  pass's functions are scattered across the hot region:
+  - ITLB misses rise 78 % on Capstone and 94 % on Plain (model);
+  - L1I misses rise 6.4 % and 16.2 %.
+
+## Step A: the model's positive control (rule A passes)
+
+Each boot ran on its census run's own footing, with mixpc and both cache models in the one boot. Every boot reads
+rc=0.
+
+| boot | instructions | L1I misses (64 B lines) | /ki | ITLB misses | /ki | L1I /ki (16 B lines) |
+|---|---:|---:|---:|---:|---:|---:|
+| LP64D | 12,063,094,435 | 76,429,483 | 6.336 | 35,188,803 | 2.917 | 10.176 |
+| LP64D repeat | 12,063,094,459 | 76,492,888 | 6.341 | 35,193,331 | 2.917 | 10.187 |
+| PLM | 10,846,285,134 | 40,960,725 | 3.776 | 27,782,150 | 2.561 | 4.812 |
+| PLM repeat | 10,845,611,078 | 40,877,469 | 3.769 | 27,777,798 | 2.561 | 4.800 |
+
+- **Rule A:** Capstone/Plain L1I per 1,000 is **1.678**, against the bar of 1.10 (the board reads 1.38), so the
+  model sees a Capstone excess. Prediction [1.10, 1.8]: held.
+- **Repeat spread:**
+  - L1I: 0.0053/ki on Capstone and 0.0074/ki on Plain, so gate 3's threshold is 0.015/ki. Prediction below 2 %:
+    held (0.08 % and 0.20 %).
+  - ITLB: at most 0.0004/ki.
+- **Calibration against the board** (nb-plain gcc train01, runtime's nbhpm):
+  - Plain L1I is 0.435× the board's 8.691/ki. Prediction [0.5, 2]×: MISSED. The model is true LRU with no
+    prefetch, while CVA6 replaces pseudo-randomly, and the board's count may include fetches the window leaves out.
+  - Plain ITLB is 0.70× the board's 3.656/ki. Prediction [0.5, 2]×: held.
+  - Full's ITLB was never read on the board, so the Capstone ITLB model is uncalibrated (see below).
+- **Deviation:** the PREREG said CTL=1 for each Step A boot.
+  - For LP64D that check cannot pass. Its census run is B5TL1's, so the rebuilt initramfs differs from it in exactly
+    one file, the native under test (same-initramfs.py, stopped twice).
+  - The LP64D boots ran without CTL. PLM's ran with it and passed.
+
+## Step B: the arms
+
+| arm | strip.dom / exe sha256 | built |
+|---|---|---|
+| LFS | 9333587c5f26e00c | perf/cclever/build-arm.sh, LP64D's flags + `-ffunction-sections` (386 objects) |
+| LFO | c2a9899eb5cf1ee9 | LFS's objects relinked with the order by LFO's own SDK copy |
+| PFS | 19dd91c9049809f2 | plain-cc-matched + `-ffunction-sections`, runcpu label plain-hfs |
+| PFO | 479816e288a3ec58 | plain-cc-fs + the order at link, runcpu label plain-hfo; its 387 objects equal PFS's byte for byte |
+
+Each booted native matched its exe by hash.
+
+**The order applied** (ordcheck.py, this folder, against each arm's order file):
+
+| arm | names out of sequence | hot 90 % now spans | was (FS) |
+|---|---:|---|---|
+| PFO | 0 | 1.13 MB | 5.35 MB |
+| LFO | 26 | 1.35 MB | 7.52 MB |
+
+- All 26 LFO names are libc or runtime functions that share one `.text` per object in Capstone's libc (malloc's
+  object, stdio, the TLS and start-up code), plus `_start`, which the linker script places first. That is the
+  granularity difference the PREREG recorded. Every gcc function is in sequence.
+- Negative control: the FS builds and today's controls read 1,955-1,969 names out of sequence each, and exit 1.
+- lld warned "unable to order discarded symbol" for 8 names on LFO and 11 on PFO. These are symbols in sections the
+  link discards.
+
+| arm | instructions | vs control | L1I (64 B) /ki | ITLB /ki | L1I (16 B) /ki | outputs |
+|---|---:|---:|---:|---:|---:|---|
+| LFS | 12,058,709,142 | −0.036 % | 6.176 | 3.071 | 9.720 | SAME |
+| LFO | 12,011,165,462 | −0.430 % | 6.596 | 5.492 | 10.256 | SAME |
+| PFS | 10,846,209,692 | −0.0007 % | 3.856 | 2.817 | 5.000 | SAME |
+| PFO | 10,829,645,078 | −0.153 % | 4.487 | 5.475 | 5.236 | SAME |
+
+**The instruction changes are call relaxation, to the instruction.**
+- Capstone: LFO executes 47,543,673 fewer `auipc` than LFS, and runs 47,543,680 fewer instructions. LFS executes
+  4.31 M fewer than LP64D.
+- Plain: PFO executes 17.78 M fewer `auipc` than PFS, against 16.56 M fewer instructions. The rest is within
+  Plain's boot noise.
+- Statically the order relaxes FEWER calls on both arms (`jal`: Capstone 63,188 → 50,124, Plain 71,369 → 60,693;
+  fncmp.py). It loses cold-site relaxations and gains hot ones.
+
+### Gates
+
+1. **Instruction count: MISSED on both arms.**
+   - Capstone: LFS −0.036 % and LFO −0.430 %, against ±0.001 %.
+   - Plain: PFO −0.153 %, against ±1×10⁻⁴.
+   - The cause is relaxation, as shown above, not a code change.
+2. **Outputs equal: held** on all four arms.
+3. **The cache gate: NOT a pass.**
+   - The formula is satisfied: ΔC − ΔP = −0.394 − (−0.624) = +0.230/ki, above the 0.015/ki threshold.
+   - But the gate's premise is false. It asks the order to remove more of Capstone's misses, and it removes none:
+     LFO/LFS misses 1.064, PFO/PFS 1.162. The positive difference comes only from Plain degrading more.
+   - At 16 B lines the sign flips (ΔC − ΔP = −0.267/ki).
+   - ITLB likewise: ΔC − ΔP = +0.251/ki, with misses ×1.78 on Capstone and ×1.94 on Plain.
+   - So step C does not follow.
+   - **The lesson:** a gate on a difference of deltas needs a sign condition on the treatment arm, or it fires when
+     both arms get worse.
+
+### Predictions, graded
+
+| prediction | reading | grade |
+|---|---|---|
+| Gates 1 and 2 hold | gate 1 fails, gate 2 holds | MISSED |
+| \|ΔC\| below 0.5/ki | 0.394 | held |
+| \|ΔP\| below 0.5/ki | 0.624 | MISSED |
+| The order removes 20-60 % of TPKI | it adds 78 % (Capstone) and 94 % (Plain) | MISSED badly |
+| ΔC > ΔP on TPKI | −2.40 > −2.65 | holds by the formula; the mechanism it assumed (removal) is refuted |
+
+## Pricing the net effect
+
+The board counts that are available: Full 45.76 G cycles, Plain 34.75 G (nbhpm, gcc train01).
+- **Saving:** Capstone's 47.5 M fewer instructions is at most about 0.10 % of Full's cycles; Plain's 16.6 M is about
+  0.05 %.
+- **Cost:** the model adds 28.9 M ITLB and 4.75 M L1I misses to Capstone. At 20 cycles per ITLB miss that is about
+  1.3 % of Full's cycles, more than ten times the saving.
+- **Break-even:** at about 1.6 cycles per ITLB miss with no L1I cost.
+- On Plain the same arithmetic gives a 1.7 % cost. So any plausible miss cost makes both arms slower, whatever the
+  Full/Plain ratio does. That is not a lever.
+
+## Does not establish
+
+- **Cycles.** No board run was made, and the models price no miss.
+- **Capstone's ITLB.** The model uses 4 KiB pages for every user fetch, the domain window included. If capstone_vm
+  maps domain text with larger pages, Capstone's ITLB readings are the model's artefact. Plain's are calibrated
+  (0.70× the board).
+- **Address aliasing.** Both models key fetches by virtual address with no ASID, so another process in the window
+  would alias. That is the same on FS and FO.
+- **Other orders.** An order that keeps file or call-graph locality while compressing the hot span is a different
+  rule, and needs its own addendum.
+- **A held-out input.** The order was trained on the input it was measured on.
+
+## Tools added
+
+- ordcheck.py: did the link apply the order (exit 0 / 1 / 2 for no data).
+- fncmp.py: per-function mnemonic sequences of two links, and their call-instruction totals.
+
+Not committed (host paths): build-cap-hto.sh, build-plain-hto.sh, plain-cc-fs, plain-cc-fo and run-ic.sh
+(d01f309673077714).
