@@ -211,3 +211,41 @@ right for Capstone too.
     0.2 %). The hot files still span 3.0 MB, three times `jal`'s 1 MiB reach.
   - L1I within ±10 % of control on both arms; ITLB within [−30 %, +15 %].
   - Overall I give gate 2 about one chance in four, and gate 3 better than even.
+
+## Addendum 2 (2026-12-10, after rule (a)'s results, before any rule-(b) boot): rule (b), lld's call-graph order
+
+Rule (a) passed the instruction-ratio gate (−0.272 %) and failed the ITLB gate (+5.8 %): RESULTS.md, Addendum 1.
+
+- **Rule (b):** lld `--call-graph-ordering-file` with `--call-graph-profile-sort=cdsort`, on the `-ffunction-sections`
+  objects (LFS's and PFS's).
+  - The edges come from cgedges.py (this folder), on each control's own twin profile (LP64D's and PLM's step-A
+    boots).
+  - A call is a direct call linking ra (`jal`, or `jalr ra` / `jalr N(ra)` after its auipc), weighted by its
+    executions.
+  - An edge naming a function the ELF defines twice is left out.
+- **Instrument check before use:** the first draft of cgedges.py missed the `jalr N(ra)` form, 77.5 M executed calls
+  on Capstone. A tally of every executed control-transfer shape on both arms found it, and the fixed version gives
+  matching call weights: Capstone 165,215,972 in 10,559 edges, Plain 166,465,990 in 10,659 edges.
+- **Links:** cglink.sh (not committed: host paths).
+  - The same script without the edges reproduces LFS (b0d4f8e9f745deb0) and PFS (19dd91c9049809f2) byte for byte.
+  - Capstone's link uses LFS's SDK copy with the two lld options allowed (capstone-cc 9b9a0ca1f0f0893d).
+  - LCG `cpugcc_r.full` 614bd10c02c2d69c (edges dddb9a60b58fdeae); PCG `cpugcc_r` 42ff05a80a92e5f3 (edges
+    0d0b94f9b3f963c0). No linker warnings on either.
+  - Applied: call neighbours sit together (`bitmap_ior_into` and `bitmap_elt_ior` are 0x1a2 B apart on LCG, 0xb0 B
+    on PCG; 0x260 B and 0x116 B on FS).
+  - Of the 546 hottest functions, 28 on Capstone and 8 on Plain are not in the call graph and keep their default
+    place. Capstone's include malloc and stdio, whose libc objects have one `.text` each.
+- **Gates:**
+  1. Outputs SAME as LP64D / PLM.
+  2. **Instruction ratio:** (LCG/LP64D) / (PCG/PLM) − 1 ≤ −0.2 %.
+  3. **No Capstone regression against LP64D:** L1I (64 B) at most 6.3358 + 0.015 per 1,000; ITLB at most
+     2.9171 + 0.0008.
+  4. **Relaxation only, against the FS arm of the same objects:**
+     - Capstone: |ΔIN − Δ`auipc`| ≤ 1×10⁻⁵ of LFS's count;
+     - Plain: ≤ 1×10⁻⁴ of PFS's count.
+  - A pass on all four goes to step C, pre-registered separately.
+- **Predictions:**
+  - Gates 1 and 4 hold.
+  - Capstone instructions fall 0.35-0.45 % against LP64D, and Plain's 0.10-0.20 % against PLM.
+  - L1I falls on both arms against FS; ITLB is within [−20 %, +10 %] of LP64D on Capstone.
+  - Gate 2 passes (60 %), gate 3 about even, and all four about one in three.

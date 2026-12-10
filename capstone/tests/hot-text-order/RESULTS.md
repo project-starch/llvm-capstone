@@ -137,3 +137,45 @@ The board counts that are available: Full 45.76 G cycles, Plain 34.75 G (nbhpm, 
 
 Not committed (host paths): build-cap-hto.sh, build-plain-hto.sh, plain-cc-fs, plain-cc-fo and run-ic.sh
 (d01f309673077714).
+
+## Addendum 1: rule (a), whole objects by twin count (pre-registered at 556a670d5b27)
+
+| arm | native sha256 | instructions | vs control | L1I (64 B) /ki | ITLB /ki | L1I (16 B) /ki | outputs |
+|---|---|---:|---:|---:|---:|---:|---|
+| LP64D (step A) | 7a118d100a49b69e | 12,063,094,435 | | 6.3358 | 2.9171 | 10.176 | |
+| LOO | b0f7226beb7d85bb | 12,017,896,730 | −0.3747 % | 6.2447 | 3.0854 | 10.056 | SAME |
+| PLM (step A) | d11c11ae6c4a2727 | 10,846,285,134 | | 3.7765 | 2.5614 | 4.812 | |
+| POO | 243d203df8d64622 | 10,835,135,625 | −0.1028 % | 4.0300 | 2.8968 | 4.924 | SAME |
+
+**The order applied.** ordcheck.py names one symbol out of sequence on LOO, `_start`, which the linker script places
+first, and none on POO. The unordered controls read 193 and 173.
+
+### Gates
+
+1. **Outputs SAME: held.**
+2. **Instruction ratio: PASS.** (LOO/LP64D) / (POO/PLM) − 1 = **−0.272 %**, against the ≤ −0.2 % bar.
+3. **No Capstone regression: FAILS on the ITLB.**
+   - L1I passes: 6.2447/ki against the bar of 6.3358 + 0.015.
+   - ITLB fails: 3.0854/ki against the bar of 2.9171 + 0.0008, a 5.8 % rise.
+4. **Call relaxation only: held.** ΔIN minus Δ executed `auipc` leaves:
+   - Capstone −15 instructions (1.2×10⁻⁹);
+   - Plain −141,815 (1.3×10⁻⁵, inside Plain's 1×10⁻⁴).
+
+**Verdict: no step C under rule (a).**
+
+The Capstone-favourable part is real:
+- Capstone runs 45.2 M fewer instructions (all of them `auipc` of relaxed calls), with 1.38 M fewer L1I misses and
+  1.89 M more ITLB misses.
+- Plain runs 11.1 M fewer instructions, with 2.70 M more L1I misses and 3.61 M more ITLB misses.
+
+### Predictions, graded
+
+| prediction | reading | grade |
+|---|---|---|
+| Gates 1 and 4 hold | both hold | held |
+| Capstone instructions fall 0.05-0.30 % | 0.375 % | MISSED, larger |
+| Plain instructions fall 0.02-0.12 % | 0.103 % | held |
+| Gate 2 fails | it passes | MISSED |
+| L1I within ±10 % on both arms | −1.4 % and +6.7 % | held |
+| ITLB within [−30 %, +15 %] | +5.8 % and +13.1 % | held |
+| Gate 3 better than even | it fails | MISSED |
