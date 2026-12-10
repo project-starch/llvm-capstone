@@ -352,3 +352,42 @@ Notes on the readings:
 So the 4,096-id row (Amendment 1) has a route that does not depend on (c). At 64x4 alone the lever is about
 3.6 M misses, under 0.1 % of mcf's cycles. This ranks the lever only: the BRAM lookup cost of a 4,096-id array is still
 unestablished, and a build and the timer configuration are the lead's.
+
+## Amendment 4 (2026-12-10, after the (c) mcf reading and before this replay): ev29 is not a flush proxy for the 64x4
+
+**Correction to Amendment 2.**
+- Amendment 2 calibrated ev29 on the twin's record-TLB misses, 2,325,014 (R0) and 5,864 (R1). Those are the tool's
+  **LB row**: the TLB behind the 1024x8 array being sized, whose misses collapse to 667 k without ticks.
+- Silicon's ev29 counts walks behind nb-full's **64x4** (8b8bb0ae8 `ex_stage.sv:2351`, LOOK to WALK). That is a 16-entry
+  round-robin record TLB over 256-record pages (`:2219`, `:2394-2398`), probed by every verdict miss and every operation
+  record access. Its probe stream stays near 180 M without ticks.
+- The tool never printed LB0's TLB row. "Walks track flushes" held for the 1024x8 stream only. The rule's f and its
+  thresholds are withdrawn, and the runtime lane's (c) row (f = 0.2255) is NO READING for this note.
+- The twin's flush-free streams already sit near silicon's (c) 431,415:
+  - GC: 178 M lookups, flushed only at the 3,805 table switches, 497,959 TLB misses;
+  - NC: 452,168.
+  Both use LRU.
+
+**The check.** `rcm-lbtlb` (`perf/rvcm/lbtlb/`) is the tool above with two additions, nothing else changed:
+- it prints LB0's TLB row;
+- beside the LRU TLB it keeps the RTL's: 16 entries, round-robin install on a miss, all cleared by the same flushes, and
+  a pointer not reset by a flush.
+
+Runs are R0 (`--thin 1:0`) and R1 (`--thin 4294967295:0`), `--lb 1024x8`.
+
+**Gates:**
+- LB0 check misses are 184,032,220 (R0) and 180,461,677 (R1).
+- The LB row's LRU TLB misses are 2,325,014 (R0) and 5,864 (R1): the new print reads the same counter as before.
+
+**Predictions, written before the run.** Totals are check plus op:
+- R1 LB0 TLB misses in [0.40 M, 0.65 M] (LRU) and [0.40 M, 1.0 M] (round robin).
+- R0 LB0 TLB misses in [2.2 M, 3.2 M] in both forms.
+
+**Grade against silicon** (runtime/b5b2-linux sstchpm RESULTS, board 1):
+- (b) 1,913,502 is compared with R1 + (R0 − R1) × 660/1,001.4. That scales the twin's 1,001,357 ticks to the audit's
+  ~660 k silicon ticks. Within ±30 %, the twin is calibrated for ev29.
+- (c) 431,415 against R1 (round robin):
+  - **At most 1.5 × R1:** the residual is the record TLB's capacity misses, with no evidence of non-tick flushes beyond
+    the twin's 7,626.
+  - **Above 1.5 × R1:** the excess, divided by (R0 − R1) / 1,001,357 walks per tick, estimates residual tick-equivalent
+    M round trips. That estimate is graded against Amendment 1's 45 k / 90 k tolerance.
