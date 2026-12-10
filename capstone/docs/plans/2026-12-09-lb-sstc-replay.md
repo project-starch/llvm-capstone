@@ -391,3 +391,38 @@ Runs are R0 (`--thin 1:0`) and R1 (`--thin 4294967295:0`), `--lb 1024x8`.
     the twin's 7,626.
   - **Above 1.5 × R1:** the excess, divided by (R0 − R1) / 1,001,357 walks per tick, estimates residual tick-equivalent
     M round trips. That estimate is graded against Amendment 1's 45 k / 90 k tolerance.
+
+### Readings, Amendment 4 (2026-12-10, 01:30-01:35Z and 01:36-01:40Z, `perf/rvcm/lbtlb/`, all rc 0)
+
+The tool is `rcm-lbtlb.c`, the thin tool plus the two additions. The diff against the copied `base.c` is the RTL TLB
+struct, its two probes, its clear and one print line.
+
+| item | pre-registered | read | |
+|---|---|---|---|
+| gate: LB0 check misses | 184,032,220 / 180,461,677 | identical | PASS |
+| gate: LB LRU TLB misses | 2,325,014 / 5,864 | identical (op 42,022 / 439, as before) | PASS |
+| R1 LB0 TLB misses, LRU | [0.40 M, 0.65 M] | 475,095 (check 452,286 + op 22,809) | PASS |
+| R1 LB0 TLB misses, round robin | [0.40 M, 1.0 M] | 462,744 (443,770 + 18,974) | PASS |
+| R0 LB0 TLB misses, both forms | [2.2 M, 3.2 M] | 2,367,036 in both (2,325,014 + 42,022) | PASS |
+| (b) calibration, within ±30 % | 462,744 + (R0 − R1) × 660/1,001.4 = 1,717,874 | silicon 1,913,502, × 1.114 | PASS |
+| (c) | ≤ 1.5 × R1 = capacity | silicon 431,415 = 0.932 × R1 (round robin) | **CAPACITY** |
+
+**Reading.**
+- Under ticks, LB and LB0 read the same TLB count, and so do LRU and round robin. Every tick window touches at most 16
+  record pages, so each miss is the first touch of a page after a flush. That count then depends only on which pages
+  the window touches, not on which array is in front of the TLB.
+- Without ticks, the 64x4's 180 M probes keep about 0.46 M record-TLB capacity misses. That is where silicon's (c) reads.
+- So the 431 k ev29 under (c) are record-TLB capacity misses behind the 64x4. They are not non-tick M entries, and
+  nothing in them needs nstag.
+
+**What it cannot resolve.**
+- The twin gives 1.90 walks per tick-equivalent flush, so the 1.5× threshold leaves room for about 122 k residual
+  round trips. That is coarser than Amendment 1's 90 k tolerance.
+- The point estimate is below zero. With (b)'s calibration factor of 1.114, a flush-free (c) would read 515,440;
+  silicon reads 84 k fewer.
+- The residual count stays with ev23 and the A/B's own time. ev29 bounds it only at the few-hundred-k scale.
+
+**1024x4 arm** (`S-1024x4.out`):
+- LB check misses 55,327,898, and LRU TLB 354,181 / 26,713, equal to Amendment 1's sizing run. This is the gate.
+- Round robin: 310,852 + 20,275 = 331,127.
+- The vc4k lane's ev29 prediction is taken from this arm.
