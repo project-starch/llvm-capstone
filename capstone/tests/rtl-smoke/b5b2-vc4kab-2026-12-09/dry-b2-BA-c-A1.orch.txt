@@ -1,0 +1,29 @@
+2026-12-10T08:11:44Z armed dry=1 board 2 vc4kab stages mcf gtr timer from <hdd>/vc4kab/dry2/timer order BA (PREREG 8d2bba44be64; leaves 14f2ef81a); waits for <hdd>/vc4kab/dry2/pred.done
+2026-12-10T08:11:44Z the previous session ended: ''
+2026-12-10T08:11:44Z timer configuration (c) from <hdd>/vc4kab/dry2/timer: 'c dry'
+2026-12-10T08:11:45Z gates PASS: PREREG 8d2bba44be64 on runtime/b5b2-linux, three image rows, graders, ft gate, preflight, seals A 8b8bb0ae8 and B e4040462f, timer (c)
+2026-12-10T08:11:45Z IDLE: board free after 0 s
+2026-12-10T08:11:46Z FLASH-B: rc=0: FLASH END caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16 READBACK after flash = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stc RESULT e4040462f RESIDENT on board 2 (caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfi 
+2026-12-10T08:11:46Z FLASH-B: e4040462f RESIDENT
+2026-12-10T08:11:46Z 01 CF-SC-mcf-B: PREFLIGHT exit 0 GO at 08:11:46Z; bound 12000 s
+2026-12-10T08:11:51Z IDLE: board free after 5 s
+2026-12-10T08:12:16Z 01 CF-SC-mcf-B: 16 RUN END rc=0 [lx 16:12:16] end: TRAPTEST: done seen; 13245 chars 16 READBACK after = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16k-merge-f2-hpmtag-lrscfix-tagoverlap6c-pagedtbl-r76-r 16 GRADE rc=0 B5B2-SPECCHAIN C=ok B5TL1-505.mcf_r=PASS done=yes 
+2026-12-10T08:12:16Z 01 CF-SC-mcf-B: READ: B5B2-SPECCHAIN C=ok B5TL1-505.mcf_r=PASS done=yes; run0: rc 0 6178.82 s instret None cycles
+2026-12-10T08:12:16Z 02 CF-SC-gtr-B: PREFLIGHT exit 1 BLOCKED at 08:12:16Z by C10's 20 MB working budget only: 21662216 B, the size these images ran at on 8b8bb0ae8; bound 11700 s
+2026-12-10T08:12:21Z IDLE: board free after 5 s
+2026-12-10T08:12:47Z 02 CF-SC-gtr-B: 47 RUN END rc=0 [lx 16:12:47] end: TRAPTEST: done seen; 103746 chars 47 READBACK after = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16k-merge-f2-hpmtag-lrscfix-tagoverlap6c-pagedtbl-r76-r 47 GRADE rc=0 B5B2-SPECCHAIN C=ok B5TL1-502.gcc_r=PASS done=yes 
+2026-12-10T08:12:47Z 02 CF-SC-gtr-B: READ: B5B2-SPECCHAIN C=ok B5TL1-502.gcc_r=PASS done=yes; run0: rc 0 1784.75 s instret None cycles
+2026-12-10T08:12:52Z IDLE: board free after 5 s
+2026-12-10T08:12:53Z FLASH-A: rc=0: FLASH END caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16 READBACK after flash = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stc RESULT 8b8bb0ae8 RESIDENT on board 2 (caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfi 
+2026-12-10T08:12:53Z FLASH-A: 8b8bb0ae8 RESIDENT
+2026-12-10T08:12:53Z 03 CF-SC-mcf-A: PREFLIGHT exit 0 GO at 08:12:53Z; bound 12000 s
+2026-12-10T08:12:58Z IDLE: board free after 5 s
+2026-12-10T08:13:23Z 03 CF-SC-mcf-A: 23 RUN END rc=0 [lx 16:13:23] end: TRAPTEST: done seen; 13245 chars 23 READBACK after = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16k-merge-f2-hpmtag-lrscfix-tagoverlap6c-pagedtbl-r76-r 23 GRADE rc=0 B5B2-SPECCHAIN C=ok B5TL1-505.mcf_r=PASS done=yes 
+2026-12-10T08:13:23Z 03 CF-SC-mcf-A: READ: B5B2-SPECCHAIN C=ok B5TL1-505.mcf_r=PASS done=yes; run0: rc 0 6178.82 s instret None cycles
+2026-12-10T08:13:23Z 04 CF-SC-gtr-A: PREFLIGHT exit 1 BLOCKED at 08:13:23Z by C10's 20 MB working budget only: 21662216 B, the size these images ran at on 8b8bb0ae8; bound 11700 s
+2026-12-10T08:13:29Z IDLE: board free after 5 s
+2026-12-10T08:13:54Z 04 CF-SC-gtr-A: 54 RUN END rc=0 [lx 16:13:54] end: TRAPTEST: done seen; 103746 chars 54 READBACK after = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16k-merge-f2-hpmtag-lrscfix-tagoverlap6c-pagedtbl-r76-r 54 GRADE rc=0 B5B2-SPECCHAIN C=ok B5TL1-502.gcc_r=PASS done=yes 
+2026-12-10T08:13:54Z 04 CF-SC-gtr-A: READ: B5B2-SPECCHAIN C=ok B5TL1-502.gcc_r=PASS done=yes; run0: rc 0 1784.75 s instret None cycles
+2026-12-10T08:13:55Z FLASH-BACK: rc=0: FLASH END caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16 READBACK after flash = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stc RESULT 14f2ef81a RESIDENT on board 2 (caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfi 
+2026-12-10T08:13:55Z FLASH-BACK: 14f2ef81a RESIDENT
+2026-12-10T08:13:55Z VC4KAB SESSION END: board 2, 14f2ef81a resident; no reading: none

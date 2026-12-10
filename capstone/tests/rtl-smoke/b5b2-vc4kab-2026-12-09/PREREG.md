@@ -82,3 +82,18 @@ Stubbed dry runs of both image sets reached SESSION END with every rung READ and
 
 - dry-b1-AB-c.orch.txt: board 1, AB order, timer (c);
 - dry-b2-BA-b.orch.txt: board 2, BA order, timer (b).
+
+## Amendment 1 (runtime lane, 2026-12-10, before any board-2 or board-3 boot): boards 2 and 3 run mcf and gtr only
+
+- **What changes.** Boards 2 and 3 run `orch-vc4kab2.sh` with VC_STAGES="mcf gtr". Board 1 keeps all three stages and
+  `orch-vc4kab.sh`, which is running.
+- **The copy is otherwise identical.** It adds only the stage-list knob and the armed line. Board 1's session is
+  running orch-vc4kab.sh, and a running script is never edited.
+- **Why:**
+  - Full (c)'s full test already reads 11,593.00 s on board 1 (CF-SC-ft-A, gate PASS). That is about 1.5 % below the
+    Plain (c) needed for 1.30, if Plain gains ~1 %. One boot decides that, since the per-board spread is ~0.2 %.
+  - vc4k predicts no full-test gain, and board 1's B arm reads the no-regression check.
+  - Dropping the two ft pairs frees about 14 board-hours for gcc's levers.
+- **Effect on the reading.** The full-test r is N = 1, from board 1, and the gate's "full test geomean r ≤ 1.001"
+  becomes board 1's r ≤ 1.001. mcf and gcc stay at N = 3.
+- **Dry run:** dry-b2-BA-c-A1.orch.txt, with VC_STAGES="mcf gtr" in BA order under (c). All four rungs READ.
