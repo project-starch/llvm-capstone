@@ -209,3 +209,117 @@ where it found errors:
 **The cheapest settling readings:**
 - an mcf-stage HPM boot under (c) on nb-full, reading ev23 and ev29;
 - a firmware tally of M-mode traps under (c), to bound residual flushes against the tolerance above.
+
+## Amendment 3 (2026-12-09, before any run): keep the array across M instead of relying on (c), a sim check
+
+The runtime lane asked whether the verdict array could survive the M round trip of timer (b) itself, so that the
+4,096-id result above would not depend on (c). Read from 8b8bb0ae8's source:
+- **Dropping the flag term alone is unsound.** Fills from the record unit carry no namespace (ex_stage.sv
+  revnode_fill_*), and the array is keyed by id alone. A lifetime operation M runs on the physical pool would install a
+  physical (g,i) that a virtual access then hits (a false ALLOW). The same operation's write of index i would also
+  clear a live virtual entry (a spurious 25). b5b2-nsedge's NS_SIM_NOFLUSH mutant already reads the first of these.
+- **Under the Sublet format a one-gate fix suffices.** The flag changes with srevroot unchanged only at M entry and
+  MRET: csupctl is deleted (csr_regfile.sv, step 8a), so M is always the physical pool, and CSSUPERVISE and CSRUNV
+  are illegal, so no supervised context exists. M and every mode with srevroot 0 are plain, so no lookup is ever made
+  in the physical namespace. The array can therefore take the virtual namespace's traffic only, and drop the flag term
+  from its own flush.
+- capstone-ariane `nb-full-nstag` e919fa460 does exactly that:
+  - `revnode_arr_flush` (srevroot change, strobe, pw_wr_drop);
+  - `revnode_tap_vctx_q` registered beside the fill taps;
+  - `rvc_ins_valid` and `rvc_inv_valid` gated by it.
+  - Every other consumer of the namespace flush is unchanged.
+- The base `nb-full-nstag-base` f5ba46198 = 8b8bb0ae8 + the tests only.
+- The campaign firmware (sbi-keep 25b14da6, keep-tags + FW_FAST_RDTIME) runs no lifetime operation in M; its STC/LDC
+  go to the M-private slots below scratch. The one condition not covered, plain stores into the current table's
+  records, is the same in S as before.
+
+Runs: `.sup/run-arm-l.sh`, S12_MEM_DELAY 12, +SUP_TRACE, the simulation mint; nbfnsb-wt (base) and nbfns-wt (nstag), each
+on a committed tree.
+
+Predictions:
+1. **b5b2-nsmtrip** (the header's table; cause readings R1 R1b R2 R3 R4, then replay deltas d1..d4):
+   - base: `0 0 0 0 0x19`, with d1 >= 2 and d2, d3, d4 >= 1.
+   - nstag: `0 0 0 0 0x19`, with d1 >= 2, d2 = d3 = 0 and d4 >= 1.
+   - nstag + NS_SIM_NOTAG: `0 0 0x19 0 0`, with d2 = d3 = d4 = 0.
+   - Traps 1 in all three.
+   - If the mutant leaves R2 and R4 at the build's values, the test is VOID as a hazard test.
+2. **b5b2-nsedge** (the build): nstag equals the base value for value, trap count included.
+3. **b5b2-sstci CAPB, FOOT 40, arms N/B/C/F**, with readings ev23 (replays) and ev29 (walks):
+   - Base: each arm's ev23/ev29 within 1 % of eb0eed044's (B 14,934 / 453; F 14,932 / 453; C and N 0 / 0), ticks
+     within 1.
+   - nstag:
+     - N and C equal the base's ev23 and ev29.
+     - **B: ev23 <= 40 and ev29 <= 40.**
+     - F, where srevroot edges still flush (the control that a real namespace change still empties the array): within
+       1 % of the base's F.
+     - B's cycles and L1I misses (ev1) above C fall to at most 25 % of the base's B-above-C gap.
+4. **Lint** (rtl-lint-gate) on e919fa460: every counter at nb-full's (LATCH 44, MULTIDRIVEN 3, UNOPTFLAT 39,
+   UNDRIVEN 24, UNUSEDSIGNAL 831), with the 39 loop names identical.
+
+What it decides: a pass on 1-3 shows (b)'s per-tick flush can be removed in RTL by a gate rather than by the DTB. The
+4,096-id row above then has a route that does not depend on (c). It stays a lever ranking, not a build: the BRAM
+lookup cost is still unestablished, and the build and the timer configuration are the lead's.
+
+### Readings, Amendment 3 (2026-12-09, 10:43-12:05Z)
+
+Runs:
+- base f5ba46198: nbfnsb-wt `.sup/nsb`, PROVENANCE `rtl_dirty=no`.
+- nstag e919fa460: nbfns-wt `.sup/nst`, the same; `.sup/nsx` is the NS_SIM_NOTAG mutant.
+- Values come from the retirement traces (`capprint-readings-fixed.py`, the lane's grader).
+- The readings, the corrected header and a comment-only correction are on capstone-ariane `nb-full-nstag` 5fdcc1df0.
+
+| item | pre-registered | read | |
+|---|---|---|---|
+| 1 nsmtrip, base | R 0 0 0 0 0x19; d1 >= 2, d2-d4 >= 1; traps 1 | R 0 0 0 0 0x19; d 2 1 1 1; traps 1 | PASS |
+| 1 nsmtrip, nstag | R 0 0 0 0 0x19; d2 = d3 = 0, d4 >= 1 | R 0 0 0 0 0x19; d 2 0 0 1; traps 1 | PASS |
+| 1 nsmtrip, NOTAG mutant | R 0 0 0x19 0 0; d2-d4 = 0 | R 0 0 0x19 0 0; d 2 0 0 0; traps 1 | PASS (the mutant fires on R2 and R4) |
+| 2 nsedge | nstag = base | both 0 0x19 0 0 0 / 0x19 0 / 0x19 0 0x19 0 / 0 0x19 0x19 0 / 6 | PASS |
+| 3 CAPB base, vs eb0eed044 | within 1 %, ticks within 1 | B 14,763 / 448 (old 14,934 / 453), F 14,751 / 447; C and N 0 / 0 | **MISS by the letter** |
+| 3 CAPB nstag N, C | = base | identical in all nine values | PASS |
+| 3 CAPB nstag B | ev23 <= 40, ev29 <= 40 | **0, 0** (base 14,763 / 448) | PASS |
+| 3 CAPB nstag F (srevroot edges) | within 1 % of base F | identical in all nine values (14,751 / 447) | PASS |
+| 3 CAPB nstag B above C | <= 25 % of base's gap | cycles 8,321 vs 411,344 (2.0 %); L1I misses 68 vs 3,396 (2.0 %) | PASS |
+| 4 lint e919fa460 | nb-full's counters, 39 loop names | LATCH 44, MULTIDRIVEN 3, UNOPTFLAT 39, UNDRIVEN 24, UNUSEDSIGNAL 831, gate PASS, names identical | PASS |
+
+Notes on the readings:
+- **The CAPB base miss.** I banded absolute counts across two trees. 8b8bb0ae8 runs 448 ticks in the window where
+  eb0eed044 ran 453, while replays per tick are 32.95 against 32.97. The band should have been per tick. Every nstag
+  item is graded against the same-tree base and holds.
+- **Why R4 still tests the physical-live install.** In the nsmtrip run, x17's stored word 1 reads 0x100000007: the
+  pool recycled slot 3 as {1,3}. T1 holds slot 3 at generation 0, so the case is a physical live install of an index
+  that T1 holds live at another generation.
+
+**Audit (claim-auditor, static, before the readings):**
+- SUPPORTED:
+  - no lookup in the physical namespace under the Sublet format (sup_active stuck at 0, csupctl deleted, dynlt off, the
+    PC verdict never reads the array);
+  - every record write is tagged with the namespace its address went to (one vctx_rev_q flop selects both, and
+    rev_busy covers every write cycle);
+  - the born-dead install and the invalidate are gated by one bit;
+  - ungated probe resolution is no worse than the base.
+- REFUTED: my "(c) as in S before". Under timer (b) the base met the LSU's record-writer contract by the per-tick M
+  edge (load_store_unit.sv, PRECONDITION -- WHO WRITES NODE RECORDS). Without that edge, only an srevroot change the
+  held copy sees empties the array, and under the Sublet format the csupctl strobe does not exist.
+  - That is exactly the base's exposure under (c).
+  - The runtime lane read the Line B kernel patches (a reading, not a run):
+    - switch_mm writes srevroot on every mm switch, and a dead table's root page is reused only after a switch to a
+      task whose root differs;
+    - the kernel's plain stores touch only the header, directory entries and freshly zeroed record pages.
+  - The runtime lane offered to harden the first point (srevroot = 0 before a table's root page is freed).
+  - The RTL alternative, independent of scheduling, is a candidate and is not in e919fa460: a sticky "srevroot written"
+    bit, consumed as an array flush on the next idle cycle.
+- Two pre-existing routes are identical in the base and nstag, and neither is opened by the change:
+  - back-to-back lifetime operations across a privilege change run in the previous namespace;
+  - a drained wrong-path operation after MRET can set the ALLOW record from pool liveness.
+  Both need a lifetime operation in M, and the campaign firmware runs none.
+
+**Conclusion.** (b)'s per-tick flush can be removed in RTL by a one-bit gate, with no dependence on the DTB. In sim:
+- B's replays and walks go to 0;
+- B's cycles and I$ misses come within 2 % of (c)'s shape;
+- srevroot edges still flush;
+- both hazards the gate exists for are shown to fire without it.
+
+So the 4,096-id row (Amendment 1) has a route that does not depend on (c). At 64x4 alone the lever is about
+3.6 M misses, under 0.1 % of mcf's cycles. This ranks the lever only: the BRAM lookup cost of a 4,096-id array is still
+unestablished, and a build and the timer configuration are the lead's.
+
