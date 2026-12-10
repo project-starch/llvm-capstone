@@ -1,0 +1,38 @@
+2026-12-10T04:14:31Z armed dry=1 board 3 plainc (timer (c), gtr x3 mcf x3 ft x1) (PREREG fbb83207d92f; leaves 8db8f9cda); waits for <hdd>/plainc/dryrun/pred.done
+2026-12-10T04:14:31Z the previous session ended: ''
+2026-12-10T04:14:31Z gates PASS: PREREG fbb83207d92f on runtime/b5b2-linux, three image rows, graders, ft gate, preflight, seal nb-plain 02aef4d75, timer (c)
+2026-12-10T04:14:32Z IDLE: board free after 0 s
+2026-12-10T04:14:33Z FLASH-P: rc=0: FLASH END caplifive_rvbase-matched-ic32k-dtlb64-sstc-ic64b_02aef4d75.bit rc=0 READBACK after flash = caplifive_rvbase-matched-ic32k-dtlb64-sstc-ic64b_02aef4d75.bit rc=0 RESULT 02aef4d75 RESIDENT on board 3 (caplifive_rvbase-matched-ic32k-dtlb64-sstc-ic64b_02aef4d75.bit read back); fall 
+2026-12-10T04:14:33Z FLASH-P: 02aef4d75 RESIDENT
+2026-12-10T04:14:33Z 01 PLM-SC-gtr: PREFLIGHT exit 1 BLOCKED at 04:14:33Z by C10's 20 MB working budget only: 21661704 B, the size these images ran at on 8b8bb0ae8; bound 11700 s
+2026-12-10T04:14:38Z IDLE: board free after 5 s
+2026-12-10T04:15:03Z 01 PLM-SC-gtr: 03 RUN END rc=0 [lx 12:15:03] end: TRAPTEST: done seen; 103206 chars 03 READBACK after = caplifive_rvbase-matched-ic32k-dtlb64-sstc-ic64b_02aef4d75.bit rc=0 (0: name and sha256 match; 3: name matches, the console exposes no sha256) 03 GRADE rc=0 B5B2-SPECCHAIN C=ok PLM-502.gcc_r=PASS done=yes 
+2026-12-10T04:15:03Z 01 PLM-SC-gtr: READ: B5B2-SPECCHAIN C=ok PLM-502.gcc_r=PASS done=yes; run0: rc 0 1333.37 s instret None cycles
+2026-12-10T04:15:03Z 02 PLM-SC-gtr: PREFLIGHT exit 1 BLOCKED at 04:15:03Z by C10's 20 MB working budget only: 21661704 B, the size these images ran at on 8b8bb0ae8; bound 11700 s
+2026-12-10T04:15:08Z IDLE: board free after 5 s
+2026-12-10T04:15:34Z 02 PLM-SC-gtr: 33 RUN END rc=0 [lx 12:15:33] end: TRAPTEST: done seen; 103206 chars 33 READBACK after = caplifive_rvbase-matched-ic32k-dtlb64-sstc-ic64b_02aef4d75.bit rc=0 (0: name and sha256 match; 3: name matches, the console exposes no sha256) 34 GRADE rc=0 B5B2-SPECCHAIN C=ok PLM-502.gcc_r=PASS done=yes 
+2026-12-10T04:15:34Z 02 PLM-SC-gtr: READ: B5B2-SPECCHAIN C=ok PLM-502.gcc_r=PASS done=yes; run0: rc 0 1333.37 s instret None cycles
+2026-12-10T04:15:34Z 03 PLM-SC-gtr: PREFLIGHT exit 1 BLOCKED at 04:15:34Z by C10's 20 MB working budget only: 21661704 B, the size these images ran at on 8b8bb0ae8; bound 11700 s
+2026-12-10T04:15:39Z IDLE: board free after 5 s
+2026-12-10T04:16:04Z 03 PLM-SC-gtr: 04 RUN END rc=0 [lx 12:16:04] end: TRAPTEST: done seen; 103206 chars 04 READBACK after = caplifive_rvbase-matched-ic32k-dtlb64-sstc-ic64b_02aef4d75.bit rc=0 (0: name and sha256 match; 3: name matches, the console exposes no sha256) 04 GRADE rc=0 B5B2-SPECCHAIN C=ok PLM-502.gcc_r=PASS done=yes 
+2026-12-10T04:16:04Z 03 PLM-SC-gtr: READ: B5B2-SPECCHAIN C=ok PLM-502.gcc_r=PASS done=yes; run0: rc 0 1333.37 s instret None cycles
+2026-12-10T04:16:04Z 04 PLM-SC-mcf: PREFLIGHT exit 0 GO at 04:16:04Z; bound 12000 s
+2026-12-10T04:16:09Z IDLE: board free after 5 s
+2026-12-10T04:16:35Z 04 PLM-SC-mcf: 34 RUN END rc=0 [lx 12:16:34] end: TRAPTEST: done seen; 10574 chars 34 READBACK after = caplifive_rvbase-matched-ic32k-dtlb64-sstc-ic64b_02aef4d75.bit rc=0 (0: name and sha256 match; 3: name matches, the console exposes no sha256) 35 GRADE rc=0 B5B2-SPECCHAIN C=ok PLM-505.mcf_r=PASS done=yes 
+2026-12-10T04:16:35Z 04 PLM-SC-mcf: READ: B5B2-SPECCHAIN C=ok PLM-505.mcf_r=PASS done=yes; run0: rc 0 4601.6 s instret None cycles 
+2026-12-10T04:16:35Z 05 PLM-SC-mcf: PREFLIGHT exit 0 GO at 04:16:35Z; bound 12000 s
+2026-12-10T04:16:40Z IDLE: board free after 5 s
+2026-12-10T04:17:05Z 05 PLM-SC-mcf: 05 RUN END rc=0 [lx 12:17:05] end: TRAPTEST: done seen; 10574 chars 05 READBACK after = caplifive_rvbase-matched-ic32k-dtlb64-sstc-ic64b_02aef4d75.bit rc=0 (0: name and sha256 match; 3: name matches, the console exposes no sha256) 05 GRADE rc=0 B5B2-SPECCHAIN C=ok PLM-505.mcf_r=PASS done=yes 
+2026-12-10T04:17:05Z 05 PLM-SC-mcf: READ: B5B2-SPECCHAIN C=ok PLM-505.mcf_r=PASS done=yes; run0: rc 0 4601.6 s instret None cycles 
+2026-12-10T04:17:05Z 06 PLM-SC-mcf: PREFLIGHT exit 0 GO at 04:17:05Z; bound 12000 s
+2026-12-10T04:17:10Z IDLE: board free after 5 s
+2026-12-10T04:17:35Z 06 PLM-SC-mcf: 35 RUN END rc=0 [lx 12:17:35] end: TRAPTEST: done seen; 10574 chars 35 READBACK after = caplifive_rvbase-matched-ic32k-dtlb64-sstc-ic64b_02aef4d75.bit rc=0 (0: name and sha256 match; 3: name matches, the console exposes no sha256) 35 GRADE rc=0 B5B2-SPECCHAIN C=ok PLM-505.mcf_r=PASS done=yes 
+2026-12-10T04:17:35Z 06 PLM-SC-mcf: READ: B5B2-SPECCHAIN C=ok PLM-505.mcf_r=PASS done=yes; run0: rc 0 4601.6 s instret None cycles 
+2026-12-10T04:17:36Z 07 PLM-SC-ft: PREFLIGHT exit 1 BLOCKED at 04:17:36Z by C10's 20 MB working budget only: 21661704 B, the size these images ran at on 8b8bb0ae8; bound 25200 s
+2026-12-10T04:17:41Z IDLE: board free after 5 s
+2026-12-10T04:18:06Z 07 PLM-SC-ft: 06 RUN END rc=0 [lx 12:18:06] end: TRAPTEST: done seen; 78292 chars 06 READBACK after = caplifive_rvbase-matched-ic32k-dtlb64-sstc-ic64b_02aef4d75.bit rc=0 (0: name and sha256 match; 3: name matches, the console exposes no sha256) 06 GRADE rc=0 B5B2-SPECCHAIN C=ok PLM-500.perlbench_r=PASS done=yes 
+2026-12-10T04:18:06Z 07 PLM-SC-ft: ft-read-gate rc=0: FT-READ-GATE-PLAIN PASS
+2026-12-10T04:18:06Z 07 PLM-SC-ft: READ: B5B2-SPECCHAIN C=ok PLM-500.perlbench_r=PASS done=yes; run0: rc 0 223.97 s instret None cycles 
+2026-12-10T04:18:07Z FLASH-BACK: rc=0: FLASH END caplifive_rvbase-matched-ic32k-dtlb64_8db8f9cda.bit rc=0 READBACK after flash = caplifive_rvbase-matched-ic32k-dtlb64_8db8f9cda.bit rc=0 RESULT 8db8f9cda RESIDENT on board 3 (caplifive_rvbase-matched-ic32k-dtlb64_8db8f9cda.bit read back); fallback b42c8c 
+2026-12-10T04:18:07Z FLASH-BACK: 8db8f9cda RESIDENT
+2026-12-10T04:18:07Z PLAINC SESSION END: board 3, 8db8f9cda resident; no reading: none
