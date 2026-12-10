@@ -144,3 +144,75 @@ the capacity cliff that three of those six pads also hit (16-17 hot text pages).
 LPF's code.
 
 **Does not establish:** cycles, as for gcc.
+
+## The final native set (Amendment 3)
+
+**Summary:**
+- Every native with both options keeps its outputs, and the 12-image kit replays as lp64dkit's did.
+- Instructions move by under ±0.004 % on lbm, imagick and nab; mcf is unchanged; perl falls by 0.31 % (recipe a) and
+  0.40 % (recipe b). xz rises by 0.096 %, all in one function (below).
+
+**Controls** (`strip.dom` sha256, first 16 hex digits):
+
+| native | LP64D | LPC | LPF |
+|---|---|---|---|
+| mcf | 29800a788c58d004 | same | **same** (the options do not touch mcf) |
+| lbm | f35aec513dd56a90 | same | 768d148c21cb5e24 |
+| imagick | c3094510b4a11586 | same | 6ca35de3dc795b4e |
+| nab | 820a269bad78e527 | same | 319155be676fe737 |
+| xz | 3c76c3e3afceeb5f | same | d24e7b8947b42ecc |
+
+Recipe a: LPCA's perl equals LP64DA's (3b289222e21f0b90), and LPCA's x264 equals LP64DA's (67f48b1da3939c26). LPFA's
+perl is d54f04eb3bc8d212 and its x264 aa5c71fecc5e9a21. So the move from llvm-c9 to llvm-parity changes neither.
+
+x264w's build replays recorded compile lines that carry B5TL1's flags, not the arm's extra flags, so a first LPFA x264
+came out identical to LPCA's. build-x264w.sh now takes the options in `XFLAGS`, appended after the compiler on every
+compile line; all 96 lines of LPFA's build carry both.
+
+**Counts** (run-pc3.sh, mixpc, census footings; outputs by outcmp.py):
+
+| stage | control | instructions (control) | LPF | change | outputs |
+|---|---|---:|---:|---:|---|
+| lbm | LP64D | 6,092,404,134 | 6,092,404,132 | −0.0000 % | SAME |
+| imagick | LP64D | 94,121,698 | 94,118,464 | −0.0034 % | SAME |
+| nab | LP64D | 6,557,048,610 | 6,556,926,438 | −0.0019 % | SAME |
+| xz | LP64D | 49,559,418,584 | 49,606,837,652 | **+0.0957 %** | SAME |
+| perl makerand, recipe a | LPCA | 3,094,630,202 | 3,085,123,907 (LPFA) | −0.307 % | SAME |
+
+**xz's rise is `-capstone-no-pre-lla`'s.** LNP's xz equals LPF's (d24e7b89) and LTF's equals LP64D's (3c76c3e3). The
++47,419,212 instructions all lie in lzma_lzma_optimum_normal. Its code shrinks from 2,272 to 2,266 instructions, but
+its `auipc` count rises from 2 to 3: an address PRE had built once is now built where it is used, on an executed path.
+So the option's rule is broader than the cost it targets. A narrower rule, exempting a PseudoLLA only when the hoist would hold it in a
+callee-saved register across a call, is the follow-up; it is not built.
+
+**Kit** (lpfkit: lp64dkit's build-agp.sh and build-ft-x264.sh with the natives swapped; replayed on twin.sh's twin):
+
+| image | CF | CS |
+|---|---|---|
+| g4mk (perl) | PASS | PASS |
+| g2i (imagick) | PASS | PASS |
+| gtr (gcc) | PASS | PASS |
+| g1b (lbm, nab, xz, mcf) | PASS on all four | PASS on all four |
+| ft (perl full test) | FT-READ-GATE PASS, test.out d9e88cdc | FT-READ-GATE PASS, test.out d9e88cdc |
+| x264w | x264 grader PASS | x264 grader PASS |
+
+grade-spec-chain-v2 reads MISS on ft and x264w, as it does on lp64dkit's own replay: those two images are graded by their
+own gates. The ft gate was checked to fire first: without the `results-ft.py rc=` line it returns NO DATA (rc 2).
+
+**The timer (c) set** (lpfkit-sc) is the same 12 images with the `_sstc` DTB. Every payload carries `rv64imafdc_sstc`.
+The initramfs has the same entries, contents and modes as the replayed image's. The only other differences are the
+swapped natives' cpio mtimes, and therefore the Image's gzip'd initramfs. On ft, vmlinux `.text` and `.head.text` are
+equal. So the replay covers their software.
+
+**Predictions, graded:**
+
+| prediction | reading | verdict |
+|---|---|---|
+| LPC equals LP64D's `strip.dom` on all five (70 %) | equal on all five | held |
+| LPF within ±0.5 % on each of the five, none rising by more than 0.1 % | largest move xz +0.0957 % | held (xz just inside) |
+| outputs SAME | SAME on all | held |
+| LPCA within ±1 % of LP64DA on makerand | byte-identical | held |
+| LPFA against LPCA −0.2 to −0.6 % | −0.307 % | held |
+| all 12 kit images pass | 12 of 12 | held |
+
+**Does not establish:** cycles on any stage but gcc train01, which runtime measured on silicon (LPF at 0.98819 of LPC).
