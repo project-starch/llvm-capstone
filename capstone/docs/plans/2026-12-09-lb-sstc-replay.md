@@ -210,6 +210,36 @@ where it found errors:
 - an mcf-stage HPM boot under (c) on nb-full, reading ev23 and ev29;
 - a firmware tally of M-mode traps under (c), to bound residual flushes against the tolerance above.
 
+## Amendment 2 (2026-12-09, before the runtime lane's (c) HPM boot on board 1, ~19:30): how its mcf reading grades this note
+
+The boot is the runtime lane's, pre-registered by them. It uses HPM-firmware images with the (c) DTB, Full events
+1, 2, 23, 29, 30, 31, on board 1, and is compared with nbhpm's (b) readings from the same board. This amendment fixes
+only how this lane reads its mcf row.
+
+- **ev23 (R-43 replays ≈ verdict-cache misses) cannot settle the tolerance on mcf.** mcf's 64x4 misses are capacity
+  misses; P1 removes only 2.08 M of 182.5 M. The prediction is ev23(c) / ev23(b) in [0.975, 0.995], a silicon check of
+  P1. perl's −99.7 % was possible because perl's misses are flush-dominated; mcf's are not.
+- **ev29 (record-TLB walks started) is the flush proxy.** The replay's record-TLB misses are 2,325,014 with ticks (R0)
+  and 5,864 without (R1), so they track flushes. The residual-flush fraction is f = ev29(c) / ev29(b), same stage and
+  same board. Against the audit's tolerance (45 k / 90 k residual flushes over about 660 k ticks):
+  - f ≤ 0.068: 512x8 and 1024x4 both stay BUILD-eligible (conditions as above);
+  - 0.068 < f ≤ 0.136: 1024x4 only;
+  - f > 0.136: neither; 4,096 ids is UNDECIDED.
+- **Limits:**
+  - walks per flush on silicon are assumed equal to the twin's;
+  - the no-flush floor is taken as the twin's (0.25 % of R0's);
+  - if ev29(b) on mcf is under 100,000, f is not read (too few walks to resolve 0.068), and the row is reported as NO
+    READING for this purpose.
+- **Not changed by this amendment:** the RTL cost of a block-RAM LB, the gcc train and perl rows, and the lead's
+  decision on (c).
+
+**Amendment 2, source corrected (2026-12-09, after Amendment 3's sim and before any (c) reading).** Above, "compared with
+nbhpm's (b) readings from the same board" cannot hold. nbhpm's Full firmware counted events 1, 2, 22, 28, 30 and 31, so
+it has no ev23 and no ev29. The (b) side of f is instead sstchpm's own last Full boot: HPMbF-mcf (mcf alone, base DTB,
+firmware events 1, 2, 23, 29, 30, 31, board 1; PREREG runtime/b5b2-linux 324803042d99). The rule, thresholds and
+NO-READING floor are unchanged. ev30 (walk cycles) from nbhpm board 1, mcf 0.0612 % of the window, stays a cross-check
+only. Correction relayed by the runtime lane.
+
 ## Amendment 3 (2026-12-09, before any run): keep the array across M instead of relying on (c), a sim check
 
 The runtime lane asked whether the verdict array could survive the M round trip of timer (b) itself, so that the
@@ -323,3 +353,76 @@ So the 4,096-id row (Amendment 1) has a route that does not depend on (c). At 64
 3.6 M misses, under 0.1 % of mcf's cycles. This ranks the lever only: the BRAM lookup cost of a 4,096-id array is still
 unestablished, and a build and the timer configuration are the lead's.
 
+## Amendment 4 (2026-12-10, after the (c) mcf reading and before this replay): ev29 is not a flush proxy for the 64x4
+
+**Correction to Amendment 2.**
+- Amendment 2 calibrated ev29 on the twin's record-TLB misses, 2,325,014 (R0) and 5,864 (R1). Those are the tool's
+  **LB row**: the TLB behind the 1024x8 array being sized, whose misses collapse to 667 k without ticks.
+- Silicon's ev29 counts walks behind nb-full's **64x4** (8b8bb0ae8 `ex_stage.sv:2351`, LOOK to WALK). That is a 16-entry
+  round-robin record TLB over 256-record pages (`:2219`, `:2394-2398`), probed by every verdict miss and every operation
+  record access. Its probe stream stays near 180 M without ticks.
+- The tool never printed LB0's TLB row. "Walks track flushes" held for the 1024x8 stream only. The rule's f and its
+  thresholds are withdrawn, and the runtime lane's (c) row (f = 0.2255) is NO READING for this note.
+- The twin's flush-free streams already sit near silicon's (c) 431,415:
+  - GC: 178 M lookups, flushed only at the 3,805 table switches, 497,959 TLB misses;
+  - NC: 452,168.
+  Both use LRU.
+
+**The check.** `rcm-lbtlb` (`perf/rvcm/lbtlb/`) is the tool above with two additions, nothing else changed:
+- it prints LB0's TLB row;
+- beside the LRU TLB it keeps the RTL's: 16 entries, round-robin install on a miss, all cleared by the same flushes, and
+  a pointer not reset by a flush.
+
+Runs are R0 (`--thin 1:0`) and R1 (`--thin 4294967295:0`), `--lb 1024x8`.
+
+**Gates:**
+- LB0 check misses are 184,032,220 (R0) and 180,461,677 (R1).
+- The LB row's LRU TLB misses are 2,325,014 (R0) and 5,864 (R1): the new print reads the same counter as before.
+
+**Predictions, written before the run.** Totals are check plus op:
+- R1 LB0 TLB misses in [0.40 M, 0.65 M] (LRU) and [0.40 M, 1.0 M] (round robin).
+- R0 LB0 TLB misses in [2.2 M, 3.2 M] in both forms.
+
+**Grade against silicon** (runtime/b5b2-linux sstchpm RESULTS, board 1):
+- (b) 1,913,502 is compared with R1 + (R0 − R1) × 660/1,001.4. That scales the twin's 1,001,357 ticks to the audit's
+  ~660 k silicon ticks. Within ±30 %, the twin is calibrated for ev29.
+- (c) 431,415 against R1 (round robin):
+  - **At most 1.5 × R1:** the residual is the record TLB's capacity misses, with no evidence of non-tick flushes beyond
+    the twin's 7,626.
+  - **Above 1.5 × R1:** the excess, divided by (R0 − R1) / 1,001,357 walks per tick, estimates residual tick-equivalent
+    M round trips. That estimate is graded against Amendment 1's 45 k / 90 k tolerance.
+
+### Readings, Amendment 4 (2026-12-10, 01:30-01:35Z and 01:36-01:40Z, `perf/rvcm/lbtlb/`, all rc 0)
+
+The tool is `rcm-lbtlb.c`, the thin tool plus the two additions. The diff against the copied `base.c` is the RTL TLB
+struct, its two probes, its clear and one print line.
+
+| item | pre-registered | read | |
+|---|---|---|---|
+| gate: LB0 check misses | 184,032,220 / 180,461,677 | identical | PASS |
+| gate: LB LRU TLB misses | 2,325,014 / 5,864 | identical (op 42,022 / 439, as before) | PASS |
+| R1 LB0 TLB misses, LRU | [0.40 M, 0.65 M] | 475,095 (check 452,286 + op 22,809) | PASS |
+| R1 LB0 TLB misses, round robin | [0.40 M, 1.0 M] | 462,744 (443,770 + 18,974) | PASS |
+| R0 LB0 TLB misses, both forms | [2.2 M, 3.2 M] | 2,367,036 in both (2,325,014 + 42,022) | PASS |
+| (b) calibration, within ±30 % | 462,744 + (R0 − R1) × 660/1,001.4 = 1,717,874 | silicon 1,913,502, × 1.114 | PASS |
+| (c) | ≤ 1.5 × R1 = capacity | silicon 431,415 = 0.932 × R1 (round robin) | **CAPACITY** |
+
+**Reading.**
+- Under ticks, LB and LB0 read the same TLB count, and so do LRU and round robin. Every tick window touches at most 16
+  record pages, so each miss is the first touch of a page after a flush. That count then depends only on which pages
+  the window touches, not on which array is in front of the TLB.
+- Without ticks, the 64x4's 180 M probes keep about 0.46 M record-TLB capacity misses. That is where silicon's (c) reads.
+- So the 431 k ev29 under (c) are record-TLB capacity misses behind the 64x4. They are not non-tick M entries, and
+  nothing in them needs nstag.
+
+**What it cannot resolve.**
+- The twin gives 1.90 walks per tick-equivalent flush, so the 1.5× threshold leaves room for about 122 k residual
+  round trips. That is coarser than Amendment 1's 90 k tolerance.
+- The point estimate is below zero. With (b)'s calibration factor of 1.114, a flush-free (c) would read 515,440;
+  silicon reads 84 k fewer.
+- The residual count stays with ev23 and the A/B's own time. ev29 bounds it only at the few-hundred-k scale.
+
+**1024x4 arm** (`S-1024x4.out`):
+- LB check misses 55,327,898, and LRU TLB 354,181 / 26,713, equal to Amendment 1's sizing run. This is the gate.
+- Round robin: 310,852 + 20,275 = 331,127.
+- The vc4k lane's ev29 prediction is taken from this arm.
