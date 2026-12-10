@@ -126,3 +126,22 @@ is not a legal integer on the Capstone target.
 - **With the options off,** bitmap.o equals LP64D's byte for byte apart from `.comment`, which records the compiler
   revision. LPC's check is therefore made on `strip.dom`, which carries no `.comment`.
 - **`-capstone-no-pre-lla` on bitmap.c:** bitmap_elt_ior saves 6 registers with `stc` instead of 8.
+
+## Amendment 2 (2026-12-10, after the gcc results at 4168b5123577, before any perl build was counted): perl
+
+**The ask** (runtime lane): if the options land, the lp64d default uses them. So the perl full test, the other stage
+at the 1.30 threshold, is counted too.
+
+- **Arms:** LPC and LPF, perlbench_r built by build-arm.sh with each arm's flags. LPC is the control, as for gcc.
+- **Boots:** two per arm, run one after the other, after the gcc pad checks.
+  - makerand: run-ic.sh, run-F footing.
+  - full test: mixcen's run-ft.sh (natperl harness, ovl1/cf overlay, census footing).
+- **Checks:**
+  - makerand.out SAME as LPC's;
+  - the full test's test.out equal to LPC's;
+  - instructions per stage, and L1I/ITLB on makerand.
+- **Predictions:**
+  - LPF executes fewer instructions than LPC on both stages, by 0.2 % to 1.5 %;
+  - makerand's L1I within ±5 % of LPC's;
+  - outputs as above.
+- **Gate:** none. The deliverable is the counts and images, as for gcc.
