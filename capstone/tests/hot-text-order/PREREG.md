@@ -165,3 +165,49 @@ Each arm boots once with run-ic.sh on its stage's census footing, and its output
 | mixpc.so | b7b6228a948c7506 | not committed |
 | pcfunc_lib.py | 8c0eec3282a89c46 | not committed |
 | outcmp.py | d62c4e1cfa791f99 | not committed |
+
+## Addendum 1 (2026-12-10, after the step-B results, before any addendum-1 link was booted): rule (a), whole objects by twin count
+
+The count-order rule failed (RESULTS.md, bf7b82e36e40). It scattered each compiler pass's functions and raised both
+arms' I$ and ITLB misses, while the call relaxation it caused cut Capstone's instructions more than Plain's. The
+runtime lane agreed to two further rules, each applied identically to both arms: (a) here, (b) a call-graph order
+later. It also confirmed the domain's text is mapped with 4 KiB pages (THP is off), so the ITLB model's page size is
+right for Capstone too.
+
+- **Rule (a):** objorder.py (this folder) credits each executed instruction of the control's own profile to the
+  input code section containing it, using the control's own lld map.
+  - Files (objects, or archive members) are ordered by their total count, descending, ties by name.
+  - Each file's code sections stay together, in their current order.
+  - The order file names one symbol per section: the first one defined only once in the map.
+- **No rebuild:** today's objects are relinked with the order (maplink.sh, not committed: host paths). A relink of
+  each control with only `-Map` added reproduces the control byte for byte: LP64D's `cpugcc_r.full`
+  9669874dcf7809c4, PLM's d11c11ae6c4a2727.
+- **Capstone's SDK:** for the ordered link it is LP64D's copy with `--symbol-ordering-file` allowed (capstone-cc
+  b27f047981febed5).
+- **Orders:**
+  - Capstone OF-cpugcc_r.txt (82114ed2c29d2905): 389 executed files, 408 lines; 8 sections have no unique symbol.
+  - Plain OP-cpugcc_r.txt (fe5b9c7df1c9286d): 356 files, 395 lines; 4 sections have no unique symbol.
+  - Every such section is at most 0x104 B: per-object `__capstone_cap_init` stubs and duplicated static helpers.
+  - The files holding 90 % of executions shrink from a 7.79 MB span to 3.01 MB on Capstone, and from 5.54 MB to
+    2.41 MB on Plain.
+- **Arms:** LOO (LP64D's objects, ordered) and POO (PLM's objects, ordered).
+  - Each is checked against the order: its map must place the executed files' sections in rank order.
+  - Each boots once with run-ic.sh, and its controls are step A's LP64D and PLM boots.
+- **Gates** (runtime's, as amended for this rule):
+  1. Outputs SAME as the control.
+  2. **Capstone's instruction drop beats Plain's:** (LOO/LP64D) / (POO/PLM) − 1 ≤ −0.2 %.
+  3. **No Capstone regression:**
+     - LOO's L1I (64 B lines) per 1,000 at most LP64D's + 0.015;
+     - LOO's ITLB per 1,000 at most LP64D's + 0.0008.
+     - Both margins are twice the larger step-A repeat spread.
+  4. **The instruction delta is call relaxation only, on each arm:**
+     - |ΔIN − Δ executed `auipc`| ≤ 1×10⁻⁵ of the control's count on Capstone;
+     - on Plain, ≤ 1×10⁻⁴ of it (Plain's boot noise).
+- **A pass on all four** goes to step C. runtime builds HPM gcc images (events 1, 3, 4) for a pad-shifted board pair,
+  pre-registered separately.
+- **Predictions:**
+  - Gates 1 and 4 hold.
+  - Capstone's instructions fall 0.05-0.30 %, Plain's 0.02-0.12 %, and gate 2 fails (the ratio moves by less than
+    0.2 %). The hot files still span 3.0 MB, three times `jal`'s 1 MiB reach.
+  - L1I within ±10 % of control on both arms; ITLB within [−30 %, +15 %].
+  - Overall I give gate 2 about one chance in four, and gate 3 better than even.
