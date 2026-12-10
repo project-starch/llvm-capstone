@@ -145,3 +145,47 @@ at the 1.30 threshold, is counted too.
   - makerand's L1I within ±5 % of LPC's;
   - outputs as above.
 - **Gate:** none. The deliverable is the counts and images, as for gcc.
+
+## Amendment 3 (2026-12-10, before any build or count of it): the final native set
+
+**The ask** (runtime lane, for the configuration recorded to reach ≤ 1.30): Full = vc4k seal + timer (c) + lp64d natives
+with both parity options, confirmed as ONE configuration on both arms at N=3. Every Full and +Spatial row needs the same
+software, so the whole native set is rebuilt with the options and checked against its control.
+
+**Already seen when this was written:** perl makerand on the twin, LPF −0.398 % against LPC (Amendment 2's first boot pair).
+
+The natives come in two recipes, as lp64dkit's kit uses them. Full and +Spatial share natives; only the payload's relink
+differs (fpga-final against fpga-final-spatial).
+- **Recipe b** (`+cap-auipcgp`, llvm-devf048 SDK): g4mk perl, g2i imagick, gtr gcc, g1b lbm/nab/xz/mcf, and Full's perl
+  full test.
+  - Arm LPF (llvm-parity with both options) for all eight of these natives. LPF's perl and gcc already exist.
+  - Control: LP64D. LPC (llvm-parity, options off) is built for mcf, lbm, imagick, nab and xz to check it equals
+    LP64D's `strip.dom`, as was checked for gcc and perl.
+- **Recipe a** (no auipcgp, llvm-c9 SDK, arm LP64DA): +Spatial's perl full test and x264w on both payloads.
+  - Arm LPFA: LP64DA's SDK copy with cc/ld from llvm-parity, and LPF's flags.
+  - Arm LPCA: the same with the options off.
+  - Moving recipe a from llvm-c9 to llvm-parity is a compiler change of its own (llvm-c9 2902712 is not an ancestor of
+    256ba50). It is reported separately as LPCA against LP64DA. The options' effect is LPFA against LPCA.
+  - x264w is built by c4/lp64d/x264w/build-x264w.sh.
+
+**Counts** (run-pc3.sh, mixpc, on the mixcen census footings):
+- LPF against LP64D on mcf, lbm, imagick, nab and xz; LP64D's missing controls (mcf, xz) run first.
+- Perl makerand for LPCA and LPFA.
+- x264 has no census footing, so its outputs are checked through the kit only.
+- Outputs are compared by outcmp.py.
+
+**Kit** (lpfkit, built as lp64dkit's build-agp.sh and build-ft-x264.sh build it, with only the natives swapped):
+- 12 images: CF and CS of g4mk, g2i, gtr, g1b, ft and x264w.
+- Each is replayed on twin.sh's twin and graded as lp64dkit's were:
+  - grade-spec-chain-v2 on every image;
+  - results-ft.py and ft-read-gate.py on ft;
+  - the x264w grader on x264w.
+- **Gate:** every image reads as lp64dkit's did: PASS on g-groups and x264w, FT-READ-GATE PASS on ft.
+
+**Predictions:**
+- LPC equals LP64D's `strip.dom` byte for byte on all five (70 %).
+- LPF against LP64D: each of mcf, lbm, imagick, nab and xz within ±0.5 % of instructions, none rising by more than 0.1 %.
+  Outputs SAME.
+- LPCA against LP64DA perl makerand: within ±1 %.
+- LPFA against LPCA perl makerand: −0.2 to −0.6 %.
+- The kit: all 12 pass.
