@@ -438,6 +438,10 @@ public:
   /// NULL pointer holds none -- answers here once instead of in each pass.
   virtual bool canTrap(const MachineInstr &MI) const { return false; }
 
+  /// Return true if MachineCSE's PRE must not duplicate \p MI into a common
+  /// dominator, e.g. an address materialization that each use can recompute.
+  virtual bool isPREExempt(const MachineInstr &MI) const { return false; }
+
   /// Re-issue the specified 'original' instruction at the
   /// specific location targeting a new destination register.
   /// The register in Orig->getOperand(0).getReg() will be substituted by

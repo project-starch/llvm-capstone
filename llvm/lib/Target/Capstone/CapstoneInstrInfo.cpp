@@ -60,6 +60,17 @@ STATISTIC(NumVRegSpilled,
 STATISTIC(NumVRegReloaded,
           "Number of registers within vector register groups reloaded");
 
+// Plain RISC-V code builds a global's address from LUI, which is as cheap as a
+// move and so never a PRE candidate, plus an ADDI that depends on it. Capstone's
+// PC-relative PseudoLLA is one instruction with no register inputs, so
+// MachineCSE's PRE hoists the copies in cold blocks into their common
+// dominator, often the entry block, where the address then lives in a
+// callee-saved register for the whole call (bitmap_elt_ior's fancy_abort
+// strings). This option restores the plain behaviour.
+static cl::opt<bool> NoPRELLA(
+    "capstone-no-pre-lla", cl::init(false), cl::Hidden,
+    cl::desc("Do not let MachineCSE's PRE hoist PseudoLLA"));
+
 static cl::opt<bool> PreferWholeRegisterMove(
     "capstone-prefer-whole-register-move", cl::init(false), cl::Hidden,
     cl::desc("Prefer whole register move for vector registers."));
@@ -2103,6 +2114,10 @@ static bool trapsOnUntaggedOperand(unsigned Opcode) {
 // loads.
 bool CapstoneInstrInfo::canTrap(const MachineInstr &MI) const {
   return trapsOnUntaggedOperand(MI.getOpcode());
+}
+
+bool CapstoneInstrInfo::isPREExempt(const MachineInstr &MI) const {
+  return NoPRELLA && MI.getOpcode() == Capstone::PseudoLLA;
 }
 
 bool CapstoneInstrInfo::isAsCheapAsAMove(const MachineInstr &MI) const {

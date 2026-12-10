@@ -811,6 +811,7 @@ bool MachineCSEImpl::isPRECandidate(MachineInstr *MI,
       MI->mayLoad() ||
       TII->canTrap(*MI) ||
       TII->isAsCheapAsAMove(*MI) ||
+      TII->isPREExempt(*MI) ||
       MI->getNumDefs() != 1 ||
       MI->getNumExplicitDefs() != 1)
     return false;

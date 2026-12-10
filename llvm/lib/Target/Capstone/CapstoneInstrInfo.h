@@ -162,6 +162,7 @@ public:
   /// run anywhere is wrong for it. Answered once here; MachineLICM, MachineCSE
   /// and EarlyIfConversion ask. See the definition.
   bool canTrap(const MachineInstr &MI) const override;
+  bool isPREExempt(const MachineInstr &MI) const override;
 
   std::optional<DestSourcePair>
   isCopyInstrImpl(const MachineInstr &MI) const override;
