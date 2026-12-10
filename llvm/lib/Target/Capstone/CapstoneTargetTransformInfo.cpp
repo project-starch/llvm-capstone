@@ -25,12 +25,12 @@ using namespace llvm::PatternMatch;
 
 // Reading a capability's address is `trunc (ptrtoint ptr addrspace(200) to i128)
 // to i64`: a subregister copy in codegen, where plain RISC-V has one free
-// ptrtoint to i64. The base model charges the trunc, so a function that reads
+// ptrtoint to i64. The base model charges the ptrtoint, so a function that reads
 // pointer addresses costs more to inline here than on plain RISC-V
 // (bitmap_element_allocate: 345 against 315, threshold 325).
 static cl::opt<bool> CapAddrTruncFree(
     "capstone-cap-addr-trunc-free", cl::init(false), cl::Hidden,
-    cl::desc("Cost a capability address read (trunc of a ptrtoint) as free"));
+    cl::desc("Cost a capability address read (a ptrtoint used only by truncs to i64) as free"));
 
 static cl::opt<unsigned> RVVRegisterWidthLMUL(
     "capstone-v-register-bit-width-lmul",
@@ -1590,11 +1590,15 @@ InstructionCost CapstoneTTIImpl::getCastInstrCost(unsigned Opcode, Type *Dst,
                                                TTI::CastContextHint CCH,
                                                TTI::TargetCostKind CostKind,
                                                const Instruction *I) const {
-  if (CapAddrTruncFree && Opcode == Instruction::Trunc && I &&
-      Dst->isIntegerTy(64) && Src->isIntegerTy(128))
-    if (const auto *P2I = dyn_cast<PtrToIntInst>(I->getOperand(0)))
-      if (P2I->getPointerAddressSpace() == 200)
-        return 0;
+  // The pair's cost sits on the ptrtoint: i128 is not a legal integer, so the
+  // base model charges it, while the trunc to i64 is already free.
+  if (CapAddrTruncFree && Opcode == Instruction::PtrToInt && I &&
+      Dst->isIntegerTy(128) && Src->isPointerTy() &&
+      Src->getPointerAddressSpace() == 200 && !I->use_empty() &&
+      all_of(I->users(), [](const User *U) {
+        return isa<TruncInst>(U) && U->getType()->isIntegerTy(64);
+      }))
+    return 0;
   bool IsVectorType = isa<VectorType>(Dst) && isa<VectorType>(Src);
   if (!IsVectorType)
     return BaseT::getCastInstrCost(Opcode, Dst, Src, CCH, CostKind, I);

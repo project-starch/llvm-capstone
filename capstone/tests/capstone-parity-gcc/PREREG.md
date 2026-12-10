@@ -50,8 +50,8 @@ bitmap_set_range. On Capstone it stays a call: 3,858,033 calls and 82.6 M instru
   - The base cost model charges each `trunc` 5 (6 × 5 = 30).
 - In codegen each such read is a subregister copy (`COPY %x.sub_cap_addr`).
 
-**Fix:** `-mllvm -capstone-cap-addr-trunc-free`. In Capstone's TTI only, a `trunc i128 → i64` whose operand is a
-`ptrtoint` of an addrspace(200) pointer costs 0.
+**Fix:** `-mllvm -capstone-cap-addr-trunc-free`. In Capstone's TTI only, a `ptrtoint` of an addrspace(200) pointer to
+i128 whose every user is a `trunc` to i64 costs 0 (Amendment 1).
 
 ## The compiler
 
@@ -112,3 +112,17 @@ The deliverable is the counts and images. Whether a fix goes to a board pair is 
 - Any stage other than gcc train01.
 - Plain-side effects: Plain is not rebuilt with llvm-parity. Its arm keeps llvm-c9, and the object-identity check
   above covers only the options.
+
+## Amendment 1 (2026-12-10, after the bitmap.c mechanism check, before any build or count of an arm)
+
+The first implementation (97733274761e) costed the `trunc` as free. On bitmap.c that changed nothing: the inline cost
+stayed 345. The base model already treats a trunc to a legal i64 as free. It charges the `ptrtoint`, because i128
+is not a legal integer on the Capstone target.
+
+- **The option now costs the ptrtoint as free,** when it converts an addrspace(200) pointer to i128 and every user is
+  a `trunc` to i64.
+- **Mechanism check, on bitmap.c with the rebuilt clang:** bitmap_element_allocate is inlined into bitmap_copy,
+  bitmap_elt_insert_after, bitmap_set_bit and bitmap_set_range. These are Plain's four sites.
+- **With the options off,** bitmap.o equals LP64D's byte for byte apart from `.comment`, which records the compiler
+  revision. LPC's check is therefore made on `strip.dom`, which carries no `.comment`.
+- **`-capstone-no-pre-lla` on bitmap.c:** bitmap_elt_ior saves 6 registers with `stc` instead of 8.
