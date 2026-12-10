@@ -30,6 +30,34 @@ The pre-registration is PREREG.md (324803042d99).
 | nab | 0.9864 | 0.9899 | 0.9936 | 1.1405 | 1.1323 |
 | xz | 0.9864 | 0.9881 | 0.9933 | 1.0355 | 1.0283 |
 
+## CORRECTION (2026-12-10): the campaign metric is timed seconds, and the HPM windows are not the timed windows
+
+The cycle-based Full/Plain columns above are RETRACTED as Full/Plain values. Three problems:
+
+- **The HPM window is longer than the timed command.** Each stage's `@@HPM` window runs past the timed command and
+  includes harness overhead common to both arms; on gcc it is about 41 s more. That dilutes the ratio.
+- **"gcc falls below 1.30 on these HPM images (1.296)" is wrong.** The timed reading is 1.3051.
+- **The "perlbench makerand" row is mislabelled.** Its window covers about 1.75× makerand's time.
+
+The grade of every one of these boots also carries the stage's timed seconds (run0). They are N=1 per arm, from the
+same boots, on the same board per arm:
+
+| stage | Full (b) | Plain (b) | Full/Plain (b) | Full (c) | Plain (c) | Full/Plain (c) |
+|---|---|---|---|---|---|---|
+| gcc train01 | 1784.83 | 1345.69 | 1.3263 | 1740.22 | 1333.37 | **1.3051** |
+| mcf | 6177.66 | 4602.77 | 1.3422 | 6085.85 | 4561.37 | **1.3342** |
+
+- **The HPM firmware does not bias time.**
+  - The (b) seconds match the campaign means within 0.05 %.
+  - Full (c) on the HPM image matches the non-HPM CF-SC images within 0.08 %. The vc4kab A arm on board 1 reads
+    mcf 6081.22 and gcc 1741.29.
+- **ADOPTABLE stands, and so does the direction:** Full gains more than Plain.
+- **The value to cite is the timed one.** Both gcc and mcf remain ABOVE 1.30 under (c).
+- **"Only the DTB changed" holds for the CF-SC images.** For the HPM images it does not: Full's firmware event set
+  differs between nbhpm (22, 28) and sstchpm (23, 29). HPMbF-mcf, which uses sstchpm's event set under (b), reads
+  6181.9 s against 6177.66 (+0.07 %).
+- **Found by an adversarial audit.** Sources: the `*.grade.txt` run0 lines in nbhpm/run and sstchpm/run.
+
 ## The lead's condition
 
 - **ADOPTABLE.** Full's r is at most 1.003 on every stage read; the largest is imagick's 0.9888.
@@ -72,6 +100,5 @@ The pre-registration is PREREG.md (324803042d99).
 - **Full gains more than Plain on six of seven stages.**
   - The extra gain is largest on gcc (Full/Plain −1.6 %) and is about −0.6 % on mcf.
   - Under (c) the per-tick M entries are gone, and with them the verdict-cache flushes those entries forced.
-- **For the lead's goal:** gcc's Full/Plain falls below 1.30 on these HPM images (1.296).
-  - The campaign's time-based row (1.326) needs the timed (c) row before that claim is made.
-  - mcf stays above 1.30 at 1.333.
+- **For the lead's goal (corrected, see CORRECTION):** timed Full/Plain under (c) is gcc 1.3051 and mcf 1.3342.
+  Both are still above 1.30.
