@@ -1,0 +1,8 @@
+8-way set, 8 lines x10: acc 80 mis 8 (expect 80, 8)
+8-way set, 9 lines x10: acc 90 mis 90 (expect 90, 90)
+32 KiB sequential x10: acc 20480 mis 2048 (expect 20480, 2048)
+straddling kernel insn: kernel acc 2 mis 2 (expect 2, 2); user 2-byte: acc 1 (expect 1)
+window: in acc 2 mis 1 (expect 2, 1); hi edge goes to user: acc 1 (expect 1); kernel acc 2 (expect 2)
+tlb 4 entries, 4 user pages x10: misses 4 (expect 4)
+tlb 4 entries, 5 user pages x10: misses 50 (expect 50)
+tlb kernel, 8 x 4 KiB inside one 2 MiB page x10: misses 1 (expect 1)
