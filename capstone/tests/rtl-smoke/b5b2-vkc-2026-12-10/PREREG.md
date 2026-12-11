@@ -166,3 +166,41 @@ column and its temporal-protection numbers (Full over +Spatial). The sessions ar
 - **Predictions (before any +Spatial boot).**
   - Each +Spatial/Plain is at or below Baseline's +Spatial/Plain on the same stage.
   - Full/+Spatial: mcf in [1.00, 1.06], perlbench in [0.99, 1.03], gcc in [0.99, 1.03], the other five within ±0.5 %.
+
+## Amendment 3 (runtime lane, 2026-12-11 22:20 SGT, before any boot it names): +Spatial to N = 3; the own-allocator ports
+
+**The lead's decision.** The queued kf2 and lpd sessions are cancelled ("why run what is not for the paper"). They
+were lever trials and are not run. The board time goes to the paper.
+
+**+Spatial repeats** (the same S sessions as Amendment 2), so that every arm reaches N = 3:
+
+| board | session | after |
+|---|---|---|
+| 1 | S1b (g4mk ft gtr g1b g2i) | Px |
+| 1 | Sxc (x264) | S1b |
+| 3 | Sxb (x264) | Px |
+| 2 | S1c (g4mk ft gtr g1b g2i) | Fx |
+
+**The own-allocator ports.** The paper's bound "below 30 %" includes them (`\evalSpecOverheadBound`; introduction
+and conclusion). The nested lane built them on the Optimized footing:
+- the stock natives replayed from LPF's build trees byte for byte (gcc f4177e47e7f5dfbe, perl ba409ffa4881319e);
+- the P1 ports on top: gcc fix-stale plus alloc-pool, and perl sv-heads.
+
+| image | sha256 | bytes | contents |
+|---|---|---|---|
+| CF-SC-LPF-gtrfix | b287d65391df6d0b6f619a82ecec05f1847578cb51adc15271279b12b756f62f | 21662216 | CF-SC-LPF-gtr with cpugcc 6712d2bce212a63b (stock + fix-stale) |
+| CF-SC-LPF-gtrpool | f24e6233b6c45f8941feee294032b927fb72cef550d3ea3c88043895d3d4328e | 21662216 | CF-SC-LPF-gtr with cpugcc 13015cd6834c35e2 (fix + pool) |
+| CF-SC-LPF-ftsv | e2d8a27ed0080cd42de6529ff90529c539bd9592b517f5d76191d2833f6a06f3 | 23759368 | CF-SC-LPF-ft plus a second stage B5TL1P-500.perlbench_r with perl 2aeb893af5a2b2b4 (sv-heads) |
+
+- **Run.** On vc4k, one board, back to back: CF-SC-LPF-gtr (stock), gtrfix, gtrpool, then ftsv (stock then sv-heads,
+  in one boot).
+- **Reading.**
+  - The pool cost is gtrpool / gtrfix, as on P1; gtrfix / gtr is reported beside it.
+  - The Perl allocator cost is sv-heads / stock within the ftsv boot.
+  - Against Plain: the Full/Plain of this kit times that cost.
+- **Gate.** The images boot only after their twin replays PASS. The verdicts are recorded in the amendment that arms
+  them, before their first boot. Both ftsv stages must pass the full-test read gate.
+- **Predictions.**
+  - Pool cost in [1.03, 1.07]; Perl allocator cost in [1.03, 1.08] (P1: 1.0509 and 1.0528).
+  - Against Plain: gcc with pool in [1.32, 1.38], perl with sv-heads in [1.30, 1.36].
+  - So the bound "below 30 %" is predicted NOT to hold for the ports on this footing. That is the reason to measure them.

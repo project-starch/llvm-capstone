@@ -40,7 +40,7 @@
    "variant_order": [
     "c"
    ],
-   "seals": "Full vc4k e4040462f (lp64d parity natives), Plain nb-plain 02aef4d75; both timer (c)"
+   "seals": "Full vc4k e4040462f, +Spatial nb-spatial 282cbfa6b (lp64d parity natives), Plain nb-plain 02aef4d75; all timer (c)"
   }
  },
  "watch_prefixes": [
@@ -243,6 +243,42 @@
    "arm": "Plain",
    "track": "vkc",
    "seal": "02aef4d75",
+   "dir": "vkc/run"
+  },
+  "b2-S1-20261210T1646": {
+   "arm": "+Spatial",
+   "track": "vkc",
+   "seal": "282cbfa6b",
+   "dir": "vkc/run"
+  },
+  "b1-Sx-20261210T1646": {
+   "arm": "+Spatial",
+   "track": "vkc",
+   "seal": "282cbfa6b",
+   "dir": "vkc/run"
+  },
+  "b1-S1b-20261210T1646": {
+   "arm": "+Spatial",
+   "track": "vkc",
+   "seal": "282cbfa6b",
+   "dir": "vkc/run"
+  },
+  "b1-Sxc-20261210T1646": {
+   "arm": "+Spatial",
+   "track": "vkc",
+   "seal": "282cbfa6b",
+   "dir": "vkc/run"
+  },
+  "b3-Sxb-20261210T1646": {
+   "arm": "+Spatial",
+   "track": "vkc",
+   "seal": "282cbfa6b",
+   "dir": "vkc/run"
+  },
+  "b2-S1c-20261210T1646": {
+   "arm": "+Spatial",
+   "track": "vkc",
+   "seal": "282cbfa6b",
    "dir": "vkc/run"
   }
  },
