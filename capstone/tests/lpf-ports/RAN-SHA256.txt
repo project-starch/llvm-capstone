@@ -1,0 +1,18 @@
+# sha256/16 of what ran (nested lane, 2026-12-11). Paths: <hdd> is the lab disk.
+ca954ce93f726b74  script build-natives.sh
+b437914ddd06f28b  script make-ovl.py
+f12f641c78d92ae1  script make-ovl-single.py
+8ed1fc2e748ad2fc  script build-payloads.sh
+4fb96654496ea387  script build-payloads2.sh
+ca97a4bbd1dbf7a9  script twin.sh
+e0ea50ff1048aab6  script twin2.sh
+bbefbad7228de96a  script check-images.py
+6712d2bce212a63b  native gcc-fix.strip.dom
+13015cd6834c35e2  native gcc-pool.strip.dom
+f4177e47e7f5dfbe  native gcc-stock.strip.dom
+2aeb893af5a2b2b4  native perl-heads.strip.dom
+ba409ffa4881319e  native perl-stock.strip.dom
+b287d65391df6d0b  fw_payload.bin CF-SC-LPF-gtrfix
+f24e6233b6c45f89  fw_payload.bin CF-SC-LPF-gtrpool
+e2d8a27ed0080cd4  fw_payload.bin CF-SC-LPF-ftsv
+64db3d95d0320883  fw_payload.bin CF-SC-LPF-gtr3st

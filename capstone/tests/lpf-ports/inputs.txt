@@ -1,0 +1,13 @@
+compiler <hdd>/capstone/llvm-parity/bin/clang
+clang version 22.0.0git (https://github.com/project-starch/llvm-capstone.git 97733274761e120a4e9ec5aad221f56ceca47dcc)
+4106814aaa02f9b958bd3fad89cd9ac4b4a9ad4d3d6f2d09081b48570430a2ff  <hdd>/capstone/perf/cclever/arms/LPF/sdk/capstone-cc
+d9721ef97b83a91ffc3e311bb4e84a1499acbfd25479943db9bb9d282b712e5c  <hdd>/capstone/perf/cclever/arms/LPF/sdk/sdk.json
+d000cc13e2c6e5686879316998aecf30740257fa076cfd155c9fd194bc2a0814  <hdd>/capstone/perf/cclever/arms/LPF/extra-flags
+335b499ce80e95825de7372f84b72064ca7293963f1cc7737dfe04f76b7ef6fe  <hdd>/capstone/nested/b5b2/ports/oneop-shim.h
+a502b2a6881ec94668fac19c67cdb03448dceafbc447bc5e00d499cd43ddd639  <hdd>/capstone/nested/b5b2/ports/inc/capstone/capability.h
+a00a47fc11b4b897b8efcbf134c83bcd53711a16957fe91514fa804ca1833c73  <hdd>/capstone/nested/b5b2/ports/inc/capstone/capability-slot.h
+f55e5096c47ee4af46b9cbab9eaf78d478bc0bf68d9aecca03f3be666cfae839  <hdd>/capstone/wt-nested/capstone/ports/spec-cpu2017/own-allocators/500.perlbench_r/port-sv-heads.py
+f5ccf26ef0580ea6b8832cc04f643a17b59d1b7064f2a4ff33e5cfd2ffe22879  <hdd>/capstone/wt-nested/capstone/ports/spec-cpu2017/own-allocators/500.perlbench_r/fix-lookup.py
+ddcfced576e9272d4122af4d901466b3d7b4e1fd80708be0e3504624f42000d2  <hdd>/capstone/wt-nested/capstone/ports/spec-cpu2017/own-allocators/500.perlbench_r/fix-lookup-pages.py
+ac09f51c8c3de700f55af2c5f2c28607147924dcf519af23598cb179c731fd2c  <hdd>/capstone/nested/gcc/pool/port-alloc-pool.py
+108b7a3b017b8785075a70face7780663d8a601a0221ac396612aa0c3f27573f  <hdd>/capstone/nested/gcc/pool/fix-stale.py

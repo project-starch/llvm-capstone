@@ -1,0 +1,96 @@
+--- a/502.gcc_r/alloc-pool.c
++++ b/502.gcc_r/alloc-pool.c
+@@ -24,6 +24,15 @@
+ #include "alloc-pool.h"
+ #include "hashtab.h"
+ 
++#ifdef GCC_CAPSTONE_POOL
++#include <capstone/capability.h>
++/* Capstone Sublet: every element a child lifetime of its block. The header in
++   front of each element keeps the block's own pointer (the parent) at the
++   element's address; the caller's pointer is the child, past the header. */
++#define POOL_LIFE_HEADER 16	/* one pointer; elements stay 16-byte aligned (align_eight) */
++#endif
++#line 26
++
+ #define align_eight(x) (((x+15) >> 4) << 4)	/* research build: pointer alignment */
+ 
+ /* The internal allocation object.  */
+@@ -145,6 +154,10 @@
+ 
+   /* Now align the size to a multiple of 4.  */
+   size = align_eight (size);
++#ifdef GCC_CAPSTONE_POOL
++  size += POOL_LIFE_HEADER;
++#endif
++#line 148
+ 
+ #ifdef ENABLE_CHECKING
+   /* Add the aligned size of ID.  */
+@@ -311,6 +324,20 @@
+   pool->returned_free_list = header->next;
+   pool->elts_free--;
+ 
++#ifdef GCC_CAPSTONE_POOL
++  {
++    /* header is the block's own pointer to the slot: hand the slot out as its
++       child, and keep the parent in the slot's header.  capstone_cap_derive
++       takes the child's start as an offset from the parent's base.  */
++    char *child = (char *) capstone_cap_derive (header,
++	__builtin_capstone_cap_get_cursor (header)
++	  - __builtin_capstone_cap_get_base (header), pool->elt_size);
++    *(void **) child = (void *) header;
++    return (void *) (child + POOL_LIFE_HEADER);
++  }
++#endif
++#line 313
++
+ #ifdef ENABLE_CHECKING
+   /* Set the ID for element.  */
+   ALLOCATION_OBJECT_PTR_FROM_USER_PTR (header)->id = pool->id;
+@@ -343,10 +370,22 @@
+   gcc_assert (pool->elts_free < pool->elts_allocated);
+ #endif
+ 
++#ifdef GCC_CAPSTONE_POOL
++  {
++    /* End the element's lifetime; the slot goes back through the block's
++       own pointer, kept in its header.  */
++    char *child = (char *) ptr - POOL_LIFE_HEADER;
++    void *block_ptr = *(void **) child;
++    capstone_cap_revoke_child (block_ptr, child);
++    header = (alloc_pool_list) block_ptr;
++  }
++#else
+   header = (alloc_pool_list) ptr;
++#endif
+   header->next = pool->returned_free_list;
+   pool->returned_free_list = header;
+   pool->elts_free++;
++#line 350
+ 
+ #ifdef GATHER_STATISTICS
+   desc->current -= pool->elt_size;
+--- a/502.gcc_r/df-scan.c
++++ b/502.gcc_r/df-scan.c
+@@ -1295,6 +1295,20 @@
+       df_insn_delete (NULL, uid);
+       df_insn_create_insn_record (insn);
+       DF_INSN_LUID (insn) = luid;
++      {
++	/* The refs collected by df_insn_refs_verify name the record that
++	   df_insn_delete just freed; name the new one.  */
++	struct df_insn_info *new_info = DF_INSN_INFO_GET (insn);
++	unsigned int stale_ix;
++	df_ref stale_ref;
++	for (stale_ix = 0; VEC_iterate (df_ref, collection_rec.def_vec, stale_ix, stale_ref); stale_ix++)
++	  DF_REF_INSN_INFO (stale_ref) = new_info;
++	for (stale_ix = 0; VEC_iterate (df_ref, collection_rec.use_vec, stale_ix, stale_ref); stale_ix++)
++	  DF_REF_INSN_INFO (stale_ref) = new_info;
++	for (stale_ix = 0; VEC_iterate (df_ref, collection_rec.eq_use_vec, stale_ix, stale_ref); stale_ix++)
++	  DF_REF_INSN_INFO (stale_ref) = new_info;
++      }
++#line 1298
+     }
+   else
+     {

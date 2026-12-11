@@ -1,0 +1,5 @@
+gtrpool: stage B5TL1F-502.gcc_r image gcc-fix 6712d2bce212a63b (stock f4177e47e7f5dfbe)
+gtrpool: stage B5TL1P-502.gcc_r image gcc-pool 13015cd6834c35e2 (stock f4177e47e7f5dfbe)
+gtrpool: order ['/stages/B5TL1-502.gcc_r', '/stages/B5TL1F-502.gcc_r', '/stages/B5TL1P-502.gcc_r']; bounds ['B5TL1-502.gcc_r 10800', 'B5TL1F-502.gcc_r 10800', 'B5TL1P-502.gcc_r 10800']; source overlay files unchanged apart from the two lists
+ftsv: stage B5TL1P-500.perlbench_r image perl-heads 2aeb893af5a2b2b4 (stock ba409ffa4881319e)
+ftsv: order ['/stages/B5TL1-500.perlbench_r', '/stages/B5TL1P-500.perlbench_r']; bounds ['B5TL1-500.perlbench_r 21600', 'B5TL1P-500.perlbench_r 21600']; source overlay files unchanged apart from the two lists

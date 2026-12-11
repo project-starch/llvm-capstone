@@ -1,0 +1,16 @@
+CF-SC-LPF-gtrfix: sha256 b287d65391df6d0b6f619a82ecec05f1847578cb51adc15271279b12b756f62f bytes 21662216 sstc=1; initramfs 471 members vs CF-SC-LPF-gtr 471: 1 differ or added, unexpected 0, removed 0
+   DIFFERS stages/B5TL1-502.gcc_r/stage/bin/native/cpugcc_r_base.native 6712d2bce212a63b (base f4177e47e7f5dfbe)
+CF-SC-LPF-gtrpool: sha256 f24e6233b6c45f8941feee294032b927fb72cef550d3ea3c88043895d3d4328e bytes 21662216 sstc=1; initramfs 471 members vs CF-SC-LPF-gtr 471: 1 differ or added, unexpected 0, removed 0
+   DIFFERS stages/B5TL1-502.gcc_r/stage/bin/native/cpugcc_r_base.native 13015cd6834c35e2 (base f4177e47e7f5dfbe)
+CF-SC-LPF-ftsv: sha256 e2d8a27ed0080cd42de6529ff90529c539bd9592b517f5d76191d2833f6a06f3 bytes 23759368 sstc=1; initramfs 1122 members vs CF-SC-LPF-ft 1113: 11 differ or added, unexpected 0, removed 0
+   DIFFERS stages.bound 0c4dd0275016b8e5 (base ccfccd95cc1fc085)
+   DIFFERS stages.order 43f257c717b57551 (base 555f776a5314237f)
+   ADDED   stages/B5TL1P-500.perlbench_r e3b0c44298fc1c14 (base -)
+   ADDED   stages/B5TL1P-500.perlbench_r/plan.json 44cca48763024a5f (base -)
+   ADDED   stages/B5TL1P-500.perlbench_r/stage e3b0c44298fc1c14 (base -)
+   ADDED   stages/B5TL1P-500.perlbench_r/stage/bin e3b0c44298fc1c14 (base -)
+   ADDED   stages/B5TL1P-500.perlbench_r/stage/bin/native e3b0c44298fc1c14 (base -)
+   ADDED   stages/B5TL1P-500.perlbench_r/stage/bin/native/perlbench_r_base.native 2aeb893af5a2b2b4 (base -)
+   ADDED   stages/B5TL1P-500.perlbench_r/stage/in 6147018af0e97a14 (base -)
+   ADDED   stages/B5TL1P-500.perlbench_r/stage/natperl 3ee04fc45ed030ea (base -)
+   ADDED   stages/B5TL1P-500.perlbench_r/stage/run.sh e919a8ac30e976a6 (base -)

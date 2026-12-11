@@ -12422,3 +12422,40 @@ not carry over to these overlays. Any later corpus budget should use this table 
 **What these readings are.** Each boot ran once (N=1), on one board, with each boot's ratio as one reading. They are
 Line B's board readings of the corpus beside its twin readings (parts 1 and 2). Juliet stays a twin reading, as
 registered, and PHP's board reading is nested-corpus's.
+
+## The own-allocator ports on the Optimized footing (2026-12-11; instruments and result lines in `tests/lpf-ports/`)
+
+### Build record and twin reading: perl sv-heads and gcc alloc-pool rebuilt on LPF natives (written 2026-12-12 00:46 host time (+08), 2026-12-11 16:46Z; asked by the runtime lane under runtime/b5b2-linux b9e787a6398d, b5b2-vkc Amendment 3)
+
+The runtime lane's board plan (Amendment 3, b9e787a6398d) adds the two SPEC ports that `\evalSpecOverheadBound` covers
+to the paper's "Optimized (Dec 11)" footing. That footing is VC4K-C: Full on vc4k e4040462f, timer (c) with the `_sstc`
+DTB, and the compiler lane's LPF natives. Each port is a stock/protected pair:
+- perl full test, P1 cbd14ff6b5c4, +5.28 %;
+- gcc train01, P1 86a4e1d6be04, +5.09 %.
+
+`tests/lpf-ports/README.md` holds the full record. In brief:
+
+- **Natives.** Each one recompiles LPF's own build tree with LPF's `compile.txt` and `link.txt`, i.e. its compiler and
+  every option.
+  - The two stock replays reproduce LPF's images byte for byte: perl `ba409ffa`, gcc `f4177e47`.
+  - perl-heads is `2aeb893a`: the P1 sources, `-DPERL_CAPSTONE_SUBLET`, the one-operand shim.
+  - gcc-fix is `6712d2bc`: P1's stock arm, the df-scan stale-use fix only.
+  - gcc-pool is `13015cd6`: P1's protected arm, `-DGCC_CAPSTONE_POOL` on alloc-pool.c.
+  - The object diffs isolate each change: gcc-fix differs from stock in `df-scan.o` only, and gcc-pool differs from
+    gcc-fix in `alloc-pool.o` only.
+- **Images.** Each is relinked exactly as lpfkit-sc made its base, and `check-images.py` checks it member by member.
+  - **CF-SC-LPF-gtrfix** (`b287d653…`) and **CF-SC-LPF-gtrpool** (`f24e6233…`) differ from CF-SC-LPF-gtr in the
+    native only. Both are 21,662,216 bytes.
+  - **CF-SC-LPF-ftsv** (`e2d8a27e…`, 23,759,368 bytes) runs LPF's stock perl stage, then the heads stage, in one boot.
+  - A one-boot gcc image does not fit the 26,000,000-byte kit cap. The three-stage build is 32,147,976 bytes.
+- **Twin (QEMU, CF auipcgp twin, fw-y, 962M): every written prediction held.**
+  - gtrfix and gtrpool PASS, specdiff 1/1.
+  - ftsv's two perl stages both MISS as LPF's stock twin did: specdiff 1/2, `makerand.out` `539d02dc` (= SPEC's),
+    `test.out` `d9e88cdc`, FT-READ-GATE PASS.
+  - Each perl stage takes one cause-28 fault at pc `0x3ff7c01528`, the stock read pc. The return address moves with
+    the relinked text: `0x3ff7c32908` for stock, `0x3ff7c32ad0` for heads.
+  - Result lines: `tests/lpf-ports/results-twin.txt`.
+- **What this is not.** It is not an overhead reading. The twin's seconds are QEMU times. The overheads come from
+  runtime's board rows, which the nested lane regrades when they land:
+  - gtr, gtrfix, gtrpool back to back on one board;
+  - then ftsv.

@@ -1,0 +1,73 @@
+# Twin result lines (nested lane, read 2026-12-11/12). Lines copied from the twin outputs; no raw console.
+## twin-ftsv.out
+NLPTWIN nlp-ftsv begin 2026-12-11T13:51:58Z
+NLPTWIN nlp-ftsv grade rc=1 B5B2-SPECCHAIN C=ok B5TL1-500.perlbench_r=MISS B5TL1P-500.perlbench_r=MISS done=yes
+NLPTWIN nlp-ftsv B5TL1-500.perlbench_r ft-read-gate rc=0 FT-READ-GATE PASS
+NLPTWIN nlp-ftsv B5TL1P-500.perlbench_r ft-read-gate rc=0 FT-READ-GATE PASS
+NLPTWIN nlp-ftsv rc=0 end 2026-12-11T15:55:02Z
+NLPTWIN-DONE
+## twin-gtr.out
+NLPTWIN nlp-gtrfix begin 2026-12-11T13:52:41Z
+NLPTWIN nlp-gtrfix grade rc=0 B5B2-SPECCHAIN C=ok B5TL1-502.gcc_r=PASS done=yes
+NLPTWIN nlp-gtrfix rc=0 end 2026-12-11T15:58:34Z
+NLPTWIN nlp-gtrpool begin 2026-12-11T15:58:34Z
+NLPTWIN nlp-gtrpool grade rc=0 B5B2-SPECCHAIN C=ok B5TL1-502.gcc_r=PASS done=yes
+NLPTWIN nlp-gtrpool rc=0 end 2026-12-11T16:44:50Z
+NLPTWIN-DONE
+## nlp-ftsv.grade.txt
+C AS PREDICTED: okTRAPTEST: control smoke.dom rc=7
+S B5TL1-500.perlbench_r MISS: QSTEP rc=0; read rc=1
+    READ 500.perlbench_r test capstone-lifetimes: 2/2 commands ended, rc!=0: 0, hashes 560, in-band 4, specdiff 1/2 PASS
+    run0: rc 0 50.35 s instret None cycles None entries None peak_pages None nodes None collections None (bench line NOT fresh)
+    run1: rc 0 1546.92 s instret None cycles None entries None peak_pages None nodes None collections None (bench line NOT fresh)
+S B5TL1P-500.perlbench_r MISS: QSTEP rc=0; read rc=1
+    READ 500.perlbench_r test capstone-lifetimes: 2/2 commands ended, rc!=0: 0, hashes 560, in-band 4, specdiff 1/2 PASS
+    run0: rc 0 51.2 s instret None cycles None entries None peak_pages None nodes None collections None (bench line NOT fresh)
+    run1: rc 0 1718.72 s instret None cycles None entries None peak_pages None nodes None collections None (bench line NOT fresh)
+B5B2-SPECCHAIN C=ok B5TL1-500.perlbench_r=MISS B5TL1P-500.perlbench_r=MISS done=yes
+## nlp-gtrfix.grade.txt
+C AS PREDICTED: okTRAPTEST: control smoke.dom rc=7
+S B5TL1-502.gcc_r PASS: QSTEP rc=0; read rc=0
+    READ 502.gcc_r train capstone-lifetimes: 1/1 commands ended, rc!=0: 0, hashes 5, in-band 3, specdiff 1/1 PASS
+    run0: rc 0 206.61 s instret None cycles None entries None peak_pages None nodes None collections None (bench line NOT fresh)
+B5B2-SPECCHAIN C=ok B5TL1-502.gcc_r=PASS done=yes
+## nlp-gtrpool.grade.txt
+C AS PREDICTED: okTRAPTEST: control smoke.dom rc=7
+S B5TL1-502.gcc_r PASS: QSTEP rc=0; read rc=0
+    READ 502.gcc_r train capstone-lifetimes: 1/1 commands ended, rc!=0: 0, hashes 5, in-band 3, specdiff 1/1 PASS
+    run0: rc 0 248.89 s instret None cycles None entries None peak_pages None nodes None collections None (bench line NOT fresh)
+B5B2-SPECCHAIN C=ok B5TL1-502.gcc_r=PASS done=yes
+## nlp-ftsv.B5TL1-500.perlbench_r.ft-read-gate.txt
+ok   results-ft.py rc=0
+ok   control smoke.dom rc=7
+ok   @@PSEL native rc=138
+ok   @@PSEL protected rc=138
+ok   @@PSEL protected = native
+ok   @@PSEL protected fails=0
+ok   makerand.out 539d02dc
+ok   test.out d9e88cdc
+FT-READ-GATE PASS
+## nlp-ftsv.B5TL1P-500.perlbench_r.ft-read-gate.txt
+ok   results-ft.py rc=0
+ok   control smoke.dom rc=7
+ok   @@PSEL native rc=138
+ok   @@PSEL protected rc=138
+ok   @@PSEL protected = native
+ok   @@PSEL protected fails=0
+ok   makerand.out 539d02dc
+ok   test.out d9e88cdc
+FT-READ-GATE PASS
+## fault lines (nlp-ftsv.grade.txt, fields cause/pc/address/pid/comm/ra; uptime gives the stage: B5TL1P began at 1615 s)
+dmesg [  235.971682] sublet: fault cause=28 pc=0x3ff7c01528 address=0x3ff7bfff58 pid=241 comm=.perl-native ra=0x3ff7c32908
+dmesg [ 1874.652060] sublet: fault cause=28 pc=0x3ff7c01528 address=0x3ff7bfff58 pid=1242 comm=.perl-native ra=0x3ff7c32ad0
+## per-stage output files (sha256/16, nlp-ftsv.grade/<stage>/files/capstone-lifetimes)
+e3b0c44298fc1c14 B5TL1-500.perlbench_r/files/capstone-lifetimes/makerand.err
+539d02dc10fabf70 B5TL1-500.perlbench_r/files/capstone-lifetimes/makerand.out
+94638056a9848704 B5TL1-500.perlbench_r/files/capstone-lifetimes/test.err
+d9e88cdc9c12ac02 B5TL1-500.perlbench_r/files/capstone-lifetimes/test.out
+2cb134c216e6f825 B5TL1-500.perlbench_r/files/capstone-lifetimes/test.out.mis
+e3b0c44298fc1c14 B5TL1P-500.perlbench_r/files/capstone-lifetimes/makerand.err
+539d02dc10fabf70 B5TL1P-500.perlbench_r/files/capstone-lifetimes/makerand.out
+94638056a9848704 B5TL1P-500.perlbench_r/files/capstone-lifetimes/test.err
+d9e88cdc9c12ac02 B5TL1P-500.perlbench_r/files/capstone-lifetimes/test.out
+2cb134c216e6f825 B5TL1P-500.perlbench_r/files/capstone-lifetimes/test.out.mis

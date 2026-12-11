@@ -1,0 +1,6 @@
+CF-SC-LPF-gtrpool rc=0 fw_payload.bin 64db3d95d0320883e210d64ee3b096e321ebaace7bd9bbd96be82e5bba8f0e39 bytes 32147976 keep=y fast-path-refs=2
+CF-SC-LPF-ftsv rc=0 kcf fw_payload.bin e2d8a27ed0080cd4 bytes 23759368 keep=y fast-path-refs=2 Image 2fa44d6da6f8fde6 text c63b02447a9b572c head 410d6f36805be3e7
+PAYLOADS-DONE
+CF-SC-LPF-gtrfix rc=0 fw_payload.bin b287d65391df6d0b6f619a82ecec05f1847578cb51adc15271279b12b756f62f bytes 21662216 keep=y fast-path-refs=2
+CF-SC-LPF-gtrpool rc=0 fw_payload.bin f24e6233b6c45f8941feee294032b927fb72cef550d3ea3c88043895d3d4328e bytes 21662216 keep=y fast-path-refs=2
+PAYLOADS2-DONE

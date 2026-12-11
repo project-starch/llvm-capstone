@@ -1,0 +1,407 @@
+--- a/500.perlbench_r/gv.h
++++ b/500.perlbench_r/gv.h
+@@ -113,8 +113,8 @@
+  (                                        \
+      (gv)                                  \
+   && (                                      \
+-         SvTYPE((const SV*)(gv)) == SVt_PVGV \
+-      || SvTYPE((const SV*)(gv)) == SVt_PVLV  \
++         SvTYPE_MAYBE_FREED((const SV*)(gv)) == SVt_PVGV \
++      || SvTYPE_MAYBE_FREED((const SV*)(gv)) == SVt_PVLV  \
+      )                                         \
+   && GvGP(gv)                                   \
+    ? GvIOp(gv)                                   \
+--- a/500.perlbench_r/pad.c
++++ b/500.perlbench_r/pad.c
+@@ -1817,8 +1817,16 @@
+ 
+ #ifndef USE_PAD_RESET
+     sv = PL_curpad[po];
++#ifdef PERL_CAPSTONE_SUBLET
++    if (sv && sv != &PL_sv_undef) {
++	SV *const pad_head = Perl_sv_arena_head(sv);
++	if (!SvPADMY(pad_head))
++	    SvFLAGS(pad_head) &= ~SVs_PADTMP;
++    }
++#else
+     if (sv && sv != &PL_sv_undef && !SvPADMY(sv))
+ 	SvFLAGS(sv) &= ~SVs_PADTMP;
++#endif
+ 
+     if ((I32)po < PL_padix)
+ 	PL_padix = po - 1;
+--- a/500.perlbench_r/pp.c
++++ b/500.perlbench_r/pp.c
+@@ -242,7 +242,7 @@
+ 		    if (cUNOP->op_targ) {
+ 			SV * const namesv = PAD_SV(cUNOP->op_targ);
+ 			HV *stash = CopSTASH(PL_curcop);
+-			if (SvTYPE(stash) != SVt_PVHV) stash = NULL;
++			if (SvTYPE_MAYBE_FREED(stash) != SVt_PVHV) stash = NULL;
+ 			gv = MUTABLE_GV(newSV(0));
+ 			gv_init_sv(gv, stash, namesv, 0);
+ 		    }
+@@ -611,7 +611,7 @@
+     {
+       curstash:
+ 	stash = CopSTASH(PL_curcop);
+-	if (SvTYPE(stash) != SVt_PVHV)
++	if (SvTYPE_MAYBE_FREED(stash) != SVt_PVHV)
+ 	    Perl_croak(aTHX_ "Attempt to bless into a freed package");
+     }
+     else {
+@@ -6506,7 +6506,7 @@
+ {
+     dSP;
+     dTOPss;
+-    SETs(sv_2mortal((SV *)newCONSTSUB(SvTYPE(CopSTASH(PL_curcop))==SVt_PVHV
++    SETs(sv_2mortal((SV *)newCONSTSUB(SvTYPE_MAYBE_FREED(CopSTASH(PL_curcop))==SVt_PVHV
+ 					? CopSTASH(PL_curcop)
+ 					: NULL,
+ 				      NULL, SvREFCNT_inc_simple_NN(sv))));
+--- a/500.perlbench_r/pp_ctl.c
++++ b/500.perlbench_r/pp_ctl.c
+@@ -1804,7 +1804,7 @@
+ 
+     DEBUG_CX("CALLER");
+     assert(CopSTASH(cx->blk_oldcop));
+-    stash_hek = SvTYPE(CopSTASH(cx->blk_oldcop)) == SVt_PVHV
++    stash_hek = SvTYPE_MAYBE_FREED(CopSTASH(cx->blk_oldcop)) == SVt_PVHV
+       ? HvNAME_HEK((HV*)CopSTASH(cx->blk_oldcop))
+       : NULL;
+     if (gimme != G_ARRAY) {
+@@ -3418,7 +3418,7 @@
+     if (CopSTASH_ne(PL_curcop, PL_curstash)) {
+ 	SAVEGENERICSV(PL_curstash);
+ 	PL_curstash = (HV *)CopSTASH(PL_curcop);
+-	if (SvTYPE(PL_curstash) != SVt_PVHV) PL_curstash = NULL;
++	if (SvTYPE_MAYBE_FREED(PL_curstash) != SVt_PVHV) PL_curstash = NULL;
+ 	else SvREFCNT_inc_simple_void(PL_curstash);
+     }
+     /* XXX:ajgo do we really need to alloc an AV for begin/checkunit */
+--- a/500.perlbench_r/pp_hot.c
++++ b/500.perlbench_r/pp_hot.c
+@@ -1090,7 +1090,11 @@
+ 	    i = 0;
+ 	    while (relem <= lastrelem) {	/* gobble up all the rest */
+ 		SV **didstore;
++#ifdef PERL_CAPSTONE_SUBLET
++		if (LIKELY(*relem) && !SvIS_FREED(*relem))
++#else
+ 		if (LIKELY(*relem))
++#endif
+ 		    SvGETMAGIC(*relem); /* before newSV, in case it dies */
+ 		if (LIKELY(!alias)) {
+ 		    sv = newSV(0);
+--- a/500.perlbench_r/sv.c
++++ b/500.perlbench_r/sv.c
+@@ -276,6 +276,192 @@
+  * there may be dangling pointers to it. The last thing we want in that
+  * case is for it to be reused. */
+ 
++#ifdef PERL_CAPSTONE_SUBLET
++#include <capstone/capability.h>
++
++/* Capstone Sublet: every SV head is a child lifetime of its arena, bounded to
++   the head (CDERIVE), and revoked when the head is freed (CREVOKE), so every
++   copy of a freed SV* is dead before the head is handed out again.
++
++   An arena is one Newx block: upstream's PERL_ARENA_SIZE of heads, then the
++   child each head was handed out as (NULL while free). The arena's own first
++   slot, which is not an SV, keeps the arena's lifetime in its sv_u. The free
++   list holds the arena's own pointers, as does everything below that works on
++   a head by address. */
++#define SV_ARENA_HEADS		(PERL_ARENA_SIZE / sizeof(SV) - 1)
++#define SV_ARENA_LIFE(sva)	((void *)(sva)->sv_u.svu_rv)
++#define SV_ARENA_ISSUED(sva)	((SV **)((char *)(sva) + PERL_ARENA_SIZE))
++
++static SV *sv_arena_last;	/* the arena found last; most lookups repeat it */
++
++/* fix-lookup-pages.py: per 4 KiB page (address >> 12, modulo the size), the arenas whose heads overlap the page; an
++   entry is a hint, verified on every hit. */
++#define SV_ARENA_PAGE		4096
++#define SV_ARENA_TABLE		2048
++static SV *sv_arena_table[SV_ARENA_TABLE][2];
++#define SV_ARENA_SLOT(addr)	(((addr) / SV_ARENA_PAGE) & (SV_ARENA_TABLE - 1))
++#define SV_ARENA_HOLDS(sva, sv)	(PTR2UV(sv) - PTR2UV((sva) + 1) < SV_ARENA_HEADS * sizeof(SV))
++
++/* Enter SVA in the slots of the pages its heads overlap, keeping each slot's other entry if it is another arena's. */
++static void
++S_sv_arena_table_put(SV *sva)
++{
++    const UV first = PTR2UV(sva + 1), last = PTR2UV(sva + 1) + SV_ARENA_HEADS * sizeof(SV) - 1;
++    UV page;
++    for (page = first / SV_ARENA_PAGE; page <= last / SV_ARENA_PAGE; page++) {
++        SV **slot = sv_arena_table[page & (SV_ARENA_TABLE - 1)];
++        if (slot[0] == sva || slot[1] == sva)
++            continue;
++        slot[1] = slot[0];
++        slot[0] = sva;
++    }
++}
++
++/* Every arena, sorted by address. A lookup searches this array and reads no
++   arena: walking PL_sv_arenaroot instead costs one load through each arena,
++   and each arena is a heap object with a lifetime of its own. */
++static SV **sv_arena_index;
++static size_t sv_arena_count, sv_arena_cap;
++
++/* Enter a new arena in the index. Perl_more_sv is the only caller, and the
++   only place that adds an arena. */
++static void
++S_sv_arena_register(SV *sva)
++{
++    size_t lo = 0, hi = sv_arena_count;
++    if (sv_arena_count == sv_arena_cap) {
++        sv_arena_cap = sv_arena_cap ? sv_arena_cap * 2 : 64;
++        Renew(sv_arena_index, sv_arena_cap, SV *);
++    }
++    while (lo < hi) {
++        const size_t mid = lo + (hi - lo) / 2;
++        if (PTR2UV(sv_arena_index[mid]) < PTR2UV(sva))
++            lo = mid + 1;
++        else
++            hi = mid;
++    }
++    Move(sv_arena_index + lo, sv_arena_index + lo + 1, sv_arena_count - lo, SV *);
++    sv_arena_index[lo] = sva;
++    sv_arena_count++;
++    S_sv_arena_table_put(sva);
++}
++
++/* The arena holding the head at sv's address, or NULL, when the table does not know it: the one-entry cache, then
++   the binary search, which refills the table. sv is never read. */
++static SV *
++S_sv_arena_of_slow(const SV *sv)
++{
++    SV *sva = sv_arena_last;
++    size_t lo = 0, hi = sv_arena_count;
++    if (sva && PTR2UV(sv) - PTR2UV(sva + 1) < SV_ARENA_HEADS * sizeof(SV))
++        return sva;
++    /* the last arena that starts at or below sv */
++    while (lo < hi) {
++        const size_t mid = lo + (hi - lo) / 2;
++        if (PTR2UV(sv_arena_index[mid]) <= PTR2UV(sv))
++            lo = mid + 1;
++        else
++            hi = mid;
++    }
++    if (lo == 0)
++        return NULL;
++    sva = sv_arena_index[lo - 1];
++    if (PTR2UV(sv) - PTR2UV(sva + 1) < SV_ARENA_HEADS * sizeof(SV)) {
++        S_sv_arena_table_put(sva);
++        return sv_arena_last = sva;
++    }
++    return NULL;
++}
++
++/* The arena holding the head at sv's address, or NULL: the two entries of sv's page, each verified, else the slow
++   path. sv is never read. */
++static inline __attribute__((always_inline)) SV *
++S_sv_arena_of(const SV *sv)
++{
++    SV *const *const slot = sv_arena_table[SV_ARENA_SLOT(PTR2UV(sv))];
++    if (LIKELY(slot[0] && SV_ARENA_HOLDS(slot[0], sv)))
++        return slot[0];
++    if (slot[1] && SV_ARENA_HOLDS(slot[1], sv))
++        return slot[1];
++    return S_sv_arena_of_slow(sv);
++}
++
++/* The arena's own pointer to the head at sv's address; sv itself for an SV
++   that no arena holds (the immortals). */
++static inline __attribute__((always_inline)) SV *
++S_sv_arena_head_inline(const SV *sv)
++{
++    SV *const sva = S_sv_arena_of(sv);
++    return sva ? sva + 1 + (PTR2UV(sv) - PTR2UV(sva + 1)) / sizeof(SV)
++               : (SV *)sv;
++}
++
++SV *
++Perl_sv_arena_head(const SV *sv)
++{
++    return S_sv_arena_head_inline(sv);
++}
++/* sv.c's own uses below this point take the inline copy. */
++#define Perl_sv_arena_head(sv) S_sv_arena_head_inline(sv)
++
++/* Hand out the free head sv, the arena's own pointer, as its child. */
++static SV *
++S_sv_arena_issue(SV *sv)
++{
++    SV *const sva = S_sv_arena_of(sv);
++    void *const life = SV_ARENA_LIFE(sva);
++    SV *const child = (SV *)capstone_cap_derive(life,
++        PTR2UV(sv) - __builtin_capstone_cap_get_base(life), sizeof(SV));
++    SV_ARENA_ISSUED(sva)[sv - (sva + 1)] = child;
++    return child;
++}
++
++/* End the lifetime of the head at p's address and return the arena's own
++   pointer to it. An SVf_BREAK head is kept: upstream keeps it off the free
++   list because pointers to it are expected to outlive it. */
++static SV *
++S_sv_arena_retire(SV *p)
++{
++    SV *const sva = S_sv_arena_of(p);
++    SV *head;
++    SV **issued;
++    if (!sva)
++        return p;
++    head = sva + 1 + (PTR2UV(p) - PTR2UV(sva + 1)) / sizeof(SV);
++    issued = &SV_ARENA_ISSUED(sva)[head - (sva + 1)];
++    if (*issued && !(SvFLAGS(head) & SVf_BREAK)) {
++        capstone_cap_revoke_child(SV_ARENA_LIFE(sva), *issued);
++        *issued = NULL;
++    }
++    return head;
++}
++
++#define plant_SV(p0) \
++    STMT_START {					\
++	SV *const plant_p = S_sv_arena_retire(p0);		\
++	const U32 old_flags = SvFLAGS(plant_p);			\
++	MEM_LOG_DEL_SV(plant_p, __FILE__, __LINE__, FUNCTION__);  \
++	DEBUG_SV_SERIAL(plant_p);				\
++	FREE_SV_DEBUG_FILE(plant_p);				\
++	POISON_SV_HEAD(plant_p);				\
++	SvFLAGS(plant_p) = SVTYPEMASK;			\
++	if (!(old_flags & SVf_BREAK)) {		\
++	    SvARENA_CHAIN_SET(plant_p, PL_sv_root);	\
++	    PL_sv_root = (plant_p);				\
++	}						\
++	--PL_sv_count;					\
++    } STMT_END
++
++/* The free list holds the arena's own pointers; the head is handed out as a
++   child lifetime of its arena, bounded to it. */
++#define uproot_SV(p) \
++    STMT_START {					\
++	(p) = PL_sv_root;				\
++	PL_sv_root = MUTABLE_SV(SvARENA_CHAIN(p));		\
++	++PL_sv_count;					\
++	(p) = S_sv_arena_issue(p);			\
++    } STMT_END
++#else
+ #define plant_SV(p) \
+     STMT_START {					\
+ 	const U32 old_flags = SvFLAGS(p);			\
+@@ -297,6 +483,7 @@
+ 	PL_sv_root = MUTABLE_SV(SvARENA_CHAIN(p));		\
+ 	++PL_sv_count;					\
+     } STMT_END
++#endif
+ 
+ 
+ /* make some more SVs by adding another arena */
+@@ -306,8 +493,18 @@
+ {
+     SV* sv;
+     char *chunk;                /* must use New here to match call to */
++#ifdef PERL_CAPSTONE_SUBLET
++    /* The heads, then the child each was handed out as (above plant_SV). */
++    Newxz(chunk, PERL_ARENA_SIZE + SV_ARENA_HEADS * sizeof(SV *), char);
++    sv_add_arena(chunk, PERL_ARENA_SIZE, 0);
++    S_sv_arena_register((SV *)chunk);
++    ((SV *)chunk)->sv_u.svu_rv = (SV *)capstone_cap_derive(chunk,
++        __builtin_capstone_cap_get_cursor(chunk)
++            - __builtin_capstone_cap_get_base(chunk), PERL_ARENA_SIZE);
++#else
+     Newx(chunk,PERL_ARENA_SIZE,char);  /* Safefree() in sv_free_arenas() */
+     sv_add_arena(chunk, PERL_ARENA_SIZE, 0);
++#endif
+     uproot_SV(sv);
+     return sv;
+ }
+@@ -795,6 +992,13 @@
+ 
+     PL_sv_arenaroot = 0;
+     PL_sv_root = 0;
++#ifdef PERL_CAPSTONE_SUBLET
++    sv_arena_last = NULL;
++    Safefree(sv_arena_index);
++    sv_arena_index = NULL;
++    sv_arena_count = sv_arena_cap = 0;
++    memset(sv_arena_table, 0, sizeof(sv_arena_table));
++#endif
+ }
+ 
+ /*
+@@ -3900,6 +4104,9 @@
+ {
+     I32 mro_changes = 0; /* 1 = method, 2 = isa, 3 = recursive isa */
+     HV *old_stash = NULL;
++#ifdef PERL_CAPSTONE_SUBLET
++    bool sstr_has_av = FALSE;
++#endif
+ 
+     PERL_ARGS_ASSERT_GLOB_ASSIGN_GLOB;
+ 
+@@ -3986,10 +4193,20 @@
+     gp_free(MUTABLE_GV(dstr));
+     GvINTRO_off(dstr);		/* one-shot flag */
+     GvGP_set(dstr, gp_ref(GvGP(sstr)));
++#ifdef PERL_CAPSTONE_SUBLET
++    {
++	const bool sstr_tainted = cBOOL(SvTAINTED(sstr));
++	sstr_has_av = cBOOL(GvAV((const GV *)sstr));
++	LEAVE;
++	if (sstr_tainted)
++	    SvTAINT(dstr);
++    }
++#else
+     LEAVE;
+ 
+     if (SvTAINTED(sstr))
+ 	SvTAINT(dstr);
++#endif
+     if (GvIMPORTED(dstr) != GVf_IMPORTED
+ 	&& CopSTASH_ne(PL_curcop, GvSTASH(dstr)))
+ 	{
+@@ -3997,7 +4214,11 @@
+ 	}
+     GvMULTI_on(dstr);
+     if(mro_changes == 2) {
++#ifdef PERL_CAPSTONE_SUBLET
++      if (sstr_has_av) {
++#else
+       if (GvAV((const GV *)sstr)) {
++#endif
+ 	MAGIC *mg;
+ 	SV * const sref = (SV *)GvAV((const GV *)dstr);
+ 	if (SvSMAGICAL(sref) && (mg = mg_find(sref, PERL_MAGIC_isa))) {
+@@ -9604,7 +9825,7 @@
+     char todo[PERL_UCHAR_MAX+1];
+     const char *send;
+ 
+-    if (!stash || SvTYPE(stash) != SVt_PVHV)
++    if (!stash || SvTYPE_MAYBE_FREED(stash) != SVt_PVHV)
+ 	return;
+ 
+     if (!s) {		/* reset ?? searches */
+--- a/500.perlbench_r/sv.h
++++ b/500.perlbench_r/sv.h
+@@ -349,7 +349,21 @@
+ /* Sadly there are some parts of the core that have pointers to already-freed
+    SV heads, and rely on being able to tell that they are now free. So mark
+    them all by using a consistent macro.  */
++#ifdef PERL_CAPSTONE_SUBLET
++/* Capstone Sublet (sv.c): each head is a child lifetime of its arena, revoked
++   when the head is freed. A pointer that may be stale is therefore not read
++   through: the arena's own pointer to the same head is. */
++#  if defined(MULTIPLICITY)
++#    error "PERL_CAPSTONE_SUBLET supports one interpreter (no MULTIPLICITY)"
++#  endif
++extern SV *Perl_sv_arena_head(const SV *sv);
++#  define SvIS_FREED(sv) \
++    UNLIKELY((Perl_sv_arena_head((const SV *)(sv))->sv_flags == SVTYPEMASK))
++#  define SvTYPE_MAYBE_FREED(sv)	SvTYPE(Perl_sv_arena_head((const SV *)(sv)))
++#else
+ #define SvIS_FREED(sv)	UNLIKELY(((sv)->sv_flags == SVTYPEMASK))
++#  define SvTYPE_MAYBE_FREED(sv)	SvTYPE(sv)
++#endif
+ 
+ /* this is defined in this peculiar way to avoid compiler warnings.
+  * See the <p5p message-id, redacted in this copy> thread in p5p */
