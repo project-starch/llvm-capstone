@@ -147,3 +147,22 @@ The session order changes so that each stage has one Full and one Plain reading 
   Board-constant pairs, as the Run section has them, arrive with the repeats. The table states N and the boards behind
   every cell.
 - The displaced kf2 and lpd sessions follow as before.
+
+## Amendment 2 (runtime lane, 2026-12-11 21:45 SGT, before any +Spatial boot): +Spatial N = 1 first
+
+The lead asked for +Spatial under Optimized urgently, N = 1, at the highest priority, for the paper's +Spatial
+column and its temporal-protection numbers (Full over +Spatial). The sessions are inserted ahead of the queued repeats:
+
+| board | inserted | after | then (unchanged order) |
+|---|---|---|---|
+| 2 | **S1** (g4mk ft gtr g1b g2i) | P1 (running) | F1, Fx, lpd p2 |
+| 1 | **Sx** (x264) | P1 (running) | Px, kf2, lpd p1, p2 |
+
+- **Arm.** +Spatial = nb-spatial 282cbfa6b with lpfkit-sc's CS-SC-LPF images (rows above), the same (c) DTB, the same
+  graders and gates as Full (orch-vkc.sh ARM=S).
+- **Dry run.** dry-run-S.txt: stubbed S1 and Sx sessions on the Full dry consoles.
+- **Reading.** +Spatial/Plain per stage. Full/+Spatial (the temporal cost) is computed from the Full means of this kit;
+  the +Spatial reading is N = 1.
+- **Predictions (before any +Spatial boot).**
+  - Each +Spatial/Plain is at or below Baseline's +Spatial/Plain on the same stage.
+  - Full/+Spatial: mcf in [1.00, 1.06], perlbench in [0.99, 1.03], gcc in [0.99, 1.03], the other five within ±0.5 %.
