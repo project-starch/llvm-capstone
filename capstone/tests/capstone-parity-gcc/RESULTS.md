@@ -110,6 +110,8 @@ are the model's 16-entry figures. Whether they matter in cycles is unmeasured.
 - **sppar.py:** executed-class counts from a mixpc profile, decoded with llvm-objdump. It takes the directory of the
   mixpc profile reader (`pcfunc_lib.py`) and an LLVM bin directory as arguments.
 - **remdiff.py:** per-caller inline-decision diff between two remark directories.
+- **attr.py:** executed instructions attributed to one ELF from a mixpcw profile (by address and bytes); takes the
+  `pcfunc_lib.py` directory as its first argument.
 
 ## perl (Amendment 2): LPF against LPC
 
@@ -216,3 +218,40 @@ equal. So the replay covers their software.
 | all 12 kit images pass | 12 of 12 | held |
 
 **Does not establish:** cycles on any stage but gcc train01, which runtime measured on silicon (LPF at 0.98819 of LPC).
+
+## x264's run-phase instructions on the twin (Amendment 4)
+
+Four boots, one per arm, under the QEMU lock, 2026-12-11 21:30 to 2026-12-12 03:38 SGT. Every boot reads `@@QSTEP-END rc=0`
+and `@@SPEC-END 1 run … rc=0`. The count is `attr.py` over each boot's mixpcw profile, with the image's own x264 ELF.
+
+| arm | native | x264 instructions | / PLM |
+|---|---|---:|---:|
+| LPF | aa5c71fecc5e9a21 | 506,545,804,266 | 0.99047 |
+| D7 (Dec-7 lp64) | 0dcbce43a7be0d65 | 506,602,146,926 | 0.99058 |
+| LPD (lp64d, no parity options) | 67f48b1da3939c26 | 506,608,373,206 | 0.99059 |
+| PLM | fe7092b29993f6e5 | 511,420,539,080 | 1 |
+
+LPF/LPD −0.012 %, LPD/D7 +0.001 %, LPF/D7 −0.011 %. The Full native executes 0.95 % fewer x264 instructions than Plain's, and
+it did so on Dec-7 as well: the run-phase count barely moved between Dec-7 and LPF.
+
+**Attribution.** In each Capstone window, 1,396 instructions are not x264's (smoke.dom). Plain's window also holds the gen
+command: 24,049,704,998 instructions match ldecod only, 482,864 match both ELFs at the same address (0.00009 % of x264's
+count), and 1,098 match neither. With a wrong ELF the script exits 1.
+
+**Outputs** (outcmp): LPF, LPD and D7 are SAME. LPF against PLM is DIFFERENT, in `log.dec` only, the gen command's ldecod
+log. Every x264 output is identical on all four: `BuckBunny_New.264`, the five `frame_*.yuv`, and the run's `.err` and `.out`.
+`log.dec` already took both hashes on Capstone boots: a6d82ed5 on lp64dkit's lpd-CF-x264w grading, f05197f0 on lpfkit's
+lpf-CF-x264w.
+
+**Predictions, graded:**
+
+| prediction | reading | verdict |
+|---|---|---|
+| LPF/PLM between 0.97 and 1.03 | 0.9905 | held |
+| LPF within ±0.5 % of LPD | −0.012 % | held |
+| LPD within ±1 % of D7 | +0.001 % | held |
+| ambiguous Plain instructions under 0.1 % | 0.00009 % | held |
+| outputs SAME across the four | SAME except Plain's `log.dec`, a gen-phase file that varies between Capstone boots | failed as written; no x264 output differs |
+
+**Does not establish:** cycles, or why silicon moved from 1.009 (Dec-7) to 0.9993 (VC4K-C). The instruction count does not
+account for that move.
