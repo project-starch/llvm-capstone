@@ -1,0 +1,253 @@
+{
+ "_doc": [
+  "Sessions gen-table.py reads from $CAPSTONE_HDD/b5b2linux. Keys are EXACT session names (the part before -NN-<image>);",
+  "there is no glob, so a dry run, an aborted attempt or a withdrawn orch log can never be picked up by prefix.",
+  "Add each nb-* session here when it is armed: arm is Full | +Spatial | Plain, track is gap | nb.",
+  "The campaign track is not a session list: it is references.json's copied means.",
+  "watch_prefixes: sessions under b5b2linux that start with one of these and have grade files, but are not listed",
+  "below, are reported in table.md as UNCONFIGURED, so a new session is never silently left out."
+ ],
+ "tracks": {
+  "campaign": {
+   "label": "Line B campaign",
+   "plain_from": "references",
+   "variant_order": [
+    "a"
+   ],
+   "seals": "Full b42c8c644, +Spatial 14f2ef81a, Plain 8db8f9cda"
+  },
+  "gap": {
+   "label": "gap seals",
+   "plain_from": "campaign",
+   "variant_order": [
+    "b",
+    "a"
+   ],
+   "seals": "Full 8cce17865, +Spatial 56a2b305f; Plain = the campaign's Plain means (no Plain gap seal)"
+  },
+  "nb": {
+   "label": "nb seals",
+   "plain_from": "nb",
+   "variant_order": [
+    "b",
+    "a"
+   ],
+   "seals": "Full nb-full 8b8bb0ae8, +Spatial nb-spatial 282cbfa6b, Plain nb-plain 02aef4d75; Plain = nb-plain captures only"
+  },
+  "vkc": {
+   "label": "VC4K-C",
+   "plain_from": "vkc",
+   "variant_order": [
+    "c"
+   ],
+   "seals": "Full vc4k e4040462f (lp64d parity natives), Plain nb-plain 02aef4d75; both timer (c)"
+  }
+ },
+ "watch_prefixes": [
+  "gbF",
+  "gbS",
+  "nb",
+  "nf",
+  "ns",
+  "np"
+ ],
+ "ignore_sessions": [
+  "gbF-b1-20261203T1427",
+  "gbS-b2-20261203T1427",
+  "gbS-b2-20261203T1628",
+  "nb-dry-20261204"
+ ],
+ "sessions": {
+  "gbF-b1-20261203T1628": {
+   "arm": "Full",
+   "seal": "8cce17865",
+   "track": "gap"
+  },
+  "gbF2-b3-20261204T0422": {
+   "arm": "Full",
+   "seal": "8cce17865",
+   "track": "gap"
+  },
+  "gbS2-b2-20261203T1712": {
+   "arm": "+Spatial",
+   "seal": "56a2b305f",
+   "track": "gap"
+  },
+  "gbS3-b1-20261204T0653": {
+   "arm": "+Spatial",
+   "seal": "56a2b305f",
+   "track": "gap"
+  },
+  "nbpP1-b1-20261204T0906": {
+   "arm": "Plain",
+   "seal": "02aef4d75",
+   "track": "nb"
+  },
+  "npP2-b3-20261204T1112": {
+   "arm": "Plain",
+   "seal": "02aef4d75",
+   "track": "nb"
+  },
+  "nfP1-b3-20261204T1112": {
+   "arm": "Full",
+   "seal": "8b8bb0ae8",
+   "track": "nb"
+  },
+  "nfP2-b1-20261204T1112": {
+   "arm": "Full",
+   "seal": "8b8bb0ae8",
+   "track": "nb"
+  },
+  "nsP1-b2-20261204T1112": {
+   "arm": "+Spatial",
+   "seal": "282cbfa6b",
+   "track": "nb"
+  },
+  "nsP2-b2-20261204T1112": {
+   "arm": "+Spatial",
+   "seal": "282cbfa6b",
+   "track": "nb"
+  },
+  "nfP3-b1-20261204T2014": {
+   "arm": "Full",
+   "seal": "8b8bb0ae8",
+   "track": "nb"
+  },
+  "npP3-b3-20261204T2014": {
+   "arm": "Plain",
+   "seal": "02aef4d75",
+   "track": "nb"
+  },
+  "nsP3-b2-20261204T2014": {
+   "arm": "+Spatial",
+   "seal": "282cbfa6b",
+   "track": "nb"
+  },
+  "npP4-b3-20261205T1635": {
+   "arm": "Plain",
+   "seal": "02aef4d75",
+   "track": "nb"
+  },
+  "nsP4-b2-20261205T1635": {
+   "arm": "+Spatial",
+   "seal": "282cbfa6b",
+   "track": "nb"
+  },
+  "nfP4-b1-20261205T1635": {
+   "arm": "Full",
+   "seal": "8b8bb0ae8",
+   "track": "nb"
+  },
+  "nfP5-b3-20261206T0210": {
+   "arm": "Full",
+   "seal": "8b8bb0ae8",
+   "track": "nb"
+  },
+  "npP6-b3-20261206T0226": {
+   "arm": "Plain",
+   "seal": "02aef4d75",
+   "track": "nb"
+  },
+  "nfP6-b1-20261206T0226": {
+   "arm": "Full",
+   "seal": "8b8bb0ae8",
+   "track": "nb"
+  },
+  "nsP6-b2-20261206T0226": {
+   "arm": "+Spatial",
+   "seal": "282cbfa6b",
+   "track": "nb"
+  },
+  "npP7-b3-20261206T1217": {
+   "arm": "Plain",
+   "seal": "02aef4d75",
+   "track": "nb"
+  },
+  "nfP7-b1-20261206T1217": {
+   "arm": "Full",
+   "seal": "8b8bb0ae8",
+   "track": "nb"
+  },
+  "nsP7-b2-20261206T1217": {
+   "arm": "+Spatial",
+   "seal": "282cbfa6b",
+   "track": "nb"
+  },
+  "b1-F1-20261210T1646": {
+   "arm": "Full",
+   "track": "vkc",
+   "seal": "e4040462f",
+   "dir": "vkc/run"
+  },
+  "b1-Fx-20261210T1646": {
+   "arm": "Full",
+   "track": "vkc",
+   "seal": "e4040462f",
+   "dir": "vkc/run"
+  },
+  "b1-P1-20261210T1646": {
+   "arm": "Plain",
+   "track": "vkc",
+   "seal": "02aef4d75",
+   "dir": "vkc/run"
+  },
+  "b1-Px-20261210T1646": {
+   "arm": "Plain",
+   "track": "vkc",
+   "seal": "02aef4d75",
+   "dir": "vkc/run"
+  },
+  "b2-F1-20261210T1646": {
+   "arm": "Full",
+   "track": "vkc",
+   "seal": "e4040462f",
+   "dir": "vkc/run"
+  },
+  "b2-Fx-20261210T1646": {
+   "arm": "Full",
+   "track": "vkc",
+   "seal": "e4040462f",
+   "dir": "vkc/run"
+  },
+  "b2-P1-20261210T1646": {
+   "arm": "Plain",
+   "track": "vkc",
+   "seal": "02aef4d75",
+   "dir": "vkc/run"
+  },
+  "b2-Px-20261210T1646": {
+   "arm": "Plain",
+   "track": "vkc",
+   "seal": "02aef4d75",
+   "dir": "vkc/run"
+  },
+  "b3-F1-20261210T1646": {
+   "arm": "Full",
+   "track": "vkc",
+   "seal": "e4040462f",
+   "dir": "vkc/run"
+  },
+  "b3-Fx-20261210T1646": {
+   "arm": "Full",
+   "track": "vkc",
+   "seal": "e4040462f",
+   "dir": "vkc/run"
+  },
+  "b3-P1-20261210T1646": {
+   "arm": "Plain",
+   "track": "vkc",
+   "seal": "02aef4d75",
+   "dir": "vkc/run"
+  },
+  "b3-Px-20261210T1646": {
+   "arm": "Plain",
+   "track": "vkc",
+   "seal": "02aef4d75",
+   "dir": "vkc/run"
+  }
+ },
+ "_doc_vkc": [
+  "VC4K-C track (b5b2-vkc-2026-12-10): sessions under $CAPSTONE_HDD/vkc/run; Full = vc4k e4040462f + CF-SC-LPF images (variant c),",
+  "Plain = nb-plain 02aef4d75 + PLM-SC images, both timer (c). +Spatial is added by an amendment."
+ ]
+}
