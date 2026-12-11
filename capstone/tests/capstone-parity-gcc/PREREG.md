@@ -189,3 +189,35 @@ differs (fpga-final against fpga-final-spatial).
 - LPCA against LP64DA perl makerand: within ±1 %.
 - LPFA against LPCA perl makerand: −0.2 to −0.6 %.
 - The kit: all 12 pass.
+
+## Amendment 4 (2026-12-11, before any boot of it): x264's run-phase instructions on the twin
+
+**The ask** (runtime lane): silicon reads x264 Full/Plain 0.9993 under VC4K-C, against 1.009 on Dec-7. Does the Full
+native now execute about as many user instructions in the x264_r run command as Plain's, or fewer? Amendment 3 counted no
+x264, which has no census footing.
+
+**Images.** Each boots as is, one boot each under the QEMU lock. The twin uses its own Image with its own merged
+initramfs as `-initrd`.
+
+| arm | image | native |
+|---|---|---|
+| LPF | lpfkit-sc CF-SC-LPF-x264w | aa5c71fecc5e9a21 (LPFA) |
+| D7 | Dec-7's CF-B5TL1-x264w | 0dcbce43a7be0d65 (LP64CA) |
+| PLM | plainc PLM-SC-x264b | fe7092b29993f6e5 |
+| LPD | lp64dkit CF-LPD-x264w | 67f48b1da3939c26 (LP64DA) |
+
+**Count.** qemu-crv with mixpcw.so, which counts by (address, instruction bytes).
+- Capstone: the trap-route cpu, fw-y, window [0x3ff0000000, 0x3ff8000000). Only the x264 domain and smoke.dom run there; ldecod
+  (the gen command) is an ordinary process at low addresses.
+- Plain: rv64 without Sstc, fw-n, window [0x10000, 0x800000), which ldecod and the shell share.
+- An instruction counts when its bytes equal the image's own x264 ELF at (address − load offset). Plain slots whose bytes
+  also equal ldecod's at that address are reported as ambiguous.
+- The attribution script was checked on LPF's lbm profile: the right ELF matches all but 1,396 of 6.09 G; a wrong ELF exits 1.
+
+**Predictions:**
+- LPF/PLM run-phase instructions between 0.97 and 1.03.
+- LPF within ±0.5 % of LPD, and LPD within ±1 % of D7.
+- Ambiguous Plain instructions under 0.1 % of Plain's count.
+- Outputs SAME across the four.
+
+**Does not establish:** cycles, or why silicon reads 0.999.
