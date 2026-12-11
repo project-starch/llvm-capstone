@@ -204,3 +204,24 @@ and conclusion). The nested lane built them on the Optimized footing:
   - Pool cost in [1.03, 1.07]; Perl allocator cost in [1.03, 1.08] (P1: 1.0509 and 1.0528).
   - Against Plain: gcc with pool in [1.32, 1.38], perl with sv-heads in [1.30, 1.36].
   - So the bound "below 30 %" is predicted NOT to hold for the ports on this footing. That is the reason to measure them.
+
+## Amendment 4 (runtime lane, 2026-12-12 01:00 SGT, before any port boot): the ports' twin verdicts; their session on board 3
+
+**Twin verdicts** (nested lane, kit-twin replays on the (b)-DTB twins of the same software):
+- **CF-SC-LPF-gtrfix:** PASS (502.gcc_r train, specdiff 1/1).
+- **CF-SC-LPF-gtrpool:** PASS (specdiff 1/1).
+- **CF-SC-LPF-ftsv:** both stages MISS at specdiff 1/2 (leaky-magic test.out, as every Capstone full test reads),
+  makerand.out 539d02dc, test.out d9e88cdc, FT-READ-GATE PASS on both stages. Each stage has one cause-28 fault at
+  pc 0x3ff7c01528. The twin's times are QEMU times, not a measurement.
+
+**Session.** orch-vkc2.sh (orch-vkc.sh plus the port groups), ARM=F on vc4k, board 3 right after its Full x264, groups
+gtr gtrfix gtrpool ftsv. gtr is the Tier 1. Then the queued Px and Sxb, in that order.
+- **ftsv is graded as the nested lane grades it:** root nested/lpfports/root-ftsv; results-ft.py and ft-read-gate.py once
+  per stage. results-ft reads the whole capture, so its gate cannot tell the two stages apart by itself.
+- **So each stage must also read =MISS in the grader's own SPECCHAIN line,** or the boot is NO READING. A cut second
+  stage reads NO READING there.
+
+**Dry run.** dry-run-T.txt holds the stubbed PT session on the twin boot logs (timer line inserted) and a negative
+session whose ftsv console ends inside the second stage. The negative must give NO READING.
+
+Build record of the port images: nested-workloads 5a63b7d55178 (tests/lpf-ports/).
