@@ -129,3 +129,21 @@ Every output PASSes on every boot (P0).
 on the twin, so the timer (c) line was inserted after the kernel banner for the positive sessions. Plus two negative
 sessions (a console with its timer (c) line removed must VOID its Tier 1 and stop; a full-test console cut before its
 end must give NO READING through the gate while the session continues).
+
+## Amendment 1 (runtime lane, 2026-12-11 07:55 SGT, before any Plain or x264 boot): N = 1 of every stage first, today
+
+The lead asked for the whole table today, starting with one repeat, and authorised stopping the lp64d x264 boot on
+board 2 (lpd b2-p1-CS, boot 06) so that board 2 joins at once. That boot ends as NO READING; lpd keeps it as unread.
+The session order changes so that each stage has one Full and one Plain reading as early as possible:
+
+| board | order (before: see Run) | first N = 1 |
+|---|---|---|
+| 1 | F1 (running), **Fx**, P1, Px | Full x264 |
+| 2 | **Px**, P1, F1, Fx | Plain x264 |
+| 3 | F1 (running), P1, Fx, Px (unchanged) | Plain, all five groups |
+
+- Nothing else changes: images, gates, graders, the reading and the predictions are as above.
+- **Pairing.** The first x264 Full and Plain readings come from different boards (1 and 2). They are reported as such.
+  Board-constant pairs, as the Run section has them, arrive with the repeats. The table states N and the boards behind
+  every cell.
+- The displaced kf2 and lpd sessions follow as before.
