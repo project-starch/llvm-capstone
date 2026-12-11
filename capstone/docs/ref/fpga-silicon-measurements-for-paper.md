@@ -8587,3 +8587,53 @@ retraction above).
   1.146 and 1.137.
 - **Not shown:** why +Spatial is faster on x264; placement's share; anything about x264's protection. Plain's x264 is
   N = 1.
+
+## The 4,096-id verdict array (vc4k) on silicon: mcf −3.93 %, gcc train01 −0.55 %, perl full test −0.60 % against nb-full; the +Spatial arm is unchanged by construction and cycle-exact in simulation (caplifive_…_e4040462f against nb-full 8b8bb0ae8, boards 1-3, 2026-12-09/11)
+
+The seal:
+- capstone-ariane e4040462f is nb-full (8b8bb0ae8) with its 64 × 4 verdict array replaced by 1024 × 4 (4,096 ids). The
+  tags are in block RAM and are read one cycle ahead.
+- `.bit` 11,443,722 B, sha256 968ff1feae02b598…a55b. WNS clk_out1 +2.637 ns, TNS 0 (nb-full +2.512). RAMB36 179
+  (nb-full 163); LUT 169,461 and FF 77,642 placed.
+- Record: `docs/plans/2026-12-09-vc4k-seal.md` (dev efe2b97b2499): the gates, the seal and every reading below.
+
+**Timed A/B, Full arm** (runtime PREREG 6aae4a2e9f49 + Amendment 1 4285cdff0ed4; timer (c)). Each board ran an A/B
+pair, with A = nb-full and B = vc4k, and r = B / A.
+
+| stage | board 1 | board 2 | board 3 | geomean r | N |
+|---|---:|---:|---:|---:|---:|
+| mcf | 0.96099 | 0.96102 | 0.96012 | **0.96071** | 3 |
+| gcc train01 | 0.99423 | 0.99446 | 0.99471 | **0.99447** | 3 |
+| perl full test | 0.99400 | — | — | **0.99400** | 1 |
+
+Seconds per arm are in the record. Every arm read PASS on its stage check.
+
+- **Mechanism, read with HPM counters (one boot per seal):** the array removes capacity misses in the verdict cache.
+  - mcf: verdict misses (ev23) fall to 0.273 of nb-full's (131.1 M removed), at 43.3 cycles per removed miss. That is
+    −3.72 % of the window's cycles; the timed −3.93 % leaves about 0.2 point outside the window.
+  - gcc train01: verdict misses fall to 0.241 (4.38 M removed), at 47.6 cycles per removed miss. That gives −0.467 % of
+    the timed −0.553 %.
+  - perl full test: there is no HPM image, so there is no mechanism reading.
+- **Predictions:** the pre-registered mcf range was [0.967, 0.987], and silicon beat it. For gcc and perl the
+  prediction was "no gain"; it rested on an mcf-only replay and missed.
+- **The +Spatial arm needs no vc4k build.** nb-spatial (282cbfa6b) is nb-full with the lifetime unit stubbed:
+  - Under `CAPSTONE_SPATIAL_ONLY` every verdict lookup is forced to hit (load_store_unit.sv:1452-1453), so the verdict
+    array is dead logic and ev23 is 0 by construction.
+  - Everything vc4k changes feeds only that array.
+- **Measured in simulation** (Verilator, S12_MEM_DELAY 12):
+  - The trees:
+    - A is vc4k with 282cbfa6b merged (capstone-ariane e04db4922, branch vc4k-spatial-sim).
+    - B is 282cbfa6b's RTL with the same tests (5fec728cc, branch nbsp-sim-base).
+  - The comparison covers status, every CAPPRINT value, instructions retired and the final cycle count. It found
+    **103 of 103 short-list tests identical, cycles included**: 3 capacity tests, 78 regression, 12 cost and 10 Capstone.
+  - The 95-test sweep is identical on the 92 tests that ran, both by the same compare and by the full retirement trace
+    (sweep-compare-rvfi.py: pc, instruction, rd value, memory address and data). 39 of them reach the 2M-cycle limit on
+    both sides; they are identical up to it. rand and the two perf random tests have no log on either side, as in every sweep.
+  - Control: the compare reports DIFF when one cycle count is moved by one.
+  - So **+Spatial on vc4k = nb-spatial: its silicon readings carry over unchanged.**
+- **Does not establish:**
+  - The ≤ 1.30 Full/Plain per-stage figures; those are the runtime lane's computation.
+  - The perl gain's mechanism.
+  - vc4k's effect alone on the other five stages. Those were timed on vc4k only as part of Optimized (Dec 11) (VC4K-C:
+    vc4k plus timer (c) plus the parity compiler options), which is the runtime lane's campaign (interim
+    1091dcc66d8a), not an A/B against nb-full.
