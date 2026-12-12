@@ -1,0 +1,88 @@
+# Board result lines, regraded by the nested lane (2026-12-12) from runtime's board-3 captures, session b3-PT-20261210T1646.
+# Grader grade-spec-chain-v2.py run on each uart.txt (gcc SPEC_STAGE_ROOT <hdd>/capstone/gtr/stage-root; ftsv root-ftsv). No raw console.
+## CF-SC-LPF-gtr  uart sha256/16 3d1b2602278d0432
+image fw_payload.bin sha256 a91a7248f79688fc (21662216 bytes)
+resident NV bitstream = 'caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16k-merge-f2-hpmtag-lrscfix-tagoverlap6c-pagedtbl-r76-r75d-b5b2n-crev4b-wap-flu-r80-r77-ic64b-crvc2-nstag-vc4k_e4040462f.bit'
+C AS PREDICTED: okTRAPTEST: control smoke.dom rc=7
+S B5TL1-502.gcc_r PASS: QSTEP rc=0; read rc=0
+    READ 502.gcc_r train capstone-lifetimes: 1/1 commands ended, rc!=0: 0, hashes 5, in-band 3, specdiff 1/1 PASS
+    run0: rc 0 1711.67 s
+B5B2-SPECCHAIN C=ok B5TL1-502.gcc_r=PASS done=yes
+## CF-SC-LPF-gtrfix  uart sha256/16 f4592359ad1766ad
+image fw_payload.bin sha256 b287d65391df6d0b (21662216 bytes)
+resident NV bitstream = 'caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16k-merge-f2-hpmtag-lrscfix-tagoverlap6c-pagedtbl-r76-r75d-b5b2n-crev4b-wap-flu-r80-r77-ic64b-crvc2-nstag-vc4k_e4040462f.bit'
+C AS PREDICTED: okTRAPTEST: control smoke.dom rc=7
+S B5TL1-502.gcc_r PASS: QSTEP rc=0; read rc=0
+    READ 502.gcc_r train capstone-lifetimes: 1/1 commands ended, rc!=0: 0, hashes 5, in-band 3, specdiff 1/1 PASS
+    run0: rc 0 1709.64 s
+B5B2-SPECCHAIN C=ok B5TL1-502.gcc_r=PASS done=yes
+## CF-SC-LPF-gtrpool  uart sha256/16 4d5d498ccd1a3c7c
+image fw_payload.bin sha256 f24e6233b6c45f89 (21662216 bytes)
+resident NV bitstream = 'caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16k-merge-f2-hpmtag-lrscfix-tagoverlap6c-pagedtbl-r76-r75d-b5b2n-crev4b-wap-flu-r80-r77-ic64b-crvc2-nstag-vc4k_e4040462f.bit'
+C AS PREDICTED: okTRAPTEST: control smoke.dom rc=7
+S B5TL1-502.gcc_r PASS: QSTEP rc=0; read rc=0
+    READ 502.gcc_r train capstone-lifetimes: 1/1 commands ended, rc!=0: 0, hashes 5, in-band 3, specdiff 1/1 PASS
+    run0: rc 0 1802.18 s
+B5B2-SPECCHAIN C=ok B5TL1-502.gcc_r=PASS done=yes
+## CF-SC-LPF-ftsv  uart sha256/16 64eb9fa2552dc96a
+image fw_payload.bin sha256 e2d8a27ed0080cd4 (23759368 bytes)
+resident NV bitstream = 'caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16k-merge-f2-hpmtag-lrscfix-tagoverlap6c-pagedtbl-r76-r75d-b5b2n-crev4b-wap-flu-r80-r77-ic64b-crvc2-nstag-vc4k_e4040462f.bit'
+C AS PREDICTED: okTRAPTEST: control smoke.dom rc=7
+S B5TL1-500.perlbench_r MISS: QSTEP rc=0; read rc=1
+    READ 500.perlbench_r test capstone-lifetimes: 2/2 commands ended, rc!=0: 0, hashes 560, in-band 4, specdiff 1/2 PASS
+    run0: rc 0 247.73 s
+    run1: rc 0 11142.69 s
+S B5TL1P-500.perlbench_r MISS: QSTEP rc=0; read rc=1
+    READ 500.perlbench_r test capstone-lifetimes: 2/2 commands ended, rc!=0: 0, hashes 560, in-band 4, specdiff 1/2 PASS
+    run0: rc 0 247.67 s
+    run1: rc 0 11674.37 s
+B5B2-SPECCHAIN C=ok B5TL1-500.perlbench_r=MISS B5TL1P-500.perlbench_r=MISS done=yes
+## ftsv B5TL1-500.perlbench_r ft-read-gate
+ok   results-ft.py rc=0
+ok   control smoke.dom rc=7
+ok   @@PSEL native rc=138
+ok   @@PSEL protected rc=138
+ok   @@PSEL protected = native
+ok   @@PSEL protected fails=0
+ok   makerand.out 539d02dc
+ok   test.out d9e88cdc
+FT-READ-GATE PASS
+## ftsv B5TL1P-500.perlbench_r ft-read-gate
+ok   results-ft.py rc=0
+ok   control smoke.dom rc=7
+ok   @@PSEL native rc=138
+ok   @@PSEL protected rc=138
+ok   @@PSEL protected = native
+ok   @@PSEL protected fails=0
+ok   makerand.out 539d02dc
+ok   test.out d9e88cdc
+FT-READ-GATE PASS
+## ftsv fault lines
+dmesg [ 1723.760948] sublet: fault cause=28 pc=0x3ff7c01528 address=0x3ff7bfff58 pid=253 comm=.perl-native ra=0x3ff7c32908
+dmesg [13386.342354] sublet: fault cause=28 pc=0x3ff7c01528 address=0x3ff7bfff58 pid=1337 comm=.perl-native ra=0x3ff7c32ad0
+## ftsv per-stage output files (sha256/16)
+e3b0c44298fc1c14 B5TL1-500.perlbench_r/files/capstone-lifetimes/makerand.err
+539d02dc10fabf70 B5TL1-500.perlbench_r/files/capstone-lifetimes/makerand.out
+94638056a9848704 B5TL1-500.perlbench_r/files/capstone-lifetimes/test.err
+d9e88cdc9c12ac02 B5TL1-500.perlbench_r/files/capstone-lifetimes/test.out
+2cb134c216e6f825 B5TL1-500.perlbench_r/files/capstone-lifetimes/test.out.mis
+e3b0c44298fc1c14 B5TL1P-500.perlbench_r/files/capstone-lifetimes/makerand.err
+539d02dc10fabf70 B5TL1P-500.perlbench_r/files/capstone-lifetimes/makerand.out
+94638056a9848704 B5TL1P-500.perlbench_r/files/capstone-lifetimes/test.err
+d9e88cdc9c12ac02 B5TL1P-500.perlbench_r/files/capstone-lifetimes/test.out
+2cb134c216e6f825 B5TL1P-500.perlbench_r/files/capstone-lifetimes/test.out.mis
+## Plain (c) rows used as denominators (runtime's PLM-SC captures, run seconds from their grade.txt)
+b1-P1-20261210T1646-03-PLM-SC-gtr.grade.txt:  run0: rc 0 1333.42 s;
+b2-P1-20261210T1646-03-PLM-SC-gtr.grade.txt:  run0: rc 0 1334.09 s;
+b3-P1-20261210T1646-03-PLM-SC-gtr.grade.txt:  run0: rc 0 1332.77 s;
+b1-P1-20261210T1646-02-PLM-SC-ft.grade.txt:  run0: rc 0 222.71 s; run1: rc 0 8830.53 s;
+b2-P1-20261210T1646-02-PLM-SC-ft.grade.txt:  run0: rc 0 222.29 s; run1: rc 0 8825.06 s;
+b3-P1-20261210T1646-02-PLM-SC-ft.grade.txt:  run0: rc 0 222.37 s; run1: rc 0 8826.0 s;
+## Ratios (nested lane arithmetic)
+gcc pool/fix 1.0541; fix/gtr 0.9988; pool vs Plain mean-of-3 1.3515 (b3 alone 1.3522)
+perl heads/stock 1.0467 (11922.04 / 11390.42 s, run0+run1); heads vs Plain mean-of-3 1.3174 (b3 alone 1.3176)
+## Note on the paper's figures (runtime lane, 2026-12-12)
+The paper's convention is a product of two ratios, Full/Plain (c) x port/stock-port:
+- gcc 1.2836 x 1.0541 = 1.3530;
+- perl 1.2590 x 1.0467 = 1.3177.
+The direct readings above are 1.3515 and 1.3174. Both print as 35 % / 32 %.

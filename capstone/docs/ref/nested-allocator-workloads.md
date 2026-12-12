@@ -12459,3 +12459,18 @@ DTB, and the compiler lane's LPF natives. Each port is a stock/protected pair:
   runtime's board rows, which the nested lane regrades when they land:
   - gtr, gtrfix, gtrpool back to back on one board;
   - then ftsv.
+
+#### Board reading: the four port boots on board 3 (runtime's session b3-PT-20261210T1646, vc4k e4040462f; regraded 2026-12-12 by the nested lane, lines in `tests/lpf-ports/results-board.txt`)
+
+The firmware hashes match the images, and every reading equals its twin.
+- **gcc train01.** Each image PASSes 1/1: gtr 1,711.67 s, gtrfix 1,709.64 s, gtrpool 1,802.18 s.
+  - The pool costs **pool/fix 1.0541**. P1 measured +5.09 %.
+  - The fix alone is neutral (0.9988).
+- **perl full test.** Both stages MISS 1/2, as LPF stock does, with FT-READ-GATE PASS on each. Stock reads 11,390.42 s
+  and heads 11,922.04 s, so **heads/stock is 1.0467**. P1 measured +5.28 %.
+- **Against Plain (c)** (runtime's PLM-SC rows, mean of three boards): gcc+pool reads 1.3515 and perl+heads 1.3174
+  directly. The paper's product convention gives 1.3530 and 1.3177.
+- **Limits.**
+  - N=1 per protected row.
+  - perl's stage order is not counterbalanced.
+  - Both Capstone perl stages carry the stock leaky-magic.t fault, which Plain does not.

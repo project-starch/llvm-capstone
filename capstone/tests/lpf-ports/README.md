@@ -106,3 +106,21 @@ also run on each stage.
 
 One context line of `perl-heads.sources.diff` is redacted in this copy: perl's upstream `sv.c` cites a mailing-list
 message id, which carries an email address. The original diff is in `<hdd>/capstone/nested/lpfports/diffs/`.
+
+## Board (runtime's board 3, vc4k e4040462f, session b3-PT-20261210T1646; nested lane's regrade in `results-board.txt`)
+
+The firmware hash of each boot matches its image. Every reading equals the twin's: the verdict, the per-stage output
+hashes, and each perl stage's single fault pc and ra.
+
+| pair | stock s | protected s | protected/stock | protected vs Plain (c), mean of 3 |
+|---|---:|---:|---:|---:|
+| gcc train01: gtrpool vs gtrfix | 1,709.64 | 1,802.18 | 1.0541 | 1.3515 |
+| perl full test: heads vs stock stage (run0+run1) | 11,390.42 | 11,922.04 | 1.0467 | 1.3174 |
+
+- gtrfix against gtr (1,711.67 s) is 0.9988: the df fix alone is neutral.
+- The paper's convention is the product of two ratios, Full/Plain (c) × the port ratio: gcc 1.3530, perl 1.3177. It
+  prints 35 % / 32 % either way.
+- **Limits.**
+  - N=1 per protected row.
+  - perl's heads stage runs second in the same boot as its stock stage, so stage order is not counterbalanced.
+  - Both Capstone perl stages MISS on leaky-magic.t, as LPF stock does, while Plain passes.
