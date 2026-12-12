@@ -1,0 +1,39 @@
+2026-12-09T23:11:47Z armed dry=1 board 1 vc4kab timer from <hdd>/vc4kab/dryrun/timer order AB (PREREG 077375eeee53; leaves b42c8c644); waits for <hdd>/vc4kab/dryrun/pred.done
+2026-12-09T23:11:47Z the previous session ended: ''
+2026-12-09T23:11:47Z timer configuration (c) from <hdd>/vc4kab/dryrun/timer: 'c dry'
+2026-12-09T23:11:47Z gates PASS: PREREG 077375eeee53 on runtime/b5b2-linux, three image rows, graders, ft gate, preflight, seals A 8b8bb0ae8 and B e4040462f, timer (c)
+2026-12-09T23:11:47Z IDLE: board free after 0 s
+2026-12-09T23:11:48Z FLASH-A: rc=0: FLASH END caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16 READBACK after flash = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stc RESULT 8b8bb0ae8 RESIDENT on board 1 (caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfi 
+2026-12-09T23:11:48Z FLASH-A: 8b8bb0ae8 RESIDENT
+2026-12-09T23:11:48Z 01 CF-SC-mcf-A: PREFLIGHT exit 0 GO at 23:11:48Z; bound 12000 s
+2026-12-09T23:11:54Z IDLE: board free after 5 s
+2026-12-09T23:12:19Z 01 CF-SC-mcf-A: 19 RUN END rc=0 [lx 07:12:19] end: TRAPTEST: done seen; 13245 chars 19 READBACK after = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16k-merge-f2-hpmtag-lrscfix-tagoverlap6c-pagedtbl-r76-r 19 GRADE rc=0 B5B2-SPECCHAIN C=ok B5TL1-505.mcf_r=PASS done=yes 
+2026-12-09T23:12:19Z 01 CF-SC-mcf-A: READ: B5B2-SPECCHAIN C=ok B5TL1-505.mcf_r=PASS done=yes; run0: rc 0 6178.82 s instret None cycles
+2026-12-09T23:12:19Z 02 CF-SC-gtr-A: PREFLIGHT exit 1 BLOCKED at 23:12:19Z by C10's 20 MB working budget only: 21662216 B, the size these images ran at on 8b8bb0ae8; bound 11700 s
+2026-12-09T23:12:24Z IDLE: board free after 5 s
+2026-12-09T23:12:49Z 02 CF-SC-gtr-A: 49 RUN END rc=0 [lx 07:12:49] end: TRAPTEST: done seen; 103746 chars 49 READBACK after = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16k-merge-f2-hpmtag-lrscfix-tagoverlap6c-pagedtbl-r76-r 49 GRADE rc=0 B5B2-SPECCHAIN C=ok B5TL1-502.gcc_r=PASS done=yes 
+2026-12-09T23:12:49Z 02 CF-SC-gtr-A: READ: B5B2-SPECCHAIN C=ok B5TL1-502.gcc_r=PASS done=yes; run0: rc 0 1784.75 s instret None cycles
+2026-12-09T23:12:50Z 03 CF-SC-ft-A: PREFLIGHT exit 1 BLOCKED at 23:12:50Z by C10's 20 MB working budget only: 21662216 B, the size these images ran at on 8b8bb0ae8; bound 25200 s
+2026-12-09T23:12:55Z IDLE: board free after 5 s
+2026-12-09T23:13:20Z 03 CF-SC-ft-A: 20 RUN END rc=0 [lx 07:13:20] end: TRAPTEST: done seen; 136328 chars 20 READBACK after = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16k-merge-f2-hpmtag-lrscfix-tagoverlap6c-pagedtbl-r76-r 20 GRADE rc=1 B5B2-SPECCHAIN C=ok B5TL1-500.perlbench_r=MISS done=yes 
+2026-12-09T23:13:20Z 03 CF-SC-ft-A: ft-read-gate rc=0: FT-READ-GATE PASS
+2026-12-09T23:13:20Z 03 CF-SC-ft-A: READ: B5B2-SPECCHAIN C=ok B5TL1-500.perlbench_r=MISS done=yes; run0: rc 0 241.54 s instret None cycles 
+2026-12-09T23:13:25Z IDLE: board free after 5 s
+2026-12-09T23:13:26Z FLASH-B: rc=0: FLASH END caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16 READBACK after flash = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stc RESULT e4040462f RESIDENT on board 1 (caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfi 
+2026-12-09T23:13:26Z FLASH-B: e4040462f RESIDENT
+2026-12-09T23:13:26Z 04 CF-SC-mcf-B: PREFLIGHT exit 0 GO at 23:13:26Z; bound 12000 s
+2026-12-09T23:13:31Z IDLE: board free after 5 s
+2026-12-09T23:13:56Z 04 CF-SC-mcf-B: 56 RUN END rc=0 [lx 07:13:56] end: TRAPTEST: done seen; 13245 chars 56 READBACK after = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16k-merge-f2-hpmtag-lrscfix-tagoverlap6c-pagedtbl-r76-r 56 GRADE rc=0 B5B2-SPECCHAIN C=ok B5TL1-505.mcf_r=PASS done=yes 
+2026-12-09T23:13:56Z 04 CF-SC-mcf-B: READ: B5B2-SPECCHAIN C=ok B5TL1-505.mcf_r=PASS done=yes; run0: rc 0 6178.82 s instret None cycles
+2026-12-09T23:13:57Z 05 CF-SC-gtr-B: PREFLIGHT exit 1 BLOCKED at 23:13:57Z by C10's 20 MB working budget only: 21662216 B, the size these images ran at on 8b8bb0ae8; bound 11700 s
+2026-12-09T23:14:02Z IDLE: board free after 5 s
+2026-12-09T23:14:27Z 05 CF-SC-gtr-B: 27 RUN END rc=0 [lx 07:14:27] end: TRAPTEST: done seen; 103746 chars 27 READBACK after = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16k-merge-f2-hpmtag-lrscfix-tagoverlap6c-pagedtbl-r76-r 27 GRADE rc=0 B5B2-SPECCHAIN C=ok B5TL1-502.gcc_r=PASS done=yes 
+2026-12-09T23:14:27Z 05 CF-SC-gtr-B: READ: B5B2-SPECCHAIN C=ok B5TL1-502.gcc_r=PASS done=yes; run0: rc 0 1784.75 s instret None cycles
+2026-12-09T23:14:27Z 06 CF-SC-ft-B: PREFLIGHT exit 1 BLOCKED at 23:14:27Z by C10's 20 MB working budget only: 21662216 B, the size these images ran at on 8b8bb0ae8; bound 25200 s
+2026-12-09T23:14:32Z IDLE: board free after 5 s
+2026-12-09T23:14:57Z 06 CF-SC-ft-B: 57 RUN END rc=0 [lx 07:14:57] end: TRAPTEST: done seen; 136328 chars 57 READBACK after = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16k-merge-f2-hpmtag-lrscfix-tagoverlap6c-pagedtbl-r76-r 57 GRADE rc=1 B5B2-SPECCHAIN C=ok B5TL1-500.perlbench_r=MISS done=yes 
+2026-12-09T23:14:58Z 06 CF-SC-ft-B: ft-read-gate rc=0: FT-READ-GATE PASS
+2026-12-09T23:14:58Z 06 CF-SC-ft-B: READ: B5B2-SPECCHAIN C=ok B5TL1-500.perlbench_r=MISS done=yes; run0: rc 0 241.54 s instret None cycles 
+2026-12-09T23:14:59Z FLASH-BACK: rc=0: FLASH END caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16 READBACK after flash = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stc RESULT b42c8c644 RESIDENT on board 1 (caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfi 
+2026-12-09T23:14:59Z FLASH-BACK: b42c8c644 RESIDENT
+2026-12-09T23:14:59Z VC4KAB SESSION END: board 1, b42c8c644 resident; no reading: none

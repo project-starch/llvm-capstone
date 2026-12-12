@@ -8637,3 +8637,45 @@ Seconds per arm are in the record. Every arm read PASS on its stage check.
   - vc4k's effect alone on the other five stages. Those were timed on vc4k only as part of Optimized (Dec 11) (VC4K-C:
     vc4k plus timer (c) plus the parity compiler options), which is the runtime lane's campaign (interim
     1091dcc66d8a), not an A/B against nb-full.
+
+## Optimized (Dec 11) on silicon: every SPEC stage at or below 1.30; Full 1.126 and +Spatial 1.121 against Plain, temporal protection +0.4 %; own-allocator ports 1.353 (gcc) and 1.318 (perl) (runtime lane, 2026-12-12; interim, N = 1-3)
+
+The configuration ("Optimized", internally VC4K-C):
+- Full: vc4k e4040462f (the entry above);
+- +Spatial: nb-spatial 282cbfa6b, cycle-identical to a vc4k-spatial build (the entry above);
+- Plain: nb-plain 02aef4d75, stock software;
+- all three: the Sstc timer (the kernel writes stimecmp; both kernels CONFIG_HZ=100);
+- Capstone natives built for lp64d with the two parity options (compiler lane, lpfkit-sc).
+
+Kit: `capstone/tests/rtl-smoke/b5b2-vkc-2026-12-10` (PREREG 7dcfe322c755 with Amendments 1-4; RESULTS with its update).
+Numbers from `table/vkc-table.py`, the Dec-7 table generator with an Optimized track; on the Dec-7 sessions it reproduces
+the Dec-7 table exactly. Full 2-3 runs per stage (boards 1, 3, 2), Plain 3 (x264 1), +Spatial 1.
+
+| stage | +Spatial/Plain | Full/Plain | Full/+Spatial | Baseline (Dec-7) Full/Plain |
+|---|---:|---:|---:|---:|
+| perlbench full test | 1.2468 | 1.2590 | 1.0098 | 1.301 |
+| gcc train01 | 1.2713 | 1.2836 | 1.0097 | 1.326 |
+| mcf | 1.2707 | 1.2892 | 1.0145 | 1.343 |
+| lbm | 1.0305 | 1.0305 | 1.0000 | 1.036 |
+| x264 | 0.9986 | 0.9991 | 1.0005 | 1.009 |
+| imagick | 1.1304 | 1.1304 | 1.0000 | 1.141 |
+| nab | 1.0352 | 1.0358 | 1.0006 | 1.142 |
+| xz | 1.0292 | 1.0293 | 1.0001 | 1.035 |
+| **geomean** | **1.1211** | **1.1260** | **1.0044** | 1.1595 |
+
+- **x264 at 0.999:** Full executes 0.95 % fewer user instructions than Plain in the run phase. That is a twin count
+  (dev 68dc17c5bd06), and Dec-7's lp64 build shows the same. The ratio therefore hides a cost of about 0.9 % per
+  instruction.
+- **nab:** the drop from 1.142 is the FP ABI. Dec-7's Full natives were lp64; Plain's were lp64d.
+- **Own allocators also protected** (Amendments 3-4, board 3, N = 1; build nested-workloads 5a63b7d55178, regrade
+  a9673e70720a):
+  - **gcc pool:** costs 1.0541 over the fix-only build (whose own cost is 0.9988). Against Plain: 1.3530 as a product,
+    1.3515 directly.
+  - **Perl's sv-heads:** costs 1.0467 over stock. Against Plain: 1.3177 as a product, 1.3174 directly.
+  - Caveats: N = 1; perl's two stages ran in one boot, not counterbalanced; both Capstone perl stages MISS
+    leaky-magic.t, while Plain passes it.
+- **The paper:** these numbers go to nested-allocators-paper PR #23, through apply-paper.py from the table. The bound
+  "below 30 %" holds for the eight standard builds and not for the ports.
+- **Does not establish:**
+  - N = 3 for +Spatial and x264 (repeats running).
+  - The share of each lever. The vc4k entry above and the parg/sstc kits measured them one at a time.

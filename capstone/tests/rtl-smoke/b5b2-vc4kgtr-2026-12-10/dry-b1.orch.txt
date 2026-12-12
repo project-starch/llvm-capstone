@@ -1,0 +1,13 @@
+2026-12-10T12:55:33Z armed dry=1 board 1 vc4kgtr: HPMcF-gtr on e4040462f (PREREG 1bb971cd5b73; flash back b42c8c644); waits for <hdd>/vc4kab/dryg/pred.done
+2026-12-10T12:55:33Z the previous session ended: ''
+2026-12-10T12:55:33Z gates PASS: PREREG 1bb971cd5b73 on runtime/b5b2-linux with the HPMcF-gtr row, graders, hpm-stage.py, preflight 18a42a151b49, seal B e4040462f
+2026-12-10T12:55:33Z IDLE: board free after 0 s
+2026-12-10T12:55:34Z FLASH-B: rc=0: FLASH END caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16 READBACK after flash = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stc RESULT e4040462f RESIDENT on board 1 (caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfi 
+2026-12-10T12:55:34Z FLASH-B: e4040462f RESIDENT
+2026-12-10T12:55:35Z 01 HPMcF-gtr-B: PREFLIGHT exit 1 BLOCKED at 12:55:35Z by C10's 20 MB working budget only: 21662216 B, within the 21,662,216 B the nb campaign ran on e4040462f; bound 11700 s
+2026-12-10T12:55:40Z IDLE: board free after 5 s
+2026-12-10T12:56:05Z 01 HPMcF-gtr-B: 05 RUN END rc=0 [lx 20:56:05] end: TRAPTEST: done seen; 104118 chars 05 READBACK after = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16k-merge-f2-hpmtag-lrscfix-tagoverlap6c-pagedtbl-r76-r 05 GRADE rc=0 B5B2-SPECCHAIN C=ok B5TL1-502.gcc_r=PASS done=yes 
+2026-12-10T12:56:05Z 01 HPMcF-gtr-B: READ: B5B2-SPECCHAIN C=ok B5TL1-502.gcc_r=PASS done=yes; HPM rc=0 (<hdd>/vc4kab/dryg/run/b1-01-HPMcF-gtr-B.hpm.txt): <hdd>/vc4kab/dryg/run/b1-01-HPMcF-gtr-B/uart.txt: HPMFW ev=1,2,22,28,30,31 inh=0x0 scen=0x1ff trap=0
+2026-12-10T12:56:06Z FLASH-BACK: rc=0: FLASH END caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16 READBACK after flash = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stc RESULT b42c8c644 RESIDENT on board 1 (caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfi 
+2026-12-10T12:56:06Z FLASH-BACK: b42c8c644 RESIDENT
+2026-12-10T12:56:06Z VC4KGTR SESSION END: board 1, b42c8c644 resident; no reading: none
