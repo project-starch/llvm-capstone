@@ -225,3 +225,16 @@ gtr gtrfix gtrpool ftsv. gtr is the Tier 1. Then the queued Px and Sxb, in that 
 session whose ftsv console ends inside the second stage. The negative must give NO READING.
 
 Build record of the port images: nested-workloads 5a63b7d55178 (tests/lpf-ports/).
+
+## Amendment 5 (runtime lane, 2026-12-13 06:15 SGT, before any boot it names): the own-allocator ports at N = 2 (session PT2, board 3)
+
+Board 3 is free after Sxb; every other repeat of this campaign is running on boards 1 and 2. The ports are the paper's only
+SPEC numbers still at N = 1 (gcc with its pool 1.353, perl with sv-heads 1.318; Amendments 3-4). So board 3 repeats the PT
+session as PT2:
+- same orchestrator (orch-vkc2.sh), same images, groups gtr gtrfix gtrpool ftsv, same grading and gates as Amendment 4,
+  Full on vc4k e4040462f, fallback 8db8f9cda;
+- the order within ftsv stays stock then sv-heads (one image; a reversed image does not exist), so the perl pair is still
+  not counterbalanced. The repeat measures the pair's run-to-run spread, not the order effect.
+**Predictions:** gcc pool/fix in [1.0511, 1.0571] and perl heads/stock in [1.0437, 1.0497] (the N = 1 readings ±0.3 %); every
+stage graded as in PT (gcc PASS; ftsv MISS 1/2 on both stages with FT-READ-GATE PASS). A reading outside a band is reported
+as it is, and the paper's 35 % / 32 % are re-derived from the mean of the two runs.
