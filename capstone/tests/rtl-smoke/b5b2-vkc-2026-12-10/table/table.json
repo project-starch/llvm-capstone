@@ -320,67 +320,112 @@
    "r": 1.0349958660005574,
    "v": "b"
   },
-  "vkc|+Spatial|gcc_train01": null,
-  "vkc|+Spatial|imagick": null,
-  "vkc|+Spatial|lbm": null,
-  "vkc|+Spatial|mcf": null,
-  "vkc|+Spatial|nab": null,
-  "vkc|+Spatial|perl_fulltest": null,
-  "vkc|+Spatial|perl_makerand": null,
-  "vkc|+Spatial|x264": null,
-  "vkc|+Spatial|xz": null,
-  "vkc|Full|gcc_train01": {
-   "na": 2,
+  "vkc|+Spatial|gcc_train01": {
+   "na": 1,
+   "np": 3,
+   "r": 1.271281010329277,
+   "v": "c"
+  },
+  "vkc|+Spatial|imagick": {
+   "na": 1,
+   "np": 3,
+   "r": 1.1304042179261862,
+   "v": "c"
+  },
+  "vkc|+Spatial|lbm": {
+   "na": 1,
+   "np": 3,
+   "r": 1.0304686288059344,
+   "v": "c"
+  },
+  "vkc|+Spatial|mcf": {
+   "na": 1,
+   "np": 3,
+   "r": 1.2706806156437003,
+   "v": "c"
+  },
+  "vkc|+Spatial|nab": {
+   "na": 1,
+   "np": 3,
+   "r": 1.035158811200086,
+   "v": "c"
+  },
+  "vkc|+Spatial|perl_fulltest": {
+   "na": 1,
+   "np": 3,
+   "r": 1.2467759354317807,
+   "v": "c"
+  },
+  "vkc|+Spatial|perl_makerand": {
+   "na": 1,
+   "np": 3,
+   "r": 1.156096903231606,
+   "v": "c"
+  },
+  "vkc|+Spatial|x264": {
+   "na": 1,
    "np": 1,
-   "r": 1.2841375481140782,
+   "r": 0.9986410830366657,
+   "v": "c"
+  },
+  "vkc|+Spatial|xz": {
+   "na": 1,
+   "np": 3,
+   "r": 1.0291840504486873,
+   "v": "c"
+  },
+  "vkc|Full|gcc_train01": {
+   "na": 3,
+   "np": 3,
+   "r": 1.2835576509644326,
    "v": "c"
   },
   "vkc|Full|imagick": {
    "na": 2,
-   "np": 1,
-   "r": 1.1296101159114857,
+   "np": 3,
+   "r": 1.1304042179261862,
    "v": "c"
   },
   "vkc|Full|lbm": {
    "na": 2,
-   "np": 1,
-   "r": 1.0305261153772927,
+   "np": 3,
+   "r": 1.0304897826792085,
    "v": "c"
   },
   "vkc|Full|mcf": {
    "na": 2,
-   "np": 1,
-   "r": 1.2890062136314007,
+   "np": 3,
+   "r": 1.2891503652067897,
    "v": "c"
   },
   "vkc|Full|nab": {
    "na": 2,
-   "np": 1,
-   "r": 1.0356100785066011,
+   "np": 3,
+   "r": 1.035771483850164,
    "v": "c"
   },
   "vkc|Full|perl_fulltest": {
-   "na": 2,
-   "np": 1,
-   "r": 1.2588786709650466,
+   "na": 3,
+   "np": 3,
+   "r": 1.2589826645293227,
    "v": "c"
   },
   "vkc|Full|perl_makerand": {
-   "na": 2,
-   "np": 2,
-   "r": 1.1035536874283531,
+   "na": 3,
+   "np": 3,
+   "r": 1.1034353603907292,
    "v": "c"
   },
   "vkc|Full|x264": {
-   "na": 1,
+   "na": 2,
    "np": 1,
-   "r": 0.999317402760455,
+   "r": 0.9991325464412268,
    "v": "c"
   },
   "vkc|Full|xz": {
    "na": 2,
-   "np": 1,
-   "r": 1.029150364681447,
+   "np": 3,
+   "r": 1.029270314391816,
    "v": "c"
   }
  },
@@ -414,6 +459,24 @@
    "reason": "image not in the table allowlist (not a table stage image)",
    "session": "nsP2-b2-20261204T1112",
    "stage": "*"
+  },
+  {
+   "boot": "02-CF-SC-LPF-gtrfix",
+   "reason": "image not in the table allowlist (not a table stage image)",
+   "session": "b3-PT-20261210T1646",
+   "stage": "*"
+  },
+  {
+   "boot": "03-CF-SC-LPF-gtrpool",
+   "reason": "image not in the table allowlist (not a table stage image)",
+   "session": "b3-PT-20261210T1646",
+   "stage": "*"
+  },
+  {
+   "boot": "04-CF-SC-LPF-ftsv",
+   "reason": "image not in the table allowlist (not a table stage image)",
+   "session": "b3-PT-20261210T1646",
+   "stage": "*"
   }
  ],
  "geomean": {
@@ -423,33 +486,38 @@
   "gap|Full": null,
   "nb|+Spatial": 1.1418543078248782,
   "nb|Full": 1.1594809136182382,
-  "vkc|+Spatial": null,
-  "vkc|Full": 1.1259706486907304
+  "vkc|+Spatial": 1.1211288988878034,
+  "vkc|Full": 1.1260406884353498
  },
  "meta": {
   "gen": "40972afe205987a2",
   "ref": "957e6dcb471f95c1",
-  "ses": "51131a197d4b82d5",
-  "when": "2026-12-11T10:11:43Z"
+  "ses": "b5c7abb8e07cdf07",
+  "when": "2026-12-12T03:21:38Z"
  },
  "notes": [
-  "session `b1-P1-20261210T1646` (Plain, vkc): configured, no image dir or grade file yet",
-  "session `b1-Px-20261210T1646` (Plain, vkc): configured, no image dir or grade file yet",
-  "session `b2-F1-20261210T1646` (Full, vkc): configured, no image dir or grade file yet",
   "session `b2-Fx-20261210T1646` (Full, vkc): configured, no image dir or grade file yet",
-  "session `b3-Px-20261210T1646` (Plain, vkc): configured, no image dir or grade file yet",
+  "session `b1-S1b-20261210T1646` (+Spatial, vkc): configured, no image dir or grade file yet",
+  "session `b1-Sxc-20261210T1646` (+Spatial, vkc): configured, no image dir or grade file yet",
+  "session `b3-Sxb-20261210T1646` (+Spatial, vkc): configured, no image dir or grade file yet",
+  "session `b2-S1c-20261210T1646` (+Spatial, vkc): configured, no image dir or grade file yet",
   "reference +Spatial gcc_train01: constituents re-sum to 1884.1633, the copied mean is 1884.17: acknowledged in references.json (the RESULTS table prints 1,884.17, while its own three runs 1,883.63, 1,884.83, 1,884.03 average 1,884.163 (1,884.16); copied as printed, ratio effect < 0.00001)"
  ],
  "pending": [
   {
-   "boot": "02-PLM-SC-ft",
+   "boot": "01-PLM-SC-x264b",
    "reason": "image dir present, no grade file yet (running, or not graded)",
-   "session": "b2-P1-20261210T1646"
+   "session": "b1-Px-20261210T1646"
   },
   {
-   "boot": "01-CF-SC-LPF-x264w",
+   "boot": "03-CF-SC-LPF-gtr",
    "reason": "image dir present, no grade file yet (running, or not graded)",
-   "session": "b3-Fx-20261210T1646"
+   "session": "b2-F1-20261210T1646"
+  },
+  {
+   "boot": "01-PLM-SC-x264b",
+   "reason": "image dir present, no grade file yet (running, or not graded)",
+   "session": "b3-Px-20261210T1646"
   }
  ],
  "used": [
@@ -2181,12 +2249,250 @@
    "how": "PASS",
    "nruns": 1,
    "seal": "02aef4d75",
+   "session": "b1-P1-20261210T1646",
+   "sha16": "9576f2d6e6b62ccd",
+   "stage": "perl_makerand",
+   "time": 222.58,
+   "track": "vkc",
+   "uart": "$CAPSTONE_HDD/vkc/run/b1-P1-20261210T1646-01-PLM-SC-g4mk/uart.txt",
+   "variant": "-"
+  },
+  {
+   "arm": "Plain",
+   "boot": "02-PLM-SC-ft",
+   "how": "PASS",
+   "nruns": 2,
+   "seal": "02aef4d75",
+   "session": "b1-P1-20261210T1646",
+   "sha16": "3e54dd12c2da9fdf",
+   "stage": "perl_fulltest",
+   "time": 9053.24,
+   "track": "vkc",
+   "uart": "$CAPSTONE_HDD/vkc/run/b1-P1-20261210T1646-02-PLM-SC-ft/uart.txt",
+   "variant": "-"
+  },
+  {
+   "arm": "Plain",
+   "boot": "03-PLM-SC-gtr",
+   "how": "PASS",
+   "nruns": 1,
+   "seal": "02aef4d75",
+   "session": "b1-P1-20261210T1646",
+   "sha16": "a249504361afe7ec",
+   "stage": "gcc_train01",
+   "time": 1333.42,
+   "track": "vkc",
+   "uart": "$CAPSTONE_HDD/vkc/run/b1-P1-20261210T1646-03-PLM-SC-gtr/uart.txt",
+   "variant": "-"
+  },
+  {
+   "arm": "Plain",
+   "boot": "04-PLM-SC-g1b",
+   "how": "PASS",
+   "nruns": 1,
+   "seal": "02aef4d75",
+   "session": "b1-P1-20261210T1646",
+   "sha16": "6557ed06d97ed1c0",
+   "stage": "lbm",
+   "time": 945.45,
+   "track": "vkc",
+   "uart": "$CAPSTONE_HDD/vkc/run/b1-P1-20261210T1646-04-PLM-SC-g1b/uart.txt",
+   "variant": "-"
+  },
+  {
+   "arm": "Plain",
+   "boot": "04-PLM-SC-g1b",
+   "how": "PASS",
+   "nruns": 1,
+   "seal": "02aef4d75",
+   "session": "b1-P1-20261210T1646",
+   "sha16": "6557ed06d97ed1c0",
+   "stage": "nab",
+   "time": 620.19,
+   "track": "vkc",
+   "uart": "$CAPSTONE_HDD/vkc/run/b1-P1-20261210T1646-04-PLM-SC-g1b/uart.txt",
+   "variant": "-"
+  },
+  {
+   "arm": "Plain",
+   "boot": "04-PLM-SC-g1b",
+   "how": "PASS",
+   "nruns": 12,
+   "seal": "02aef4d75",
+   "session": "b1-P1-20261210T1646",
+   "sha16": "6557ed06d97ed1c0",
+   "stage": "xz",
+   "time": 4347.27,
+   "track": "vkc",
+   "uart": "$CAPSTONE_HDD/vkc/run/b1-P1-20261210T1646-04-PLM-SC-g1b/uart.txt",
+   "variant": "-"
+  },
+  {
+   "arm": "Plain",
+   "boot": "04-PLM-SC-g1b",
+   "how": "PASS",
+   "nruns": 1,
+   "seal": "02aef4d75",
+   "session": "b1-P1-20261210T1646",
+   "sha16": "6557ed06d97ed1c0",
+   "stage": "mcf",
+   "time": 4560.04,
+   "track": "vkc",
+   "uart": "$CAPSTONE_HDD/vkc/run/b1-P1-20261210T1646-04-PLM-SC-g1b/uart.txt",
+   "variant": "-"
+  },
+  {
+   "arm": "Plain",
+   "boot": "05-PLM-SC-g2i",
+   "how": "PASS",
+   "nruns": 1,
+   "seal": "02aef4d75",
+   "session": "b1-P1-20261210T1646",
+   "sha16": "ca6fa7b155e6fe1b",
+   "stage": "imagick",
+   "time": 9.48,
+   "track": "vkc",
+   "uart": "$CAPSTONE_HDD/vkc/run/b1-P1-20261210T1646-05-PLM-SC-g2i/uart.txt",
+   "variant": "-"
+  },
+  {
+   "arm": "Full",
+   "boot": "01-CF-SC-LPF-g4mk",
+   "how": "PASS",
+   "nruns": 1,
+   "seal": "e4040462f",
+   "session": "b2-F1-20261210T1646",
+   "sha16": "dbbff30ce4a8d24d",
+   "stage": "perl_makerand",
+   "time": 245.55,
+   "track": "vkc",
+   "uart": "$CAPSTONE_HDD/vkc/run/b2-F1-20261210T1646-01-CF-SC-LPF-g4mk/uart.txt",
+   "variant": "c"
+  },
+  {
+   "arm": "Full",
+   "boot": "02-CF-SC-LPF-ft",
+   "how": "MISS + specdiff 1/2 + b2-F1-20261210T1646-02-CF-SC-LPF-ft.ft-read-gate.txt: FT-READ-GATE PASS",
+   "nruns": 2,
+   "seal": "e4040462f",
+   "session": "b2-F1-20261210T1646",
+   "sha16": "3823ecc57599216f",
+   "stage": "perl_fulltest",
+   "time": 11398.47,
+   "track": "vkc",
+   "uart": "$CAPSTONE_HDD/vkc/run/b2-F1-20261210T1646-02-CF-SC-LPF-ft/uart.txt",
+   "variant": "c"
+  },
+  {
+   "arm": "Plain",
+   "boot": "01-PLM-SC-g4mk",
+   "how": "PASS",
+   "nruns": 1,
+   "seal": "02aef4d75",
    "session": "b2-P1-20261210T1646",
    "sha16": "b1d3866ac26eca07",
    "stage": "perl_makerand",
    "time": 222.53,
    "track": "vkc",
    "uart": "$CAPSTONE_HDD/vkc/run/b2-P1-20261210T1646-01-PLM-SC-g4mk/uart.txt",
+   "variant": "-"
+  },
+  {
+   "arm": "Plain",
+   "boot": "02-PLM-SC-ft",
+   "how": "PASS",
+   "nruns": 2,
+   "seal": "02aef4d75",
+   "session": "b2-P1-20261210T1646",
+   "sha16": "d4387e54a4fa1f78",
+   "stage": "perl_fulltest",
+   "time": 9047.35,
+   "track": "vkc",
+   "uart": "$CAPSTONE_HDD/vkc/run/b2-P1-20261210T1646-02-PLM-SC-ft/uart.txt",
+   "variant": "-"
+  },
+  {
+   "arm": "Plain",
+   "boot": "03-PLM-SC-gtr",
+   "how": "PASS",
+   "nruns": 1,
+   "seal": "02aef4d75",
+   "session": "b2-P1-20261210T1646",
+   "sha16": "1f96e73344edb1a2",
+   "stage": "gcc_train01",
+   "time": 1334.09,
+   "track": "vkc",
+   "uart": "$CAPSTONE_HDD/vkc/run/b2-P1-20261210T1646-03-PLM-SC-gtr/uart.txt",
+   "variant": "-"
+  },
+  {
+   "arm": "Plain",
+   "boot": "04-PLM-SC-g1b",
+   "how": "PASS",
+   "nruns": 1,
+   "seal": "02aef4d75",
+   "session": "b2-P1-20261210T1646",
+   "sha16": "b53245ae91ae53d7",
+   "stage": "lbm",
+   "time": 945.49,
+   "track": "vkc",
+   "uart": "$CAPSTONE_HDD/vkc/run/b2-P1-20261210T1646-04-PLM-SC-g1b/uart.txt",
+   "variant": "-"
+  },
+  {
+   "arm": "Plain",
+   "boot": "04-PLM-SC-g1b",
+   "how": "PASS",
+   "nruns": 1,
+   "seal": "02aef4d75",
+   "session": "b2-P1-20261210T1646",
+   "sha16": "b53245ae91ae53d7",
+   "stage": "nab",
+   "time": 620.18,
+   "track": "vkc",
+   "uart": "$CAPSTONE_HDD/vkc/run/b2-P1-20261210T1646-04-PLM-SC-g1b/uart.txt",
+   "variant": "-"
+  },
+  {
+   "arm": "Plain",
+   "boot": "04-PLM-SC-g1b",
+   "how": "PASS",
+   "nruns": 12,
+   "seal": "02aef4d75",
+   "session": "b2-P1-20261210T1646",
+   "sha16": "b53245ae91ae53d7",
+   "stage": "xz",
+   "time": 4346.47,
+   "track": "vkc",
+   "uart": "$CAPSTONE_HDD/vkc/run/b2-P1-20261210T1646-04-PLM-SC-g1b/uart.txt",
+   "variant": "-"
+  },
+  {
+   "arm": "Plain",
+   "boot": "04-PLM-SC-g1b",
+   "how": "PASS",
+   "nruns": 1,
+   "seal": "02aef4d75",
+   "session": "b2-P1-20261210T1646",
+   "sha16": "b53245ae91ae53d7",
+   "stage": "mcf",
+   "time": 4560.31,
+   "track": "vkc",
+   "uart": "$CAPSTONE_HDD/vkc/run/b2-P1-20261210T1646-04-PLM-SC-g1b/uart.txt",
+   "variant": "-"
+  },
+  {
+   "arm": "Plain",
+   "boot": "05-PLM-SC-g2i",
+   "how": "PASS",
+   "nruns": 1,
+   "seal": "02aef4d75",
+   "session": "b2-P1-20261210T1646",
+   "sha16": "a8ade047392bc34a",
+   "stage": "imagick",
+   "time": 9.48,
+   "track": "vkc",
+   "uart": "$CAPSTONE_HDD/vkc/run/b2-P1-20261210T1646-05-PLM-SC-g2i/uart.txt",
    "variant": "-"
   },
   {
@@ -2316,6 +2622,20 @@
    "variant": "c"
   },
   {
+   "arm": "Full",
+   "boot": "01-CF-SC-LPF-x264w",
+   "how": "PASS",
+   "nruns": 1,
+   "seal": "e4040462f",
+   "session": "b3-Fx-20261210T1646",
+   "sha16": "33bd2f9ead307362",
+   "stage": "x264",
+   "time": 30234.9,
+   "track": "vkc",
+   "uart": "$CAPSTONE_HDD/vkc/run/b3-Fx-20261210T1646-01-CF-SC-LPF-x264w/uart.txt",
+   "variant": "c"
+  },
+  {
    "arm": "Plain",
    "boot": "01-PLM-SC-g4mk",
    "how": "PASS",
@@ -2426,6 +2746,146 @@
    "track": "vkc",
    "uart": "$CAPSTONE_HDD/vkc/run/b3-P1-20261210T1646-05-PLM-SC-g2i/uart.txt",
    "variant": "-"
+  },
+  {
+   "arm": "+Spatial",
+   "boot": "01-CS-SC-LPF-g4mk",
+   "how": "PASS",
+   "nruns": 1,
+   "seal": "282cbfa6b",
+   "session": "b2-S1-20261210T1646",
+   "sha16": "9761070ca6b1fd19",
+   "stage": "perl_makerand",
+   "time": 257.22,
+   "track": "vkc",
+   "uart": "$CAPSTONE_HDD/vkc/run/b2-S1-20261210T1646-01-CS-SC-LPF-g4mk/uart.txt",
+   "variant": "c"
+  },
+  {
+   "arm": "+Spatial",
+   "boot": "02-CS-SC-LPF-ft",
+   "how": "MISS + specdiff 1/2 + b2-S1-20261210T1646-02-CS-SC-LPF-ft.ft-read-gate.txt: FT-READ-GATE PASS",
+   "nruns": 2,
+   "seal": "282cbfa6b",
+   "session": "b2-S1-20261210T1646",
+   "sha16": "6c31ad9ebc9bdba7",
+   "stage": "perl_fulltest",
+   "time": 11282.89,
+   "track": "vkc",
+   "uart": "$CAPSTONE_HDD/vkc/run/b2-S1-20261210T1646-02-CS-SC-LPF-ft/uart.txt",
+   "variant": "c"
+  },
+  {
+   "arm": "+Spatial",
+   "boot": "03-CS-SC-LPF-gtr",
+   "how": "PASS",
+   "nruns": 1,
+   "seal": "282cbfa6b",
+   "session": "b2-S1-20261210T1646",
+   "sha16": "e585d1754599f03c",
+   "stage": "gcc_train01",
+   "time": 1695.16,
+   "track": "vkc",
+   "uart": "$CAPSTONE_HDD/vkc/run/b2-S1-20261210T1646-03-CS-SC-LPF-gtr/uart.txt",
+   "variant": "c"
+  },
+  {
+   "arm": "+Spatial",
+   "boot": "04-CS-SC-LPF-g1b",
+   "how": "PASS",
+   "nruns": 1,
+   "seal": "282cbfa6b",
+   "session": "b2-S1-20261210T1646",
+   "sha16": "49c8f8bd07ad9a94",
+   "stage": "lbm",
+   "time": 974.26,
+   "track": "vkc",
+   "uart": "$CAPSTONE_HDD/vkc/run/b2-S1-20261210T1646-04-CS-SC-LPF-g1b/uart.txt",
+   "variant": "c"
+  },
+  {
+   "arm": "+Spatial",
+   "boot": "04-CS-SC-LPF-g1b",
+   "how": "PASS",
+   "nruns": 1,
+   "seal": "282cbfa6b",
+   "session": "b2-S1-20261210T1646",
+   "sha16": "49c8f8bd07ad9a94",
+   "stage": "nab",
+   "time": 642.04,
+   "track": "vkc",
+   "uart": "$CAPSTONE_HDD/vkc/run/b2-S1-20261210T1646-04-CS-SC-LPF-g1b/uart.txt",
+   "variant": "c"
+  },
+  {
+   "arm": "+Spatial",
+   "boot": "04-CS-SC-LPF-g1b",
+   "how": "PASS",
+   "nruns": 12,
+   "seal": "282cbfa6b",
+   "session": "b2-S1-20261210T1646",
+   "sha16": "49c8f8bd07ad9a94",
+   "stage": "xz",
+   "time": 4473.99,
+   "track": "vkc",
+   "uart": "$CAPSTONE_HDD/vkc/run/b2-S1-20261210T1646-04-CS-SC-LPF-g1b/uart.txt",
+   "variant": "c"
+  },
+  {
+   "arm": "+Spatial",
+   "boot": "04-CS-SC-LPF-g1b",
+   "how": "PASS",
+   "nruns": 1,
+   "seal": "282cbfa6b",
+   "session": "b2-S1-20261210T1646",
+   "sha16": "49c8f8bd07ad9a94",
+   "stage": "mcf",
+   "time": 5794.85,
+   "track": "vkc",
+   "uart": "$CAPSTONE_HDD/vkc/run/b2-S1-20261210T1646-04-CS-SC-LPF-g1b/uart.txt",
+   "variant": "c"
+  },
+  {
+   "arm": "+Spatial",
+   "boot": "05-CS-SC-LPF-g2i",
+   "how": "PASS",
+   "nruns": 1,
+   "seal": "282cbfa6b",
+   "session": "b2-S1-20261210T1646",
+   "sha16": "e08fe1441920207b",
+   "stage": "imagick",
+   "time": 10.72,
+   "track": "vkc",
+   "uart": "$CAPSTONE_HDD/vkc/run/b2-S1-20261210T1646-05-CS-SC-LPF-g2i/uart.txt",
+   "variant": "c"
+  },
+  {
+   "arm": "+Spatial",
+   "boot": "01-CS-SC-LPF-x264w",
+   "how": "PASS",
+   "nruns": 1,
+   "seal": "282cbfa6b",
+   "session": "b1-Sx-20261210T1646",
+   "sha16": "4ab5389cbebb7d35",
+   "stage": "x264",
+   "time": 30225.62,
+   "track": "vkc",
+   "uart": "$CAPSTONE_HDD/vkc/run/b1-Sx-20261210T1646-01-CS-SC-LPF-x264w/uart.txt",
+   "variant": "c"
+  },
+  {
+   "arm": "Full",
+   "boot": "01-CF-SC-LPF-gtr",
+   "how": "PASS",
+   "nruns": 1,
+   "seal": "e4040462f",
+   "session": "b3-PT-20261210T1646",
+   "sha16": "3d1b2602278d0432",
+   "stage": "gcc_train01",
+   "time": 1711.67,
+   "track": "vkc",
+   "uart": "$CAPSTONE_HDD/vkc/run/b3-PT-20261210T1646-01-CF-SC-LPF-gtr/uart.txt",
+   "variant": "c"
   }
  ]
 }

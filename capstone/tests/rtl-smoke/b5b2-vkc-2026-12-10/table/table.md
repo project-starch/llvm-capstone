@@ -1,26 +1,26 @@
 # Line B final results table (generated)
 
-Generated 2026-12-11T10:11:43Z by `gen-table.py` (sha16 40972afe205987a2), sessions.json 51131a197d4b82d5, references.json 957e6dcb471f95c1; captures under `$CAPSTONE_HDD/b5b2linux`. Regenerate: `python3 -I gen-table.py` in final-table/. Do not edit by hand.
+Generated 2026-12-12T03:21:38Z by `gen-table.py` (sha16 40972afe205987a2), sessions.json b5c7abb8e07cdf07, references.json 957e6dcb471f95c1; captures under `$CAPSTONE_HDD/b5b2linux`. Regenerate: `python3 -I gen-table.py` in final-table/. Do not edit by hand.
 
 Each cell: Full/Plain (F/P) or +Spatial/Plain (S/P) as a ratio of means, then (variant; N arm / N Plain). Variant a = the campaign B5TL1 build, b = the auipcgp build; a track takes gap: b>a, nb: b>a, vkc: c (first variant with data); (a) and (b) are never pooled, and both are listed in the detail tables. "—" = no reading.
 
-Plain denominators: Line B campaign: Full b42c8c644, +Spatial 14f2ef81a, Plain 8db8f9cda; gap seals: Full 8cce17865, +Spatial 56a2b305f; Plain = the campaign's Plain means (no Plain gap seal); nb seals: Full nb-full 8b8bb0ae8, +Spatial nb-spatial 282cbfa6b, Plain nb-plain 02aef4d75; Plain = nb-plain captures only; VC4K-C: Full vc4k e4040462f (lp64d parity natives), Plain nb-plain 02aef4d75; both timer (c).
+Plain denominators: Line B campaign: Full b42c8c644, +Spatial 14f2ef81a, Plain 8db8f9cda; gap seals: Full 8cce17865, +Spatial 56a2b305f; Plain = the campaign's Plain means (no Plain gap seal); nb seals: Full nb-full 8b8bb0ae8, +Spatial nb-spatial 282cbfa6b, Plain nb-plain 02aef4d75; Plain = nb-plain captures only; VC4K-C: Full vc4k e4040462f, +Spatial nb-spatial 282cbfa6b (lp64d parity natives), Plain nb-plain 02aef4d75; all timer (c).
 
 | stage | P1 measured | P1 tick-free | Line B campaign F/P | Line B campaign S/P | gap seals F/P | gap seals S/P | nb seals F/P | nb seals S/P | VC4K-C F/P | VC4K-C S/P |
 |---|---|---|---|---|---|---|---|---|---|---|
-| gcc train01 | 1.201 | 1.3146 | 1.393 (N=3/3) | 1.363 (N=3/3) | 1.358 (b; N=1/3) | 1.328 (b; N=1/3) | 1.326 (b; N=3/3) | 1.295 (b; N=3/3) | 1.284 (c; N=2/1) | — |
-| imagick | 1.076 | 1.1644 | 1.153 (N=3/4) | 1.151 (N=3/4) | 1.148 (b; N=2/4) | 1.143 (b; N=1/4) | 1.141 (b; N=3/3) | 1.135 (b; N=3/3) | 1.130 (c; N=2/1) | — |
-| perlbench full test | 1.210 | 1.3533 | 1.371 (N=3/3) | 1.325 (N=3/3) | 1.332 (b; N=1/3) | 1.304 (a; N=1/3) | 1.301 (b; N=3/3) | 1.266 (a; N=3/3) | 1.259 (c; N=2/1) | — |
-| perlbench makerand (not in the geomean) | — | — | 1.205 (N=3/3) | 1.213 (N=3/3) | 1.109 (b; N=2/3) | 1.119 (b; N=1/3) | 1.098 (b; N=5/3) | 1.101 (b; N=3/3) | 1.104 (c; N=2/2) | — |
-| lbm | 0.985 | 1.062 | 1.058 (N=3/3) | 1.057 (N=3/3) | 1.040 (b; N=1/3) | 1.039 (b; N=1/3) | 1.036 (b; N=3/3) | 1.035 (b; N=3/3) | 1.031 (c; N=2/1) | — |
-| nab | 1.053 | 1.131 | 1.158 (N=3/3) | 1.152 (N=3/3) | 1.146 (b; N=1/3) | 1.142 (b; N=1/3) | 1.142 (b; N=3/3) | 1.136 (b; N=3/3) | 1.036 (c; N=2/1) | — |
-| xz | 1.058 | 1.141 | 1.063 (N=3/3) | 1.062 (N=3/3) | 1.038 (b; N=1/3) | 1.036 (b; N=1/3) | 1.035 (b; N=3/3) | 1.034 (b; N=3/3) | 1.029 (c; N=2/1) | — |
-| mcf | 1.219 | 1.325 | 1.372 (N=3/3) | 1.300 (N=3/3) | 1.348 (b; N=1/3) | 1.276 (b; N=1/3) | 1.343 (b; N=3/3) | 1.271 (b; N=3/3) | 1.289 (c; N=2/1) | — |
-| x264 | 0.928 | 1.0089 | 1.045 (N=3/1) | 1.042 (N=3/1) | — | 1.021 (a; N=1/1) | 1.009 (a; N=3/3) | 1.005 (a; N=3/3) | 0.999 (c; N=1/1) | — |
-| **geomean, 8 paper stages** | 1.0864 | 1.1814 | **1.1933** | **1.1753** | incomplete: missing x264 | **1.1550** | **1.1595** | **1.1419** | **1.1260** | incomplete: missing gcc train01, imagick, perlbench full test, lbm, nab, xz, mcf, x264 |
+| gcc train01 | 1.201 | 1.3146 | 1.393 (N=3/3) | 1.363 (N=3/3) | 1.358 (b; N=1/3) | 1.328 (b; N=1/3) | 1.326 (b; N=3/3) | 1.295 (b; N=3/3) | 1.284 (c; N=3/3) | 1.271 (c; N=1/3) |
+| imagick | 1.076 | 1.1644 | 1.153 (N=3/4) | 1.151 (N=3/4) | 1.148 (b; N=2/4) | 1.143 (b; N=1/4) | 1.141 (b; N=3/3) | 1.135 (b; N=3/3) | 1.130 (c; N=2/3) | 1.130 (c; N=1/3) |
+| perlbench full test | 1.210 | 1.3533 | 1.371 (N=3/3) | 1.325 (N=3/3) | 1.332 (b; N=1/3) | 1.304 (a; N=1/3) | 1.301 (b; N=3/3) | 1.266 (a; N=3/3) | 1.259 (c; N=3/3) | 1.247 (c; N=1/3) |
+| perlbench makerand (not in the geomean) | — | — | 1.205 (N=3/3) | 1.213 (N=3/3) | 1.109 (b; N=2/3) | 1.119 (b; N=1/3) | 1.098 (b; N=5/3) | 1.101 (b; N=3/3) | 1.103 (c; N=3/3) | 1.156 (c; N=1/3) |
+| lbm | 0.985 | 1.062 | 1.058 (N=3/3) | 1.057 (N=3/3) | 1.040 (b; N=1/3) | 1.039 (b; N=1/3) | 1.036 (b; N=3/3) | 1.035 (b; N=3/3) | 1.030 (c; N=2/3) | 1.030 (c; N=1/3) |
+| nab | 1.053 | 1.131 | 1.158 (N=3/3) | 1.152 (N=3/3) | 1.146 (b; N=1/3) | 1.142 (b; N=1/3) | 1.142 (b; N=3/3) | 1.136 (b; N=3/3) | 1.036 (c; N=2/3) | 1.035 (c; N=1/3) |
+| xz | 1.058 | 1.141 | 1.063 (N=3/3) | 1.062 (N=3/3) | 1.038 (b; N=1/3) | 1.036 (b; N=1/3) | 1.035 (b; N=3/3) | 1.034 (b; N=3/3) | 1.029 (c; N=2/3) | 1.029 (c; N=1/3) |
+| mcf | 1.219 | 1.325 | 1.372 (N=3/3) | 1.300 (N=3/3) | 1.348 (b; N=1/3) | 1.276 (b; N=1/3) | 1.343 (b; N=3/3) | 1.271 (b; N=3/3) | 1.289 (c; N=2/3) | 1.271 (c; N=1/3) |
+| x264 | 0.928 | 1.0089 | 1.045 (N=3/1) | 1.042 (N=3/1) | — | 1.021 (a; N=1/1) | 1.009 (a; N=3/3) | 1.005 (a; N=3/3) | 0.999 (c; N=2/1) | 0.999 (c; N=1/1) |
+| **geomean, 8 paper stages** | 1.0864 | 1.1814 | **1.1933** | **1.1753** | incomplete: missing x264 | **1.1550** | **1.1595** | **1.1419** | **1.1260** | **1.1211** |
 
 The 8 paper stages are gcc train01, imagick, perlbench full test, lbm, nab, xz, mcf and x264 (perlbench makerand is shown, never averaged). A geomean is printed only when all 8 cells of its column are present.
-Variants inside each complete geomean: gap seals S/P: (a) on perlbench full test, x264; (b) on gcc train01, imagick, lbm, nab, xz, mcf | nb seals F/P: (a) on x264; (b) on gcc train01, imagick, perlbench full test, lbm, nab, xz, mcf | nb seals S/P: (a) on perlbench full test, x264; (b) on gcc train01, imagick, lbm, nab, xz, mcf | VC4K-C F/P: (c) on gcc train01, imagick, perlbench full test, lbm, nab, xz, mcf, x264.
+Variants inside each complete geomean: gap seals S/P: (a) on perlbench full test, x264; (b) on gcc train01, imagick, lbm, nab, xz, mcf | nb seals F/P: (a) on x264; (b) on gcc train01, imagick, perlbench full test, lbm, nab, xz, mcf | nb seals S/P: (a) on perlbench full test, x264; (b) on gcc train01, imagick, lbm, nab, xz, mcf | VC4K-C F/P: (c) on gcc train01, imagick, perlbench full test, lbm, nab, xz, mcf, x264 | VC4K-C S/P: (c) on gcc train01, imagick, perlbench full test, lbm, nab, xz, mcf, x264.
 
 Paper columns: capstone/docs/ref/fpga-silicon-measurements-for-paper.md @origin/dev 51cf4a1bfdbe (origin/dev tip a077dd5692d4 on 2026-12-04): P1 measured = the 'paper P1 Full / Plain' column of the first-readings table ('Line B against Plain, first readings'); P1 tick-free = the paper's ticks-removed estimate as given by the lead (doc cross-check: gcc 1.3146 in the gcctrain entry; lbm 1.0624, nab 1.1314, xz 1.1411, mcf 1.3248 in the tickshare table; imagick, perlbench and x264 not found verbatim in the doc).
 
@@ -87,27 +87,36 @@ Paper columns: capstone/docs/ref/fpga-silicon-measurements-for-paper.md @origin/
 | x264 | +Spatial | a | 3 | 30,666.05 | 30,652.73–30,681.66 | 1.0052 | 30,506.89 (3) |
 | x264 | Plain | - | 3 | 30,506.89 | 30,503.98–30,510.68 | — | 30,506.89 (3) |
 
-## Detail: VC4K-C (Full vc4k e4040462f (lp64d parity natives), Plain nb-plain 02aef4d75; both timer (c))
+## Detail: VC4K-C (Full vc4k e4040462f, +Spatial nb-spatial 282cbfa6b (lp64d parity natives), Plain nb-plain 02aef4d75; all timer (c))
 
 | stage | arm | variant | N | mean, s | min–max, s | / Plain | Plain mean, s (N) |
 |---|---|---|---|---|---|---|---|
-| gcc train01 | Full | c | 2 | 1,711.46 | 1,711.19–1,711.73 | 1.2841 | 1,332.77 (1) |
-| gcc train01 | Plain | - | 1 | 1,332.77 | 1,332.77–1,332.77 | — | 1,332.77 (1) |
-| imagick | Full | c | 2 | 10.720 | 10.710–10.730 | 1.1296 | 9.490 (1) |
-| imagick | Plain | - | 1 | 9.490 | 9.490–9.490 | — | 9.490 (1) |
-| perlbench full test | Full | c | 2 | 11,390.80 | 11,388.48–11,393.12 | 1.2589 | 9,048.37 (1) |
-| perlbench full test | Plain | - | 1 | 9,048.37 | 9,048.37–9,048.37 | — | 9,048.37 (1) |
-| perlbench makerand | Full | c | 2 | 245.48 | 245.45–245.51 | 1.1036 | 222.44 (2) |
-| perlbench makerand | Plain | - | 2 | 222.44 | 222.36–222.53 | — | 222.44 (2) |
-| lbm | Full | c | 2 | 974.28 | 974.19–974.37 | 1.0305 | 945.42 (1) |
-| lbm | Plain | - | 1 | 945.42 | 945.42–945.42 | — | 945.42 (1) |
-| nab | Full | c | 2 | 642.42 | 642.41–642.43 | 1.0356 | 620.33 (1) |
-| nab | Plain | - | 1 | 620.33 | 620.33–620.33 | — | 620.33 (1) |
-| xz | Full | c | 2 | 4,474.36 | 4,473.68–4,475.05 | 1.0292 | 4,347.63 (1) |
-| xz | Plain | - | 1 | 4,347.63 | 4,347.63–4,347.63 | — | 4,347.63 (1) |
-| mcf | Full | c | 2 | 5,879.08 | 5,876.72–5,881.44 | 1.2890 | 4,560.94 (1) |
-| mcf | Plain | - | 1 | 4,560.94 | 4,560.94–4,560.94 | — | 4,560.94 (1) |
-| x264 | Full | c | 1 | 30,246.09 | 30,246.09–30,246.09 | 0.9993 | 30,266.75 (1) |
+| gcc train01 | Full | c | 3 | 1,711.53 | 1,711.19–1,711.73 | 1.2836 | 1,333.43 (3) |
+| gcc train01 | +Spatial | c | 1 | 1,695.16 | 1,695.16–1,695.16 | 1.2713 | 1,333.43 (3) |
+| gcc train01 | Plain | - | 3 | 1,333.43 | 1,332.77–1,334.09 | — | 1,333.43 (3) |
+| imagick | Full | c | 2 | 10.720 | 10.710–10.730 | 1.1304 | 9.483 (3) |
+| imagick | +Spatial | c | 1 | 10.720 | 10.720–10.720 | 1.1304 | 9.483 (3) |
+| imagick | Plain | - | 3 | 9.483 | 9.480–9.490 | — | 9.483 (3) |
+| perlbench full test | Full | c | 3 | 11,393.36 | 11,388.48–11,398.47 | 1.2590 | 9,049.65 (3) |
+| perlbench full test | +Spatial | c | 1 | 11,282.89 | 11,282.89–11,282.89 | 1.2468 | 9,049.65 (3) |
+| perlbench full test | Plain | - | 3 | 9,049.65 | 9,047.35–9,053.24 | — | 9,049.65 (3) |
+| perlbench makerand | Full | c | 3 | 245.50 | 245.45–245.55 | 1.1034 | 222.49 (3) |
+| perlbench makerand | +Spatial | c | 1 | 257.22 | 257.22–257.22 | 1.1561 | 222.49 (3) |
+| perlbench makerand | Plain | - | 3 | 222.49 | 222.36–222.58 | — | 222.49 (3) |
+| lbm | Full | c | 2 | 974.28 | 974.19–974.37 | 1.0305 | 945.45 (3) |
+| lbm | +Spatial | c | 1 | 974.26 | 974.26–974.26 | 1.0305 | 945.45 (3) |
+| lbm | Plain | - | 3 | 945.45 | 945.42–945.49 | — | 945.45 (3) |
+| nab | Full | c | 2 | 642.42 | 642.41–642.43 | 1.0358 | 620.23 (3) |
+| nab | +Spatial | c | 1 | 642.04 | 642.04–642.04 | 1.0352 | 620.23 (3) |
+| nab | Plain | - | 3 | 620.23 | 620.18–620.33 | — | 620.23 (3) |
+| xz | Full | c | 2 | 4,474.36 | 4,473.68–4,475.05 | 1.0293 | 4,347.12 (3) |
+| xz | +Spatial | c | 1 | 4,473.99 | 4,473.99–4,473.99 | 1.0292 | 4,347.12 (3) |
+| xz | Plain | - | 3 | 4,347.12 | 4,346.47–4,347.63 | — | 4,347.12 (3) |
+| mcf | Full | c | 2 | 5,879.08 | 5,876.72–5,881.44 | 1.2892 | 4,560.43 (3) |
+| mcf | +Spatial | c | 1 | 5,794.85 | 5,794.85–5,794.85 | 1.2707 | 4,560.43 (3) |
+| mcf | Plain | - | 3 | 4,560.43 | 4,560.04–4,560.94 | — | 4,560.43 (3) |
+| x264 | Full | c | 2 | 30,240.50 | 30,234.90–30,246.09 | 0.9991 | 30,266.75 (1) |
+| x264 | +Spatial | c | 1 | 30,225.62 | 30,225.62–30,225.62 | 0.9986 | 30,266.75 (1) |
 | x264 | Plain | - | 1 | 30,266.75 | 30,266.75–30,266.75 | — | 30,266.75 (1) |
 
 ## Campaign reference means (copied, never recomputed)
@@ -160,11 +169,11 @@ Sources, per mean:
 
 ## Notes
 
-- session `b1-P1-20261210T1646` (Plain, vkc): configured, no image dir or grade file yet
-- session `b1-Px-20261210T1646` (Plain, vkc): configured, no image dir or grade file yet
-- session `b2-F1-20261210T1646` (Full, vkc): configured, no image dir or grade file yet
 - session `b2-Fx-20261210T1646` (Full, vkc): configured, no image dir or grade file yet
-- session `b3-Px-20261210T1646` (Plain, vkc): configured, no image dir or grade file yet
+- session `b1-S1b-20261210T1646` (+Spatial, vkc): configured, no image dir or grade file yet
+- session `b1-Sxc-20261210T1646` (+Spatial, vkc): configured, no image dir or grade file yet
+- session `b3-Sxb-20261210T1646` (+Spatial, vkc): configured, no image dir or grade file yet
+- session `b2-S1c-20261210T1646` (+Spatial, vkc): configured, no image dir or grade file yet
 - reference +Spatial gcc_train01: constituents re-sum to 1884.1633, the copied mean is 1884.17: acknowledged in references.json (the RESULTS table prints 1,884.17, while its own three runs 1,883.63, 1,884.83, 1,884.03 average 1,884.163 (1,884.16); copied as printed, ratio effect < 0.00001)
 
 ## Excluded blocks and boots (with the reason) and pending boots
@@ -176,8 +185,12 @@ Sources, per mean:
 | nfP2-b1-20261204T1112 | 05-G-CRVCAGP-K | * | image not in the table allowlist (not a table stage image) |
 | nfP2-b1-20261204T1112 | 06-CF-ft-dcj | * | image not in the table allowlist (not a table stage image) |
 | nsP2-b2-20261204T1112 | 02-CS-ft-dcj | * | image not in the table allowlist (not a table stage image) |
-| b2-P1-20261210T1646 | 02-PLM-SC-ft | * | PENDING: image dir present, no grade file yet (running, or not graded) |
-| b3-Fx-20261210T1646 | 01-CF-SC-LPF-x264w | * | PENDING: image dir present, no grade file yet (running, or not graded) |
+| b3-PT-20261210T1646 | 02-CF-SC-LPF-gtrfix | * | image not in the table allowlist (not a table stage image) |
+| b3-PT-20261210T1646 | 03-CF-SC-LPF-gtrpool | * | image not in the table allowlist (not a table stage image) |
+| b3-PT-20261210T1646 | 04-CF-SC-LPF-ftsv | * | image not in the table allowlist (not a table stage image) |
+| b1-Px-20261210T1646 | 01-PLM-SC-x264b | * | PENDING: image dir present, no grade file yet (running, or not graded) |
+| b2-F1-20261210T1646 | 03-CF-SC-LPF-gtr | * | PENDING: image dir present, no grade file yet (running, or not graded) |
+| b3-Px-20261210T1646 | 01-PLM-SC-x264b | * | PENDING: image dir present, no grade file yet (running, or not graded) |
 
 ## Appendix A: every time used from a session capture
 
@@ -306,8 +319,34 @@ Sources, per mean:
 | vkc | b1-F1-20261210T1646 | Full | e4040462f | 04-CF-SC-LPF-g1b | c | mcf | 5,881.44 | 1 | `b1c5a3d71d5e1718` | PASS |
 | vkc | b1-F1-20261210T1646 | Full | e4040462f | 05-CF-SC-LPF-g2i | c | imagick | 10.710 | 1 | `c284c9052fee7011` | PASS |
 | vkc | b1-Fx-20261210T1646 | Full | e4040462f | 01-CF-SC-LPF-x264w | c | x264 | 30,246.09 | 1 | `b66533340589ca3f` | PASS |
+| vkc | b1-P1-20261210T1646 | Plain | 02aef4d75 | 01-PLM-SC-g4mk | - | perlbench makerand | 222.58 | 1 | `9576f2d6e6b62ccd` | PASS |
+| vkc | b1-P1-20261210T1646 | Plain | 02aef4d75 | 02-PLM-SC-ft | - | perlbench full test | 9,053.24 | 2 | `3e54dd12c2da9fdf` | PASS |
+| vkc | b1-P1-20261210T1646 | Plain | 02aef4d75 | 03-PLM-SC-gtr | - | gcc train01 | 1,333.42 | 1 | `a249504361afe7ec` | PASS |
+| vkc | b1-P1-20261210T1646 | Plain | 02aef4d75 | 04-PLM-SC-g1b | - | lbm | 945.45 | 1 | `6557ed06d97ed1c0` | PASS |
+| vkc | b1-P1-20261210T1646 | Plain | 02aef4d75 | 04-PLM-SC-g1b | - | nab | 620.19 | 1 | `6557ed06d97ed1c0` | PASS |
+| vkc | b1-P1-20261210T1646 | Plain | 02aef4d75 | 04-PLM-SC-g1b | - | xz | 4,347.27 | 12 | `6557ed06d97ed1c0` | PASS |
+| vkc | b1-P1-20261210T1646 | Plain | 02aef4d75 | 04-PLM-SC-g1b | - | mcf | 4,560.04 | 1 | `6557ed06d97ed1c0` | PASS |
+| vkc | b1-P1-20261210T1646 | Plain | 02aef4d75 | 05-PLM-SC-g2i | - | imagick | 9.480 | 1 | `ca6fa7b155e6fe1b` | PASS |
+| vkc | b1-Sx-20261210T1646 | +Spatial | 282cbfa6b | 01-CS-SC-LPF-x264w | c | x264 | 30,225.62 | 1 | `4ab5389cbebb7d35` | PASS |
+| vkc | b2-F1-20261210T1646 | Full | e4040462f | 01-CF-SC-LPF-g4mk | c | perlbench makerand | 245.55 | 1 | `dbbff30ce4a8d24d` | PASS |
+| vkc | b2-F1-20261210T1646 | Full | e4040462f | 02-CF-SC-LPF-ft | c | perlbench full test | 11,398.47 | 2 | `3823ecc57599216f` | MISS + specdiff 1/2 + b2-F1-20261210T1646-02-CF-SC-LPF-ft.ft-read-gate.txt: FT-READ-GATE PASS |
 | vkc | b2-P1-20261210T1646 | Plain | 02aef4d75 | 01-PLM-SC-g4mk | - | perlbench makerand | 222.53 | 1 | `b1d3866ac26eca07` | PASS |
+| vkc | b2-P1-20261210T1646 | Plain | 02aef4d75 | 02-PLM-SC-ft | - | perlbench full test | 9,047.35 | 2 | `d4387e54a4fa1f78` | PASS |
+| vkc | b2-P1-20261210T1646 | Plain | 02aef4d75 | 03-PLM-SC-gtr | - | gcc train01 | 1,334.09 | 1 | `1f96e73344edb1a2` | PASS |
+| vkc | b2-P1-20261210T1646 | Plain | 02aef4d75 | 04-PLM-SC-g1b | - | lbm | 945.49 | 1 | `b53245ae91ae53d7` | PASS |
+| vkc | b2-P1-20261210T1646 | Plain | 02aef4d75 | 04-PLM-SC-g1b | - | nab | 620.18 | 1 | `b53245ae91ae53d7` | PASS |
+| vkc | b2-P1-20261210T1646 | Plain | 02aef4d75 | 04-PLM-SC-g1b | - | xz | 4,346.47 | 12 | `b53245ae91ae53d7` | PASS |
+| vkc | b2-P1-20261210T1646 | Plain | 02aef4d75 | 04-PLM-SC-g1b | - | mcf | 4,560.31 | 1 | `b53245ae91ae53d7` | PASS |
+| vkc | b2-P1-20261210T1646 | Plain | 02aef4d75 | 05-PLM-SC-g2i | - | imagick | 9.480 | 1 | `a8ade047392bc34a` | PASS |
 | vkc | b2-Px-20261210T1646 | Plain | 02aef4d75 | 01-PLM-SC-x264b | - | x264 | 30,266.75 | 1 | `b44f4a5f487f20f0` | PASS |
+| vkc | b2-S1-20261210T1646 | +Spatial | 282cbfa6b | 01-CS-SC-LPF-g4mk | c | perlbench makerand | 257.22 | 1 | `9761070ca6b1fd19` | PASS |
+| vkc | b2-S1-20261210T1646 | +Spatial | 282cbfa6b | 02-CS-SC-LPF-ft | c | perlbench full test | 11,282.89 | 2 | `6c31ad9ebc9bdba7` | MISS + specdiff 1/2 + b2-S1-20261210T1646-02-CS-SC-LPF-ft.ft-read-gate.txt: FT-READ-GATE PASS |
+| vkc | b2-S1-20261210T1646 | +Spatial | 282cbfa6b | 03-CS-SC-LPF-gtr | c | gcc train01 | 1,695.16 | 1 | `e585d1754599f03c` | PASS |
+| vkc | b2-S1-20261210T1646 | +Spatial | 282cbfa6b | 04-CS-SC-LPF-g1b | c | lbm | 974.26 | 1 | `49c8f8bd07ad9a94` | PASS |
+| vkc | b2-S1-20261210T1646 | +Spatial | 282cbfa6b | 04-CS-SC-LPF-g1b | c | nab | 642.04 | 1 | `49c8f8bd07ad9a94` | PASS |
+| vkc | b2-S1-20261210T1646 | +Spatial | 282cbfa6b | 04-CS-SC-LPF-g1b | c | xz | 4,473.99 | 12 | `49c8f8bd07ad9a94` | PASS |
+| vkc | b2-S1-20261210T1646 | +Spatial | 282cbfa6b | 04-CS-SC-LPF-g1b | c | mcf | 5,794.85 | 1 | `49c8f8bd07ad9a94` | PASS |
+| vkc | b2-S1-20261210T1646 | +Spatial | 282cbfa6b | 05-CS-SC-LPF-g2i | c | imagick | 10.720 | 1 | `e08fe1441920207b` | PASS |
 | vkc | b3-F1-20261210T1646 | Full | e4040462f | 01-CF-SC-LPF-g4mk | c | perlbench makerand | 245.51 | 1 | `f44880ff890ff890` | PASS |
 | vkc | b3-F1-20261210T1646 | Full | e4040462f | 02-CF-SC-LPF-ft | c | perlbench full test | 11,393.12 | 2 | `63599824f7b7a2f6` | MISS + specdiff 1/2 + b3-F1-20261210T1646-02-CF-SC-LPF-ft.ft-read-gate.txt: FT-READ-GATE PASS |
 | vkc | b3-F1-20261210T1646 | Full | e4040462f | 03-CF-SC-LPF-gtr | c | gcc train01 | 1,711.19 | 1 | `50eadd7fcf666fd6` | PASS |
@@ -316,6 +355,7 @@ Sources, per mean:
 | vkc | b3-F1-20261210T1646 | Full | e4040462f | 04-CF-SC-LPF-g1b | c | xz | 4,473.68 | 12 | `8ed206add205f866` | PASS |
 | vkc | b3-F1-20261210T1646 | Full | e4040462f | 04-CF-SC-LPF-g1b | c | mcf | 5,876.72 | 1 | `8ed206add205f866` | PASS |
 | vkc | b3-F1-20261210T1646 | Full | e4040462f | 05-CF-SC-LPF-g2i | c | imagick | 10.730 | 1 | `9a4efef4d8877bd4` | PASS |
+| vkc | b3-Fx-20261210T1646 | Full | e4040462f | 01-CF-SC-LPF-x264w | c | x264 | 30,234.90 | 1 | `33bd2f9ead307362` | PASS |
 | vkc | b3-P1-20261210T1646 | Plain | 02aef4d75 | 01-PLM-SC-g4mk | - | perlbench makerand | 222.36 | 1 | `abf93e64ab34e264` | PASS |
 | vkc | b3-P1-20261210T1646 | Plain | 02aef4d75 | 02-PLM-SC-ft | - | perlbench full test | 9,048.37 | 2 | `3be43a43feb64bc8` | PASS |
 | vkc | b3-P1-20261210T1646 | Plain | 02aef4d75 | 03-PLM-SC-gtr | - | gcc train01 | 1,332.77 | 1 | `3056373437cf955a` | PASS |
@@ -324,6 +364,7 @@ Sources, per mean:
 | vkc | b3-P1-20261210T1646 | Plain | 02aef4d75 | 04-PLM-SC-g1b | - | xz | 4,347.63 | 12 | `065b0207e09f7d5c` | PASS |
 | vkc | b3-P1-20261210T1646 | Plain | 02aef4d75 | 04-PLM-SC-g1b | - | mcf | 4,560.94 | 1 | `065b0207e09f7d5c` | PASS |
 | vkc | b3-P1-20261210T1646 | Plain | 02aef4d75 | 05-PLM-SC-g2i | - | imagick | 9.490 | 1 | `47340ae8486163ca` | PASS |
+| vkc | b3-PT-20261210T1646 | Full | e4040462f | 01-CF-SC-LPF-gtr | c | gcc train01 | 1,711.67 | 1 | `3d1b2602278d0432` | PASS |
 
 uart path of each row: `$CAPSTONE_HDD/b5b2linux/<session>-<boot>/uart.txt`.
 

@@ -1,0 +1,11 @@
+# Optimized (VC4K-C) means from table.json (vkc track); written by paper-values.py
+idx bench     plain    spatial  full     spatialraw fullraw
+0   perlbench 9049.65 11282.89 11393.36 24.68 25.90
+1   gcc       1333.43 1695.16 1711.53 27.13 28.36
+2   mcf       4560.43 5794.85 5879.08 27.07 28.92
+3   lbm       945.45 974.26 974.28 3.05 3.05
+4   x264      30266.75 30225.62 30240.50 -0.14 -0.09
+5   imagick   9.48 10.72 10.72 13.04 13.04
+6   nab       620.23 642.04 642.42 3.52 3.58
+7   xz        4347.12 4473.99 4474.36 2.92 2.93
+8   geomean   nan nan nan 12.11 12.60

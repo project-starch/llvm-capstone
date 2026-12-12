@@ -35,3 +35,41 @@ of its block, so xz is 12 runs.
 
 Raw table: `table/table.md`. Regenerate: `CAPSTONE_HDD=... python3 -I table/vkc-table.py --sessions table/sessions.json
 --references table/references.json --out table/table.md`.
+
+
+## Update (2026-12-12 11:30 SGT): +Spatial N = 1 complete, the own-allocator ports, Plain N = 3
+
+Same generator, same rules; Full 2-3 runs (boards 1, 3 and 2), Plain 3 runs (x264 1), +Spatial 1 run (boards 2 and 1).
+
+| stage | +Spatial/Plain | Full/Plain | Full/+Spatial (temporal) | Baseline temporal |
+|---|---|---|---|---|
+| perlbench full test | 1.2468 | 1.2590 | +0.98 % | +2.8 % |
+| gcc train01 | 1.2713 | 1.2836 | +0.97 % | +2.4 % |
+| mcf | 1.2707 | 1.2892 | +1.45 % | +5.7 % |
+| lbm | 1.0305 | 1.0305 | 0.00 % | +0.1 % |
+| x264 | 0.9986 | 0.9991 | +0.05 % | +0.4 % |
+| imagick | 1.1304 | 1.1304 | 0.00 % | +0.5 % |
+| nab | 1.0352 | 1.0358 | +0.06 % | +0.5 % |
+| xz | 1.0292 | 1.0293 | +0.01 % | +0.1 % |
+| **geomean** | **1.1211** | **1.1260** | **+0.44 %** | +1.5 % |
+
+- **Amendment 2's predictions:** every +Spatial/Plain is at or below Baseline's (IN); Full/+Spatial mcf 1.0145 in
+  [1.00, 1.06], perlbench 1.0098 and gcc 1.0097 in [0.99, 1.03], the other five within ±0.5 % (all IN).
+- **+Spatial runs on nb-spatial, Full on vc4k.** The rtl lane showed +Spatial never consults the verdict array and is
+  cycle-identical with either array size in simulation, 195 of 195 tests (capstone-ariane e04db4922 vs 5fec728cc; dev
+  71e7de7cc0aa), so Full/+Spatial is a matched-RTL temporal cost.
+- **x264:** Full executes 0.95 % fewer user instructions than Plain in the run phase (twin count, dev 68dc17c5bd06),
+  as Dec-7's lp64 build did; 0.999 therefore hides about 0.9 % per instruction.
+
+**Own allocators also protected** (Amendments 3-4, board 3, session b3-PT, vc4k, N = 1 each; build record
+nested-workloads 5a63b7d55178, regraded by the nested lane in a9673e70720a):
+
+| port | stock, s | protected, s | cost | x Full/Plain (product) | direct / Plain | prediction |
+|---|---|---|---|---|---|---|
+| gcc pool (over the fix-only build, 1709.64 s; fix/stock 0.9988) | 1711.67 | 1802.18 | 1.0541 | 1.3530 | 1.3515 | [1.03, 1.07]; [1.32, 1.38]: IN |
+| perl sv-heads (second stage of the stock boot) | 11390.42 | 11922.04 | 1.0467 | 1.3177 | 1.3174 | [1.03, 1.08]; [1.30, 1.36]: IN |
+
+- As predicted (Amendment 3), the paper's bound "below 30 %" does not hold for the ports on this footing; it holds for
+  the eight standard builds (max mcf 1.289). The paper PR (nested-allocators-paper #23) says so beside the bound.
+- Caveats (nested lane): N = 1 per protected row; perl's stages are not counterbalanced; both Capstone perl stages MISS
+  on leaky-magic.t, as every Capstone full test does, while Plain passes it.
