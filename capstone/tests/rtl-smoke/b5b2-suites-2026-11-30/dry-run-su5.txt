@@ -1,0 +1,78 @@
+# dry run of orch-su5.sh (Amendment 4, pinned at 371ed62fea46) on board 3's parameters: POS3 = the consoles with the timer line; NEG3 = boot 01 without it. Stubbed board calls.
+
+== POS3 (DONE rc=0 at 2026-12-13T07:52:22Z | last: 2026-12-13T07:52:22Z SUITES SESSION END: board 3, all 4 boots READ with ctrgate PASS, 8db8f9cda resident)
+2026-12-13T07:50:15Z armed dry=1 board 3; waits for $CAPSTONE_HDD/vkc/drySU/pred.done
+2026-12-13T07:50:15Z the previous session ended: ''
+2026-12-13T07:50:16Z gates PASS: Amendment 3 371ed62fea46 (su1c payload table and the one-board order) on runtime/b5b2-linux; CF f53014e7fdef081c and CS 6d982d33d86f32d7 (23759368 B) on disk, in their SHA256SUMS, DTB daf7b7ffffc3afd2; Amendment 2 98c219197f3b; reader b48aa7823ab842b4 = cfdcbedbedae's; ctrgate2 23f414eea97a0aac = dev f4c22200e3b7's; steps.tsv 4e2cbeae51fb1d86; grade-suite a383a0d4d0358a61; seals b42c8c644, e4040462f and 282cbfa6b resolve; preflight 18a42a151b49
+2026-12-13T07:50:17Z FLASH-F: rc=0: FLASH END caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16 READBACK after flash = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stc RESULT e4040462f RESIDENT on board 3 (caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfi 
+2026-12-13T07:50:17Z FLASH-F: e4040462f RESIDENT (readback name caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16k-merge-f2-hpmtag-lrscfix-tagoverlap6c-pagedtbl-r76-r75d-b5b2n-crev4b-wap-flu-r80-r77-ic64b-crvc2-nstag-vc4k_e4040462f.bit)
+2026-12-13T07:50:18Z 01 SU-CF: PREFLIGHT exit 1 BLOCKED at 07:50:18Z by C10's 20 MB working budget only: C10 BLOCK at 23759368 B (23.76 MB), proceeded by the PREREG's C10 (the size rule only); first boot of this size on e4040462f, the size proof
+2026-12-13T07:50:23Z IDLE: board free after 5 s
+2026-12-13T07:50:48Z 01 SU-CF: 48 RUN END rc=0 [lx 15:50:48] end: TRAPTEST: done seen; 660837 chars 48 READBACK after = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16k-merge-f2-hpmtag-lrscfix-tagoverlap6c-pagedtbl-r76-r 48 GRADE rc=0 B5B2-SUITE done=yes reader=PASS ctrgate=PASS 
+2026-12-13T07:50:48Z 01 SU-CF: grade: Run /init present suite-twin-read.py rc=0 ctrgate2.py rc=0 B5B2-SUITE done=yes reader=PASS ctrgate=PASS 
+2026-12-13T07:50:48Z 01 SU-CF: ctrgate2: ctrprobe2.dom 1: 7 complete brackets in 2 repeats, highest rate 0.01727 (<= 0.025); hpmcounter3 trapped (SIGILL); run PASS
+2026-12-13T07:50:48Z 01 SU-CF: ctrgate2: ctrprobe2.plain 1: 7 complete brackets in 2 repeats, highest rate 0.01817 (<= 0.025); hpmcounter3 trapped (SIGILL); run PASS
+2026-12-13T07:50:48Z 01 SU-CF: ctrgate2: ctrprobe2.dom 2: 7 complete brackets in 2 repeats, highest rate 0.01721 (<= 0.025); hpmcounter3 trapped (SIGILL); run PASS
+2026-12-13T07:50:48Z 01 SU-CF: ctrgate2: ctrprobe2.plain 2: 7 complete brackets in 2 repeats, highest rate 0.01720 (<= 0.025); hpmcounter3 trapped (SIGILL); run PASS
+2026-12-13T07:50:48Z 01 SU-CF: ctrgate2: CTRGATE2 PASS
+2026-12-13T07:50:48Z 01 SU-CF: SIZE PROOF on e4040462f: 23759368 B loaded and reached /init
+2026-12-13T07:50:48Z 01 SU-CF: READ: RUN END rc=0, TRAPTEST: done seen, grade done=yes reader=PASS
+2026-12-13T07:50:49Z FLASH-CS: rc=0: FLASH END caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16 READBACK after flash = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stc RESULT 282cbfa6b RESIDENT on board 3 (caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfi 
+2026-12-13T07:50:49Z FLASH-CS: 282cbfa6b RESIDENT (readback name caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16k-merge-f2-hpmtag-lrscfix-tagoverlap6c-pagedtbl-r76-r75d-b5b2n-crev4b-wap-flu-r80-r77-ic64b-crvc2-spatial_282cbfa6b.bit)
+2026-12-13T07:50:49Z 02 SU-CS: PREFLIGHT exit 1 BLOCKED at 07:50:49Z by C10's 20 MB working budget only: C10 BLOCK at 23759368 B (23.76 MB), proceeded by the PREREG's C10 (the size rule only); first boot of this size on 282cbfa6b, the size proof
+2026-12-13T07:50:54Z IDLE: board free after 5 s
+2026-12-13T07:51:19Z 02 SU-CS: 19 RUN END rc=0 [lx 15:51:19] end: TRAPTEST: done seen; 660798 chars 19 READBACK after = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16k-merge-f2-hpmtag-lrscfix-tagoverlap6c-pagedtbl-r76-r 19 GRADE rc=0 B5B2-SUITE done=yes reader=PASS ctrgate=PASS 
+2026-12-13T07:51:19Z 02 SU-CS: grade: Run /init present suite-twin-read.py rc=0 ctrgate2.py rc=0 B5B2-SUITE done=yes reader=PASS ctrgate=PASS 
+2026-12-13T07:51:19Z 02 SU-CS: ctrgate2: ctrprobe2.dom 1: 7 complete brackets in 2 repeats, highest rate 0.01867 (<= 0.025); hpmcounter3 trapped (SIGILL); run PASS
+2026-12-13T07:51:19Z 02 SU-CS: ctrgate2: ctrprobe2.plain 1: 7 complete brackets in 2 repeats, highest rate 0.01989 (<= 0.025); hpmcounter3 trapped (SIGILL); run PASS
+2026-12-13T07:51:19Z 02 SU-CS: ctrgate2: ctrprobe2.dom 2: 7 complete brackets in 2 repeats, highest rate 0.01871 (<= 0.025); hpmcounter3 trapped (SIGILL); run PASS
+2026-12-13T07:51:19Z 02 SU-CS: ctrgate2: ctrprobe2.plain 2: 7 complete brackets in 2 repeats, highest rate 0.01744 (<= 0.025); hpmcounter3 trapped (SIGILL); run PASS
+2026-12-13T07:51:19Z 02 SU-CS: ctrgate2: CTRGATE2 PASS
+2026-12-13T07:51:19Z 02 SU-CS: SIZE PROOF on 282cbfa6b: 23759368 B loaded and reached /init
+2026-12-13T07:51:19Z 02 SU-CS: READ: RUN END rc=0, TRAPTEST: done seen, grade done=yes reader=PASS
+2026-12-13T07:51:19Z 03 SU-CS: PREFLIGHT exit 1 BLOCKED at 07:51:19Z by C10's 20 MB working budget only: C10 BLOCK at 23759368 B (23.76 MB), proceeded by the PREREG's C10 (the size rule only); this size ran on 282cbfa6b as pos3-02-SU-CS (uart 7c2e41d64a6aa615), the size proof
+2026-12-13T07:51:24Z IDLE: board free after 5 s
+2026-12-13T07:51:50Z 03 SU-CS: 50 RUN END rc=0 [lx 15:51:50] end: TRAPTEST: done seen; 660798 chars 50 READBACK after = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16k-merge-f2-hpmtag-lrscfix-tagoverlap6c-pagedtbl-r76-r 50 GRADE rc=0 B5B2-SUITE done=yes reader=PASS ctrgate=PASS 
+2026-12-13T07:51:50Z 03 SU-CS: grade: Run /init present suite-twin-read.py rc=0 ctrgate2.py rc=0 B5B2-SUITE done=yes reader=PASS ctrgate=PASS 
+2026-12-13T07:51:50Z 03 SU-CS: ctrgate2: ctrprobe2.dom 1: 7 complete brackets in 2 repeats, highest rate 0.01718 (<= 0.025); hpmcounter3 trapped (SIGILL); run PASS
+2026-12-13T07:51:50Z 03 SU-CS: ctrgate2: ctrprobe2.plain 1: 7 complete brackets in 2 repeats, highest rate 0.01975 (<= 0.025); hpmcounter3 trapped (SIGILL); run PASS
+2026-12-13T07:51:50Z 03 SU-CS: ctrgate2: ctrprobe2.dom 2: 7 complete brackets in 2 repeats, highest rate 0.01739 (<= 0.025); hpmcounter3 trapped (SIGILL); run PASS
+2026-12-13T07:51:50Z 03 SU-CS: ctrgate2: ctrprobe2.plain 2: 7 complete brackets in 2 repeats, highest rate 0.01745 (<= 0.025); hpmcounter3 trapped (SIGILL); run PASS
+2026-12-13T07:51:50Z 03 SU-CS: ctrgate2: CTRGATE2 PASS
+2026-12-13T07:51:50Z 03 SU-CS: READ: RUN END rc=0, TRAPTEST: done seen, grade done=yes reader=PASS
+2026-12-13T07:51:51Z FLASH-F2: rc=0: FLASH END caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16 READBACK after flash = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stc RESULT e4040462f RESIDENT on board 3 (caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfi 
+2026-12-13T07:51:51Z FLASH-F2: e4040462f RESIDENT (readback name caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16k-merge-f2-hpmtag-lrscfix-tagoverlap6c-pagedtbl-r76-r75d-b5b2n-crev4b-wap-flu-r80-r77-ic64b-crvc2-nstag-vc4k_e4040462f.bit)
+2026-12-13T07:51:51Z 04 SU-CF: PREFLIGHT exit 1 BLOCKED at 07:51:51Z by C10's 20 MB working budget only: C10 BLOCK at 23759368 B (23.76 MB), proceeded by the PREREG's C10 (the size rule only); this size ran on e4040462f as pos3-01-SU-CF (uart f653f8312c6d8593), the size proof
+2026-12-13T07:51:56Z IDLE: board free after 5 s
+2026-12-13T07:52:21Z 04 SU-CF: 21 RUN END rc=0 [lx 15:52:21] end: TRAPTEST: done seen; 660833 chars 21 READBACK after = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16k-merge-f2-hpmtag-lrscfix-tagoverlap6c-pagedtbl-r76-r 21 GRADE rc=0 B5B2-SUITE done=yes reader=PASS ctrgate=PASS 
+2026-12-13T07:52:21Z 04 SU-CF: grade: Run /init present suite-twin-read.py rc=0 ctrgate2.py rc=0 B5B2-SUITE done=yes reader=PASS ctrgate=PASS 
+2026-12-13T07:52:21Z 04 SU-CF: ctrgate2: ctrprobe2.dom 1: 7 complete brackets in 2 repeats, highest rate 0.01737 (<= 0.025); hpmcounter3 trapped (SIGILL); run PASS
+2026-12-13T07:52:21Z 04 SU-CF: ctrgate2: ctrprobe2.plain 1: 7 complete brackets in 2 repeats, highest rate 0.01799 (<= 0.025); hpmcounter3 trapped (SIGILL); run PASS
+2026-12-13T07:52:21Z 04 SU-CF: ctrgate2: ctrprobe2.dom 2: 7 complete brackets in 2 repeats, highest rate 0.01740 (<= 0.025); hpmcounter3 trapped (SIGILL); run PASS
+2026-12-13T07:52:21Z 04 SU-CF: ctrgate2: ctrprobe2.plain 2: 7 complete brackets in 2 repeats, highest rate 0.01746 (<= 0.025); hpmcounter3 trapped (SIGILL); run PASS
+2026-12-13T07:52:21Z 04 SU-CF: ctrgate2: CTRGATE2 PASS
+2026-12-13T07:52:21Z 04 SU-CF: READ: RUN END rc=0, TRAPTEST: done seen, grade done=yes reader=PASS
+2026-12-13T07:52:21Z the boots: 4 of 4 READ
+2026-12-13T07:52:22Z FLASH-BACK: rc=0: FLASH END caplifive_rvbase-matched-ic32k-dtlb64_8db8f9cda.bit rc=0 READBACK after flash = caplifive_rvbase-matched-ic32k-dtlb64_8db8f9cda.bit rc=0 RESULT 8db8f9cda RESIDENT on board 3 (caplifive_rvbase-matched-ic32k-dtlb64_8db8f9cda.bit read back); fallback b42c8c 
+2026-12-13T07:52:22Z FLASH-BACK: 8db8f9cda RESIDENT (readback name caplifive_rvbase-matched-ic32k-dtlb64_8db8f9cda.bit)
+2026-12-13T07:52:22Z SUITES SESSION END: board 3, all 4 boots READ with ctrgate PASS, 8db8f9cda resident
+
+== NEG3 (STOP rc=1 at 2026-12-13T07:52:56Z | last: 2026-12-13T07:52:56Z FLASH-BACK after the stop: 8db8f9cda restored)
+2026-12-13T07:52:22Z armed dry=1 board 3; waits for $CAPSTONE_HDD/vkc/drySU/pred.done
+2026-12-13T07:52:22Z the previous session ended: ''
+2026-12-13T07:52:24Z gates PASS: Amendment 3 371ed62fea46 (su1c payload table and the one-board order) on runtime/b5b2-linux; CF f53014e7fdef081c and CS 6d982d33d86f32d7 (23759368 B) on disk, in their SHA256SUMS, DTB daf7b7ffffc3afd2; Amendment 2 98c219197f3b; reader b48aa7823ab842b4 = cfdcbedbedae's; ctrgate2 23f414eea97a0aac = dev f4c22200e3b7's; steps.tsv 4e2cbeae51fb1d86; grade-suite a383a0d4d0358a61; seals b42c8c644, e4040462f and 282cbfa6b resolve; preflight 18a42a151b49
+2026-12-13T07:52:25Z FLASH-F: rc=0: FLASH END caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16 READBACK after flash = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stc RESULT e4040462f RESIDENT on board 3 (caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfi 
+2026-12-13T07:52:25Z FLASH-F: e4040462f RESIDENT (readback name caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16k-merge-f2-hpmtag-lrscfix-tagoverlap6c-pagedtbl-r76-r75d-b5b2n-crev4b-wap-flu-r80-r77-ic64b-crvc2-nstag-vc4k_e4040462f.bit)
+2026-12-13T07:52:25Z 01 SU-CF: PREFLIGHT exit 1 BLOCKED at 07:52:25Z by C10's 20 MB working budget only: C10 BLOCK at 23759368 B (23.76 MB), proceeded by the PREREG's C10 (the size rule only); first boot of this size on e4040462f, the size proof
+2026-12-13T07:52:30Z IDLE: board free after 5 s
+2026-12-13T07:52:55Z 01 SU-CF: 55 RUN END rc=0 [lx 15:52:55] end: TRAPTEST: done seen; 660751 chars 55 READBACK after = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16k-merge-f2-hpmtag-lrscfix-tagoverlap6c-pagedtbl-r76-r 55 GRADE rc=0 B5B2-SUITE done=yes reader=PASS ctrgate=PASS 
+2026-12-13T07:52:55Z 01 SU-CF: grade: Run /init present suite-twin-read.py rc=0 ctrgate2.py rc=0 B5B2-SUITE done=yes reader=PASS ctrgate=PASS 
+2026-12-13T07:52:55Z 01 SU-CF: ctrgate2: ctrprobe2.dom 1: 7 complete brackets in 2 repeats, highest rate 0.01727 (<= 0.025); hpmcounter3 trapped (SIGILL); run PASS
+2026-12-13T07:52:55Z 01 SU-CF: ctrgate2: ctrprobe2.plain 1: 7 complete brackets in 2 repeats, highest rate 0.01817 (<= 0.025); hpmcounter3 trapped (SIGILL); run PASS
+2026-12-13T07:52:55Z 01 SU-CF: ctrgate2: ctrprobe2.dom 2: 7 complete brackets in 2 repeats, highest rate 0.01721 (<= 0.025); hpmcounter3 trapped (SIGILL); run PASS
+2026-12-13T07:52:55Z 01 SU-CF: ctrgate2: ctrprobe2.plain 2: 7 complete brackets in 2 repeats, highest rate 0.01720 (<= 0.025); hpmcounter3 trapped (SIGILL); run PASS
+2026-12-13T07:52:55Z 01 SU-CF: ctrgate2: CTRGATE2 PASS
+2026-12-13T07:52:55Z STOP: 01 SU-CF: the console does not show timer (c) (no riscv-timer sstc line); nothing more runs (REPORT)
+2026-12-13T07:52:56Z FLASH-BACK-STOP: rc=0: FLASH END caplifive_rvbase-matched-ic32k-dtlb64_8db8f9cda.bit rc=0 READBACK after flash = caplifive_rvbase-matched-ic32k-dtlb64_8db8f9cda.bit rc=0 RESULT 8db8f9cda RESIDENT on board 3 (caplifive_rvbase-matched-ic32k-dtlb64_8db8f9cda.bit read back); fallback b42c8c 
+2026-12-13T07:52:56Z FLASH-BACK-STOP: 8db8f9cda RESIDENT (readback name caplifive_rvbase-matched-ic32k-dtlb64_8db8f9cda.bit)
+2026-12-13T07:52:56Z FLASH-BACK after the stop: 8db8f9cda restored
