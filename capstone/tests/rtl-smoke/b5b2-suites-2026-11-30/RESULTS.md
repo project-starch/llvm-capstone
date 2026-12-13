@@ -81,3 +81,26 @@ On upstream programs the extremes are −0.75 % (trio-snprintf) and +1.22 % (dto
 - Why the list and tree programs cost 15-20 %. They are the allocation-heaviest programs, which fits the cost of a
   lifetime record per allocation, but that is not measured here.
 - Any board other than board 1.
+
+## Optimized (Amendments 3-4, 2026-12-13): vc4k against nb-spatial, su1c images (LPFA, timer (c)), two boards
+
+- **Sessions.** su4-b1-20261213T0508 (board 1) and su5-b3-20261213T0753 (board 3), each: flash vc4k, CF, flash
+  nb-spatial, CS, CS, flash vc4k, CF, flash back. All 8 boots READ, ctrgate2 PASS on every boot, the timer (c) line on every
+  console, every flash read back; the first boot on each seal was its size proof (23,759,368 B reached /init).
+- **Reading** (suites-read.py, unchanged; both boards pooled; 101 of 101 programs read; per board in the third column):
+
+| subset | programs | CF / CS - 1, geomean | 95 % interval | board 1 / board 3 | Line B (b42c8c644 / 14f2ef81a) |
+|---|---|---|---|---|---|
+| BEEBS | 93 | **+0.86 %** | [+0.84, +0.88] | +0.87 / +0.86 | +0.89 % |
+| upstream | 80 | **-0.05 %** | [-0.06, -0.04] | -0.05 / -0.06 | +0.02 % |
+| through malloc | 13 | **+6.68 %** | [+6.56, +6.81] | +6.69 / +6.68 | +6.44 % |
+| RV8 | 7 | **-0.18 %** | [-0.24, -0.12] | -0.17 / -0.18 | +0.03 % |
+| CoreMark-derived | 1 | **-0.06 %** | [-0.08, -0.03] | -0.06 / -0.07 | -0.00 % |
+
+- **Predictions (Amendment 3):** upstream within +-0.2 % IN; RV8 and CoreMark within +-0.3 % IN; BEEBS in [+0.1, +1.0] IN;
+  **through malloc in [+1.0, +6.6] MISSED, above the band** (+6.68 %): the verdict array did not lower the cost of these
+  programs; per program it matches Line B within about 0.9 point (sglib-hashtable +20.2 %, listsort +18.2 %,
+  listinsertsort +17.2 %, dllist +15.1 %, rbtree +8.4 %).
+- **Does not establish:** why these five programs cost 8-20 % (allocation-heavy, consistent with a record per allocation,
+  not measured); any number against Plain (Plain is not an arm of this kit).
+- Per-program lines: results-read-optimized.txt.

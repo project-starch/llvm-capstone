@@ -1,0 +1,112 @@
+program	CF/CS-1 %	procs CF	procs CS
+beebs/aha-compress	-0.034	16	16
+beebs/aha-mont64	-0.053	16	16
+beebs/bs	-0.072	16	16
+beebs/bubblesort	-0.027	16	16
+beebs/cnt	-0.082	16	16
+beebs/compress	-0.039	16	16
+beebs/cover	-0.086	16	16
+beebs/crc	-0.071	16	16
+beebs/crc32	-0.227	44	44
+beebs/ctl-stack	-0.063	16	16
+beebs/ctl-stack-libc	+3.714	16	16
+beebs/ctl-string	-0.121	16	16
+beebs/ctl-string-libc	+3.721	16	16
+beebs/ctl-vector	-0.089	16	16
+beebs/ctl-vector-libc	+4.029	16	16
+beebs/cubic	+0.140	16	16
+beebs/dijkstra	-0.090	16	16
+beebs/dtoa	-0.153	16	16
+beebs/dtoa-libc	-0.130	16	16
+beebs/duff	-0.037	16	16
+beebs/edn	-0.030	16	16
+beebs/expint	-0.081	16	16
+beebs/fac	-0.076	16	16
+beebs/fasta	-0.078	16	16
+beebs/fdct	-0.079	16	16
+beebs/fibcall	-0.087	16	16
+beebs/fir	-0.049	16	16
+beebs/frac	-0.043	16	16
+beebs/huffbench	+0.019	44	44
+beebs/huffbench-libc	+0.096	44	44
+beebs/insertsort	-0.059	16	16
+beebs/janne_complex	-0.054	16	16
+beebs/jfdctint	-0.080	16	16
+beebs/lcdnum	-0.051	16	16
+beebs/levenshtein	-0.060	16	16
+beebs/ludcmp	-0.088	16	16
+beebs/matmult-float	-0.076	16	16
+beebs/matmult-int	-0.080	16	16
+beebs/mergesort	+0.004	16	16
+beebs/miniz	-0.092	16	16
+beebs/miniz-libc	-0.002	16	16
+beebs/minver	+0.320	16	16
+beebs/nbody	-0.075	16	16
+beebs/ndes	+0.030	16	16
+beebs/nettle-aes	-0.027	16	16
+beebs/nettle-arcfour	-0.092	16	16
+beebs/nettle-cast128	+0.112	16	16
+beebs/nettle-des	-0.064	16	16
+beebs/nettle-md5	-0.071	16	16
+beebs/nettle-sha256	-0.017	16	16
+beebs/newlib-exp	-0.075	16	16
+beebs/newlib-log	-0.049	16	16
+beebs/newlib-mod	-0.081	16	16
+beebs/newlib-sqrt	-0.063	16	16
+beebs/ns	-0.021	16	16
+beebs/nsichneu	-0.067	16	16
+beebs/picojpeg	-0.085	16	16
+beebs/prime	-0.061	16	16
+beebs/qrduino	-0.001	16	16
+beebs/qsort	-0.074	16	16
+beebs/qurt	-0.041	16	16
+beebs/recursion	-0.047	16	16
+beebs/rijndael	-0.030	16	16
+beebs/select	-0.065	16	16
+beebs/sglib-arraybinsearch	-0.090	16	16
+beebs/sglib-arrayheapsort	-0.053	16	16
+beebs/sglib-arrayquicksort	-0.033	16	16
+beebs/sglib-dllist	-0.025	16	16
+beebs/sglib-dllist-libc	+14.981	16	16
+beebs/sglib-hashtable	-0.029	16	16
+beebs/sglib-hashtable-libc	+20.124	16	16
+beebs/sglib-listinsertsort	-0.073	16	16
+beebs/sglib-listinsertsort-libc	+17.129	16	16
+beebs/sglib-listsort	-0.035	16	16
+beebs/sglib-listsort-libc	+18.162	16	16
+beebs/sglib-queue	-0.063	16	16
+beebs/sglib-rbtree	-0.030	16	16
+beebs/sglib-rbtree-libc	+8.417	16	16
+beebs/slre	-0.080	16	16
+beebs/sqrt	-0.067	16	16
+beebs/st	-0.074	16	16
+beebs/statemate	-0.106	16	16
+beebs/stb_perlin	-0.082	16	16
+beebs/stringsearch1	-0.069	16	16
+beebs/strstr	-0.248	16	16
+beebs/tarai	-0.050	16	16
+beebs/trio-snprintf	+0.161	16	16
+beebs/trio-snprintf-libc	+0.113	16	16
+beebs/trio-sscanf	-0.134	16	16
+beebs/trio-sscanf-libc	-0.089	16	16
+beebs/ud	-0.068	16	16
+beebs/whetstone	-0.076	16	16
+beebs/wikisort	-0.065	44	44
+coremark/coremark	-0.060	16	16
+rv8/aes	-0.025	16	16
+rv8/dhrystone	-0.594	16	16
+rv8/miniz	-0.130	16	16
+rv8/norx	-0.027	16	16
+rv8/primes	-0.431	16	16
+rv8/qsort	+0.013	16	16
+rv8/sha512	-0.053	16	16
+
+subset	n	geomean CF/CS-1 %	95 % interval
+BEEBS	93	+0.862	[+0.843, +0.883]
+upstream	80	-0.053	[-0.062, -0.042]
+through malloc	13	+6.684	[+6.564, +6.805]
+RV8	7	-0.178	[-0.244, -0.116]
+CoreMark-derived	1	-0.060	[-0.083, -0.031]
+ctl CF: loop processes 16, empty 16
+ctl CS: loop processes 16, empty 16
+SUITES-READ PASS programs read 101 of 101
