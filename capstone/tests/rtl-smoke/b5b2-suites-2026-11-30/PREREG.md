@@ -185,3 +185,38 @@ on; a FAIL on a CF boot stops it.
   board 2, 2026-11-27). This kit's payload ran its first boot on board 3 as boot 01 above.
 - The orchestrator pins ctrgate2.py by sha16 23f414eea97a0aac in place of ctrgate.py. The board lane arms it after a
   stubbed dry run, on the first board free with b42c8c644: board 3 after gcc train, or board 1 if it returns first.
+
+## Amendment 3 (runtime lane, 2026-12-13): the suites on the Optimized configuration (vc4k, nb-spatial, timer (c), LPFA images); before any boot
+
+The paper's embedded-suites numbers (Section 7.3, appendix table) are P1's, while its SPEC numbers moved to the Optimized
+configuration (b5b2-vkc-2026-12-10). This amendment measures the same comparison on Optimized, so the two can be stated on
+one prototype. The lead decides whether the result enters the paper; measuring it does not presume that.
+
+**Images (the compiler lane's su1c kit, record dev b0a22353e2cc: capstone/tests/b5b2-suites-inputs/su1c.md).** The same
+103 programs as kit-su1, recipe a, rebuilt with the LPFA SDK (lp64d, llvm-parity, B5TL1's flags plus -capstone-no-pre-lla
+and -capstone-cap-addr-trunc-free), -DBENCH_USER_COUNTERS, K0; one group, kit-su1's steps.tsv (4e2cbeae51fb1d86) and init.
+The control rebuild on the B5TL1 SDK reproduces kit-su1's 103 images byte for byte. Payloads with the (c) DTB
+daf7b7ffffc3afd2 and FW_FAST_RDTIME=y:
+
+| arm | seal | fw_payload.bin sha256 | bytes |
+|---|---|---|---|
+| CF | e4040462f | f53014e7fdef081c8082c76595afcd41254ba0983d99ce8abac248bf8741b4aa | 23,759,368 |
+| CS | 282cbfa6b | 6d982d33d86f32d779ed6fbfda22ba92ff1d4fedf263ecaa98d25660f45b73bb | 23,759,368 |
+
+**Twin (compiler lane):** both arms 440 of 440 steps rc=0, 2,420 BENCH lines, 103 of 103 checks equal CF against CS
+(suite-twin-read.py; the reader's controls fire); the lp64d images compute kit-su1's check values.
+
+**The board and the order.** Board 1 (free). The order (flash Full, CF, flash +Spatial, CS, CS, flash Full, CF, flash back)
+runs whole on ONE board, ending on b42c8c644. Orchestrator orch-su4.sh = orch-su3.sh with: the seals resolved from their
+SEAL.txt and flashed with flash-seal9.sh; the gates of this amendment (payload table, this order, both DTBs); preflight at
+18a42a151b49 (the vkc campaign's); every boot's console must show "riscv-timer: ... via sstc extension", else STOP; the first
+boot on each of e4040462f and 282cbfa6b is its size proof. Grading, the reader, ctrgate2 (a CF FAIL stops, a CS FAIL is
+recorded), the VOID rule and the read rule are Amendment 2's, unchanged.
+
+**Predictions** (CF / CS - 1, geometric means, against Line B's b5b2-suites reading on b42c8c644 / 14f2ef81a):
+- every program passes its check on both arms, every boot;
+- upstream BEEBS within +-0.2 %; RV8 and CoreMark-derived within +-0.3 % (no lifetime operations there);
+- through malloc: positive and at most Line B's +6.44 %, in [+1.0, +6.6] %. The verdict array (vc4k) cut the SPEC
+  temporal cost from Line B's 1.5 % to 0.4 % in geometric mean; how much of that reaches these allocation-heavy programs
+  is not known, hence the wide band;
+- BEEBS overall in [+0.1, +1.0] %.
