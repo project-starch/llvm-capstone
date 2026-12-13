@@ -238,3 +238,10 @@ session as PT2:
 **Predictions:** gcc pool/fix in [1.0511, 1.0571] and perl heads/stock in [1.0437, 1.0497] (the N = 1 readings ±0.3 %); every
 stage graded as in PT (gcc PASS; ftsv MISS 1/2 on both stages with FT-READ-GATE PASS). A reading outside a band is reported
 as it is, and the paper's 35 % / 32 % are re-derived from the mean of the two runs.
+
+## Amendment 6 (runtime lane, 2026-12-13 08:25 SGT, before any boot it names): the ports at N = 3 (session PT3, board 2)
+
+Board 2 frees after S1c (imagick), and no other repeat of this campaign is left for it. PT3 repeats Amendment 5's session
+on board 2, so that the ports reach N = 3 like every other number of the paper, on two boards:
+- the same orchestrator, images, groups, grading and gates as Amendments 4-5; Full on vc4k e4040462f; fallback 14f2ef81a;
+- the same bands as Amendment 5 (gcc pool/fix [1.0511, 1.0571], perl heads/stock [1.0437, 1.0497]) and the same grades.
