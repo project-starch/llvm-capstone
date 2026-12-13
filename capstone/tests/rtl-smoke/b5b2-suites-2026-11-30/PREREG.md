@@ -220,3 +220,12 @@ recorded), the VOID rule and the read rule are Amendment 2's, unchanged.
   temporal cost from Line B's 1.5 % to 0.4 % in geometric mean; how much of that reaches these allocation-heavy programs
   is not known, hence the wide band;
 - BEEBS overall in [+0.1, +1.0] %.
+
+## Amendment 4 (runtime lane, 2026-12-13): a second session on board 3; before any of its boots
+
+Board 3 is free and no other run of the paper is ready for it. Amendment 3's session repeats there, so the suites reading on
+Optimized has two boards behind it (board-to-board spread as on SPEC). Everything is Amendment 3's: the su1c payloads
+(the same two sha256 rows), the order, the gates, grading and predictions. The only differences: board 3, and the order
+ends on board 3's fallback 8db8f9cda (flash back) instead of b42c8c644. Orchestrator orch-su5.sh = orch-su4.sh with TAG0
+the board's fallback (1: b42c8c644, 3: 8db8f9cda) and that seal's resolution. The two sessions are read together: per
+program and arm, the median over all processes of both boards, and per board separately as a check.
