@@ -1,1 +1,1 @@
-{"gcc_stock":1711.67,"gcc_fix":1709.64,"gcc_pool":1802.18,"perl_stock":11390.42,"perl_heads":11922.04,"_src":"vkc/run/b3-PT-20261210T1646 boots 01-04 (board 3, vc4k, one session)"}
+{"gcc_stock": 1711.67, "gcc_fix": 1709.91, "gcc_pool": 1802.31, "perl_stock": 11390.89, "perl_heads": 11925.22, "_src": "vkc/run/b3-PT, b3-PT2 (board 3) and b2-PT3 (board 2) boots 01-04, vc4k; means of three runs (Amendments 4-6)"}

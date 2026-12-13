@@ -321,87 +321,87 @@
    "v": "b"
   },
   "vkc|+Spatial|gcc_train01": {
-   "na": 1,
+   "na": 3,
    "np": 3,
-   "r": 1.271281010329277,
+   "r": 1.2714384993050487,
    "v": "c"
   },
   "vkc|+Spatial|imagick": {
-   "na": 1,
+   "na": 3,
    "np": 3,
-   "r": 1.1304042179261862,
+   "r": 1.130755711775044,
    "v": "c"
   },
   "vkc|+Spatial|lbm": {
-   "na": 1,
+   "na": 3,
    "np": 3,
-   "r": 1.0304686288059344,
+   "r": 1.0305320904257569,
    "v": "c"
   },
   "vkc|+Spatial|mcf": {
-   "na": 1,
+   "na": 3,
    "np": 3,
-   "r": 1.2706806156437003,
+   "r": 1.27085092122161,
    "v": "c"
   },
   "vkc|+Spatial|nab": {
-   "na": 1,
+   "na": 3,
    "np": 3,
-   "r": 1.035158811200086,
+   "r": 1.0354436502391573,
    "v": "c"
   },
   "vkc|+Spatial|perl_fulltest": {
-   "na": 1,
+   "na": 3,
    "np": 3,
-   "r": 1.2467759354317807,
+   "r": 1.2464757397705104,
    "v": "c"
   },
   "vkc|+Spatial|perl_makerand": {
-   "na": 1,
+   "na": 3,
    "np": 3,
-   "r": 1.156096903231606,
+   "r": 1.1564115241134434,
    "v": "c"
   },
   "vkc|+Spatial|x264": {
-   "na": 1,
-   "np": 1,
-   "r": 0.9986410830366657,
+   "na": 3,
+   "np": 3,
+   "r": 0.9990234575022316,
    "v": "c"
   },
   "vkc|+Spatial|xz": {
-   "na": 1,
+   "na": 3,
    "np": 3,
-   "r": 1.0291840504486873,
+   "r": 1.0290352930712032,
    "v": "c"
   },
   "vkc|Full|gcc_train01": {
-   "na": 3,
+   "na": 4,
    "np": 3,
-   "r": 1.2835576509644326,
+   "r": 1.2836157718959675,
    "v": "c"
   },
   "vkc|Full|imagick": {
-   "na": 2,
+   "na": 3,
    "np": 3,
-   "r": 1.1304042179261862,
+   "r": 1.130755711775044,
    "v": "c"
   },
   "vkc|Full|lbm": {
-   "na": 2,
+   "na": 3,
    "np": 3,
-   "r": 1.0304897826792085,
+   "r": 1.0305743981723052,
    "v": "c"
   },
   "vkc|Full|mcf": {
-   "na": 2,
+   "na": 3,
    "np": 3,
-   "r": 1.2891503652067897,
+   "r": 1.2892044536735936,
    "v": "c"
   },
   "vkc|Full|nab": {
-   "na": 2,
+   "na": 3,
    "np": 3,
-   "r": 1.035771483850164,
+   "r": 1.0356102542054066,
    "v": "c"
   },
   "vkc|Full|perl_fulltest": {
@@ -417,15 +417,15 @@
    "v": "c"
   },
   "vkc|Full|x264": {
-   "na": 2,
-   "np": 1,
-   "r": 0.9991325464412268,
+   "na": 3,
+   "np": 3,
+   "r": 0.9991273004854742,
    "v": "c"
   },
   "vkc|Full|xz": {
-   "na": 2,
+   "na": 3,
    "np": 3,
-   "r": 1.029270314391816,
+   "r": 1.0293949178652242,
    "v": "c"
   }
  },
@@ -486,40 +486,19 @@
   "gap|Full": null,
   "nb|+Spatial": 1.1418543078248782,
   "nb|Full": 1.1594809136182382,
-  "vkc|+Spatial": 1.1211288988878034,
-  "vkc|Full": 1.1260406884353498
+  "vkc|+Spatial": 1.121255448528798,
+  "vkc|Full": 1.1261026744612987
  },
  "meta": {
   "gen": "40972afe205987a2",
   "ref": "957e6dcb471f95c1",
   "ses": "b5c7abb8e07cdf07",
-  "when": "2026-12-12T03:21:38Z"
+  "when": "2026-12-13T08:56:35Z"
  },
  "notes": [
-  "session `b2-Fx-20261210T1646` (Full, vkc): configured, no image dir or grade file yet",
-  "session `b1-S1b-20261210T1646` (+Spatial, vkc): configured, no image dir or grade file yet",
-  "session `b1-Sxc-20261210T1646` (+Spatial, vkc): configured, no image dir or grade file yet",
-  "session `b3-Sxb-20261210T1646` (+Spatial, vkc): configured, no image dir or grade file yet",
-  "session `b2-S1c-20261210T1646` (+Spatial, vkc): configured, no image dir or grade file yet",
   "reference +Spatial gcc_train01: constituents re-sum to 1884.1633, the copied mean is 1884.17: acknowledged in references.json (the RESULTS table prints 1,884.17, while its own three runs 1,883.63, 1,884.83, 1,884.03 average 1,884.163 (1,884.16); copied as printed, ratio effect < 0.00001)"
  ],
- "pending": [
-  {
-   "boot": "01-PLM-SC-x264b",
-   "reason": "image dir present, no grade file yet (running, or not graded)",
-   "session": "b1-Px-20261210T1646"
-  },
-  {
-   "boot": "03-CF-SC-LPF-gtr",
-   "reason": "image dir present, no grade file yet (running, or not graded)",
-   "session": "b2-F1-20261210T1646"
-  },
-  {
-   "boot": "01-PLM-SC-x264b",
-   "reason": "image dir present, no grade file yet (running, or not graded)",
-   "session": "b3-Px-20261210T1646"
-  }
- ],
+ "pending": [],
  "used": [
   {
    "arm": "Full",
@@ -2356,6 +2335,20 @@
    "variant": "-"
   },
   {
+   "arm": "Plain",
+   "boot": "01-PLM-SC-x264b",
+   "how": "PASS",
+   "nruns": 1,
+   "seal": "02aef4d75",
+   "session": "b1-Px-20261210T1646",
+   "sha16": "2a6550bd55feefd2",
+   "stage": "x264",
+   "time": 30273.49,
+   "track": "vkc",
+   "uart": "$CAPSTONE_HDD/vkc/run/b1-Px-20261210T1646-01-PLM-SC-x264b/uart.txt",
+   "variant": "-"
+  },
+  {
    "arm": "Full",
    "boot": "01-CF-SC-LPF-g4mk",
    "how": "PASS",
@@ -2381,6 +2374,104 @@
    "time": 11398.47,
    "track": "vkc",
    "uart": "$CAPSTONE_HDD/vkc/run/b2-F1-20261210T1646-02-CF-SC-LPF-ft/uart.txt",
+   "variant": "c"
+  },
+  {
+   "arm": "Full",
+   "boot": "03-CF-SC-LPF-gtr",
+   "how": "PASS",
+   "nruns": 1,
+   "seal": "e4040462f",
+   "session": "b2-F1-20261210T1646",
+   "sha16": "9420568461239ea5",
+   "stage": "gcc_train01",
+   "time": 1711.84,
+   "track": "vkc",
+   "uart": "$CAPSTONE_HDD/vkc/run/b2-F1-20261210T1646-03-CF-SC-LPF-gtr/uart.txt",
+   "variant": "c"
+  },
+  {
+   "arm": "Full",
+   "boot": "04-CF-SC-LPF-g1b",
+   "how": "PASS",
+   "nruns": 1,
+   "seal": "e4040462f",
+   "session": "b2-F1-20261210T1646",
+   "sha16": "4517910ab2385ff3",
+   "stage": "lbm",
+   "time": 974.52,
+   "track": "vkc",
+   "uart": "$CAPSTONE_HDD/vkc/run/b2-F1-20261210T1646-04-CF-SC-LPF-g1b/uart.txt",
+   "variant": "c"
+  },
+  {
+   "arm": "Full",
+   "boot": "04-CF-SC-LPF-g1b",
+   "how": "PASS",
+   "nruns": 1,
+   "seal": "e4040462f",
+   "session": "b2-F1-20261210T1646",
+   "sha16": "4517910ab2385ff3",
+   "stage": "nab",
+   "time": 642.12,
+   "track": "vkc",
+   "uart": "$CAPSTONE_HDD/vkc/run/b2-F1-20261210T1646-04-CF-SC-LPF-g1b/uart.txt",
+   "variant": "c"
+  },
+  {
+   "arm": "Full",
+   "boot": "04-CF-SC-LPF-g1b",
+   "how": "PASS",
+   "nruns": 12,
+   "seal": "e4040462f",
+   "session": "b2-F1-20261210T1646",
+   "sha16": "4517910ab2385ff3",
+   "stage": "xz",
+   "time": 4475.99,
+   "track": "vkc",
+   "uart": "$CAPSTONE_HDD/vkc/run/b2-F1-20261210T1646-04-CF-SC-LPF-g1b/uart.txt",
+   "variant": "c"
+  },
+  {
+   "arm": "Full",
+   "boot": "04-CF-SC-LPF-g1b",
+   "how": "PASS",
+   "nruns": 1,
+   "seal": "e4040462f",
+   "session": "b2-F1-20261210T1646",
+   "sha16": "4517910ab2385ff3",
+   "stage": "mcf",
+   "time": 5879.82,
+   "track": "vkc",
+   "uart": "$CAPSTONE_HDD/vkc/run/b2-F1-20261210T1646-04-CF-SC-LPF-g1b/uart.txt",
+   "variant": "c"
+  },
+  {
+   "arm": "Full",
+   "boot": "05-CF-SC-LPF-g2i",
+   "how": "PASS",
+   "nruns": 1,
+   "seal": "e4040462f",
+   "session": "b2-F1-20261210T1646",
+   "sha16": "3d38a6df3491832c",
+   "stage": "imagick",
+   "time": 10.73,
+   "track": "vkc",
+   "uart": "$CAPSTONE_HDD/vkc/run/b2-F1-20261210T1646-05-CF-SC-LPF-g2i/uart.txt",
+   "variant": "c"
+  },
+  {
+   "arm": "Full",
+   "boot": "01-CF-SC-LPF-x264w",
+   "how": "PASS",
+   "nruns": 1,
+   "seal": "e4040462f",
+   "session": "b2-Fx-20261210T1646",
+   "sha16": "163d8039c6997b43",
+   "stage": "x264",
+   "time": 30249.94,
+   "track": "vkc",
+   "uart": "$CAPSTONE_HDD/vkc/run/b2-Fx-20261210T1646-01-CF-SC-LPF-x264w/uart.txt",
    "variant": "c"
   },
   {
@@ -2748,6 +2839,20 @@
    "variant": "-"
   },
   {
+   "arm": "Plain",
+   "boot": "01-PLM-SC-x264b",
+   "how": "PASS",
+   "nruns": 1,
+   "seal": "02aef4d75",
+   "session": "b3-Px-20261210T1646",
+   "sha16": "153feba2e1d7a691",
+   "stage": "x264",
+   "time": 30269.94,
+   "track": "vkc",
+   "uart": "$CAPSTONE_HDD/vkc/run/b3-Px-20261210T1646-01-PLM-SC-x264b/uart.txt",
+   "variant": "-"
+  },
+  {
    "arm": "+Spatial",
    "boot": "01-CS-SC-LPF-g4mk",
    "how": "PASS",
@@ -2871,6 +2976,258 @@
    "time": 30225.62,
    "track": "vkc",
    "uart": "$CAPSTONE_HDD/vkc/run/b1-Sx-20261210T1646-01-CS-SC-LPF-x264w/uart.txt",
+   "variant": "c"
+  },
+  {
+   "arm": "+Spatial",
+   "boot": "01-CS-SC-LPF-g4mk",
+   "how": "PASS",
+   "nruns": 1,
+   "seal": "282cbfa6b",
+   "session": "b1-S1b-20261210T1646",
+   "sha16": "e527c721d5048388",
+   "stage": "perl_makerand",
+   "time": 257.3,
+   "track": "vkc",
+   "uart": "$CAPSTONE_HDD/vkc/run/b1-S1b-20261210T1646-01-CS-SC-LPF-g4mk/uart.txt",
+   "variant": "c"
+  },
+  {
+   "arm": "+Spatial",
+   "boot": "02-CS-SC-LPF-ft",
+   "how": "MISS + specdiff 1/2 + b1-S1b-20261210T1646-02-CS-SC-LPF-ft.ft-read-gate.txt: FT-READ-GATE PASS",
+   "nruns": 2,
+   "seal": "282cbfa6b",
+   "session": "b1-S1b-20261210T1646",
+   "sha16": "a72dabef8987de5c",
+   "stage": "perl_fulltest",
+   "time": 11276.13,
+   "track": "vkc",
+   "uart": "$CAPSTONE_HDD/vkc/run/b1-S1b-20261210T1646-02-CS-SC-LPF-ft/uart.txt",
+   "variant": "c"
+  },
+  {
+   "arm": "+Spatial",
+   "boot": "03-CS-SC-LPF-gtr",
+   "how": "PASS",
+   "nruns": 1,
+   "seal": "282cbfa6b",
+   "session": "b1-S1b-20261210T1646",
+   "sha16": "775304c4de639832",
+   "stage": "gcc_train01",
+   "time": 1695.62,
+   "track": "vkc",
+   "uart": "$CAPSTONE_HDD/vkc/run/b1-S1b-20261210T1646-03-CS-SC-LPF-gtr/uart.txt",
+   "variant": "c"
+  },
+  {
+   "arm": "+Spatial",
+   "boot": "04-CS-SC-LPF-g1b",
+   "how": "PASS",
+   "nruns": 1,
+   "seal": "282cbfa6b",
+   "session": "b1-S1b-20261210T1646",
+   "sha16": "085480b2cea2fc69",
+   "stage": "lbm",
+   "time": 974.15,
+   "track": "vkc",
+   "uart": "$CAPSTONE_HDD/vkc/run/b1-S1b-20261210T1646-04-CS-SC-LPF-g1b/uart.txt",
+   "variant": "c"
+  },
+  {
+   "arm": "+Spatial",
+   "boot": "04-CS-SC-LPF-g1b",
+   "how": "PASS",
+   "nruns": 1,
+   "seal": "282cbfa6b",
+   "session": "b1-S1b-20261210T1646",
+   "sha16": "085480b2cea2fc69",
+   "stage": "nab",
+   "time": 642.07,
+   "track": "vkc",
+   "uart": "$CAPSTONE_HDD/vkc/run/b1-S1b-20261210T1646-04-CS-SC-LPF-g1b/uart.txt",
+   "variant": "c"
+  },
+  {
+   "arm": "+Spatial",
+   "boot": "04-CS-SC-LPF-g1b",
+   "how": "PASS",
+   "nruns": 12,
+   "seal": "282cbfa6b",
+   "session": "b1-S1b-20261210T1646",
+   "sha16": "085480b2cea2fc69",
+   "stage": "xz",
+   "time": 4471.56,
+   "track": "vkc",
+   "uart": "$CAPSTONE_HDD/vkc/run/b1-S1b-20261210T1646-04-CS-SC-LPF-g1b/uart.txt",
+   "variant": "c"
+  },
+  {
+   "arm": "+Spatial",
+   "boot": "04-CS-SC-LPF-g1b",
+   "how": "PASS",
+   "nruns": 1,
+   "seal": "282cbfa6b",
+   "session": "b1-S1b-20261210T1646",
+   "sha16": "085480b2cea2fc69",
+   "stage": "mcf",
+   "time": 5797.67,
+   "track": "vkc",
+   "uart": "$CAPSTONE_HDD/vkc/run/b1-S1b-20261210T1646-04-CS-SC-LPF-g1b/uart.txt",
+   "variant": "c"
+  },
+  {
+   "arm": "+Spatial",
+   "boot": "05-CS-SC-LPF-g2i",
+   "how": "PASS",
+   "nruns": 1,
+   "seal": "282cbfa6b",
+   "session": "b1-S1b-20261210T1646",
+   "sha16": "eeb267697f7b4157",
+   "stage": "imagick",
+   "time": 10.73,
+   "track": "vkc",
+   "uart": "$CAPSTONE_HDD/vkc/run/b1-S1b-20261210T1646-05-CS-SC-LPF-g2i/uart.txt",
+   "variant": "c"
+  },
+  {
+   "arm": "+Spatial",
+   "boot": "01-CS-SC-LPF-x264w",
+   "how": "PASS",
+   "nruns": 1,
+   "seal": "282cbfa6b",
+   "session": "b1-Sxc-20261210T1646",
+   "sha16": "70c1aa5ce26dc371",
+   "stage": "x264",
+   "time": 30246.37,
+   "track": "vkc",
+   "uart": "$CAPSTONE_HDD/vkc/run/b1-Sxc-20261210T1646-01-CS-SC-LPF-x264w/uart.txt",
+   "variant": "c"
+  },
+  {
+   "arm": "+Spatial",
+   "boot": "01-CS-SC-LPF-x264w",
+   "how": "PASS",
+   "nruns": 1,
+   "seal": "282cbfa6b",
+   "session": "b3-Sxb-20261210T1646",
+   "sha16": "5ef64f63c77a59af",
+   "stage": "x264",
+   "time": 30249.51,
+   "track": "vkc",
+   "uart": "$CAPSTONE_HDD/vkc/run/b3-Sxb-20261210T1646-01-CS-SC-LPF-x264w/uart.txt",
+   "variant": "c"
+  },
+  {
+   "arm": "+Spatial",
+   "boot": "01-CS-SC-LPF-g4mk",
+   "how": "PASS",
+   "nruns": 1,
+   "seal": "282cbfa6b",
+   "session": "b2-S1c-20261210T1646",
+   "sha16": "9ecb0cb82a87bacc",
+   "stage": "perl_makerand",
+   "time": 257.35,
+   "track": "vkc",
+   "uart": "$CAPSTONE_HDD/vkc/run/b2-S1c-20261210T1646-01-CS-SC-LPF-g4mk/uart.txt",
+   "variant": "c"
+  },
+  {
+   "arm": "+Spatial",
+   "boot": "02-CS-SC-LPF-ft",
+   "how": "MISS + specdiff 1/2 + b2-S1c-20261210T1646-02-CS-SC-LPF-ft.ft-read-gate.txt: FT-READ-GATE PASS",
+   "nruns": 2,
+   "seal": "282cbfa6b",
+   "session": "b2-S1c-20261210T1646",
+   "sha16": "8981ebc7da3b3acf",
+   "stage": "perl_fulltest",
+   "time": 11281.5,
+   "track": "vkc",
+   "uart": "$CAPSTONE_HDD/vkc/run/b2-S1c-20261210T1646-02-CS-SC-LPF-ft/uart.txt",
+   "variant": "c"
+  },
+  {
+   "arm": "+Spatial",
+   "boot": "03-CS-SC-LPF-gtr",
+   "how": "PASS",
+   "nruns": 1,
+   "seal": "282cbfa6b",
+   "session": "b2-S1c-20261210T1646",
+   "sha16": "1abeb7e4811d38f0",
+   "stage": "gcc_train01",
+   "time": 1695.33,
+   "track": "vkc",
+   "uart": "$CAPSTONE_HDD/vkc/run/b2-S1c-20261210T1646-03-CS-SC-LPF-gtr/uart.txt",
+   "variant": "c"
+  },
+  {
+   "arm": "+Spatial",
+   "boot": "04-CS-SC-LPF-g1b",
+   "how": "PASS",
+   "nruns": 1,
+   "seal": "282cbfa6b",
+   "session": "b2-S1c-20261210T1646",
+   "sha16": "832a99b70eda6d23",
+   "stage": "lbm",
+   "time": 974.55,
+   "track": "vkc",
+   "uart": "$CAPSTONE_HDD/vkc/run/b2-S1c-20261210T1646-04-CS-SC-LPF-g1b/uart.txt",
+   "variant": "c"
+  },
+  {
+   "arm": "+Spatial",
+   "boot": "04-CS-SC-LPF-g1b",
+   "how": "PASS",
+   "nruns": 1,
+   "seal": "282cbfa6b",
+   "session": "b2-S1c-20261210T1646",
+   "sha16": "832a99b70eda6d23",
+   "stage": "nab",
+   "time": 642.54,
+   "track": "vkc",
+   "uart": "$CAPSTONE_HDD/vkc/run/b2-S1c-20261210T1646-04-CS-SC-LPF-g1b/uart.txt",
+   "variant": "c"
+  },
+  {
+   "arm": "+Spatial",
+   "boot": "04-CS-SC-LPF-g1b",
+   "how": "PASS",
+   "nruns": 12,
+   "seal": "282cbfa6b",
+   "session": "b2-S1c-20261210T1646",
+   "sha16": "832a99b70eda6d23",
+   "stage": "xz",
+   "time": 4474.48,
+   "track": "vkc",
+   "uart": "$CAPSTONE_HDD/vkc/run/b2-S1c-20261210T1646-04-CS-SC-LPF-g1b/uart.txt",
+   "variant": "c"
+  },
+  {
+   "arm": "+Spatial",
+   "boot": "04-CS-SC-LPF-g1b",
+   "how": "PASS",
+   "nruns": 1,
+   "seal": "282cbfa6b",
+   "session": "b2-S1c-20261210T1646",
+   "sha16": "832a99b70eda6d23",
+   "stage": "mcf",
+   "time": 5794.36,
+   "track": "vkc",
+   "uart": "$CAPSTONE_HDD/vkc/run/b2-S1c-20261210T1646-04-CS-SC-LPF-g1b/uart.txt",
+   "variant": "c"
+  },
+  {
+   "arm": "+Spatial",
+   "boot": "05-CS-SC-LPF-g2i",
+   "how": "PASS",
+   "nruns": 1,
+   "seal": "282cbfa6b",
+   "session": "b2-S1c-20261210T1646",
+   "sha16": "c87b94d7e8c7e874",
+   "stage": "imagick",
+   "time": 10.72,
+   "track": "vkc",
+   "uart": "$CAPSTONE_HDD/vkc/run/b2-S1c-20261210T1646-05-CS-SC-LPF-g2i/uart.txt",
    "variant": "c"
   },
   {

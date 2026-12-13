@@ -73,3 +73,25 @@ nested-workloads 5a63b7d55178, regraded by the nested lane in a9673e70720a):
   the eight standard builds (max mcf 1.289). The paper PR (nested-allocators-paper #23) says so beside the bound.
 - Caveats (nested lane): N = 1 per protected row; perl's stages are not counterbalanced; both Capstone perl stages MISS
   on leaky-magic.t, as every Capstone full test does, while Plain passes it.
+
+## Final (2026-12-13 17:00 SGT): every arm at N = 3 on three boards; the ports at N = 3
+
+| stage | Plain N | +Spatial N | Full N | +Spatial/Plain | Full/Plain | Full/+Spatial |
+|---|---|---|---|---|---|---|
+| perlbench full test | 3 | 3 | 3 | 1.2465 | 1.2590 | 1.0100 |
+| gcc train01 | 3 | 3 | 4 | 1.2714 | 1.2836 | 1.0096 |
+| mcf | 3 | 3 | 3 | 1.2709 | 1.2892 | 1.0144 |
+| lbm | 3 | 3 | 3 | 1.0305 | 1.0306 | 1.0000 |
+| x264 | 3 | 3 | 3 | 0.9990 | 0.9991 | 1.0001 |
+| imagick | 3 | 3 | 3 | 1.1308 | 1.1308 | 1.0000 |
+| nab | 3 | 3 | 3 | 1.0354 | 1.0356 | 1.0002 |
+| xz | 3 | 3 | 3 | 1.0290 | 1.0294 | 1.0003 |
+| **geomean** | | | | **1.1213** | **1.1261** | **1.0043** |
+
+- Run-to-run spread per build and stage: at most 0.10 %, imagick (about 10 s per run) 0.19 %.
+- Against the N = 1 interim: every printed percentage holds except the temporal cost on mcf, 1.5 % -> 1.4 % (+Spatial
+  mcf's mean rose from 5,794.85 to 5,795.63 s).
+- **Ports** (Amendments 4-6; b3-PT, b3-PT2 on board 3, b2-PT3 on board 2): gcc pool/fix 1.0541, 1.0541, 1.0539, mean
+  1.0540, product with Full/Plain 1.353; perl sv-heads/stock 1.0467, 1.0470, 1.0471, mean 1.0469, product 1.318. All six
+  inside Amendments 5-6's bands. Every gcc stage PASS; both perl stages MISS 1/2 (leaky-magic.t) with FT-READ-GATE PASS.
+- The paper (nested-allocators-paper PR #23, 0fb6e75e) prints these through apply-paper.py.
