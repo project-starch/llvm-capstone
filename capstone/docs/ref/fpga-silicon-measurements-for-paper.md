@@ -8476,6 +8476,50 @@ The run:
 - **For the paper (the lead's call):** these figures belong to an experiment seal, not to the campaign's seal. Whether
   L3 goes into a campaign seal is the lead's decision.
 
+## Revocation cost on the Optimized (Dec 11) Full seal vc4k: 40.8 / 41.1 cycles per node contiguous and 47.3 / 47.5 scattered (100,000 / 450,000), equal to eb0eed044's within 0.4 % (board 1, 2026-12-14)
+
+The run:
+- Seal: capstone-ariane e4040462f (`caplifive_…-ic64b-crvc2-nstag-vc4k_e4040462f.bit`, sha256 968ff1fe…6a55b), the
+  Full seal of Optimized (Dec 11).
+- Its `capstone_sublet_life.sv` is eb0eed044's, so it carries L3, the one-pass CREVOKE in chunks of 15. The record path
+  differs: 13 core files, with the verdict array in `load_store_unit.sv`. That is why vc4k was measured rather than
+  inferred.
+- The kit is crevcost-vc4k-2026-12-14. Its PREREG is on lane land/rtl-crevcost-vc4k at 6fe76e96d770, pushed before the
+  boot.
+- It ran 25 byte-identical images from three earlier kits:
+  - crevcost-bare-2026-11-28's control, csmint x3 and cost images;
+  - R-80's ldcexc2;
+  - crevoke-sstc-exp's L3 functional gates.
+- Session ccv-b1-20261214T0530 on board 1: vc4k was read back resident before and after the loads, and b42c8c644 was
+  restored afterwards.
+- `ccv-grade.py` reads ALL PASS over 25 images.
+  - The control and all four fold-ins are exact.
+  - Every L3 functional gate reads: sstc-board, crevx1-4 and crevwin x5.
+  - Every cost image meets its E/B/P rules: list-order ids, exact checksums at 1k/100k/450k, all four timer pairs equal.
+
+| run | image (sha16) | cycles | per node | time at 25 MHz | restarts | eb0eed044 per node | b42c8c644 per node |
+|---|---|---:|---:|---:|---:|---:|---:|
+| contiguous 100,000 | cde30a06ba7ccff7 | 4,076,325 | 40.8 | 163.1 ms | 0 | 40.8 | 70.4 |
+| scattered 100,000 | 3c4c04f643e90165 | 4,725,957 | 47.3 | 189.0 ms | 0 | 47.1 | 107.5 |
+| contiguous 450,000 | 965b14471205b82b | 18,480,192 | 41.1 | 0.739 s | 0 | 41.2 | 71.0 |
+| scattered 450,000 | 66b2009b89507e05 | 21,370,083 | 47.5 | 0.855 s | 0 | 47.6 | 108.2 |
+
+- **Per node** is cycles / (N + 1). The time is cycles / 25 MHz, the evaluation clock (\evalFpgaClockMHz).
+- **Interruptible:** under the 100 Hz M timer, each run took restarts and still left the same table as its twin.
+  - contiguous 100k: 16 restarts, 31 traps at the site, +0.22 % over its twin;
+  - scattered 100k: 18 restarts, 35 traps, +0.10 %;
+  - contiguous 450k: 73 restarts, 145 traps, +0.16 %;
+  - scattered 450k: 85 restarts, 169 traps, +0.10 %.
+  - Each overhead includes the handler.
+- **Mechanism, as on eb0eed044:** 2.267 record accesses per node; record-TLB walks 1.128-1.133 per node scattered and
+  0.004 contiguous.
+- **Against P1's paper figures** (32 and 39 cycles per object; 129 and 154 ms at 100,000; 0.58 and 0.69 s at
+  450,000): this is the measured cost on the current seal. Which P1 case matches which layout here, and the wording,
+  are the paper's owner's call.
+- **L3 is in this seal.** L3's divergences from the reference are listed in crevoke-sstc-exp-2026-12-01/README.md. Its
+  campaign status is the lead's ruling.
+- N = 1, one board. Full record: the kit's PREREG.md, section "Board record".
+
 ## Sstc with a hardware time CSR on Plain: 1.07-1.58 % faster, geomean −1.34 % (experiment bitstream c2733742c, board 2, 2026-12-02)
 
 Kit b5b2-sstc-plain-2026-12-01 (runtime/b5b2-linux: PREREG f394ce194340, Amendment 1 259d699df9b4, RESULTS
