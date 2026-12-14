@@ -37,3 +37,15 @@ tests/table3-twin/results-board.txt, N = 1) and the paper's P1:
 - FFmpeg: in [-0.5, +1.0] % (Line B +0.19 %, P1 below 0.1 %);
 - memcached: in [+0.5, +3.5] % (Line B +1.95 %, P1 +2.4 %);
 - every output equal to the twin's; no fault.
+
+## Amendment 1 (runtime lane, 2026-12-14, before its boot): SQLite + mruby (t3sm) on board 3
+
+| image | fw_payload.bin sha256 | twin capture sha16 |
+|---|---|---|
+| CF-SC-LPF-t3sm | c515851f68cb44ff6b3c070a170d46215a095c429df46098440f5f85364be684 | c74a14e9f6a9737e |
+
+Two stages (T1-sqlite, T2-mruby), each warm-up then u1 p1 p2 u2; bound 30,600 s. Twin PASS by the nested lane (all 8
+outputs equal to Line B's board capture; SQLite graded by its 32 oracle lines per command). Session T3B on board 3, vc4k,
+fallback 8db8f9cda; the reader and orchestrator as the PREREG. Predictions (run time, protected against stock): SQLite in
+[+0.5, +4.0] % (Line B +2.75 %, P1 +1.6 %); mruby in [+2.5, +7.0] % (Line B +5.33 %, P1 +4.1 %); every output equal to the
+twin's; no fault.
