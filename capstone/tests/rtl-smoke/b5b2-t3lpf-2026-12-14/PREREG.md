@@ -116,3 +116,9 @@ CPython read +3.418 % on board 1 (T3F, joined reading). Board 1 then runs t3cpya
 orch-t3v3.sh, same images, twins, reader v2, bounds and prediction as Amendments 4-5), so CPython has N = 2 like the other
 rows. PHP's second run (t3phpa, t3phpb) is queued on board 3 behind T3D as session T3I (orch-t3v2.sh, Amendment 3's
 images, twins and reader). Each row is reported per run and as the mean of the two runs' changes.
+
+## Amendment 8 (runtime lane, 2026-12-14, before its boots): PHP's second run moves to board 2
+
+Board 2 freed after T3G while T3I still waited behind T3D on board 3, before any booking or flash. T3I is cancelled unrun; the
+same groups, images, twins and reader v2 run as session T3J on board 2 (orch-t3v2.sh, vc4k, fallback 14f2ef81a), in parallel
+with T3D. Nothing else changes.
