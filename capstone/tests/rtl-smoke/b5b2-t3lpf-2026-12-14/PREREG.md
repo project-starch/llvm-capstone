@@ -109,3 +109,10 @@ each has N = 2 on two boards (ff and mc read on board 2, sm on board 3, pg on bo
 board, the others on the same board a day apart in session order). Same images, twins, reader v1, bounds and predictions
 as the PREREG and Amendments 1-2; session T3G on board 2, vc4k, fallback 14f2ef81a, groups t3ff t3mc t3sm t3pg. The row
 is reported per run and as the mean of the two runs' changes.
+
+## Amendment 7 (runtime lane, 2026-12-14, before its boots): a second run of CPython on board 1; PHP's second run follows T3D
+
+CPython read +3.418 % on board 1 (T3F, joined reading). Board 1 then runs t3cpya and t3cpyb once more (session T3H,
+orch-t3v3.sh, same images, twins, reader v2, bounds and prediction as Amendments 4-5), so CPython has N = 2 like the other
+rows. PHP's second run (t3phpa, t3phpb) is queued on board 3 behind T3D as session T3I (orch-t3v2.sh, Amendment 3's
+images, twins and reader). Each row is reported per run and as the mean of the two runs' changes.
