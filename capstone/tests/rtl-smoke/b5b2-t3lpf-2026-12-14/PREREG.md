@@ -81,3 +81,17 @@ the php-b twin exits 2), READ iff GRADE rc=0. The row is the joined reading t3-r
 lane after both boots. orch-t3v2.sh = orch-t3v.sh with reader v2 for the PHP groups (v1 for every other group). Session
 T3D on board 3, vc4k, fallback 8db8f9cda. Prediction (run time, protected against stock): in [+0.5, +4.5] % (Line B
 +2.00 %, P1 +2.3 %); every output equal to the twin's; no fault.
+
+## Amendment 4 (runtime lane, 2026-12-14, before its boots): CPython (t3cpya, t3cpyb) on board 2, after T3C
+
+| image | fw_payload.bin sha256 | twin capture sha16 |
+|---|---|---|
+| CF-SC-LPF-t3cpya | f84e79d70dc0e4bb53de693c23f57cd01008afbea90f77155785febae540745d | 801d06e13d7b319c |
+| CF-SC-LPF-t3cpyb | dd7adf07481e216d42778270d1f0ca3d468e369b4e51a232bb38aaabff090da0 | 93cc0e24d5281207 |
+
+As PHP (Amendment 3): two boots of one image pair, cpython-a runs u1 p1 and cpython-b p2 u2, each after a discarded
+warm-up of its first command, each graded alone by reader v2 (pinned in Amendment 3), the row from the joined call; bound
+30,600 s each. Both payloads are 25,856,520 B (under the 26 MB cap; PostgreSQL's T3C boot is the size proof on vc4k).
+orch-t3v3.sh = orch-t3v2.sh with reader v2 also for t3cpya and t3cpyb. Session T3E on board 2 after T3C, vc4k, fallback
+14f2ef81a. Prediction (run time, protected against stock; pyperformance, 7 benchmarks): in [+2.0, +8.0] % (Line B
++5.23 %, P1 +3.8 %); every output equal to the twin's; no fault.
