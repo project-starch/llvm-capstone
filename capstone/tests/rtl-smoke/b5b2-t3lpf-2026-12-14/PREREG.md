@@ -101,3 +101,11 @@ orch-t3v3.sh = orch-t3v2.sh with reader v2 also for t3cpya and t3cpyb. Session T
 Board 1 freed (the rtl lane's revocation session ended) while T3E still waited behind T3C on board 2, before any booking
 or flash. T3E is cancelled unrun; the same groups (t3cpya, t3cpyb), payloads, twins, readers, bounds and prediction as
 Amendment 4 run as session T3F on board 1, vc4k, fallback b42c8c644. Nothing else changes.
+
+## Amendment 6 (runtime lane, 2026-12-14, before its boot): a second run of ff, mc, sm and pg on board 2
+
+Board 2 is free after T3C. The rows read so far (FFmpeg, memcached, SQLite + mruby, PostgreSQL) run once more there, so that
+each has N = 2 on two boards (ff and mc read on board 2, sm on board 3, pg on board 2: the repeat of sm is on a second
+board, the others on the same board a day apart in session order). Same images, twins, reader v1, bounds and predictions
+as the PREREG and Amendments 1-2; session T3G on board 2, vc4k, fallback 14f2ef81a, groups t3ff t3mc t3sm t3pg. The row
+is reported per run and as the mean of the two runs' changes.
