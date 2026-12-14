@@ -83,3 +83,21 @@ OUTPUT t3-php u2 SAME as the reference (sha 8f692e64dada0898, 0 graded lines)
 CMD t3-php u2 rc=0 run 370.32 s
 END ok
 reader exit 0
+## t3lpf-cpya twin, sha16 801d06e13d7b319c, reader v2
+CAPTURE <hdd>/capstone/trapk/run-t3lpf-cpya/boot.log: control ok, done True, watchdog-killed False, faults 0; REF <hdd>/capstone/b5b2linux/t3-b2-20261130T2142-05-cpya/uart.txt
+WARMUP t3-cpython rc=0 run 133.71 s (not counted)
+OUTPUT t3-cpython u1 SAME as the reference (sha d9af245ebf6d2901, 7 graded lines)
+CMD t3-cpython u1 rc=0 run 134.75 s
+OUTPUT t3-cpython p1 SAME as the reference (sha d9af245ebf6d2901, 7 graded lines)
+CMD t3-cpython p1 rc=0 run 177.28 s
+END ok
+reader exit 0
+## t3lpf-cpyb twin, sha16 93cc0e24d5281207, reader v2
+CAPTURE <hdd>/capstone/trapk/run-t3lpf-cpyb/boot.log: control ok, done True, watchdog-killed False, faults 0; REF <hdd>/capstone/b5b2linux/t3-b2-20261130T2142-06-cpyb/uart.txt
+WARMUP t3-cpython rc=0 run 181.78 s (not counted)
+OUTPUT t3-cpython p2 SAME as the reference (sha d9af245ebf6d2901, 7 graded lines)
+CMD t3-cpython p2 rc=0 run 178.60 s
+OUTPUT t3-cpython u2 SAME as the reference (sha d9af245ebf6d2901, 7 graded lines)
+CMD t3-cpython u2 rc=0 run 136.95 s
+END ok
+reader exit 0

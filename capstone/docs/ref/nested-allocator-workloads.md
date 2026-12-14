@@ -12500,8 +12500,8 @@ Table 3's seven rows are rebuilt on the paper's "Optimized (Dec 11)" footing. Ea
 - **The reader.** `t3-read-rt.py` reads run time from `@@SPEC-END` and grades each output against the twin's same
   command. Its controls are in `reader-controls.txt`; v2 grades a split stage's half alone.
 
-**Twins.** FFmpeg, memcached, SQLite+mruby, PostgreSQL, php-a and php-b all PASS: every output SAME as Line B's board
-capture, no fault. CPython's twins are queued.
+**Twins.** FFmpeg, memcached, SQLite+mruby, PostgreSQL, php-a, php-b, cpy-a and cpy-b all PASS: every output SAME as
+Line B's board capture, no fault.
 
 **Board readings so far** (vc4k e4040462f, N=1 per pair, run time, regraded at source):
 
@@ -12511,9 +12511,11 @@ capture, no fault. CPython's twins are queued.
 | memcached | +0.670 % | +1.950 % |
 | SQLite | +3.571 % | +2.745 % |
 | mruby | +3.624 % | +5.334 % |
+| PostgreSQL | +7.777 % | +9.739 % (wq1) |
+| CPython | +3.418 % (two boots, board 1) | +5.233 % |
 
 - **SQLite.** Its protected arm costs +0.90 s against Line B's +0.87 s, while its stock arm got 20 % faster, so the
   percentage rose.
-- **mruby and memcached.** Their absolute protected costs fell (mruby +15.1 s against +26.7 s; memcached +1.53 s against
-  +4.65 s).
+- **mruby, memcached, PostgreSQL and CPython.** Their absolute protected costs fell (mruby +15.1 s against +26.7 s;
+  memcached +1.53 s against +4.65 s; PostgreSQL +39.5 s against +67.4 s; CPython +32.7 s against +58.7 s).
 - **Not measured.** These boots have no counter to attribute either difference.

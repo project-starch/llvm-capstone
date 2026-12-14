@@ -148,13 +148,13 @@ there is no cycles column.
 - the joined PHP call reproduces Line B's published +1.995 %.
 
 **Twin readings** (`results-twin.txt`, graded against the Line B board captures). FFmpeg, memcached, SQLite+mruby,
-PostgreSQL, php-a and php-b all PASS: every output SAME, rc as Line B's, no fault. The CPython twins come in a later
-commit. No boot passes wide grants. The twins' seconds are QEMU's, not a measurement.
+PostgreSQL, php-a, php-b, cpy-a and cpy-b all PASS: every output SAME, rc as Line B's, no fault. No boot passes wide
+grants. The twins' seconds are QEMU's, not a measurement.
 
 ## Board readings (runtime lane's boots; regraded here, `results-board.txt`)
 
 Each capture is regraded at source with the reader the pre-registration pins (runtime/b5b2-linux b5b2-t3lpf PREREG
-d43a7d1a7356, Amendment 1 4624075497d8), against its image's twin boot.log.
+d43a7d1a7356, Amendment 1 4624075497d8, Amendment 5 86d293bfbfb5), against its image's twin boot.log.
 - The payload hash is checked against the runner's run.log.
 - The readback after each boot names vc4k_e4040462f.
 - Every output is SAME, there are no faults, and N=1 per pair. These are run times only.
@@ -165,6 +165,11 @@ d43a7d1a7356, Amendment 1 4624075497d8), against its image's twin boot.log.
 | memcached | b2-T3A-02 | 227.59 | 229.12 | +0.670 % | 0.004 / 0.026 % | +1.950 % |
 | SQLite | b3-T3B-01 | 25.35 | 26.25 | +3.571 % | 0.039 / 0.152 % | +2.745 % (wq1) |
 | mruby | b3-T3B-01 | 415.39 | 430.45 | +3.624 % | 0.106 / 0.072 % | +5.334 % |
+| PostgreSQL | b2-T3C-01 | 507.87 | 547.37 | +7.777 % | 0.018 / 0.011 % | +9.739 % (wq1) |
+| CPython | b1-T3F-01 + 02 | 957.09 | 989.80 | +3.418 % | 0.010 / 0.086 % | +5.233 % |
+
+CPython ran on board 1 (Amendment 5) as two boots joined by reader v2: u1 p1 in the first, p2 u2 in the second, each
+after its own warm-up. Line B's CPython figure is its 2026-11-30 boot pair, which had no warm-up.
 
 - **The warm-ups.** SQLite's warm-up was the boot's first command, at 27.86 s against u1's 25.34 s. So the first-command
   kernel excess (wq1) fell in the discarded run.
@@ -172,4 +177,6 @@ d43a7d1a7356, Amendment 1 4624075497d8), against its image's twin boot.log.
   - SQLite: +0.90 s here, +0.87 s there, while its stock arm fell 20 % (31.70 to 25.35 s). Its percentage therefore rose.
   - mruby: +15.1 s here, +26.7 s there.
   - memcached: +1.53 s here, +4.65 s there.
+  - PostgreSQL: +39.5 s here, +67.4 s there.
+  - CPython: +32.7 s here, +58.7 s there.
   - No counter on these boots says where the difference goes.

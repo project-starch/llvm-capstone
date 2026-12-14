@@ -51,3 +51,35 @@ CMD t3-sqlite u2 rc=0 run 25.35 s
 PAIR t3-sqlite run time: stock 25.35 protected 26.25 change +3.571 % (repeat spread stock 0.039 %, protected 0.152 %)
 END ok
 reader exit 0
+## b2-T3C-20261214-01-CF-SC-LPF-t3pg uart sha16 034ae190b46aa0e4; image fw_payload.bin sha256 a9f901e552288137; readback after vc4k_e4040462f
+CAPTURE <hdd>/capstone/vkc/run/b2-T3C-20261214-01-CF-SC-LPF-t3pg/uart.txt: control ok, done True, watchdog-killed False, faults 0; REF <hdd>/capstone/trapk/run-t3lpf-pg/boot.log
+WARMUP t3-postgres rc=0 run 511.00 s (not counted)
+OUTPUT t3-postgres u1 SAME as the reference (sha 7e0a262e3373d86f, 12 graded lines)
+CMD t3-postgres u1 rc=0 run 507.92 s
+OUTPUT t3-postgres p1 SAME as the reference (sha 7e0a262e3373d86f, 12 graded lines)
+CMD t3-postgres p1 rc=0 run 547.34 s
+OUTPUT t3-postgres p2 SAME as the reference (sha 7e0a262e3373d86f, 12 graded lines)
+CMD t3-postgres p2 rc=0 run 547.40 s
+OUTPUT t3-postgres u2 SAME as the reference (sha 7e0a262e3373d86f, 12 graded lines)
+CMD t3-postgres u2 rc=0 run 507.83 s
+PAIR t3-postgres run time: stock 507.87 protected 547.37 change +7.777 % (repeat spread stock 0.018 %, protected 0.011 %)
+END ok
+reader exit 0
+## b1-T3F-20261214-01-CF-SC-LPF-t3cpya uart sha16 61c80d1511339fdd; image fw_payload.bin sha256 f84e79d70dc0e4bb; readback after vc4k_e4040462f
+## b1-T3F-20261214-02-CF-SC-LPF-t3cpyb uart sha16 8ad354db87190840; image fw_payload.bin sha256 dd7adf07481e216d; readback after vc4k_e4040462f
+# joined (reader v2):
+CAPTURE <hdd>/capstone/vkc/run/b1-T3F-20261214-01-CF-SC-LPF-t3cpya/uart.txt: control ok, done True, watchdog-killed False, faults 0; REF <hdd>/capstone/trapk/run-t3lpf-cpya/boot.log
+CAPTURE <hdd>/capstone/vkc/run/b1-T3F-20261214-02-CF-SC-LPF-t3cpyb/uart.txt: control ok, done True, watchdog-killed False, faults 0; REF <hdd>/capstone/trapk/run-t3lpf-cpyb/boot.log
+WARMUP t3-cpython rc=0 run 956.46 s (not counted)
+WARMUP t3-cpython rc=0 run 989.56 s (not counted)
+OUTPUT t3-cpython u1 SAME as the reference (sha d9af245ebf6d2901, 7 graded lines)
+CMD t3-cpython u1 rc=0 run 957.04 s
+OUTPUT t3-cpython p1 SAME as the reference (sha d9af245ebf6d2901, 7 graded lines)
+CMD t3-cpython p1 rc=0 run 989.38 s
+OUTPUT t3-cpython p2 SAME as the reference (sha d9af245ebf6d2901, 7 graded lines)
+CMD t3-cpython p2 rc=0 run 990.23 s
+OUTPUT t3-cpython u2 SAME as the reference (sha d9af245ebf6d2901, 7 graded lines)
+CMD t3-cpython u2 rc=0 run 957.14 s
+PAIR t3-cpython run time: stock 957.09 protected 989.80 change +3.418 % (repeat spread stock 0.010 %, protected 0.086 %)
+END ok
+reader exit 0
