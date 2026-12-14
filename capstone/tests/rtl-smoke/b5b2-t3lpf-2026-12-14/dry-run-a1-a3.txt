@@ -1,0 +1,69 @@
+# dry runs for Amendments 1-3: T3B (t3sm), T3C (t3pg), T3D (PHP, orch-t3v2.sh), T3DN (php-b fed php-a's console). Twin captures with the timer (c) line inserted; stubbed board calls.
+
+== T3B (DONE rc=0 at 2026-12-14T04:49:53Z | last: 2026-12-14T04:49:53Z T3V SESSION END: board 3, 8db8f9cda resident; no reading: none)
+2026-12-14T04:49:20Z armed dry=1 board 3 vkc arm F (Full on e4040462f; groups t3sm) (PREREG 4624075497d8; leaves 8db8f9cda); waits for $CAPSTONE_HDD/vkc/dryT3/pred.done
+2026-12-14T04:49:20Z the previous session ended: ''
+2026-12-14T04:49:21Z gates PASS: PREREG 4624075497d8 on runtime/b5b2-linux, image rows and (c) DTB daf7b7ffffc3afd2 for: t3sm; reader t3-read-rt.py 7f33fa7fbaa8d97f; preflight 18a42a151b49; seal e4040462f
+2026-12-14T04:49:21Z IDLE: board free after 0 s
+2026-12-14T04:49:22Z FLASH-F: rc=0: FLASH END caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16 READBACK after flash = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stc RESULT e4040462f RESIDENT on board 3 (caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfi 
+2026-12-14T04:49:22Z FLASH-F: e4040462f RESIDENT
+2026-12-14T04:49:22Z 01 CF-SC-LPF-t3sm: PREFLIGHT exit 0 GO at 04:49:22Z; bound 30600 s
+2026-12-14T04:49:27Z IDLE: board free after 5 s
+2026-12-14T04:49:52Z 01 CF-SC-LPF-t3sm: 52 RUN END rc=0 [lx 12:49:52] end: TRAPTEST: done seen; 24521 chars 52 READBACK after = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16k-merge-f2-hpmtag-lrscfix-tagoverlap6c-pagedtbl-r76-r 52 GRADE rc=0 END ok 
+2026-12-14T04:49:52Z 01 CF-SC-LPF-t3sm: READ: OUTPUT t3-sqlite u2 SAME as the reference (sha 14ee528e114c52f7, 32 graded lines) CMD t3-sqlite u2 rc=0 run 3.36 s PAIR t3-sqlite run time: stock 3.51 protected 3.72 change +6.125 % (repeat spread stock 8.547 %, protected 0.805 %) END ok 
+2026-12-14T04:49:53Z FLASH-BACK: rc=0: FLASH END caplifive_rvbase-matched-ic32k-dtlb64_8db8f9cda.bit rc=0 READBACK after flash = caplifive_rvbase-matched-ic32k-dtlb64_8db8f9cda.bit rc=0 RESULT 8db8f9cda RESIDENT on board 3 (caplifive_rvbase-matched-ic32k-dtlb64_8db8f9cda.bit read back); fallback b42c8c 
+2026-12-14T04:49:53Z FLASH-BACK: 8db8f9cda RESIDENT
+2026-12-14T04:49:53Z T3V SESSION END: board 3, 8db8f9cda resident; no reading: none
+
+== T3C (DONE rc=0 at 2026-12-14T04:54:07Z | last: 2026-12-14T04:54:07Z T3V SESSION END: board 2, 14f2ef81a resident; no reading: none)
+2026-12-14T04:53:34Z armed dry=1 board 2 vkc arm F (Full on e4040462f; groups t3pg) (PREREG e27b9897517c; leaves 14f2ef81a); waits for $CAPSTONE_HDD/vkc/dryT3/pred.done
+2026-12-14T04:53:34Z the previous session ended: ''
+2026-12-14T04:53:35Z gates PASS: PREREG e27b9897517c on runtime/b5b2-linux, image rows and (c) DTB daf7b7ffffc3afd2 for: t3pg; reader t3-read-rt.py 7f33fa7fbaa8d97f; preflight 18a42a151b49; seal e4040462f
+2026-12-14T04:53:35Z IDLE: board free after 0 s
+2026-12-14T04:53:36Z FLASH-F: rc=0: FLASH END caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16 READBACK after flash = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stc RESULT e4040462f RESIDENT on board 2 (caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfi 
+2026-12-14T04:53:36Z FLASH-F: e4040462f RESIDENT
+2026-12-14T04:53:36Z 01 CF-SC-LPF-t3pg: PREFLIGHT exit 1 BLOCKED at 04:53:36Z by C10's 20 MB working budget only: 25856520 B, the size the Dec-7 campaign's images ran at; bound 16200 s
+2026-12-14T04:53:41Z IDLE: board free after 5 s
+2026-12-14T04:54:06Z 01 CF-SC-LPF-t3pg: 06 RUN END rc=0 [lx 12:54:06] end: TRAPTEST: done seen; 20162 chars 06 READBACK after = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16k-merge-f2-hpmtag-lrscfix-tagoverlap6c-pagedtbl-r76-r 06 GRADE rc=0 END ok 
+2026-12-14T04:54:06Z 01 CF-SC-LPF-t3pg: READ: OUTPUT t3-postgres u2 SAME as the reference (sha 7e0a262e3373d86f, 12 graded lines) CMD t3-postgres u2 rc=0 run 58.34 s PAIR t3-postgres run time: stock 56.74 protected 73.78 change +30.041 % (repeat spread stock 5.640 %, protected 0.854 %) END ok 
+2026-12-14T04:54:07Z FLASH-BACK: rc=0: FLASH END caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16 READBACK after flash = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stc RESULT 14f2ef81a RESIDENT on board 2 (caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfi 
+2026-12-14T04:54:07Z FLASH-BACK: 14f2ef81a RESIDENT
+2026-12-14T04:54:07Z T3V SESSION END: board 2, 14f2ef81a resident; no reading: none
+
+== T3D (DONE rc=0 at 2026-12-14T05:41:00Z | last: 2026-12-14T05:41:00Z T3V SESSION END: board 3, 8db8f9cda resident; no reading: none)
+2026-12-14T05:39:56Z armed dry=1 board 3 vkc arm F (Full on e4040462f; groups t3phpa t3phpb) (PREREG 6101261b2f95; leaves 8db8f9cda); waits for $CAPSTONE_HDD/vkc/dryT3/pred.done
+2026-12-14T05:39:56Z the previous session ended: ''
+2026-12-14T05:39:57Z gates PASS: PREREG 6101261b2f95 on runtime/b5b2-linux, image rows and (c) DTB daf7b7ffffc3afd2 for: t3phpa t3phpb; readers t3-read-rt.py 7f33fa7fbaa8d97f, t3-read-rt2.py d5a202aed34a9426; preflight 18a42a151b49; seal e4040462f
+2026-12-14T05:39:57Z IDLE: board free after 0 s
+2026-12-14T05:39:58Z FLASH-F: rc=0: FLASH END caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16 READBACK after flash = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stc RESULT e4040462f RESIDENT on board 3 (caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfi 
+2026-12-14T05:39:58Z FLASH-F: e4040462f RESIDENT
+2026-12-14T05:39:58Z 01 CF-SC-LPF-t3phpa: PREFLIGHT exit 0 GO at 05:39:58Z; bound 30600 s
+2026-12-14T05:40:03Z IDLE: board free after 5 s
+2026-12-14T05:40:28Z 01 CF-SC-LPF-t3phpa: 28 RUN END rc=0 [lx 13:40:28] end: TRAPTEST: done seen; 11188 chars 28 READBACK after = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16k-merge-f2-hpmtag-lrscfix-tagoverlap6c-pagedtbl-r76-r 28 GRADE rc=0 END ok 
+2026-12-14T05:40:28Z 01 CF-SC-LPF-t3phpa: READ: CMD t3-php u1 rc=0 run 368.40 s OUTPUT t3-php p1 SAME as the reference (sha 8f692e64dada0898, 0 graded lines) CMD t3-php p1 rc=0 run 402.59 s END ok 
+2026-12-14T05:40:29Z 02 CF-SC-LPF-t3phpb: PREFLIGHT exit 0 GO at 05:40:29Z; bound 30600 s
+2026-12-14T05:40:34Z IDLE: board free after 5 s
+2026-12-14T05:40:59Z 02 CF-SC-LPF-t3phpb: 59 RUN END rc=0 [lx 13:40:59] end: TRAPTEST: done seen; 11194 chars 59 READBACK after = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16k-merge-f2-hpmtag-lrscfix-tagoverlap6c-pagedtbl-r76-r 59 GRADE rc=0 END ok 
+2026-12-14T05:40:59Z 02 CF-SC-LPF-t3phpb: READ: CMD t3-php p2 rc=0 run 401.96 s OUTPUT t3-php u2 SAME as the reference (sha 8f692e64dada0898, 0 graded lines) CMD t3-php u2 rc=0 run 370.32 s END ok 
+2026-12-14T05:41:00Z FLASH-BACK: rc=0: FLASH END caplifive_rvbase-matched-ic32k-dtlb64_8db8f9cda.bit rc=0 READBACK after flash = caplifive_rvbase-matched-ic32k-dtlb64_8db8f9cda.bit rc=0 RESULT 8db8f9cda RESIDENT on board 3 (caplifive_rvbase-matched-ic32k-dtlb64_8db8f9cda.bit read back); fallback b42c8c 
+2026-12-14T05:41:00Z FLASH-BACK: 8db8f9cda RESIDENT
+2026-12-14T05:41:00Z T3V SESSION END: board 3, 8db8f9cda resident; no reading: none
+
+== T3DN (STOP rc=3 at 2026-12-14T05:42:08Z | last: 2026-12-14T05:42:08Z T3V SESSION END: board 3, 8db8f9cda resident; no reading: 02-CF-SC-LPF-t3phpb)
+2026-12-14T05:41:00Z armed dry=1 board 3 vkc arm F (Full on e4040462f; groups t3phpa t3phpb) (PREREG 6101261b2f95; leaves 8db8f9cda); waits for $CAPSTONE_HDD/vkc/dryT3/pred.done
+2026-12-14T05:41:00Z the previous session ended: ''
+2026-12-14T05:41:00Z gates PASS: PREREG 6101261b2f95 on runtime/b5b2-linux, image rows and (c) DTB daf7b7ffffc3afd2 for: t3phpa t3phpb; readers t3-read-rt.py 7f33fa7fbaa8d97f, t3-read-rt2.py d5a202aed34a9426; preflight 18a42a151b49; seal e4040462f
+2026-12-14T05:41:06Z IDLE: board free after 5 s
+2026-12-14T05:41:07Z FLASH-F: rc=0: FLASH END caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16 READBACK after flash = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stc RESULT e4040462f RESIDENT on board 3 (caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfi 
+2026-12-14T05:41:07Z FLASH-F: e4040462f RESIDENT
+2026-12-14T05:41:07Z 01 CF-SC-LPF-t3phpa: PREFLIGHT exit 0 GO at 05:41:07Z; bound 30600 s
+2026-12-14T05:41:12Z IDLE: board free after 5 s
+2026-12-14T05:41:37Z 01 CF-SC-LPF-t3phpa: 37 RUN END rc=0 [lx 13:41:37] end: TRAPTEST: done seen; 11188 chars 37 READBACK after = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16k-merge-f2-hpmtag-lrscfix-tagoverlap6c-pagedtbl-r76-r 37 GRADE rc=0 END ok 
+2026-12-14T05:41:37Z 01 CF-SC-LPF-t3phpa: READ: CMD t3-php u1 rc=0 run 368.40 s OUTPUT t3-php p1 SAME as the reference (sha 8f692e64dada0898, 0 graded lines) CMD t3-php p1 rc=0 run 402.59 s END ok 
+2026-12-14T05:41:37Z 02 CF-SC-LPF-t3phpb: PREFLIGHT exit 0 GO at 05:41:37Z; bound 30600 s
+2026-12-14T05:41:42Z IDLE: board free after 5 s
+2026-12-14T05:42:07Z 02 CF-SC-LPF-t3phpb: 07 RUN END rc=0 [lx 13:42:07] end: TRAPTEST: done seen; 11188 chars 07 READBACK after = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16k-merge-f2-hpmtag-lrscfix-tagoverlap6c-pagedtbl-r76-r 07 GRADE rc=2 END bad=0 missing=2 
+2026-12-14T05:42:07Z 02 CF-SC-LPF-t3phpb: NO READING: GRADE rc=2: CMD t3-php p2 MISSING CMD t3-php u2 MISSING END bad=0 missing=2 
+2026-12-14T05:42:08Z FLASH-BACK: rc=0: FLASH END caplifive_rvbase-matched-ic32k-dtlb64_8db8f9cda.bit rc=0 READBACK after flash = caplifive_rvbase-matched-ic32k-dtlb64_8db8f9cda.bit rc=0 RESULT 8db8f9cda RESIDENT on board 3 (caplifive_rvbase-matched-ic32k-dtlb64_8db8f9cda.bit read back); fallback b42c8c 
+2026-12-14T05:42:08Z FLASH-BACK: 8db8f9cda RESIDENT
+2026-12-14T05:42:08Z T3V SESSION END: board 3, 8db8f9cda resident; no reading: 02-CF-SC-LPF-t3phpb
