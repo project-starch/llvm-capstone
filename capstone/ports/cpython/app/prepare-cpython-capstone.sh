@@ -92,6 +92,12 @@ fi
 bv=$("$BUILD_PYTHON" -c 'import sys; print("%d.%d.%d" % sys.version_info[:3])')
 [[ "$bv" == "$CPY_VERSION" ]] || { echo "build python is $bv, need $CPY_VERSION" >&2; exit 2; }
 
+# The float calling convention: runtime/cmake/VirtualCodegen.cmake's CAPSTONE_VIRTUAL_FLOAT_ABI, which the
+# application SDK and musl's build read too; lld refuses to link objects of the two ABIs together.
+FLOAT_ABI=${CAPSTONE_VIRTUAL_FLOAT_ABI:-lp64}
+[[ $FLOAT_ABI == lp64 || $FLOAT_ABI == lp64d ]] || {
+  echo "CAPSTONE_VIRTUAL_FLOAT_ABI is lp64 or lp64d, not '$FLOAT_ABI'" >&2; exit 2; }
+
 # ---- 3. musl, runtime, builtins -----------------------------------------
 # A private musl tree and archive. prepare-musl-capstone.sh rewrites
 # arch/capstone64 in place, and the default cache is shared with other work.
@@ -116,7 +122,7 @@ CF=(-target capstone64-unknown-elf -Xclang -target-feature -Xclang +m
     -ffunction-sections -fdata-sections -std=c99 -O1 -w -Wno-int-conversion
     -D_XOPEN_SOURCE=700 "${INC[@]}")
 CF+=(-mllvm -capstone-gp-free -mllvm -capstone-image-gp
-     -Xclang -target-feature -Xclang +f -Xclang -target-feature -Xclang +d -Xclang -target-abi -Xclang lp64)
+     -Xclang -target-feature -Xclang +f -Xclang -target-feature -Xclang +d -Xclang -target-abi -Xclang "$FLOAT_ABI")
 # compiler-rt's generic builtins, as an ARCHIVE so the linker takes only what is
 # referenced -- which is what a toolchain's libclang_rt.builtins.a is. The
 # benchmarks' hand-picked soft-float list would make configure report a libc
@@ -125,7 +131,7 @@ COMPILER_RT=$REPO_ROOT/compiler-rt/lib/builtins
 BF=(-target capstone64-unknown-elf -Xclang -target-feature -Xclang +m
     -ffreestanding -fno-builtin -ffunction-sections -fdata-sections -O1 -w -I"$COMPILER_RT")
 BF+=(-mllvm -capstone-gp-free -mllvm -capstone-image-gp
-     -Xclang -target-feature -Xclang +f -Xclang -target-feature -Xclang +d -Xclang -target-abi -Xclang lp64)
+     -Xclang -target-feature -Xclang +f -Xclang -target-feature -Xclang +d -Xclang -target-abi -Xclang "$FLOAT_ABI")
 rm -f "$CPY_ROOT/builtins"/*.o "$CPY_ROOT/builtins/failed.txt"
 built=0; failed=0
 for f in "$COMPILER_RT"/*.c; do

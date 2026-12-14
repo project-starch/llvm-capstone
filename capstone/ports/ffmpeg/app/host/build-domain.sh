@@ -92,6 +92,11 @@ else
   SRC=$(bash "$SCRIPT_DIR/prepare-source.sh" | tail -1)
 fi
 
+# The float calling convention: runtime/cmake/VirtualCodegen.cmake's CAPSTONE_VIRTUAL_FLOAT_ABI, which the
+# application SDK and musl's build read too; lld refuses to link objects of the two ABIs together.
+FLOAT_ABI=${CAPSTONE_VIRTUAL_FLOAT_ABI:-lp64}
+[[ $FLOAT_ABI == lp64 || $FLOAT_ABI == lp64d ]] || {
+  echo "CAPSTONE_VIRTUAL_FLOAT_ABI is lp64 or lp64d, not '$FLOAT_ABI'" >&2; exit 2; }
 TARGET=(-target capstone64-unknown-elf -Xclang -target-feature -Xclang +m
         -Xclang -target-feature -Xclang +a)
 INC=(-nostdinc -isystem "$MUSL/arch/capstone64" -isystem "$MUSL/arch/generic"
@@ -101,7 +106,7 @@ FLAGS=("${TARGET[@]}" -ffreestanding -fno-builtin -fno-jump-tables -ffunction-se
 if [[ ${CAPSTONE_APPLICATION_PROFILE:-virtual} == virtual ]]; then
   FLAGS+=(-mllvm -capstone-gp-free -mllvm -capstone-image-gp
           -Xclang -target-feature -Xclang +f -Xclang -target-feature -Xclang +d
-          -Xclang -target-abi -Xclang lp64)
+          -Xclang -target-abi -Xclang "$FLOAT_ABI")
 fi
 
 # --- shared application SDK ------------------------------------------------
