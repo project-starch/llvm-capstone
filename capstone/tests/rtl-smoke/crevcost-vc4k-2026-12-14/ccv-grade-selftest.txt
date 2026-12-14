@@ -1,0 +1,50 @@
+GOOD rc 0
+FUNCTIONAL GATES: all read (window arms VOID by p3 are listed below and do not count as misses)
+EXACT sublet-life (control)
+EXACT csmint-vm (fold-in)
+EXACT csmint-vm-nc (fold-in)
+EXACT csmint-pmp (fold-in)
+EXACT b5b2-ldcexc2 (fold-in)
+PASS  sstc-board (functional gate): time - mtime = 1 (sim 2)
+PASS  crevx1 (functional gate): cycles 3943 (sim 3943) walks 1 (sim 1) l1d 1 (sim 1)
+PASS  crevx2 (functional gate): cycles 3943 (sim 3943) walks 1 (sim 1) l1d 1 (sim 1)
+PASS  crevx3 (functional gate): cycles 4102 (sim 4102) walks 2 (sim 2) l1d 2 (sim 2)
+PASS  crevx4 (functional gate): cycles 315 (sim 315) walks 1 (sim 1) l1d 1 (sim 1)
+PASS  crevwin-w0 (functional gate): stop-dependent positions = sim
+PASS  crevwin-w1 (functional gate): stop-dependent positions = sim
+PASS  crevwin-w2 (functional gate): stop-dependent positions = sim
+PASS  crevwin-w4 (functional gate): stop-dependent positions = sim
+PASS  crevwin-w7 (functional gate): stop-dependent positions = sim
+PASS  crevcost-c1k: cycles 41041 per-node 41.0 walks 4 (0.004/n) acc 2269 (2.267/n) l1d 1001
+PASS  crevcost-s1k: cycles 47047 per-node 47.0 walks 1131 (1.130/n) acc 2269 (2.267/n) l1d 1001
+PASS  crevcost-c100k: cycles 4100041 per-node 41.0 walks 400 (0.004/n) acc 226702 (2.267/n) l1d 100001 ms@25MHz 164.0 | b42c8c644 70.4 -> 0.582x | eb0eed044 40.8 -> 1.005x
+PASS  crevcost-s100k: cycles 4700047 per-node 47.0 walks 113001 (1.130/n) acc 226702 (2.267/n) l1d 100001 ms@25MHz 188.0 | b42c8c644 107.5 -> 0.437x | eb0eed044 47.1 -> 0.998x
+PASS  crevcost-c100k-t: cycles 4150041 per-node 41.5 walks 400 (0.004/n) acc 226802 (2.268/n) l1d 100001 ms@25MHz 166.0 | b42c8c644 70.4 -> 0.589x | eb0eed044 40.8 -> 1.016x replays 16 traps 30 at-site 30 handler 3000
+PASS  crevcost-s100k-t: cycles 4750047 per-node 47.5 walks 113001 (1.130/n) acc 226802 (2.268/n) l1d 100001 ms@25MHz 190.0 | b42c8c644 107.5 -> 0.442x | eb0eed044 47.1 -> 1.008x replays 16 traps 30 at-site 30 handler 3000
+PASS  crevcost-c450k: cycles 18450041 per-node 41.0 walks 1800 (0.004/n) acc 1020152 (2.267/n) l1d 450001 ms@25MHz 738.0 | b42c8c644 71.0 -> 0.577x | eb0eed044 41.2 -> 0.995x
+PASS  crevcost-s450k: cycles 21150047 per-node 47.0 walks 508501 (1.130/n) acc 1020152 (2.267/n) l1d 450001 ms@25MHz 846.0 | b42c8c644 108.2 -> 0.434x | eb0eed044 47.6 -> 0.987x
+PASS  crevcost-c450k-t: cycles 18500041 per-node 41.1 walks 1800 (0.004/n) acc 1020252 (2.267/n) l1d 450001 ms@25MHz 740.0 | b42c8c644 71.0 -> 0.579x | eb0eed044 41.2 -> 0.998x replays 16 traps 30 at-site 30 handler 3000
+PASS  crevcost-s450k-t: cycles 21200047 per-node 47.1 walks 508501 (1.130/n) acc 1020252 (2.267/n) l1d 450001 ms@25MHz 848.0 | b42c8c644 108.2 -> 0.435x | eb0eed044 47.6 -> 0.990x replays 16 traps 30 at-site 30 handler 3000
+PAIR  p14 crevcost-c100k-t == crevcost-c100k (0xc88f880d32cb97b5 / 0xc88f880d32cb97b5)
+PAIR  p14 crevcost-c450k-t == crevcost-c450k (0xa3ad50b06e70469a / 0xa3ad50b06e70469a)
+PAIR  p14 crevcost-s100k-t == crevcost-s100k (0x1c53590c08cecfb6 / 0x1c53590c08cecfb6)
+PAIR  p14 crevcost-s450k-t == crevcost-s450k (0xdc01753bbfd369ea / 0xdc01753bbfd369ea)
+CCV-GRADE: ALL PASS over 25 images
+
+ctl-miss rc 2 | BOOT VOID: the control (#1 sublet-life) did not read its vector; nothing in this boot is graded | MISS  sublet-life (control) [(4, '0x18', '0x19')] / CCV-GRADE: 1 failing over 25 images
+csmint-vm-value rc 2 | FUNCTIONAL GATES: all read (window arms VOID by p3 are listed below and do not count as misses) | MISS  csmint-vm (fold-in) [(5, '0x80003008', '0x80003000')] / CCV-GRADE: 1 failing over 25 images
+csmint-pmp-value rc 2 | FUNCTIONAL GATES: all read (window arms VOID by p3 are listed below and do not count as misses) | MISS  csmint-pmp (fold-in) [(15, '0x3', '0x2')] / CCV-GRADE: 1 failing over 25 images
+ldcexc2-wedge-shape rc 2 | FUNCTIONAL GATES: all read (window arms VOID by p3 are listed below and do not count as misses) | MISS  b5b2-ldcexc2 (fold-in) [(2, '0x2', '0x1')] / CCV-GRADE: 1 failing over 25 images
+sstc-bad rc 2 | FUNCTIONAL GATES MISS (1): every crevcost cost reading is VOID; report to the runtime lane first | MISS  sstc-board (functional gate): time - mtime = 1 (sim 2) MISSES ['p1 0xbad want 0x600d (check p2 = 13 failed)'] / CCV-GRADE: 1 failing over 25 images
+x1-checksum rc 2 | FUNCTIONAL GATES MISS (1): every crevcost cost reading is VOID; report to the runtime lane first | MISS  crevx1 (functional gate): cycles 3943 (sim 3943) walks 1 (sim 1) l1d 1 (sim 1) MISSES ['p14 0x535c9b2521cadb6 want 0x535c9b2521cadb5'] / CCV-GRADE: 1 failing over 25 images
+x4-ids rc 2 | FUNCTIONAL GATES MISS (1): every crevcost cost reading is VOID; report to the runtime lane first | MISS  crevx4 (functional gate): cycles 315 (sim 315) walks 1 (sim 1) l1d 1 (sim 1) MISSES ['p10 0x800000d0 want 0xd0'] / CCV-GRADE: 1 failing over 25 images
+w0-liveO rc 2 | FUNCTIONAL GATES MISS (1): every crevcost cost reading is VOID; report to the runtime lane first | MISS  crevwin-w0 (functional gate): stop-dependent positions = sim MISSES ['p12 0x0 want 0x19'] / CCV-GRADE: 1 failing over 25 images
+w0-two-windows rc 2 | FUNCTIONAL GATES: all read (window arms VOID by p3 are listed below and do not count as misses) | VOID  crevwin-w0 (functional gate): p3 0x2: not one window, arm VOID / CCV-GRADE: 1 failing over 25 images
+w7-other-stop rc 0 | FUNCTIONAL GATES: all read (window arms VOID by p3 are listed below and do not count as misses) | CCV-GRADE: ALL PASS over 25 images
+s100-oldpath-walks rc 2 | FUNCTIONAL GATES: all read (window arms VOID by p3 are listed below and do not count as misses) | MISS  crevcost-s100k: cycles 4700047 per-node 47.0 walks 300003 (3.000/n) acc 226702 (2.267/n) l1d 100001 ms@25MHz 188.0 | b42c8c644 107.5 -> 0.437x | eb0eed044 47.1 -> 0.998x MISSES ['p3 0x493e3 scattered walks outside [0.95 n, 1.40 n]'] / CCV-GRADE: 1 failing over 25 images
+s100-oldpath-ids rc 2 | FUNCTIONAL GATES: all read (window arms VOID by p3 are listed below and do not count as misses) | MISS  crevcost-s100k: cycles 4700047 per-node 47.0 walks 113001 (1.130/n) acc 226702 (2.267/n) l1d 100001 ms@25MHz 188.0 | b42c8c644 107.5 -> 0.437x | eb0eed044 47.1 -> 0.998x MISSES ['p12 0x800127ff id != 0x80000300'] / CCV-GRADE: 1 failing over 25 images
+c450-checksum rc 2 | FUNCTIONAL GATES: all read (window arms VOID by p3 are listed below and do not count as misses) | MISS  crevcost-c450k: cycles 18450041 per-node 41.0 walks 1800 (0.004/n) acc 1020152 (2.267/n) l1d 450001 ms@25MHz 738.0 | b42c8c644 71.0 -> 0.577x | eb0eed044 41.2 -> 0.995x MISSES ['p14 0x1 checksum != 0xa3ad50b06e70469a'] / MISS  p14 crevcost-c450k-t != crevcost-c450k (0xa3ad50b06e70469a / 0x1) / CCV-GRADE: 2 failing over 25 images
+pair-450 rc 2 | FUNCTIONAL GATES: all read (window arms VOID by p3 are listed below and do not count as misses) | MISS  p14 crevcost-s450k-t != crevcost-s450k (0x2 / 0xdc01753bbfd369ea) / CCV-GRADE: 1 failing over 25 images
+timer-void rc 2 | FUNCTIONAL GATES: all read (window arms VOID by p3 are listed below and do not count as misses) | VOID  crevcost-c100k-t: cycles 4150041 per-node 41.5 walks 400 (0.004/n) acc 226802 (2.268/n) l1d 100001 ms@25MHz 166.0 | b42c8c644 70.4 -> 0.589x | eb0eed044 40.8 -> 1.016x replays 16 traps 30 at-site 0 handler 3000 MISSES ['p5 0x10 replays not in [1, p8]'] / CCV-GRADE: 1 failing over 25 images
+sr-short rc 2 | FUNCTIONAL GATES MISS (1): every crevcost cost reading is VOID; report to the runtime lane first | VOID IMAGE crevx2: SR 14 want 15 / CCV-GRADE: 1 failing over 25 images
+empty rc 1 NO DATA: no image could be read in /tmp/ccvg-fi4r9pf9/empty
