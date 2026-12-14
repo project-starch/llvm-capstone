@@ -83,3 +83,106 @@ CMD t3-cpython u2 rc=0 run 957.14 s
 PAIR t3-cpython run time: stock 957.09 protected 989.80 change +3.418 % (repeat spread stock 0.010 %, protected 0.086 %)
 END ok
 reader exit 0
+## b3-T3D-20261214-01-CF-SC-LPF-t3phpa uart sha16 962a955efae01cc7; image fw_payload.bin sha256 1ae4062b87f7f90d; readback after vc4k_e4040462f
+## b3-T3D-20261214-02-CF-SC-LPF-t3phpb uart sha16 362eaf5b8bee92ac; image fw_payload.bin sha256 e1524b965a684447; readback after vc4k_e4040462f
+# joined (reader v2):
+CAPTURE <hdd>/capstone/vkc/run/b3-T3D-20261214-01-CF-SC-LPF-t3phpa/uart.txt: control ok, done True, watchdog-killed False, faults 0; REF <hdd>/capstone/trapk/run-t3lpf-phpa/boot.log
+CAPTURE <hdd>/capstone/vkc/run/b3-T3D-20261214-02-CF-SC-LPF-t3phpb/uart.txt: control ok, done True, watchdog-killed False, faults 0; REF <hdd>/capstone/trapk/run-t3lpf-phpb/boot.log
+WARMUP t3-php rc=0 run 2371.56 s (not counted)
+WARMUP t3-php rc=0 run 2422.69 s (not counted)
+OUTPUT t3-php u1 SAME as the reference (sha 8f692e64dada0898, 0 graded lines)
+CMD t3-php u1 rc=0 run 2360.77 s
+OUTPUT t3-php p1 SAME as the reference (sha 8f692e64dada0898, 0 graded lines)
+CMD t3-php p1 rc=0 run 2412.41 s
+OUTPUT t3-php p2 SAME as the reference (sha 8f692e64dada0898, 0 graded lines)
+CMD t3-php p2 rc=0 run 2408.93 s
+OUTPUT t3-php u2 SAME as the reference (sha 8f692e64dada0898, 0 graded lines)
+CMD t3-php u2 rc=0 run 2368.90 s
+PAIR t3-php run time: stock 2364.84 protected 2410.67 change +1.938 % (repeat spread stock 0.344 %, protected 0.144 %)
+END ok
+reader exit 0
+# Repeats (runtime/b5b2-linux Amendments 6-7): the same images, a second N=1 pair each.
+## b2-T3G-20261214-01-CF-SC-LPF-t3ff uart sha16 1620ec3d367d9825; image fw_payload.bin sha256 c3c3e4d28fe75726; readback after vc4k_e4040462f
+CAPTURE <hdd>/capstone/vkc/run/b2-T3G-20261214-01-CF-SC-LPF-t3ff/uart.txt: control ok, done True, watchdog-killed False, faults 0; REF <hdd>/capstone/trapk/run-t3lpf-ff/boot.log
+WARMUP t3-ffmpeg rc=5 run 68.75 s (not counted)
+OUTPUT t3-ffmpeg u1 SAME as the reference (sha 06865ce60d0da2f2, 0 graded lines)
+CMD t3-ffmpeg u1 rc=5 run 69.01 s
+OUTPUT t3-ffmpeg p1 SAME as the reference (sha 06865ce60d0da2f2, 0 graded lines)
+CMD t3-ffmpeg p1 rc=5 run 68.98 s
+OUTPUT t3-ffmpeg p2 SAME as the reference (sha 06865ce60d0da2f2, 0 graded lines)
+CMD t3-ffmpeg p2 rc=5 run 68.73 s
+OUTPUT t3-ffmpeg u2 SAME as the reference (sha 06865ce60d0da2f2, 0 graded lines)
+CMD t3-ffmpeg u2 rc=5 run 69.00 s
+PAIR t3-ffmpeg run time: stock 69.00 protected 68.86 change -0.217 % (repeat spread stock 0.014 %, protected 0.363 %)
+END ok
+reader exit 0
+## b2-T3G-20261214-02-CF-SC-LPF-t3mc uart sha16 105ba14d61f1b9a8; image fw_payload.bin sha256 4201df6044aba8ec; readback after vc4k_e4040462f
+CAPTURE <hdd>/capstone/vkc/run/b2-T3G-20261214-02-CF-SC-LPF-t3mc/uart.txt: control ok, done True, watchdog-killed False, faults 0; REF <hdd>/capstone/trapk/run-t3lpf-mc/boot.log
+WARMUP t3-memcached rc=0 run 227.33 s (not counted)
+OUTPUT t3-memcached u1 SAME as the reference (sha d6d520559e856989, 4 graded lines)
+CMD t3-memcached u1 rc=0 run 227.67 s
+OUTPUT t3-memcached p1 SAME as the reference (sha 6832fbebea12e7b3, 4 graded lines)
+CMD t3-memcached p1 rc=0 run 229.13 s
+OUTPUT t3-memcached p2 SAME as the reference (sha 6832fbebea12e7b3, 4 graded lines)
+CMD t3-memcached p2 rc=0 run 229.12 s
+OUTPUT t3-memcached u2 SAME as the reference (sha d6d520559e856989, 4 graded lines)
+CMD t3-memcached u2 rc=0 run 227.71 s
+PAIR t3-memcached run time: stock 227.69 protected 229.12 change +0.630 % (repeat spread stock 0.018 %, protected 0.004 %)
+END ok
+reader exit 0
+## b2-T3G-20261214-03-CF-SC-LPF-t3sm uart sha16 56edad2e96edada2; image fw_payload.bin sha256 c515851f68cb44ff; readback after vc4k_e4040462f
+CAPTURE <hdd>/capstone/vkc/run/b2-T3G-20261214-03-CF-SC-LPF-t3sm/uart.txt: control ok, done True, watchdog-killed False, faults 0; REF <hdd>/capstone/trapk/run-t3lpf-sm/boot.log
+WARMUP t3-sqlite rc=0 run 27.88 s (not counted)
+WARMUP t3-mruby rc=0 run 415.47 s (not counted)
+OUTPUT t3-mruby u1 SAME as the reference (sha cfd73bb1de97514b, 0 graded lines)
+CMD t3-mruby u1 rc=0 run 415.28 s
+OUTPUT t3-mruby p1 SAME as the reference (sha cfd73bb1de97514b, 0 graded lines)
+CMD t3-mruby p1 rc=0 run 431.01 s
+OUTPUT t3-mruby p2 SAME as the reference (sha cfd73bb1de97514b, 0 graded lines)
+CMD t3-mruby p2 rc=0 run 430.95 s
+OUTPUT t3-mruby u2 SAME as the reference (sha cfd73bb1de97514b, 0 graded lines)
+CMD t3-mruby u2 rc=0 run 415.60 s
+PAIR t3-mruby run time: stock 415.44 protected 430.98 change +3.741 % (repeat spread stock 0.077 %, protected 0.014 %)
+OUTPUT t3-sqlite u1 SAME as the reference (sha 200e8a66e6268e56, 32 graded lines)
+CMD t3-sqlite u1 rc=0 run 25.35 s
+OUTPUT t3-sqlite p1 SAME as the reference (sha aa9f49c8c092420e, 32 graded lines)
+CMD t3-sqlite p1 rc=0 run 26.28 s
+OUTPUT t3-sqlite p2 SAME as the reference (sha c4ab3cb0d91b8b91, 32 graded lines)
+CMD t3-sqlite p2 rc=0 run 26.21 s
+OUTPUT t3-sqlite u2 SAME as the reference (sha 2fec1fcc7935476a, 32 graded lines)
+CMD t3-sqlite u2 rc=0 run 25.34 s
+PAIR t3-sqlite run time: stock 25.35 protected 26.25 change +3.551 % (repeat spread stock 0.039 %, protected 0.267 %)
+END ok
+reader exit 0
+## b2-T3G-20261214-04-CF-SC-LPF-t3pg uart sha16 40548582badc1575; image fw_payload.bin sha256 a9f901e552288137; readback after vc4k_e4040462f
+CAPTURE <hdd>/capstone/vkc/run/b2-T3G-20261214-04-CF-SC-LPF-t3pg/uart.txt: control ok, done True, watchdog-killed False, faults 0; REF <hdd>/capstone/trapk/run-t3lpf-pg/boot.log
+WARMUP t3-postgres rc=0 run 511.02 s (not counted)
+OUTPUT t3-postgres u1 SAME as the reference (sha 7e0a262e3373d86f, 12 graded lines)
+CMD t3-postgres u1 rc=0 run 508.20 s
+OUTPUT t3-postgres p1 SAME as the reference (sha 7e0a262e3373d86f, 12 graded lines)
+CMD t3-postgres p1 rc=0 run 547.03 s
+OUTPUT t3-postgres p2 SAME as the reference (sha 7e0a262e3373d86f, 12 graded lines)
+CMD t3-postgres p2 rc=0 run 547.28 s
+OUTPUT t3-postgres u2 SAME as the reference (sha 7e0a262e3373d86f, 12 graded lines)
+CMD t3-postgres u2 rc=0 run 507.91 s
+PAIR t3-postgres run time: stock 508.05 protected 547.16 change +7.696 % (repeat spread stock 0.057 %, protected 0.046 %)
+END ok
+reader exit 0
+## b1-T3H-20261214-01-CF-SC-LPF-t3cpya uart sha16 23a88f220cd27b0f; image fw_payload.bin sha256 f84e79d70dc0e4bb; readback after vc4k_e4040462f
+## b1-T3H-20261214-02-CF-SC-LPF-t3cpyb uart sha16 cc6bee36391a2236; image fw_payload.bin sha256 dd7adf07481e216d; readback after vc4k_e4040462f
+# joined (reader v2):
+CAPTURE <hdd>/capstone/vkc/run/b1-T3H-20261214-01-CF-SC-LPF-t3cpya/uart.txt: control ok, done True, watchdog-killed False, faults 0; REF <hdd>/capstone/trapk/run-t3lpf-cpya/boot.log
+CAPTURE <hdd>/capstone/vkc/run/b1-T3H-20261214-02-CF-SC-LPF-t3cpyb/uart.txt: control ok, done True, watchdog-killed False, faults 0; REF <hdd>/capstone/trapk/run-t3lpf-cpyb/boot.log
+WARMUP t3-cpython rc=0 run 956.90 s (not counted)
+WARMUP t3-cpython rc=0 run 989.35 s (not counted)
+OUTPUT t3-cpython u1 SAME as the reference (sha d9af245ebf6d2901, 7 graded lines)
+CMD t3-cpython u1 rc=0 run 957.12 s
+OUTPUT t3-cpython p1 SAME as the reference (sha d9af245ebf6d2901, 7 graded lines)
+CMD t3-cpython p1 rc=0 run 989.42 s
+OUTPUT t3-cpython p2 SAME as the reference (sha d9af245ebf6d2901, 7 graded lines)
+CMD t3-cpython p2 rc=0 run 990.07 s
+OUTPUT t3-cpython u2 SAME as the reference (sha d9af245ebf6d2901, 7 graded lines)
+CMD t3-cpython u2 rc=0 run 957.45 s
+PAIR t3-cpython run time: stock 957.28 protected 989.74 change +3.391 % (repeat spread stock 0.034 %, protected 0.066 %)
+END ok
+reader exit 0

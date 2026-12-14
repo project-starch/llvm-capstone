@@ -12503,19 +12503,23 @@ Table 3's seven rows are rebuilt on the paper's "Optimized (Dec 11)" footing. Ea
 **Twins.** FFmpeg, memcached, SQLite+mruby, PostgreSQL, php-a, php-b, cpy-a and cpy-b all PASS: every output SAME as
 Line B's board capture, no fault.
 
-**Board readings so far** (vc4k e4040462f, N=1 per pair, run time, regraded at source):
+**Board readings** (vc4k e4040462f, N=1 per pair, run time, regraded at source):
 
-| row | change | Line B board |
-|---|---:|---:|
-| FFmpeg | -0.203 % | +0.192 % |
-| memcached | +0.670 % | +1.950 % |
-| SQLite | +3.571 % | +2.745 % |
-| mruby | +3.624 % | +5.334 % |
-| PostgreSQL | +7.777 % | +9.739 % (wq1) |
-| CPython | +3.418 % (two boots, board 1) | +5.233 % |
+| row | change | repeat | Line B board |
+|---|---:|---:|---:|
+| FFmpeg | -0.203 % | -0.217 % | +0.192 % |
+| memcached | +0.670 % | +0.630 % | +1.950 % |
+| SQLite | +3.571 % | +3.551 % | +2.745 % |
+| mruby | +3.624 % | +3.741 % | +5.334 % |
+| PostgreSQL | +7.777 % | +7.696 % | +9.739 % (wq1) |
+| CPython | +3.418 % (two boots, board 1) | +3.391 % | +5.233 % |
+| PHP | +1.938 % (two boots, board 3) | running | +1.995 % |
+
+The repeats boot the same payloads; each differs from its first reading by at most 0.12 points.
 
 - **SQLite.** Its protected arm costs +0.90 s against Line B's +0.87 s, while its stock arm got 20 % faster, so the
   percentage rose.
 - **mruby, memcached, PostgreSQL and CPython.** Their absolute protected costs fell (mruby +15.1 s against +26.7 s;
-  memcached +1.53 s against +4.65 s; PostgreSQL +39.5 s against +67.4 s; CPython +32.7 s against +58.7 s).
+  memcached +1.53 s against +4.65 s; PostgreSQL +39.5 s against +67.4 s; CPython +32.7 s against +58.7 s). PHP's fell too (+45.8 s against +55.1 s) while its
+  stock arm got 14 % faster, so its percentage barely moved.
 - **Not measured.** These boots have no counter to attribute either difference.
