@@ -62,3 +62,22 @@ cap, over the 20 MB working budget (the size rule passes it, as the suites'); it
 so its boot is its own size proof, and a boot that does not reach /init is VOID. Session T3C on board 2 after T3A, vc4k,
 fallback 14f2ef81a. Prediction (run time, protected against stock): in [+5.0, +13.0] % (Line B +9.74 %, P1 +4.9 %); every
 output equal to the twin's; no fault.
+
+## Amendment 3 (runtime lane, 2026-12-14, before its boots): PHP (t3phpa, t3phpb) on board 3
+
+| image | fw_payload.bin sha256 | twin capture sha16 |
+|---|---|---|
+| CF-SC-LPF-t3phpa | 1ae4062b87f7f90db3c4d47e1d3e2a729f8e7349244387a9fe0baf4587e9996e | 53c3483ac24f208b |
+| CF-SC-LPF-t3phpb | e1524b965a6844479fe6630739650f2544a3999031eae91e9ab80990deb3f575 | aa0b1fb18d5698d2 |
+
+| reader | sha16 |
+|---|---|
+| t3-read-rt2.py | d5a202aed34a9426 |
+
+One image (PHP_CAP_MODE 4 and 6, as Line B), two boots: php-a runs u1 p1, php-b runs p2 u2, each after a discarded
+warm-up of its first command; bound 30,600 s each. Each boot is graded alone by reader v2 (the nested lane's: a stage needs
+the commands its reference has; on the four whole-stage pairs its output is byte-identical to v1's; a php-a capture against
+the php-b twin exits 2), READ iff GRADE rc=0. The row is the joined reading t3-read-rt2.py capA twinA capB twinB, run by this
+lane after both boots. orch-t3v2.sh = orch-t3v.sh with reader v2 for the PHP groups (v1 for every other group). Session
+T3D on board 3, vc4k, fallback 8db8f9cda. Prediction (run time, protected against stock): in [+0.5, +4.5] % (Line B
++2.00 %, P1 +2.3 %); every output equal to the twin's; no fault.
