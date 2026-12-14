@@ -12513,7 +12513,7 @@ Line B's board capture, no fault.
 | mruby | +3.624 % | +3.741 % | +5.334 % |
 | PostgreSQL | +7.777 % | +7.696 % | +9.739 % (wq1) |
 | CPython | +3.418 % (two boots, board 1) | +3.391 % | +5.233 % |
-| PHP | +1.938 % (two boots, board 3) | running | +1.995 % |
+| PHP | +1.938 % (two boots, board 3) | +1.849 % (board 2) | +1.995 % |
 
 The repeats boot the same payloads; each differs from its first reading by at most 0.12 points.
 

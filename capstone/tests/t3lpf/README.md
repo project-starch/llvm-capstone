@@ -167,7 +167,7 @@ d43a7d1a7356, Amendment 1 4624075497d8, Amendment 5 86d293bfbfb5), against its i
 | mruby | b3-T3B-01 | 415.39 | 430.45 | +3.624 % | 0.106 / 0.072 % | b2-T3G-03 | +3.741 % | +5.334 % |
 | PostgreSQL | b2-T3C-01 | 507.87 | 547.37 | +7.777 % | 0.018 / 0.011 % | b2-T3G-04 | +7.696 % | +9.739 % (wq1) |
 | CPython | b1-T3F-01 + 02 | 957.09 | 989.80 | +3.418 % | 0.010 / 0.086 % | b1-T3H-01 + 02 | +3.391 % | +5.233 % |
-| PHP | b3-T3D-01 + 02 | 2364.84 | 2410.67 | +1.938 % | 0.344 / 0.144 % | b2-T3J (running) | | +1.995 % |
+| PHP | b3-T3D-01 + 02 | 2364.84 | 2410.67 | +1.938 % | 0.344 / 0.144 % | b2-T3J-01 + 02 | +1.849 % | +1.995 % |
 
 CPython and PHP each ran as two boots joined by reader v2: u1 p1 in the first, p2 u2 in the second, each after its own
 warm-up. CPython ran on board 1 (Amendment 5). Line B's CPython and PHP figures are its 2026-11-30 boot pairs, which
