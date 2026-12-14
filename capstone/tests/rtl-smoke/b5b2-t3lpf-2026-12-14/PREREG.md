@@ -95,3 +95,9 @@ warm-up of its first command, each graded alone by reader v2 (pinned in Amendmen
 orch-t3v3.sh = orch-t3v2.sh with reader v2 also for t3cpya and t3cpyb. Session T3E on board 2 after T3C, vc4k, fallback
 14f2ef81a. Prediction (run time, protected against stock; pyperformance, 7 benchmarks): in [+2.0, +8.0] % (Line B
 +5.23 %, P1 +3.8 %); every output equal to the twin's; no fault.
+
+## Amendment 5 (runtime lane, 2026-12-14, before its boots): CPython moves to board 1
+
+Board 1 freed (the rtl lane's revocation session ended) while T3E still waited behind T3C on board 2, before any booking
+or flash. T3E is cancelled unrun; the same groups (t3cpya, t3cpyb), payloads, twins, readers, bounds and prediction as
+Amendment 4 run as session T3F on board 1, vc4k, fallback b42c8c644. Nothing else changes.
