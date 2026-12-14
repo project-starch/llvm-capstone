@@ -1,0 +1,6 @@
+#!/bin/bash
+# nested lane, 2026-12-14: a copy of the lp64d SDK (c4/lp64d/sdk-lp64d/sdk/sdk) with the LPF arm's sdk.json, its capstone-cc
+# (capstone-cc.real, unchanged) with the LPF arm's flags appended to every compile and link; as b5b2/sdk for the trap SDK.
+D=$(cd "$(dirname "$0")" && pwd)
+case "${1:-}" in --check-toolchain|--version|-v|--print-*) exec python3 "$D/capstone-cc.real" "$@";; esac
+exec python3 "$D/capstone-cc.real" "$@" -mllvm -capstone-shrinkto-globals -mllvm -capstone-shrinkto-end-adjust=1 -mllvm -capstone-direct-calls -fomit-frame-pointer -mllvm -capstone-drop-redundant-shrink -mllvm -capstone-drop-redundant-shrink-declarations -fjump-tables -mllvm -capstone-fold-global-lo -mllvm -capstone-disable-cost-per-use -mllvm -capstone-memcpy-align-dispatch -mllvm -capstone-no-pre-lla -mllvm -capstone-cap-addr-trunc-free

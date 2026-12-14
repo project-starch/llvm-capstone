@@ -1,0 +1,29 @@
+# Twin result lines, Table 3 on the Optimized footing (nested lane, 2026-12-14). t3-read-rt.py <twin boot.log> <Line B board capture>; 'reader exit' is the reader's own status.
+## t3lpf-ff twin (boot.log sha16 3f82266b039f76c7) against Line B board capture t3-b2-20261130T2142-01-ff
+CAPTURE <hdd>/capstone/trapk/run-t3lpf-ff/boot.log: control ok, done True, watchdog-killed False, faults 0; REF <hdd>/capstone/b5b2linux/t3-b2-20261130T2142-01-ff/uart.txt
+WARMUP t3-ffmpeg rc=5 run 7.46 s (not counted)
+OUTPUT t3-ffmpeg u1 SAME as the reference (sha 06865ce60d0da2f2, 0 graded lines)
+CMD t3-ffmpeg u1 rc=5 run 7.48 s
+OUTPUT t3-ffmpeg p1 SAME as the reference (sha 06865ce60d0da2f2, 0 graded lines)
+CMD t3-ffmpeg p1 rc=5 run 7.54 s
+OUTPUT t3-ffmpeg p2 SAME as the reference (sha 06865ce60d0da2f2, 0 graded lines)
+CMD t3-ffmpeg p2 rc=5 run 7.69 s
+OUTPUT t3-ffmpeg u2 SAME as the reference (sha 06865ce60d0da2f2, 0 graded lines)
+CMD t3-ffmpeg u2 rc=5 run 7.73 s
+PAIR t3-ffmpeg run time: stock 7.60 protected 7.61 change +0.131 % (repeat spread stock 3.287 %, protected 1.970 %)
+END ok
+reader exit 0
+## t3lpf-mc twin (boot.log sha16 9188fc621d3fac35) against Line B board capture t3-b2-20261130T2142-02-mc
+CAPTURE <hdd>/capstone/trapk/run-t3lpf-mc/boot.log: control ok, done True, watchdog-killed False, faults 0; REF <hdd>/capstone/b5b2linux/t3-b2-20261130T2142-02-mc/uart.txt
+WARMUP t3-memcached rc=0 run 24.52 s (not counted)
+OUTPUT t3-memcached u1 SAME as the reference (sha d6d520559e856989, 4 graded lines)
+CMD t3-memcached u1 rc=0 run 24.62 s
+OUTPUT t3-memcached p1 SAME as the reference (sha 6832fbebea12e7b3, 4 graded lines)
+CMD t3-memcached p1 rc=0 run 25.95 s
+OUTPUT t3-memcached p2 SAME as the reference (sha 6832fbebea12e7b3, 4 graded lines)
+CMD t3-memcached p2 rc=0 run 25.81 s
+OUTPUT t3-memcached u2 SAME as the reference (sha d6d520559e856989, 4 graded lines)
+CMD t3-memcached u2 rc=0 run 25.69 s
+PAIR t3-memcached run time: stock 25.16 protected 25.88 change +2.882 % (repeat spread stock 4.254 %, protected 0.541 %)
+END ok
+reader exit 0

@@ -1,0 +1,7 @@
+CF-SC-LPF-t3ff rc=0 fw_payload.bin c3c3e4d28fe757265ae104196c18612a707ba29dcf22cf8a80543079b4e2fd67 bytes 19565064 keep=y fast-path-refs=2
+CF-SC-LPF-t3mc rc=0 fw_payload.bin 4201df6044aba8ec1aadb4527a8629dda0020035281cede2ff2fb1c46ec36093 bytes 17467912 keep=y fast-path-refs=2
+T3LPF-PAYLOADS-DONE
+CF-SC-LPF-t3sm rc=0 fw_payload.bin c515851f68cb44ff6b3c070a170d46215a095c429df46098440f5f85364be684 bytes 19565064 keep=y fast-path-refs=2
+T3LPF-PAYLOADS-DONE
+CF-SC-LPF-t3pg rc=0 fw_payload.bin a9f901e5522881379cef55129911da23bacbabc0eb5f46c871980cc4fd91d802 bytes 25856520 keep=y fast-path-refs=2
+T3LPF-PAYLOADS-DONE
