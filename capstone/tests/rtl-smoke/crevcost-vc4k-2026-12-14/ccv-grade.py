@@ -46,6 +46,10 @@ CK = {"crevcost-c1k": 0xb77fa93c5df4673f, "crevcost-s1k": 0x2dba475a39a09af7,
       "crevcost-c450k": 0xa3ad50b06e70469a, "crevcost-s450k": 0xdc01753bbfd369ea}
 B42 = {("c", 100000): 70.4, ("s", 100000): 107.5, ("c", 450000): 71.0, ("s", 450000): 108.2}
 EB0 = {("c", 100000): 40.8, ("s", 100000): 47.1, ("c", 450000): 41.2, ("s", 450000): 47.6}
+EXPECT = ["sublet-life", "csmint-vm", "csmint-vm-nc", "csmint-pmp", "b5b2-ldcexc2", "sstc-board", "crevx1", "crevx2", "crevx3",
+          "crevx4", "crevwin-w0", "crevwin-w1", "crevwin-w2", "crevwin-w4", "crevwin-w7", "crevcost-c1k", "crevcost-s1k",
+          "crevcost-c100k", "crevcost-s100k", "crevcost-c100k-t", "crevcost-s100k-t", "crevcost-c450k", "crevcost-s450k",
+          "crevcost-c450k-t", "crevcost-s450k-t"]   # PREREG.md's boot order
 FOLD = {
     "csmint-vm": [0x0, 0x3, 0x6, 0xf, 0x80003000, 0x5a5a5a5a5a5a5a5a, 0xf, 0x80004000, 0x5a5a5a5a5a5a5a5a, 0xd, 0x40000000, 0xf,
                   0x40000000, 0xf, 0x80003000, 0x5a5a5a5a5a5a5a5a, 0xd, 0x80008100, 0x0, 0x4, 0x8, 0x77, 0x77, 0x77, 0x77,
@@ -150,7 +154,12 @@ def main():
         print("usage: ccv-grade.py <session dir>"); sys.exit(1)
     d = sys.argv[1]
     ctl = json.load(open(CCKIT))["sublet-life"]
-    dirs = sorted(x for x in os.listdir(d) if os.path.isdir(os.path.join(d, x)) and re.match(r"\d\d-", x))
+    alld = sorted(x for x in os.listdir(d) if os.path.isdir(os.path.join(d, x)) and re.match(r"\d\d-", x))
+    # The runner keeps a load that FAILED TO START (no UART byte, no SR line) as NN-<image>.failed-start-K and reruns it
+    # once into NN-<image>. Such a directory is an infra attempt, not an image: noted, never graded (fixed 2026-12-14
+    # after the first real session, where csmint-vm-nc's kept attempt was counted as a 26th image).
+    dirs = [x for x in alld if ".failed-start-" not in x]
+    fs = [x for x in alld if ".failed-start-" in x]
     lines, read_any, bad, fgate_bad, ctl_bad, sums = [], False, 0, 0, False, {}
     if False:
         r = read(sys.argv[2])
@@ -162,6 +171,17 @@ def main():
             lines.append(f"{'PASS ' if ok else 'MISS '} pre-flash sstc-board on b42c8c644 (functional gate): "
                          f"{hex(r[1][0])} {hex(r[1][1])}{'' if ok else ' want 0xbad 0x9: the Sstc test does not discriminate'}")
             bad += not ok; fgate_bad += not ok
+    # Every image of PREREG.md's table must be present: a missing image is NO READING, never a smaller "ALL PASS".
+    have = {x[3:] for x in dirs}
+    for name in EXPECT:
+        if name not in have:
+            lines.append(f"NO READING {name} (absent from the session)"); bad += 1
+            if name in XV or name in WV or name == "sstc-board":
+                fgate_bad += 1
+            if name == "sublet-life":
+                ctl_bad = True
+    for x in fs:
+        lines.append(f"NOTE  {x}: a load that failed to start, rerun by the runner as {x.split('.failed-start-')[0]}; not an image")
     for x in dirs:
         name = x[3:]
         r = read(os.path.join(d, x, "uart.txt"))

@@ -127,3 +127,61 @@ By the rtl lane, from the raw captures, with this folder's `ccv-grade.py <sessio
 
 Exit status: 0 all pass; 1 no data; 2 any miss or VOID. `ccv-grade-selftest.py` feeds it the predicted vectors, which
 must read ALL PASS, and perturbed copies, each of which must read a miss.
+
+## Board record (2026-12-14, board 1, session ccv-b1-20261214T0530), written after the run
+
+The session ran from this file at 6fe76e96d770, pushed before the boot. The orchestrator (orch-ccv.sh, off-repo in
+`c4bkit/`) was dry-run stubbed through both branches first: ALL PASS on fixture captures, and a failed flash leading to
+the flash-back.
+- Booking 2378.
+- vc4k was flashed and its sha256 checked; it read back resident after the flash and again after the 25 loads (rc 3
+  both times).
+- b42c8c644 was flashed back and read back resident at 06:01Z.
+- Every image's sha16 and rec in the runner's log equal the table: 25 rows, 0 mismatches.
+- One load failed to start (OpenOCD timeout at load_image, no UART byte): csmint-vm-nc. The runner reran it once, as it
+  is built to, and the rerun read EXACT. The raw captures stay off the repo, in
+  `/mnt/hdd/<user>/capstone/b5b2linux/ccv-b1-20261214T0530-ccv/`.
+
+**Two grader defects, found on the first real grade and fixed before the grade below.** Both are in how the grader
+counts images; no reading changed.
+- It counted the runner's kept failed-start directory as a 26th image and read it NO READING. It now notes such a
+  directory and does not grade it.
+- The self-test case added for that exposed the converse: an image missing from the session still gave ALL PASS over
+  24. The grader now requires every image of the table, and a missing one is NO READING.
+- The self-test covers both (`ccv-grade-selftest.txt`).
+
+**Grade (`board1-20261214-grade.txt`): ALL PASS over 25 images, rc 0.**
+- The control is EXACT, and so are all four fold-ins. csmint-vm, csmint-vm-nc and csmint-pmp read d0afdb40f's
+  silicon vectors; b5b2-ldcexc2 reads 0x18 0x1, R-80's fixed arm.
+- Every functional gate reads: sstc-board 0x600d 0xd, with time - mtime = 2; crevx1-4 at every E position; crevwin
+  w0/1/2/4/7 at every E position, their stop-dependent positions equal to the sim.
+- Every cost image passes its E, B and P rules.
+  - The ids read list-order release, and p14 is exact at 1k, 100k and 450k.
+  - All four timer pairs are equal.
+  - Walks are 1.128-1.133 per node scattered and 0.004 contiguous; accesses are 2.267 per node.
+
+| run | image (sha16) | cycles | per node | ms at 25 MHz | restarts (p5) | timer traps at the site | eb0eed044 | b42c8c644 |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| contiguous 100,000 | cde30a06ba7ccff7 | 4,076,325 | 40.8 | 163.1 | 0 | 0 | 40.8 | 70.4 |
+| scattered 100,000 | 3c4c04f643e90165 | 4,725,957 | 47.3 | 189.0 | 0 | 0 | 47.1 | 107.5 |
+| contiguous 450,000 | 965b14471205b82b | 18,480,192 | 41.1 | 739.2 | 0 | 0 | 41.2 | 71.0 |
+| scattered 450,000 | 66b2009b89507e05 | 21,370,083 | 47.5 | 854.8 | 0 | 0 | 47.6 | 108.2 |
+| contiguous 100,000, timer | 72212dd74e8c5980 | 4,085,326 | 40.8 | 163.4 | 16 | 31 | | |
+| scattered 100,000, timer | 7559c964c3914fea | 4,730,916 | 47.3 | 189.2 | 18 | 35 | | |
+| contiguous 450,000, timer | d688bc1be083885a | 18,509,319 | 41.1 | 740.4 | 73 | 145 | | |
+| scattered 450,000, timer | 4d9f12343308b62e | 21,390,907 | 47.5 | 855.6 | 85 | 169 | | |
+
+How the columns are computed:
+- **Per node** is (p2, less the M handler's own cycles p9 on a timer arm) / (N + 1).
+- **ms at 25 MHz** is p2 / 25,000, the whole CREVOKE including any restarts.
+- A timer arm costs +0.22 %, +0.10 %, +0.16 % and +0.10 % over its uninterrupted twin, handler included. The timer is
+  the 100 Hz M timer.
+
+Against the prediction, and what this does not establish:
+- **The prediction held:** 37-45 contiguous and 42-52 scattered. vc4k reads 0.997x-1.004x of eb0eed044 on all four
+  runs, so the verdict array does not move CREVOKE's cost.
+- **Not established:**
+  - which P1 case (32 or 39 cycles per object) corresponds to which layout here; that is for the paper's owner to
+    match;
+  - L3's campaign status, which is the lead's ruling (README).
+- N = 1, one board.

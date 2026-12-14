@@ -47,4 +47,6 @@ c450-checksum rc 2 | FUNCTIONAL GATES: all read (window arms VOID by p3 are list
 pair-450 rc 2 | FUNCTIONAL GATES: all read (window arms VOID by p3 are listed below and do not count as misses) | MISS  p14 crevcost-s450k-t != crevcost-s450k (0x2 / 0xdc01753bbfd369ea) / CCV-GRADE: 1 failing over 25 images
 timer-void rc 2 | FUNCTIONAL GATES: all read (window arms VOID by p3 are listed below and do not count as misses) | VOID  crevcost-c100k-t: cycles 4150041 per-node 41.5 walks 400 (0.004/n) acc 226802 (2.268/n) l1d 100001 ms@25MHz 166.0 | b42c8c644 70.4 -> 0.589x | eb0eed044 40.8 -> 1.016x replays 16 traps 30 at-site 0 handler 3000 MISSES ['p5 0x10 replays not in [1, p8]'] / CCV-GRADE: 1 failing over 25 images
 sr-short rc 2 | FUNCTIONAL GATES MISS (1): every crevcost cost reading is VOID; report to the runtime lane first | VOID IMAGE crevx2: SR 14 want 15 / CCV-GRADE: 1 failing over 25 images
-empty rc 1 NO DATA: no image could be read in /tmp/ccvg-fi4r9pf9/empty
+good + a kept failed start rc 0 | NOTE  03-csmint-vm-nc.failed-start-1: a load that failed to start, rerun by the runner as 03-csmint-vm-nc; not an image / CCV-GRADE: ALL PASS over 25 images
+failed start, no rerun rc 2 | NOTE  03-csmint-vm-nc.failed-start-1: a load that failed to start, rerun by the runner as 03-csmint-vm-nc; not an image / CCV-GRADE: 1 failing over 24 images
+empty rc 1 NO DATA: no image could be read in /tmp/ccvg-zn49jevb/empty
