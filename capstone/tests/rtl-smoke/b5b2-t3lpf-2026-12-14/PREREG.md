@@ -49,3 +49,16 @@ outputs equal to Line B's board capture; SQLite graded by its 32 oracle lines pe
 fallback 8db8f9cda; the reader and orchestrator as the PREREG. Predictions (run time, protected against stock): SQLite in
 [+0.5, +4.0] % (Line B +2.75 %, P1 +1.6 %); mruby in [+2.5, +7.0] % (Line B +5.33 %, P1 +4.1 %); every output equal to the
 twin's; no fault.
+
+## Amendment 2 (runtime lane, 2026-12-14, before its boot): PostgreSQL (t3pg) on board 2, after T3A
+
+| image | fw_payload.bin sha256 | twin capture sha16 |
+|---|---|---|
+| CF-SC-LPF-t3pg | a9f901e5522881379cef55129911da23bacbabc0eb5f46c871980cc4fd91d802 | b53982b6008baea1 |
+
+One stage (T1-postgres), warm-up then u1 p1 p2 u2; bound 16,200 s. Twin PASS by the nested lane (4 outputs equal to Line
+B's board capture, 12 graded lines each), no wide grants (the shims suffice). The payload is 25,856,520 B: under the 26 MB
+cap, over the 20 MB working budget (the size rule passes it, as the suites'); it is the first payload of this size on vc4k,
+so its boot is its own size proof, and a boot that does not reach /init is VOID. Session T3C on board 2 after T3A, vc4k,
+fallback 14f2ef81a. Prediction (run time, protected against stock): in [+5.0, +13.0] % (Line B +9.74 %, P1 +4.9 %); every
+output equal to the twin's; no fault.
