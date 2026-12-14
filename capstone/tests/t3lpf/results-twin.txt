@@ -1,5 +1,5 @@
-# Twin result lines, Table 3 on the Optimized footing (nested lane, 2026-12-14). t3-read-rt.py <twin boot.log> <Line B board capture>; 'reader exit' is the reader's own status.
-## t3lpf-ff twin (boot.log sha16 3f82266b039f76c7) against Line B board capture t3-b2-20261130T2142-01-ff
+# Twin result lines, Table 3 on the Optimized footing (nested lane, 2026-12-14). Reader <twin boot.log> <Line B board capture>; 'reader exit' is the reader's own status. Twin seconds are QEMU's, not a reading.
+## t3lpf-ff twin, boot.log sha16 3f82266b039f76c7, reader v1
 CAPTURE <hdd>/capstone/trapk/run-t3lpf-ff/boot.log: control ok, done True, watchdog-killed False, faults 0; REF <hdd>/capstone/b5b2linux/t3-b2-20261130T2142-01-ff/uart.txt
 WARMUP t3-ffmpeg rc=5 run 7.46 s (not counted)
 OUTPUT t3-ffmpeg u1 SAME as the reference (sha 06865ce60d0da2f2, 0 graded lines)
@@ -13,7 +13,7 @@ CMD t3-ffmpeg u2 rc=5 run 7.73 s
 PAIR t3-ffmpeg run time: stock 7.60 protected 7.61 change +0.131 % (repeat spread stock 3.287 %, protected 1.970 %)
 END ok
 reader exit 0
-## t3lpf-mc twin (boot.log sha16 9188fc621d3fac35) against Line B board capture t3-b2-20261130T2142-02-mc
+## t3lpf-mc twin, boot.log sha16 9188fc621d3fac35, reader v1
 CAPTURE <hdd>/capstone/trapk/run-t3lpf-mc/boot.log: control ok, done True, watchdog-killed False, faults 0; REF <hdd>/capstone/b5b2linux/t3-b2-20261130T2142-02-mc/uart.txt
 WARMUP t3-memcached rc=0 run 24.52 s (not counted)
 OUTPUT t3-memcached u1 SAME as the reference (sha d6d520559e856989, 4 graded lines)
@@ -25,5 +25,61 @@ CMD t3-memcached p2 rc=0 run 25.81 s
 OUTPUT t3-memcached u2 SAME as the reference (sha d6d520559e856989, 4 graded lines)
 CMD t3-memcached u2 rc=0 run 25.69 s
 PAIR t3-memcached run time: stock 25.16 protected 25.88 change +2.882 % (repeat spread stock 4.254 %, protected 0.541 %)
+END ok
+reader exit 0
+## t3lpf-sm twin, boot.log sha16 c74a14e9f6a9737e, reader v1
+CAPTURE <hdd>/capstone/trapk/run-t3lpf-sm/boot.log: control ok, done True, watchdog-killed False, faults 0; REF <hdd>/capstone/b5b2linux/t3-b2-20261130T2142-03-sm/uart.txt
+WARMUP t3-sqlite rc=0 run 3.76 s (not counted)
+WARMUP t3-mruby rc=0 run 80.80 s (not counted)
+OUTPUT t3-mruby u1 SAME as the reference (sha cfd73bb1de97514b, 0 graded lines)
+CMD t3-mruby u1 rc=0 run 81.53 s
+OUTPUT t3-mruby p1 SAME as the reference (sha cfd73bb1de97514b, 0 graded lines)
+CMD t3-mruby p1 rc=0 run 90.93 s
+OUTPUT t3-mruby p2 SAME as the reference (sha cfd73bb1de97514b, 0 graded lines)
+CMD t3-mruby p2 rc=0 run 97.41 s
+OUTPUT t3-mruby u2 SAME as the reference (sha cfd73bb1de97514b, 0 graded lines)
+CMD t3-mruby u2 rc=0 run 80.73 s
+PAIR t3-mruby run time: stock 81.13 protected 94.17 change +16.073 % (repeat spread stock 0.986 %, protected 6.881 %)
+OUTPUT t3-sqlite u1 SAME as the reference (sha 428edd6ba43c3797, 32 graded lines)
+CMD t3-sqlite u1 rc=0 run 3.66 s
+OUTPUT t3-sqlite p1 SAME as the reference (sha 0fc27ec5df3a98e4, 32 graded lines)
+CMD t3-sqlite p1 rc=0 run 3.74 s
+OUTPUT t3-sqlite p2 SAME as the reference (sha e1b147c1239deabb, 32 graded lines)
+CMD t3-sqlite p2 rc=0 run 3.71 s
+OUTPUT t3-sqlite u2 SAME as the reference (sha 14ee528e114c52f7, 32 graded lines)
+CMD t3-sqlite u2 rc=0 run 3.36 s
+PAIR t3-sqlite run time: stock 3.51 protected 3.72 change +6.125 % (repeat spread stock 8.547 %, protected 0.805 %)
+END ok
+reader exit 0
+## t3lpf-pg twin, boot.log sha16 b53982b6008baea1, reader v1
+CAPTURE <hdd>/capstone/trapk/run-t3lpf-pg/boot.log: control ok, done True, watchdog-killed False, faults 0; REF <hdd>/capstone/b5b2linux/t3-b2-20261130T2142-04-pg/uart.txt
+WARMUP t3-postgres rc=0 run 52.53 s (not counted)
+OUTPUT t3-postgres u1 SAME as the reference (sha 7e0a262e3373d86f, 12 graded lines)
+CMD t3-postgres u1 rc=0 run 55.14 s
+OUTPUT t3-postgres p1 SAME as the reference (sha 7e0a262e3373d86f, 12 graded lines)
+CMD t3-postgres p1 rc=0 run 73.47 s
+OUTPUT t3-postgres p2 SAME as the reference (sha 7e0a262e3373d86f, 12 graded lines)
+CMD t3-postgres p2 rc=0 run 74.10 s
+OUTPUT t3-postgres u2 SAME as the reference (sha 7e0a262e3373d86f, 12 graded lines)
+CMD t3-postgres u2 rc=0 run 58.34 s
+PAIR t3-postgres run time: stock 56.74 protected 73.78 change +30.041 % (repeat spread stock 5.640 %, protected 0.854 %)
+END ok
+reader exit 0
+## t3lpf-phpa twin, sha16 53c3483ac24f208b, reader v2
+CAPTURE <hdd>/capstone/trapk/run-t3lpf-phpa/boot.log: control ok, done True, watchdog-killed False, faults 0; REF <hdd>/capstone/b5b2linux/t3-b2-20261130T2142-07-phpa/uart.txt
+WARMUP t3-php rc=0 run 368.62 s (not counted)
+OUTPUT t3-php u1 SAME as the reference (sha 8f692e64dada0898, 0 graded lines)
+CMD t3-php u1 rc=0 run 368.40 s
+OUTPUT t3-php p1 SAME as the reference (sha 8f692e64dada0898, 0 graded lines)
+CMD t3-php p1 rc=0 run 402.59 s
+END ok
+reader exit 0
+## t3lpf-phpb twin, sha16 aa0b1fb18d5698d2, reader v2
+CAPTURE <hdd>/capstone/trapk/run-t3lpf-phpb/boot.log: control ok, done True, watchdog-killed False, faults 0; REF <hdd>/capstone/b5b2linux/t3-b2-20261130T2142-08-phpb/uart.txt
+WARMUP t3-php rc=0 run 405.52 s (not counted)
+OUTPUT t3-php p2 SAME as the reference (sha 8f692e64dada0898, 0 graded lines)
+CMD t3-php p2 rc=0 run 401.96 s
+OUTPUT t3-php u2 SAME as the reference (sha 8f692e64dada0898, 0 graded lines)
+CMD t3-php u2 rc=0 run 370.32 s
 END ok
 reader exit 0

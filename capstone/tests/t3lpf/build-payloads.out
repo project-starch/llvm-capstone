@@ -5,3 +5,13 @@ CF-SC-LPF-t3sm rc=0 fw_payload.bin c515851f68cb44ff6b3c070a170d46215a095c429df46
 T3LPF-PAYLOADS-DONE
 CF-SC-LPF-t3pg rc=0 fw_payload.bin a9f901e5522881379cef55129911da23bacbabc0eb5f46c871980cc4fd91d802 bytes 25856520 keep=y fast-path-refs=2
 T3LPF-PAYLOADS-DONE
+CF-SC-LPF-t3phpa rc=0 fw_payload.bin 1ae4062b87f7f90db3c4d47e1d3e2a729f8e7349244387a9fe0baf4587e9996e bytes 17467912 keep=y fast-path-refs=2
+CF-SC-LPF-t3phpb rc=0 fw_payload.bin e1524b965a6844479fe6630739650f2544a3999031eae91e9ab80990deb3f575 bytes 17467912 keep=y fast-path-refs=2
+T3LPF-PAYLOADS-DONE
+CF-SC-LPF-t3cpya rc=0 fw_payload.bin f703cd358fdcf1a7d5f913567face3f406fd9d916018c7c4656357a1dd0a1e86 bytes 25856520 keep=y fast-path-refs=2
+CF-SC-LPF-t3cpyb rc=0 fw_payload.bin 8aadc5580e5c6fb5a236d1b6e9eb0612d20e73cff816858c7ed0ea7cab1fab6f bytes 25856520 keep=y fast-path-refs=2
+T3LPF-PAYLOADS-DONE
+# rebuilt 2026-12-14 from the clean-tree CPython images (v4 images in attic/v4img: built during a 12:50:40-12:53:18 merge state of wt-lp64d)
+CF-SC-LPF-t3cpya rc=0 fw_payload.bin f84e79d70dc0e4bb53de693c23f57cd01008afbea90f77155785febae540745d bytes 25856520 keep=y fast-path-refs=2
+CF-SC-LPF-t3cpyb rc=0 fw_payload.bin dd7adf07481e216d42778270d1f0ca3d468e369b4e51a232bb38aaabff090da0 bytes 25856520 keep=y fast-path-refs=2
+T3LPF-PAYLOADS-DONE

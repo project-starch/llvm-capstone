@@ -1,0 +1,47 @@
+diff -ru '--exclude=__pycache__' <hdd>/capstone/c4/wt-lp64d/capstone/ports/cpython/app/prepare-cpython-capstone.sh <hdd>/capstone/nested/t3lpf/cpytree/capstone/ports/cpython/app/prepare-cpython-capstone.sh
+--- <hdd>/capstone/c4/wt-lp64d/capstone/ports/cpython/app/prepare-cpython-capstone.sh	2026-12-09 15:04:38.030898646 +0800
++++ <hdd>/capstone/nested/t3lpf/cpytree/capstone/ports/cpython/app/prepare-cpython-capstone.sh	2026-12-14 12:43:44.243517371 +0800
+@@ -116,7 +116,7 @@
+     -ffunction-sections -fdata-sections -std=c99 -O1 -w -Wno-int-conversion
+     -D_XOPEN_SOURCE=700 "${INC[@]}")
+ CF+=(-mllvm -capstone-gp-free -mllvm -capstone-image-gp
+-     -Xclang -target-feature -Xclang +f -Xclang -target-feature -Xclang +d -Xclang -target-abi -Xclang lp64)
++     -Xclang -target-feature -Xclang +f -Xclang -target-feature -Xclang +d -Xclang -target-abi -Xclang ${CAPSTONE_VIRTUAL_FLOAT_ABI:-lp64})
+ # compiler-rt's generic builtins, as an ARCHIVE so the linker takes only what is
+ # referenced -- which is what a toolchain's libclang_rt.builtins.a is. The
+ # benchmarks' hand-picked soft-float list would make configure report a libc
+@@ -125,7 +125,7 @@
+ BF=(-target capstone64-unknown-elf -Xclang -target-feature -Xclang +m
+     -ffreestanding -fno-builtin -ffunction-sections -fdata-sections -O1 -w -I"$COMPILER_RT")
+ BF+=(-mllvm -capstone-gp-free -mllvm -capstone-image-gp
+-     -Xclang -target-feature -Xclang +f -Xclang -target-feature -Xclang +d -Xclang -target-abi -Xclang lp64)
++     -Xclang -target-feature -Xclang +f -Xclang -target-feature -Xclang +d -Xclang -target-abi -Xclang ${CAPSTONE_VIRTUAL_FLOAT_ABI:-lp64})
+ rm -f "$CPY_ROOT/builtins"/*.o "$CPY_ROOT/builtins/failed.txt"
+ built=0; failed=0
+ for f in "$COMPILER_RT"/*.c; do
+diff -ru '--exclude=__pycache__' <hdd>/capstone/c4/wt-lp64d/capstone/ports/musl-capstone/prepare-musl-capstone.sh <hdd>/capstone/nested/t3lpf/cpytree/capstone/ports/musl-capstone/prepare-musl-capstone.sh
+--- <hdd>/capstone/c4/wt-lp64d/capstone/ports/musl-capstone/prepare-musl-capstone.sh	2026-12-14 12:53:18.618511429 +0800
++++ <hdd>/capstone/nested/t3lpf/cpytree/capstone/ports/musl-capstone/prepare-musl-capstone.sh	2026-12-14 12:49:34.168513751 +0800
+@@ -24,6 +24,13 @@
+ MUSL_SRC_DIR=$(bash "$SCRIPT_DIR/fetch-musl.sh" | tail -1)
+ ARCH_DIR="$MUSL_SRC_DIR/arch/capstone64"
+ 
++# nested lane (t3lpf copy, 2026-12-14): a stamp of the patch set makes a second prepare of the same tree skip the
++# patch step (the 0011 reversal and the loop). The loop's reverse-dry-run test is not idempotent once 0012-0014
++# stack on 0009's context: a second run (build-musl-capstone.sh re-prepares) found 0009 neither reversible nor
++# applicable, and the startup reversal would leave 0011 out.
++STAMP="$MUSL_SRC_DIR/.t3lpf-patches.sha256"
++WANT=$(cat "$SCRIPT_DIR"/musl-patches/*.patch | sha256sum | cut -d' ' -f1)
++if [[ ! -f "$STAMP" || $(cat "$STAMP") != "$WANT" ]]; then
+ # The startup overlay changes glue.h, whose complete content is in patch
+ # 0009. Undo this final overlay before checking the older patch's context.
+ startup_patch="$SCRIPT_DIR/musl-patches/0011-linux-trap-startup.patch"
+@@ -42,6 +49,8 @@
+     exit 1
+   }
+ done
++echo "$WANT" > "$STAMP"
++fi
+ 
+ python3 "$SCRIPT_DIR/check-mallocng-policy.py" "$MUSL_SRC_DIR" \
+   "${MUSL_ARCHIVE:-${MUSL_CACHE_ROOT:-$CAPSTONE_TMP_ROOT/musl-src}/musl-${MUSL_VERSION:-1.2.5}.tar.gz}" >&2

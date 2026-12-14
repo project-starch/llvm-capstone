@@ -1,8 +1,0 @@
-119c119
-<      -Xclang -target-feature -Xclang +f -Xclang -target-feature -Xclang +d -Xclang -target-abi -Xclang lp64)
----
->      -Xclang -target-feature -Xclang +f -Xclang -target-feature -Xclang +d -Xclang -target-abi -Xclang ${CAPSTONE_VIRTUAL_FLOAT_ABI:-lp64})
-128c128
-<      -Xclang -target-feature -Xclang +f -Xclang -target-feature -Xclang +d -Xclang -target-abi -Xclang lp64)
----
->      -Xclang -target-feature -Xclang +f -Xclang -target-feature -Xclang +d -Xclang -target-abi -Xclang ${CAPSTONE_VIRTUAL_FLOAT_ABI:-lp64})

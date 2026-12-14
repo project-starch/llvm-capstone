@@ -12474,3 +12474,46 @@ The firmware hashes match the images, and every reading equals its twin.
   - N=1 per protected row.
   - perl's stage order is not counterbalanced.
   - Both Capstone perl stages carry the stock leaky-magic.t fault, which Plain does not.
+
+## Table 3 on the Optimized footing (2026-12-14; instruments, twin and board result lines in `tests/t3lpf/`)
+
+### Build record, twins and the first board readings (written 2026-12-14 host time (+08); asked by the runtime lane, whose pre-registration is runtime/b5b2-linux b5b2-t3lpf PREREG d43a7d1a7356 and Amendment 1 4624075497d8)
+
+Table 3's seven rows are rebuilt on the paper's "Optimized (Dec 11)" footing. Each row keeps its Line B recipe
+(`tests/table3-twin/`); what changes is listed below. `tests/t3lpf/README.md` holds the full record.
+
+- **What changes against Line B.**
+  - The compiler lane's LPF arm SDK: llvm-parity, lp64d, the cclever BASE set plus `-capstone-no-pre-lla
+    -capstone-cap-addr-trunc-free`.
+  - The fpga-final kernel with the timer (c) DTB (`daf7b7ff`) and FW_FAST_RDTIME=y, as for CF-SC-LPF-gtr. No wide grants.
+  - One discarded warm-up per stage.
+  - Run time only: the Optimized kernel has no tick log, so there is no cycles column.
+- **The build checks.**
+  - Every image is e_flags 0x5.
+  - Each port changes the opcode census exactly as on Line B.
+  - Three port-recipe defects of the lp64d tree had to be worked around in a private copy: two hard-coded lp64 ABIs and a
+    non-idempotent musl prepare. The compiler lane confirmed both kinds and fixed them on its dev-based branch.
+- **CPython was rebuilt.** The first build overlapped a three-minute uncommitted merge in the lp64d worktree, so the
+  images in use are a clean-tree rebuild.
+  - The two clean builds differ only through CPython's `__TIME__` string, as the compiler lane traced it.
+  - Lesson: build from a frozen copy or an own worktree, never through symlinks into a peer's live tree.
+- **The reader.** `t3-read-rt.py` reads run time from `@@SPEC-END` and grades each output against the twin's same
+  command. Its controls are in `reader-controls.txt`; v2 grades a split stage's half alone.
+
+**Twins.** FFmpeg, memcached, SQLite+mruby, PostgreSQL, php-a and php-b all PASS: every output SAME as Line B's board
+capture, no fault. CPython's twins are queued.
+
+**Board readings so far** (vc4k e4040462f, N=1 per pair, run time, regraded at source):
+
+| row | change | Line B board |
+|---|---:|---:|
+| FFmpeg | -0.203 % | +0.192 % |
+| memcached | +0.670 % | +1.950 % |
+| SQLite | +3.571 % | +2.745 % |
+| mruby | +3.624 % | +5.334 % |
+
+- **SQLite.** Its protected arm costs +0.90 s against Line B's +0.87 s, while its stock arm got 20 % faster, so the
+  percentage rose.
+- **mruby and memcached.** Their absolute protected costs fell (mruby +15.1 s against +26.7 s; memcached +1.53 s against
+  +4.65 s).
+- **Not measured.** These boots have no counter to attribute either difference.

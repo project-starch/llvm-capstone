@@ -5,12 +5,18 @@
 # prepare-cpython-capstone.sh's two hard-coded '-target-abi lp64' (compiler-rt builtins, runtime) read
 # CAPSTONE_VIRTUAL_FLOAT_ABI instead, as the tree's CMake and musl builds already do. With CAPSTONE_VIRTUAL_FLOAT_ABI=lp64d,
 # llvm-parity, and the SDK's codegen given LPF's four target features (joined -Xclang= form) and the LPF arm's flags.
+# The ports copy also carries a stamp in musl-capstone/prepare-musl-capstone.sh, so that build-musl-capstone.sh's second
+# prepare of the same tree is a no-op (the tree's own fails at 0009 on a second run: attic/cpython-v2-reprepare).
+# cpytree is its own local git repository (one empty commit, never pushed), because build.py records the tree's revision
+# with git rev-parse (v3 failed there: attic/cpython-v3-nogit); the revision that matters is wt-lp64d's a37ed94c5a89.
 # stock (0) and prot (1). Each image scanned.
 main() {
 set -u
 source <hdd>/capstone/nested/t3lpf/env.sh
 local T=$TL/cpytree n l OUT
 export CAPSTONE_REPO_ROOT=$T CAPSTONE_TMP_ROOT=$TL/tmp JOBS=11 PYTHONDONTWRITEBYTECODE=1 CAPSTONE_VIRTUAL_FLOAT_ABI=lp64d
+# musl from the archive the lp64d SDK was built from (v1 tried to fetch it and the host has no route: attic/).
+export MUSL_ARCHIVE=<hdd>/capstone/dlpre-val/tmp-tip/musl-src/musl-1.2.5.tar.gz
 export CAPSTONE_SDK_EXTRA_CODEGEN="-Xclang=-target-feature -Xclang=+relax -Xclang=-target-feature -Xclang=+c -Xclang=-target-feature -Xclang=+cap-base-rvc -Xclang=-target-feature -Xclang=+cap-auipcgp $FULLF_EQ"
 export CAPSTONE_LLVM_BUILD_DIR=<hdd>/capstone/llvm-parity CAPSTONE_CLANG=<hdd>/capstone/llvm-parity/bin/clang
 export CAPSTONE_LD_LLD=<hdd>/capstone/llvm-parity/bin/ld.lld

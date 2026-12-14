@@ -1,0 +1,15 @@
+# Reader controls (nested lane, 2026-12-14), on Line B's board captures and twins. Each line: case, reader, exit.
+Line B 01-ff board vs twin-f3: v1 exit 0, v2 exit 0, v1/v2 output identical yes, SAME 4
+Line B 02-mc board vs twin-m3: v1 exit 0, v2 exit 0, v1/v2 output identical yes, SAME 4
+Line B 03-sm board vs twin-s3: v1 exit 0, v2 exit 0, v1/v2 output identical yes, SAME 8
+Line B 04-pg board vs twin-g4: v1 exit 0, v2 exit 0, v1/v2 output identical yes, SAME 4
+ff capture with p1's B5-OUT sha changed, v1: exit 1
+same, v2: exit 1
+sm capture with one p2 SQLite oracle digit changed, v1: exit 1
+ff capture with u2's @@SPEC-END dropped, v1: exit 2
+same, v2: exit 2
+php-a capture vs twin-pa4, v1: exit 2 (v1 needs all four)
+php-a capture vs twin-pa4, v2: exit 0, PAIR lines 0
+php-b capture vs twin-pb4, v2: exit 0
+php-a capture vs twin-pb4 (wrong half), v2: exit 2
+joined php-a+php-b, v2: exit 0 PAIR t3-php run time: stock 2760.05 protected 2815.11 change +1.995 % (repeat spread stock 0.687 %, protected 0.640 %)
