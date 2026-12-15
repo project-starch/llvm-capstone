@@ -12823,3 +12823,34 @@ or read).**
   - A 0.15 % disagreement in the key is about the size of the smallest cycles differences in this table. The FFmpeg
     cycles cell (twin -0.029 %) cannot be distinguished from zero by this key. The same holds for any cell whose
     magnitude is below about 0.15 %.
+
+### Twins PHP and CPython with Sstc on, one boot per half: T1 under Amendment 2 holds in all four halves; T3 and T4 hold (2026-12-15 18:56-23:50 +08; `tests/t3lpf/tick/results-twin.txt`)
+
+- **How they ran.** phpa, phpb, cpya and cpyb ran with Sstc on, one at a time, from one serial chain. Each twin ran
+  under `corpus/locked.py` (global SHARED plus its own domain lock), so it ran between rows of the compiler lane's
+  SPEC train twin batch, which hold `qemu.lock` EXCLUSIVE. The compiler lane offered this. Each twin is
+  initramfs-only, with no shared ext2. They ran on CPUs 28-29.
+- **Outputs and timer path.** Every output is SAME as the t3lpf twin (2 commands per half). Every capture reads
+  control ok, faults 0. The M-path MTI is 0 in every command. Each T4 exits 2 only because a half holds two of the
+  four commands; the other two are in the other half.
+- **T1 per half (Amendment 2).**
+
+  | half | T1 | at 0.1 % | in [0, +0.15 %] |
+  |---|---:|---|---|
+  | phpa | +0.0849 % | match | in |
+  | phpb | +0.0860 % | match | in |
+  | cpya | +0.1418 % | NO MATCH | in |
+  | cpyb | +0.1411 % | NO MATCH | in |
+
+- **Pairs (twin).** The pairs are combined across the halves: u1 and p1 from half a, p2 and u2 from half b, as the
+  board reads them.
+
+  | row | cycles outside the kernel | program instructions | run time |
+  |---|---:|---:|---:|
+  | PHP | +0.748 % | +0.753 % | +0.660 % |
+  | CPython | +1.711 % | +1.713 % | +1.677 % |
+
+  The repeat spreads are at most 0.0041 %.
+- **The twin set is complete.** All seven Table 3 rows now have a tick-log twin under Sstc that passes T1 (Amendment
+  2), T3 and T4. These are twin readings, N=1 per command. Board readings are a separate step, taken after the SPEC
+  train campaign, mc first as Tier 1 (criteria (i)-(iii) and outputs SAME, as pre-registered).

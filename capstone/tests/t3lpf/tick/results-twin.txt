@@ -185,3 +185,102 @@ OUTPUT t3-postgres u2 SAME as the reference (sha 7e0a262e3373d86f, 12 graded lin
 CMD t3-postgres u2 rc=0 run 433.48 s
 PAIR t3-postgres run time: stock 433.58 protected 448.88 change +3.530 % (repeat spread stock 0.046 %, protected 0.051 %)
 END ok
+## phpa-on boot.log sha16 e03dbd4ebb7c7cc5
+TABLE sha256 c180460536cb1746d192bf2a04f0023a74f811da9e11e4f4042c13b90686bc6d n=780771 lost=0 fw_ok=1 f=1,000,000,000 unit 1/128 fw_fixed 251.0 k_entry 170.0
+CMD t3-php-a u1 rc=0 run 2551.40 s ticks 255139 cycles 19,932,734,306 outside-kernel 16,604,748,503 program 16,466,538,041 hpm3 2,551,389,991,168 K-entries 794,313 MTI 0
+CMD t3-php-a p1 rc=0 run 2567.81 s ticks 256779 cycles 20,060,937,570 outside-kernel 16,728,688,433 program 16,590,221,147 hpm3 2,567,800,008,960 K-entries 795,789 MTI 0
+PAIR t3-php-a: not a u1 p1 p2 u2 stage (['p1', 'u1'])
+KEY-MATCH program in every window 33,056,759,188 against the image region 49,481,295,741: -16,424,536,553 = -33.1934 % (NO MATCH at 0.1 %)
+END
+# warm-key.py v2
+t3-php-a w0 16,466,538,930
+t3-php-a u1 16,466,538,041
+t3-php-a p1 16,590,221,147
+windows incl. warm-up 49,523,298,118 image 49,481,295,741 off +0.0849 %
+# T4 (this boot holds two of the four commands; the other two are in the other half, so MISSING=2 and rc=2 are expected)
+CAPTURE <hdd>/capstone/nested/t3lpf/tktwin/phpa-on/boot.log: control ok, done True, watchdog-killed False, faults 0; REF <hdd>/capstone/trapk/run-t3lpf-phpa/boot.log
+WARMUP t3-php rc=0 run 2559.49 s (not counted)
+OUTPUT t3-php u1 SAME as the reference (sha 8f692e64dada0898, 0 graded lines)
+CMD t3-php u1 rc=0 run 2551.40 s
+OUTPUT t3-php p1 SAME as the reference (sha 8f692e64dada0898, 0 graded lines)
+CMD t3-php p1 rc=0 run 2567.81 s
+CMD t3-php p2 MISSING
+CMD t3-php u2 MISSING
+END bad=0 missing=2
+t4 rc=2
+## phpb-on boot.log sha16 55e8813962e99a6b
+TABLE sha256 124e48e720cb2dfc7491023eb75c524267705943df55f99a87e857c3be189796 n=782639 lost=0 fw_ok=1 f=1,000,000,000 unit 1/128 fw_fixed 251.0 k_entry 170.0
+CMD t3-php-b p2 rc=0 run 2569.24 s ticks 256923 cycles 20,072,109,306 outside-kernel 16,729,368,114 program 16,590,859,242 hpm3 2,569,229,991,168 K-entries 796,028 MTI 0
+CMD t3-php-b u2 rc=0 run 2551.99 s ticks 255198 cycles 19,937,343,750 outside-kernel 16,604,805,927 program 16,466,535,261 hpm3 2,551,980,000,000 K-entries 794,659 MTI 0
+PAIR t3-php-b: not a u1 p1 p2 u2 stage (['p2', 'u2'])
+KEY-MATCH program in every window 33,057,394,503 against the image region 49,604,989,200: -16,547,594,697 = -33.3587 % (NO MATCH at 0.1 %)
+END
+# warm-key.py v2
+t3-php-b w0 16,590,233,135
+t3-php-b p2 16,590,859,242
+t3-php-b u2 16,466,535,261
+windows incl. warm-up 49,647,627,638 image 49,604,989,200 off +0.0860 %
+# T4 (this boot holds two of the four commands; the other two are in the other half, so MISSING=2 and rc=2 are expected)
+CAPTURE <hdd>/capstone/nested/t3lpf/tktwin/phpb-on/boot.log: control ok, done True, watchdog-killed False, faults 0; REF <hdd>/capstone/trapk/run-t3lpf-phpb/boot.log
+WARMUP t3-php rc=0 run 2576.18 s (not counted)
+CMD t3-php u1 MISSING
+CMD t3-php p1 MISSING
+OUTPUT t3-php p2 SAME as the reference (sha 8f692e64dada0898, 0 graded lines)
+CMD t3-php p2 rc=0 run 2569.24 s
+OUTPUT t3-php u2 SAME as the reference (sha 8f692e64dada0898, 0 graded lines)
+CMD t3-php u2 rc=0 run 2551.99 s
+END bad=0 missing=2
+t4 rc=2
+## cpya-on boot.log sha16 7baff30d2298e16e
+TABLE sha256 bb79bc434cdc9d3263a528a450f27d3cabcd4ef0fac60c432e228cb7bff1fc78 n=408796 lost=0 fw_ok=1 f=1,000,000,001 unit 1/128 fw_fixed 251.0 k_entry 170.0
+CMD t3-cpython-a u1 rc=0 run 1094.69 s ticks 109456 cycles 8,552,187,500 outside-kernel 8,051,467,817 program 8,023,059,533 hpm3 1,094,680,000,000 K-entries 163,266 MTI 0
+CMD t3-cpython-a p1 rc=0 run 1113.04 s ticks 111291 cycles 8,695,546,875 outside-kernel 8,189,253,582 program 8,160,522,180 hpm3 1,113,030,000,000 K-entries 165,123 MTI 0
+PAIR t3-cpython-a: not a u1 p1 p2 u2 stage (['p1', 'u1'])
+KEY-MATCH program in every window 16,183,581,713 against the image region 24,172,329,796: -7,988,748,083 = -33.0491 % (NO MATCH at 0.1 %)
+END
+# warm-key.py v2
+t3-cpython-a w0 8,023,031,600
+t3-cpython-a u1 8,023,059,533
+t3-cpython-a p1 8,160,522,180
+windows incl. warm-up 24,206,613,313 image 24,172,329,796 off +0.1418 %
+# T4 (this boot holds two of the four commands; the other two are in the other half, so MISSING=2 and rc=2 are expected)
+CAPTURE <hdd>/capstone/nested/t3lpf/tktwin/cpya-on/boot.log: control ok, done True, watchdog-killed False, faults 0; REF <hdd>/capstone/trapk/run-t3lpf-cpya/boot.log
+WARMUP t3-cpython rc=0 run 1094.70 s (not counted)
+OUTPUT t3-cpython u1 SAME as the reference (sha d9af245ebf6d2901, 7 graded lines)
+CMD t3-cpython u1 rc=0 run 1094.69 s
+OUTPUT t3-cpython p1 SAME as the reference (sha d9af245ebf6d2901, 7 graded lines)
+CMD t3-cpython p1 rc=0 run 1113.04 s
+CMD t3-cpython p2 MISSING
+CMD t3-cpython u2 MISSING
+END bad=0 missing=2
+t4 rc=2
+## cpyb-on boot.log sha16 eec6cbed593ac435
+TABLE sha256 c6e3b64dd95eeaf555711dc2e2096080b7db42d270eb5661e742efc554e33389 n=410655 lost=0 fw_ok=1 f=1,000,000,001 unit 1/128 fw_fixed 251.0 k_entry 170.0
+CMD t3-cpython-b p2 rc=0 run 1112.96 s ticks 111284 cycles 8,694,921,875 outside-kernel 8,189,241,305 program 8,160,513,557 hpm3 1,112,950,000,000 K-entries 165,102 MTI 0
+CMD t3-cpython-b u2 rc=0 run 1094.60 s ticks 109446 cycles 8,551,484,375 outside-kernel 8,051,445,238 program 8,023,059,226 hpm3 1,094,590,000,000 K-entries 163,138 MTI 0
+PAIR t3-cpython-b: not a u1 p1 p2 u2 stage (['p2', 'u2'])
+KEY-MATCH program in every window 16,183,572,783 against the image region 24,309,769,692: -8,126,196,909 = -33.4277 % (NO MATCH at 0.1 %)
+END
+# warm-key.py v2
+t3-cpython-b w0 8,160,486,787
+t3-cpython-b p2 8,160,513,557
+t3-cpython-b u2 8,023,059,226
+windows incl. warm-up 24,344,059,570 image 24,309,769,692 off +0.1411 %
+# T4 (this boot holds two of the four commands; the other two are in the other half, so MISSING=2 and rc=2 are expected)
+CAPTURE <hdd>/capstone/nested/t3lpf/tktwin/cpyb-on/boot.log: control ok, done True, watchdog-killed False, faults 0; REF <hdd>/capstone/trapk/run-t3lpf-cpyb/boot.log
+WARMUP t3-cpython rc=0 run 1112.94 s (not counted)
+CMD t3-cpython u1 MISSING
+CMD t3-cpython p1 MISSING
+OUTPUT t3-cpython p2 SAME as the reference (sha d9af245ebf6d2901, 7 graded lines)
+CMD t3-cpython p2 rc=0 run 1112.96 s
+OUTPUT t3-cpython u2 SAME as the reference (sha d9af245ebf6d2901, 7 graded lines)
+CMD t3-cpython u2 rc=0 run 1094.60 s
+END bad=0 missing=2
+t4 rc=2
+# PHP and CPython pairs, combined across the two halves (u1,p1 from half a; p2,u2 from half b), as the board reads them
+PAIR t3-php cycles outside the kernel: stock 16,604,777,215 protected 16,729,028,274 change +0.748 % (repeat spread stock 0.0003 %, protected 0.0041 %)
+PAIR t3-php program instructions: stock 16,466,536,651 protected 16,590,540,194.5 change +0.753 %
+PAIR t3-php run time: stock 2,551.69 protected 2,568.52 change +0.660 %
+PAIR t3-cpython cycles outside the kernel: stock 8,051,456,528 protected 8,189,247,444 change +1.711 % (repeat spread stock 0.0003 %, protected 0.0001 %)
+PAIR t3-cpython program instructions: stock 8,023,059,379.5 protected 8,160,517,868.5 change +1.713 %
+PAIR t3-cpython run time: stock 1,094.64 protected 1,113.00 change +1.677 %
