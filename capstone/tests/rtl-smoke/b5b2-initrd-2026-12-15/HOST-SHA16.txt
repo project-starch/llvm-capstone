@@ -11,3 +11,4 @@ fed0540b93cb7fec run_sup_bare-linux6.py
 180360c1550ddf73 test-ir.py
 f6529749458cd7ee ir-twin2.sh
 322ded4f03852551 irprobe-boot.sh
+4bb5c1828bcdee78 ir-twin-plain.sh

@@ -42,5 +42,27 @@ order it claims still holds: the amendment came after the twin and before the bo
   - CF 880c40cfb02a9b65 and CS 89066585e83521cf;
   - DTB16 467c5c934e1b8d14;
   - initrd 78ad2a9cb82615c0, 15,698,944 B.
+- Plain (PLM) xz c1, split the same way from plaintrain/ovl/PLM-557.xz_r-train-c1-native (make-payload-plain.sh, the plain
+  sstc DTS): PLM 245284b530ff19a3 (17,467,400 B), DTB16 be09f0a356e2ac4f, initrd db7482d6c8d5ae67, 15,698,944 B.
 - The c1 initrd is 12x the probe's. At the measured rate (1,287,680 B in 11 s) its load takes about 2-2.5 min, within
   linux6's timeout of 60 s + size / 100 KiB (about 213 s).
+
+## Addendum (2026-12-15, after the RESULTS above): the CS and Plain split c1 twins PASS, and all three arms' outputs are identical
+
+Both twins ran on the same split as CF and took the input only through the second load. Each printed "Unpacking initramfs..."
+and "Freeing initrd memory: 15328K".
+
+| arm | twin | Image | initrd | control | grade | run0 (QEMU) | `.out` / `.err` |
+|---|---|---|---|---|---|---|---|
+| CF | irtwin-c1-cf-on (ir-twin2.sh) | 83f410da45da04e1 | 78ad2a9cb82615c0 | smoke.dom rc=7 | PASS, specdiff 1/1 | 583.9 s | dba4e005f24ed4cc / 059a6ddd3273530c |
+| CS | irtwin-c1-cs-on (ir-twin2.sh) | 165f10c858db84e3 | 78ad2a9cb82615c0 | smoke.dom rc=7 | PASS, specdiff 1/1 | 880.24 s | dba4e005f24ed4cc / 059a6ddd3273530c |
+| PLM | irtwin-c1-plm-on (ir-twin-plain.sh) | b1c4116be139f99f | db7482d6c8d5ae67 | plain-smoke rc=7 | PASS, specdiff 1/1 | 373.06 s | dba4e005f24ed4cc / 059a6ddd3273530c |
+
+- CS is graded by grade-spec-chain-v2.py and PLM by grade-spec-chain-v2-plain.py. Both use SPEC_STAGE_ROOT=trainlb/stage-root,
+  the root the runtime lane uses for its Plain train twins.
+- In every arm the guest hashed IMG_2560.cr2.xz as 6e17c28f9efe39ec..., the source file's sha256.
+- The run times are twin times under QEMU. They are not board times and are not compared.
+- Result lines: twin/c1-cs-on.result-lines.txt and twin/c1-plm-on.result-lines.txt.
+- tools/ir-twin-plain.sh is the Plain twin. It uses qemu-crv with `-cpu rv64,sstc=false`, fw-n, the PLM Image, and the
+  same loader at 0x98000000, under the same lock as ir-twin2.sh.
+- The runtime lane said the c1 rows are registered once the CF, CS and PLM split twins pass. All three have now passed.

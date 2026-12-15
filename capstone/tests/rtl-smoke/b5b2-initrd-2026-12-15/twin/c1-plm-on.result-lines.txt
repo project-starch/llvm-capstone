@@ -1,0 +1,21 @@
+# irtwin-c1-plm-on: split xz train c1, PLM Image b1c4116be139f99f, initrd db7482d6c8d5ae67 (initrdmem=0x98000000,15698944): result lines
+[    0.000000] Kernel command line: console=ttyS0 earlycon=sbi rdinit=/init panic=-1 initrdmem=0x98000000,15698944
+[    1.177472] Unpacking initramfs...
+[    1.374410] Freeing initrd memory: 15328K
+TRAPTEST: control plain-smoke rc=7
+TRAPTEST: stage PLM-557.xz_r-train-c1-native begin
+@@QSTEP-BEGIN PLM-557.xz_r-train-c1-native
+TRAPTEST: stage PLM-557.xz_r-train-c1-native bound 30000s
+@@SPEC-END 0 run capstone-lifetimes 0 rc=0 up0=2.40 up1=375.46 sys=0,0,0 nbench=0  :: 
+059a6ddd3273530c8f92fe535318bc528ae9dc800336d80e879660794ea9c443  ./IMG_2560.cr2-40-4.err
+dba4e005f24ed4cc7012f44074d3ec4e10a7a5f4b939f3b21aa786c3179bcbed  ./IMG_2560.cr2-40-4.out
+6e17c28f9efe39ecb29f177999c2af33888e60567c51686878a75de429404868  ./IMG_2560.cr2.xz
+@@QSTEP-END PLM-557.xz_r-train-c1-native rc=0
+TRAPTEST: stage PLM-557.xz_r-train-c1-native rc=0
+# grade-spec-chain-v2-plain.py (SPEC_STAGE_ROOT=trainlb/stage-root):
+    READ 557.xz_r train capstone-lifetimes: 1/1 commands ended, rc!=0: 0, hashes 4, in-band 2, specdiff 1/1 PASS
+    run0: rc 0 373.06 s instret None cycles None entries None peak_pages None nodes None collections None (bench line NOT fresh)
+B5B2-SPECCHAIN C=ok PLM-557.xz_r-train-c1-native=PASS done=yes
+# driver:
+IRTWINP irtwin-c1-plm-on begin 2026-12-15T07:11:19Z initrd db7482d6c8d5ae67 Image b1c4116be139f99f initrdmem=0x98000000,15698944
+IRTWINP irtwin-c1-plm-on rc=0 end 2026-12-15T08:06:41Z
