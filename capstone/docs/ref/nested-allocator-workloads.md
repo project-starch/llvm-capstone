@@ -12625,3 +12625,103 @@ registered command; each grade equals the runtime lane's.
 - One instrument slip on this lane's side, before CB3's grade. The first regrade passed a relative capture path, the
   reader ran from another directory, and the grade read exit 2 (the reader's FileNotFoundError, which the grader
   reports as a stage absent). With an absolute path, the grade is 0. No reading changed.
+
+## Table 3's cycles column on the Optimized footing (2026-12-15; instruments in `tests/t3lpf/tick/`)
+
+### Pre-registration: tick-log images, the Sstc positive control and the run-time rule (written 2026-12-15 13:00 host time (+08), 05:00Z, before either control twin finished and before any boot; asked by the runtime lane after the lead's decision)
+
+**What it is.** Table 3 entered the paper with run time only. Its "cycles outside the kernel" column needs the tick
+log, which the Optimized kernel lacks. This builds the t3lpf images on a tick-log kernel that runs under Sstc (timer
+(c)). It registers three things before any reading:
+- how the accounting is shown right under Sstc;
+- the gate that stops the session if it is not;
+- the rule that keeps the run times comparable.
+
+The boards come after the SPEC train campaign.
+
+**The kernel, tickc.**
+- It is a copy of trapk/fpga-final/linux-6.1 taken 2026-12-15 12:55 +08, plus the runtime lane's tick log v3
+  (apply-ticklog.py `e72d40eb44ffc4be`, entry.S and timer-riscv.c only).
+- No source file in fpga-final is newer than the t3lpf payloads' Images (2026-12-14 12:33), so this is the source those
+  readings ran on.
+- `.config` is equal to fpga-final's apart from `CONFIG_INITRAMFS_SOURCE`.
+- Of the tree's 959 objects, only five differ from fpga-final's: entry.o, timer-riscv.o, version-timestamp and the two
+  kallsyms objects.
+- vmlinux.o's `.text` (`2cedf12e59dc5e07`) and `.head.text` are byte-equal to tickfinal's, Line B's tick kernel. The
+  control: fpga-final's own `.text` (`af62c8d971048cb0`) differs.
+- The tick hook sits in `riscv_timer_interrupt`, which both timer paths share. Under Sstc only next_event changes
+  (stimecmp instead of the SBI call).
+
+**The payloads.**
+- Built by `tickc/make-payload.sh`, which is fpga-final's recipe with three changes: the kernel is tickc, the firmware is
+  a copy of the runtime lane's ticklog/sbi-tick, and the DTB is required. The firmware is sbi-keep 25b14da6 plus the
+  tick-log patch, which the runtime lane reproduced byte for byte from the committed sbi-tick-apply.py.
+- FW_FAST_RDTIME=y (2 fast-path references in each firmware), KEEP=y, and fpga-final's sstc DTB `daf7b7ffffc3afd2`.
+- The overlays are the t3lpf ones plus the runtime lane's ZZ-TICK-dump stage (`bf839e557b6de538`), as Line B's had.
+- The initramfs is fpga-final's base-rootfs.cpio followed by the overlay; this is checked for each payload.
+- Every payload is the same size as its t3lpf counterpart.
+
+| payload | fw_payload.bin | bytes |
+|---|---|---|
+| TK-SC-LPF-t3mc | `cec4342eb647e22c` | 17,467,912 |
+| TK-SC-LPF-t3ff | `6a0197a8be7c3f7d` | 19,565,064 |
+| TK-SC-LPF-t3sm | `818b84d718d6e9f3` | 19,565,064 |
+| TK-SC-LPF-t3pg | `a6759f295ce2825e` | 25,856,520 |
+| TK-SC-LPF-t3phpa | `d8c40a59a4427a9b` | 17,467,912 |
+| TK-SC-LPF-t3phpb | `78139d9949edfb39` | 17,467,912 |
+| TK-SC-LPF-t3cpya | `3cd1668123003a5a` | 25,856,520 |
+| TK-SC-LPF-t3cpyb | `b3503a2f8a57aa0c` | 25,856,520 |
+
+The full hashes are in `tests/t3lpf/tick/SHA256.txt`.
+
+**Twins** (`tick-twin.sh`, Line B's t3-twin.sh with three changes):
+- the kernel is the payload's own tickc Image;
+- QEMU is the auipcgp twin, which the LPF images need;
+- there are no wide grants.
+
+Everything else is Line B's: -icount shift=7, the twin firmware with M-path counters (ticklog/fw-twin), the opcount
+plugin and 962M. The CPU's `sstc` is a parameter. The twin with `sstc=on` is each payload's reference. Readers are
+pinned: `t3-read.py` (`aace56c94f341197`, twin, with `--opcount`), `t3-read-board.py` (`49a75ffd39bc187c`, board) and
+`read-ticklog.py` (`502e7573da1e8adb`), with --fw-fixed 251 and --k-entry 170 as on Line B.
+
+**The positive control, part 1: the twin, before any board.** The memcached overlay boots twice, `sstc=on` (mc-on) and
+`sstc=off` (mc-off, Line B's timer form). Both are running as this is written. Predictions:
+- **T1, KEY-MATCH ≤ 0.1 % on each:** the windows' program instructions summed against the plugin's image-region count,
+  the instrument's own gate on Line B.
+- **T2:** each command's program instructions on mc-on are within 0.1 % of mc-off's. Program instructions do not depend
+  on the timer path. A wrong kernel share under Sstc moves them by the tick handler's instructions, about 1-2 % at
+  HZ=100.
+- **T3:** M-path machine-timer interrupts from U, per command:
+  - on mc-off, at least 90 % of the window's ticks (the SBI timer's round trips);
+  - on mc-on, at most 1 % of them.
+  This shows which timer path each twin ran.
+- **T4:** every output SAME as the t3lpf twin of the same overlay, and rc as there.
+
+**The positive control, part 2: the board's first boot.** TK-SC-LPF-t3mc boots first and is the Tier 1. Predictions:
+- **(i)** each command's program instructions are within 0.2 % of the mc-on twin's same command. Line B's board
+  agreed with its twin within 0.04 %; the twin's own run-to-run spread reached 0.07 % on FFmpeg.
+- **(ii)** M-path machine-timer interrupts from U are at most 1 % of each window's ticks, so timer (c) is live on
+  silicon.
+- **(iii)** the median per-record cycle delta is 250,000 ± 1 %. That is HZ=100 at the board's 25 MHz, as Line B's
+  board read; it catches lost or doubled ticks under stimecmp.
+- Every output is SAME as the twin's.
+
+Any failure in part 1 stops the work before a pre-registered board slot is asked for. Any failure in part 2 stops the
+session before Table 3's other seven boots, and no cycles column is read on this footing.
+
+**The run-time rule.**
+- For each row, the tick boot's run-time change is compared with the mean of that row's two plain readings: the first
+  pass and the repeat (`tests/t3lpf/results-board.txt`). PHP and CPython use their joined pairs.
+- Within 0.12 points, the larger first-pass/repeat gap seen on these rows, the tick kernel leaves run time
+  comparable. The row then carries both columns from the tick boot.
+- Beyond 0.12 points, the row's run time stays from the plain boots, and the tick boot supplies cycles only. That is
+  reported with its gap.
+
+**Cycles column definition** (Line B's): cycles outside the kernel = cycle − Kcycle over each command's window. The
+pair's change is mean(p1, p2) / mean(u1, u2) − 1, at N=1 per pair. Program instructions are read beside it.
+
+**Budget.**
+- Twins: eight overlays at -icount, plus the mc-off control. They run under the shared QEMU lock protocol, up to two
+  at a time.
+- Board: eight boots, about 8.6 board-hours, about 3.5 h over three boards. Boards come after the SPEC train campaign,
+  when the runtime lane allocates them.
