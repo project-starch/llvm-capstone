@@ -12523,3 +12523,73 @@ The repeats boot the same payloads; each differs from its first reading by at mo
   memcached +1.53 s against +4.65 s; PostgreSQL +39.5 s against +67.4 s; CPython +32.7 s against +58.7 s). PHP's fell too (+45.8 s against +55.1 s) while its
   stock arm got 14 % faster, so its percentage barely moved.
 - **Not measured.** These boots have no counter to attribute either difference.
+
+## The Line B corpus on vc4k (2026-12-15; the 2026-12-01 kits, result lines to `tests/corpus-lineb/`)
+
+### Pre-registration: the same six boots on the Optimized bitstream vc4k e4040462f (written 2026-12-15 10:45 host time (+08), 02:45Z, before any boot; asked by the runtime lane)
+
+**What it is.** The paper's run times now sit on vc4k e4040462f, while the corpus board reading (pre-registered at
+3abcc7bcfd6a, read at 76ccc07d2d67: 265 of 266 cells equal their twins) ran on the full seal b42c8c644. This repeats
+those six boots on vc4k, so that the security reading sits on the same bitstream as the run times.
+
+**What changes: the bitstream only.** Everything else is the 2026-12-01 pre-registration's, unchanged and re-checked by
+hash today:
+- the six payloads `<hdd>/nested/b5b2/corpus/board-kit/payload-cb<N>/fw_payload.bin`: CB1 `6aa9eea2d15e19ea`, CB2
+  `01471487dd91a79b`, CB3 `5d202568047d71a2`, CB4 `06ff2f3d43ed652f`, CB5 `beda221195d2fd18`, CB6 `5ba8d8a239368492`
+  (sizes as registered, all under 26,000,000 B);
+- the predictions `board-pred/cb<N>.json` (`dc0571b5…`, `b3c82e11…`, `69aa977e…`, `d4146133…`, `d1b88a99…`,
+  `3728491210e2…`), the twins' own readings;
+- the grader `grade-lineb.py` (`4bed0393144d150f`), which runs the reader each prediction names: `lineb-cases.v8.py`
+  (`cd8a4e95e7b555dd`), or `read-pgmm.py` (`6c2a640a0efde2ff`) for CB3. The command, exit codes and controls are as
+  registered;
+- the stage bounds and raised watchdogs baked into each payload's `stages.bound` (`tests/corpus-lineb/board/SHA256.txt`).
+
+**This is bitstream parity, not footing parity.** The payloads keep the corpus's own software footing, the one its
+twins ran:
+- the trapk/fpga kernel (trap-test hooks built in, unused by the corpus);
+- firmware sbi-keep KEEP_TAGS=y without the fast rdtime path, so timer (b);
+- `caplifive-b5b2-wide.dtb` (`sublet.dom_wide_grants=1`).
+
+The run times' footing differs in all three:
+- the fpga-final kernel;
+- the timer (c) DTB with FW_FAST_RDTIME=y;
+- no wide grants.
+
+Moving the corpus to that footing would change what its twins ran, so it would need six new twins first. That is a
+separate decision, not part of this run.
+
+**Checks before registering.**
+- No open issue-registry row names vc4k, e4040462f or nstag.
+- vc4k has so far booted only the Optimized footing's payloads (every vc4k run directory in `vkc/run` is a
+  CF-SC-LPF-* boot). These six are its first timer-(b), wide-grant boots. CB1 is the shortest and runs first if one
+  board runs them in order. Its control line (smoke.dom rc=7) and preflight are the smoke check. A boot that fails
+  there reads VOID for the platform, not as a protection finding.
+
+**Platform.**
+- vc4k e4040462f, read back before and after each boot.
+- The boards and the session are the runtime lane's, through its orchestrator, which flashes vc4k and flashes back.
+  Each reading carries its board ID.
+- A boot whose driver reads `PREFLIGHT SKIPPED` is reported UNGATED.
+- Each boot's runner limit must exceed the sum of its stage bounds. CB5's single stage is 11,400 s.
+
+**Predictions: every cell equals its twin's, and each grader exits 0** (72, 26, 10, 139, 3 and 16 cells).
+
+**How each outcome reads**, as registered on 2026-12-01, with one addition:
+- **Exit 0:** silicon's trap route on vc4k reads that corpus as the twin does, cell for cell.
+- **CAUGHT → MISSED in a cell:** a protection finding, reported with its fault line (cause, pc, symbol).
+  - The one vc4k mechanism registered in advance to read it against is the verdict array keeping a verdict across a
+    table's death and its root's reuse: the seal has no sticky flush on srevroot writes (`2026-12-09-vc4k-seal.md`).
+  - Any other differing cell is listed with its evidence and no mechanism.
+- **MISSED → CAUGHT, or a new fault:** reported with its fault line.
+- **A change of reason only, inside NO-READING:** the registered timing pair, SQLite malloc 11 (infra ↔ inconclusive),
+  reads as timing. Any other is listed apart.
+- **CPython (CB5):** a differing cell grades 1. It is then read against the twin readings lb4, lb4c and lb4s and against
+  b42c8c644's board reading, as registered.
+- **A stage cut at its bound, or a silence stop:** that stage has no reading (exit 2). The other stages' cells stand.
+- **The b42c8c644 reading is a second reference.** Every cell is also compared with it and listed.
+
+**Budget.** The measured 2026-12-01 session was 3.34 h on one board. It is less if the boots are spread over boards.
+
+**Grading.** This lane regrades every capture at source, with the registered command:
+`python3 <hdd>/nested/b5b2/corpus/grade-lineb.py grade <capture> <hdd>/nested/b5b2/corpus/board-pred/cb<N>.json <new out dir>`.
+It also checks the payload hash in run.log and the readback in chain.log.

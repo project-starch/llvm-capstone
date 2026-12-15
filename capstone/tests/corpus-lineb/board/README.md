@@ -9,3 +9,8 @@ The payloads are runtime's `trapk/fpga/make-payload.sh` (KEEP=y, DTB caplifive-b
 their hashes and the predictions'. The lane doc's corpus board pre-registration gives the bounds' rule, the grader
 (`../grade-lineb.py`) and the readings to expect. `cb*.spec` v1 (minimum 600 s, no headroom watchdog) was replaced
 before any payload was handed over, so that a board-only hang cannot cut a stage before its own watchdog fires.
+
+**2026-12-15: the same six kits on vc4k e4040462f.** The six boots are re-registered unchanged on the Optimized
+bitstream: the same payloads, predictions, grader and bounds, re-checked by hash. Only the bitstream changes; the
+corpus keeps its own footing (the fpga kernel, timer (b), wide grants). The pre-registration is in the lane doc,
+"The Line B corpus on vc4k".
