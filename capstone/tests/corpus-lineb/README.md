@@ -89,3 +89,6 @@ broken control) on every capture. `results-twin-2.txt` holds the result lines.
 - `results-board.txt`: the six board boots' result lines (CB1-CB6, board 1, b42c8c644, 2026-12-01 15:10-18:31Z): the
   gate lines, each stage's end, the guest spans beside the twins', and `grade-lineb.py grade`'s output, rerun by this
   lane on each capture. 265 of 266 cells equal; the one that differs is SQLite malloc 11's registered infra/inconclusive pair.
+- `results-board-vc4k.txt`: the same six boots on vc4k e4040462f (boards 1-3, 2026-12-15 02:54-04:08Z, PREREG
+  4d89f3e4af61), regraded by this lane: 265 of 266 cells equal, the same SQLite malloc 11 timing pair; every tally
+  equals the b42c8c644 reading.

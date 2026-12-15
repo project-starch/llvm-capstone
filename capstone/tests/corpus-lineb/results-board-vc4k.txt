@@ -1,0 +1,74 @@
+# The Line B corpus on vc4k e4040462f (nested lane PREREG 4d89f3e4af61; boards by the runtime lane, runtime/b5b2-linux a4aaab9319a8), regraded by this lane at source, 2026-12-15: per boot the payload hash (run.log) against the registered one, the readbacks (chain.log), the boot gate lines, and grade-lineb.py grade's output.
+## b1-CBV-20261215-01-CB1 uart sha16 c7803d22272311a9; image fw_payload.bin sha256 6aa9eea2d15e19ea (registered 6aa9eea2d15e19ea)
+LX 2026-12-15 02:54:32 READBACK before = …vc4k_e4040462f.bit rc=3
+LX 2026-12-15 03:09:32 READBACK after = …vc4k_e4040462f.bit rc=3
+  'okTRAPTEST: control smoke.dom rc=7': 1
+  'TRAPTEST: done': 1
+  'watchdog killed': 0
+  'PREFLIGHT SKIPPED': 0
+grade exit 0
+CAPTURE <hdd>/capstone/vkc/run/b1-CBV-20261215-01-CB1/uart.txt sha256 c7803d22272311a9a61b577eed1c98a7e8a8bd925004f13ffb03593d8910324d reader rc=0
+TALLY ffmpeg-plain:CAUGHT=13 memcached-plain:CAUGHT=3 wireshark-plain:CAUGHT=10 wmem-malloc:MISSED=23 wmem-pools:CAUGHT=23
+CELLS predicted 72 read 72 equal 72 differ 0 extra 0 missing 0
+GRADE 0
+## b2-CBV-20261215-01-CB2 uart sha16 e8910a96e8f96dab; image fw_payload.bin sha256 01471487dd91a79b (registered 01471487dd91a79b)
+LX 2026-12-15 02:54:28 READBACK before = …vc4k_e4040462f.bit rc=3
+LX 2026-12-15 03:03:45 READBACK after = …vc4k_e4040462f.bit rc=3
+  'okTRAPTEST: control smoke.dom rc=7': 1
+  'TRAPTEST: done': 1
+  'watchdog killed': 0
+  'PREFLIGHT SKIPPED': 0
+grade exit 0
+CAPTURE <hdd>/capstone/vkc/run/b2-CBV-20261215-01-CB2/uart.txt sha256 e8910a96e8f96dab76d95045f1bd5e13a88641cdf462fb377c93d6ad414d8f41 reader rc=0
+TALLY mc-malloc:CAUGHT=1 mc-malloc:MISSED=8 mc-pools:CAUGHT=8 mc-pools:NO-READING=1 pool-malloc:MISSED=4 pool-pools:CAUGHT=4
+CELLS predicted 26 read 26 equal 26 differ 0 extra 0 missing 0
+GRADE 0
+## b3-CBV-20261215-01-CB3 uart sha16 6a5b8fbf4aa5b6c1; image fw_payload.bin sha256 5d202568047d71a2 (registered 5d202568047d71a2)
+LX 2026-12-15 02:54:26 READBACK before = …vc4k_e4040462f.bit rc=3
+LX 2026-12-15 03:00:57 READBACK after = …vc4k_e4040462f.bit rc=3
+  'okTRAPTEST: control smoke.dom rc=7': 1
+  'TRAPTEST: done': 1
+  'watchdog killed': 0
+  'PREFLIGHT SKIPPED': 0
+grade exit 0
+CAPTURE <hdd>/capstone/vkc/run/b3-CBV-20261215-01-CB3/uart.txt sha256 6a5b8fbf4aa5b6c14fc1853bd6b07a326cf57715e8e5d6d22470b0ade499c412 reader rc=0
+TALLY malloc:MISSED=5 pools:CAUGHT=5
+CELLS predicted 10 read 10 equal 10 differ 0 extra 0 missing 0
+GRADE 0
+## b1-CBV-20261215-02-CB4 uart sha16 c72962a0b27f6632; image fw_payload.bin sha256 06ff2f3d43ed652f (registered 06ff2f3d43ed652f)
+LX 2026-12-15 03:09:39 READBACK before = …vc4k_e4040462f.bit rc=3
+LX 2026-12-15 04:07:53 READBACK after = …vc4k_e4040462f.bit rc=3
+  'okTRAPTEST: control smoke.dom rc=7': 1
+  'TRAPTEST: done': 1
+  'watchdog killed': 0
+  'PREFLIGHT SKIPPED': 0
+grade exit 1
+CAPTURE <hdd>/capstone/vkc/run/b1-CBV-20261215-02-CB4/uart.txt sha256 c72962a0b27f66328f24d608fced72d2fdaa1cdb0b76f1bc019a8ce98141ef86 reader rc=0
+DIFF sq-malloc|virtual-malloc|11_dee0359ddb_fts3_zterm_stale_buffer|: twin ['NO-READING', 'inconclusive'] board ['NO-READING', 'infra'] (runner timeout)
+TALLY pym-malloc:MISSED=20 pym-pools:CAUGHT=20 sq-malloc:MISSED=29 sq-malloc:NO-READING=4 sq-platform:CAUGHT=26 sq-platform:MISSED=5 sq-platform:NO-READING=2 sq-pools:CAUGHT=27 sq-pools:MISSED=6
+CELLS predicted 139 read 139 equal 138 differ 1 extra 0 missing 0
+GRADE 1
+## b2-CBV-20261215-02-CB5 uart sha16 4e5ad80d9205be24; image fw_payload.bin sha256 beda221195d2fd18 (registered beda221195d2fd18)
+LX 2026-12-15 03:03:53 READBACK before = …vc4k_e4040462f.bit rc=3
+LX 2026-12-15 04:04:27 READBACK after = …vc4k_e4040462f.bit rc=3
+  'okTRAPTEST: control smoke.dom rc=7': 1
+  'TRAPTEST: done': 1
+  'watchdog killed': 0
+  'PREFLIGHT SKIPPED': 0
+grade exit 0
+CAPTURE <hdd>/capstone/vkc/run/b2-CBV-20261215-02-CB5/uart.txt sha256 4e5ad80d9205be24ea898fb0e2f9761087009919ada11b34db635bdd11e74a4b reader rc=0
+TALLY abrs-malloc:CAUGHT=3
+CELLS predicted 3 read 3 equal 3 differ 0 extra 0 missing 0
+GRADE 0
+## b3-CBV-20261215-02-CB6 uart sha16 206f4552dc1c0c17; image fw_payload.bin sha256 5ba8d8a239368492 (registered 5ba8d8a239368492)
+LX 2026-12-15 03:01:04 READBACK before = …vc4k_e4040462f.bit rc=3
+LX 2026-12-15 03:36:23 READBACK after = …vc4k_e4040462f.bit rc=3
+  'okTRAPTEST: control smoke.dom rc=7': 1
+  'TRAPTEST: done': 1
+  'watchdog killed': 0
+  'PREFLIGHT SKIPPED': 0
+grade exit 0
+CAPTURE <hdd>/capstone/vkc/run/b3-CBV-20261215-02-CB6/uart.txt sha256 206f4552dc1c0c179ef74484f2e1eb7d2990090cf14c3eb2027722c41f692720 reader rc=0
+TALLY mruby:CAUGHT=11 perl:CAUGHT=5
+CELLS predicted 16 read 16 equal 16 differ 0 extra 0 missing 0
+GRADE 0

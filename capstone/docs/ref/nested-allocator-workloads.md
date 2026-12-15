@@ -12593,3 +12593,35 @@ separate decision, not part of this run.
 **Grading.** This lane regrades every capture at source, with the registered command:
 `python3 <hdd>/nested/b5b2/corpus/grade-lineb.py grade <capture> <hdd>/nested/b5b2/corpus/board-pred/cb<N>.json <new out dir>`.
 It also checks the payload hash in run.log and the readback in chain.log.
+
+### Result: the Line B corpus on vc4k. 265 of 266 cells equal their twins; the one that differs is the registered timing pair, SQLite malloc 11. Every cell equals the b42c8c644 reading (boards 1-3, vc4k e4040462f, boots 2026-12-15 02:54-04:08Z, read against the pre-registration above; result lines in `tests/corpus-lineb/results-board-vc4k.txt`)
+
+The runtime lane ran the boots with orch-cb.sh (runtime/b5b2-linux a4aaab9319a8), two per board: CB1 then CB4 on
+board 1, CB2 then CB5 on board 2, CB3 then CB6 on board 3. This lane regraded every capture at source with the
+registered command; each grade equals the runtime lane's.
+- **Gates on every boot.**
+  - The payload hash in run.log is the registered one.
+  - The readback names vc4k_e4040462f before and after.
+  - The control line reads smoke.dom rc=7, and the boot ends with TRAPTEST: done.
+  - No watchdog kill, no `PREFLIGHT SKIPPED`.
+
+| boot | board | cells | equal | grade |
+|---|---|---:|---:|---|
+| CB1 | 1 | 72 | 72 | 0 |
+| CB2 | 2 | 26 | 26 | 0 |
+| CB3 | 3 | 10 | 10 | 0 |
+| CB4 | 1 | 139 | 138 | 1: SQLite malloc 11, NO-READING on both sides, infra (board) against inconclusive (twin) |
+| CB5 | 2 | 3 | 3 | 0 |
+| CB6 | 3 | 16 | 16 | 0 |
+
+- **The differing cell is the timing pair registered in advance.** As on b42c8c644, both sides cut the case at its
+  per-run watchdog.
+- **The second reference.** All six tallies and CB4's DIFF line are identical, line for line, to the 2026-12-01
+  b42c8c644 reading. On this corpus, vc4k changes no cell.
+- **The verdict-array mechanism** registered in advance (a verdict surviving a table's death and its root's reuse) shows
+  in no cell: no CAUGHT became MISSED.
+- **What this covers.** This is the corpus's own footing (the fpga kernel, timer (b), wide grants) on the run times'
+  bitstream. It is not the run times' software footing.
+- One instrument slip on this lane's side, before CB3's grade. The first regrade passed a relative capture path, the
+  reader ran from another directory, and the grade read exit 2 (the reader's FileNotFoundError, which the grader
+  reports as a stage absent). With an absolute path, the grade is 0. No reading changed.
