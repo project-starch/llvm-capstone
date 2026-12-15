@@ -12797,3 +12797,29 @@ read as passed on T2-T4 with T1 amended. The failure as written stays recorded h
     the formula.
 - **Lesson (this lane).** Twice today a criterion was carried over without reading its own prior record: T1's warm-up,
   then its 0.1 % band. Before pinning a threshold taken from earlier work, read that work's committed readings of it.
+
+**Amendment 2 (written 2026-12-15 13:44 +08, agreed with the runtime lane, before the PHP and CPython twins were run
+or read).**
+- **The new T1.** T1 = `warm-key.py` v2 within [0, +0.15 %]. The band is Line B's committed clean-twin KEY-MATCH lines,
+  +0.073 to +0.1454 %. Below 0 or above +0.15 % stops the work.
+- **PHP and CPython.** T1 is read per boot: each half (phpa, phpb, cpya, cpyb) is its own capture, with its own
+  warm-up and its own plugin count. Each must lie in the band. This reading is fixed now and is not changed after
+  those twins are read.
+- **Both readings are kept.** Every row carries T1 against the original 0.1 % and against the amended band. No row's
+  original result is rewritten.
+
+  | twin | T1 | at 0.1 % (as written, Amendment 1) | in [0, +0.15 %] (Amendment 2) |
+  |---|---:|---|---|
+  | mc-on | +0.091 % | match | in |
+  | mc-off | +0.092 % | match | in |
+  | sm-on | +0.101 % | NO MATCH | in |
+  | pg-on | +0.114 % | NO MATCH | in |
+  | ff-on | +0.144 % | NO MATCH | in |
+
+- **What T1 cannot tell apart at +0.15 %.**
+  - The key checks the absolute accounting of program instructions over a whole boot, to about 0.15 %. A pair's change
+    is a ratio of windows read the same way, so an offset common to both arms cancels. An offset that differs between
+    the arms is not excluded by this key up to that size.
+  - A 0.15 % disagreement in the key is about the size of the smallest cycles differences in this table. The FFmpeg
+    cycles cell (twin -0.029 %) cannot be distinguished from zero by this key. The same holds for any cell whose
+    magnitude is below about 0.15 %.
