@@ -8723,3 +8723,92 @@ the Dec-7 table exactly. Full 2-3 runs per stage (boards 1, 3, 2), Plain 3 (x264
 - **Does not establish:**
   - N = 3 for +Spatial and x264 (repeats running).
   - The share of each lever. The vc4k entry above and the parg/sstc kits measured them one at a time.
+
+## Optimized (Dec 11) final: every arm at N = 3 on three boards; Full 1.1261, +Spatial 1.1213, temporal +0.43 %, mcf's temporal cost 1.4 %; the ports at N = 3 (runtime lane, 2026-12-13)
+
+Kit b5b2-vkc-2026-12-10 (runtime/b5b2-linux), RESULTS final 1703df9d86e9; the configuration and images are the section
+above. Plain, +Spatial and Full each read three times per stage on three boards (gcc train01's Full four times).
+
+| stage | +Spatial/Plain | Full/Plain | Full/+Spatial |
+|---|---:|---:|---:|
+| perlbench full test | 1.2465 | 1.2590 | 1.0100 |
+| gcc train01 | 1.2714 | 1.2836 | 1.0096 |
+| mcf | 1.2709 | 1.2892 | 1.0144 |
+| lbm | 1.0305 | 1.0306 | 1.0000 |
+| x264 | 0.9990 | 0.9991 | 1.0001 |
+| imagick | 1.1308 | 1.1308 | 1.0000 |
+| nab | 1.0354 | 1.0356 | 1.0002 |
+| xz | 1.0290 | 1.0294 | 1.0003 |
+| **geomean** | **1.1213** | **1.1261** | **1.0043** |
+
+- Run-to-run spread per build and stage: at most 0.10 %; imagick (about 10 s per run) 0.19 %.
+- Against the section above (N = 1-3): every printed percentage holds except mcf's temporal cost, 1.5 % -> 1.4 %.
+- **Ports at N = 3** (b3-PT, b3-PT2 on board 3, b2-PT3 on board 2): gcc pool over fix 1.0540 (product with Full/Plain
+  1.353; direct 35.15 %); perl sv-heads over stock 1.0469 (product 1.318). Every gcc stage PASS; both perl stages MISS
+  leaky-magic.t (1 of 2) with FT-READ-GATE PASS, as in the section above.
+- **Does not establish:** any train-input number other than gcc's train01; why x264's ratio is below 1 (see above).
+
+## Embedded suites on Optimized: BEEBS +0.86 %, through malloc +6.68 %, nothing on code without lifetimes (vc4k against nb-spatial, boards 1 and 3, 2026-12-13)
+
+Kit b5b2-suites-2026-11-30, Amendments 3 (dc590c6f58d2) and 4 (371ed62fea46), RESULTS 6f1fdb79f11d. Sessions
+su4-b1-20261213T0508 and su5-b3-20261213T0753: four boots per board (CF on vc4k e4040462f, CS on nb-spatial 282cbfa6b,
+CS, CF), su1c images (LPFA natives, timer (c)). All 8 boots READ, ctrgate2 PASS on every boot, every flash read back.
+
+| subset | programs | CF / CS - 1, geomean | 95 % interval | board 1 / board 3 | Line B |
+|---|---|---|---|---|---|
+| BEEBS | 93 | **+0.86 %** | [+0.84, +0.88] | +0.87 / +0.86 | +0.89 % |
+| upstream | 80 | **-0.05 %** | [-0.06, -0.04] | -0.05 / -0.06 | +0.02 % |
+| through malloc | 13 | **+6.68 %** | [+6.56, +6.81] | +6.69 / +6.68 | +6.44 % |
+| RV8 | 7 | **-0.18 %** | [-0.24, -0.12] | -0.17 / -0.18 | +0.03 % |
+| CoreMark-derived | 1 | **-0.06 %** | [-0.08, -0.03] | -0.06 / -0.07 | -0.00 % |
+
+- **Predictions:** every subset inside its band except **through malloc, above [+1.0, +6.6]** (+6.68 %). The verdict array
+  did not lower the cost of these programs; per program they match Line B within about 0.9 point (sglib-hashtable
+  +20.2 %, listsort +18.2 %, listinsertsort +17.2 %, dllist +15.1 %, rbtree +8.4 %).
+- **Does not establish:** why those five programs cost 8-20 % (allocation-heavy, not measured); any number against
+  Plain (not an arm of this kit).
+
+## Table 3 on Optimized: run time only, two readings per application; PostgreSQL +7.74 %, SQLite +3.56 %, mruby +3.68 %, CPython +3.40 %, PHP +1.89 %, memcached +0.65 %, FFmpeg -0.21 % (vc4k, boards 1-3, 2026-12-14)
+
+Kit b5b2-t3lpf-2026-12-14 (runtime/b5b2-linux): PREREG d43a7d1a7356 and Amendments 1-8, each pushed before its boot;
+RESULTS 64614ef02787. The nested lane's t3lpf images (LPF SDK, fpga-final kernel, timer (c) DTB, FW_FAST_RDTIME): stock
+against protected nested allocator, both Full, u1 p1 p2 u2 per boot after a discarded warm-up; CPython and PHP split
+each reading over two boots. Every board line regraded by the nested lane (nested-workloads 53ea4e9e5310).
+
+| application | reading 1 | reading 2 | mean | paper (P1) run time |
+|---|---|---|---|---|
+| SQLite (speedtest1) | +3.571 % (board 3) | +3.551 % (board 2) | +3.56 % | +1.6 % |
+| CPython (pyperformance, 7) | +3.418 % | +3.391 % (board 1, both) | +3.40 % | +3.8 % |
+| PostgreSQL (pgbench-derived) | +7.777 % | +7.696 % (board 2, both) | +7.74 % | +4.9 % |
+| FFmpeg (300-frame decode) | -0.203 % | -0.217 % (board 2, both) | -0.21 % | <0.1 % |
+| mruby (ao_render) | +3.624 % (board 3) | +3.741 % (board 2) | +3.68 % | +4.1 % |
+| memcached (mc-crusher, 128 MiB) | +0.670 % | +0.630 % (board 2, both) | +0.65 % | +2.4 % |
+| PHP (a tenth of bench.php) | +1.938 % (board 3) | +1.849 % (board 2) | +1.89 % | +2.3 % |
+| Perl (SPEC perlbench full test) | the SPEC port, three runs | | +4.69 % | +5.3 % |
+
+- 16 boots, every output equal to its twin, rc 0, no fault; every row inside its registered prediction.
+- The two runs of a build differ by at most 0.442 % (PHP stock, across its two boots); a row's two readings by at most
+  0.117 points.
+- **Not measured:** the paper's "cycles outside the kernel" column. The Optimized images carry no tick-log kernel; the
+  paper drops the column (the lead, 2026-12-15) and the nested lane prepares it on a tick-log kernel under Sstc.
+- **Does not establish:** why PostgreSQL and SQLite rose and memcached fell against P1 (run time only cannot split it).
+
+## The security corpus on vc4k: 265 of 266 cells equal their twins, identical to the b42c8c644 reading (boards 1-3, 2026-12-15)
+
+The nested lane's PREREG nested-workloads 4d89f3e4af61 re-registered the six 2026-12-01 board boots (3abcc7bcfd6a)
+unchanged except the bitstream; run by the runtime lane (kit b5b2-corpus-vc4k-2026-12-15, orch-cb.sh and its stubbed
+dry run a4aaab9319a8, RESULTS f31c71194473); regraded at source by the nested lane (11a12ea263b2). The payloads keep
+the corpus's own footing (fpga kernel, timer (b), wide-grant DTB).
+
+| boot | board | cells equal / predicted |
+|---|---|---|
+| CB1 | 1 | 72 / 72 |
+| CB2 | 2 | 26 / 26 |
+| CB3 | 3 | 10 / 10 |
+| CB4 | 1 | 138 / 139 |
+| CB5 | 2 | 3 / 3 |
+| CB6 | 3 | 16 / 16 |
+
+- The one differing cell is the registered timing pair, SQLite malloc 11: NO-READING on both sides (board infra, twin
+  inconclusive). No CAUGHT/MISSED verdict differs, and every tally equals the b42c8c644 reading line for line.
+- **Does not establish:** the corpus on the run times' footing (timer (c), LPF images), which would need new twins.
