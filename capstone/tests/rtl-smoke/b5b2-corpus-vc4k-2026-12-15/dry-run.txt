@@ -1,0 +1,56 @@
+# stubbed dry run of orch-cb.sh (PREREG nested-workloads 4d89f3e4af61), 2026-12-15: A = the six Dec-1 board captures as consoles (expected: 265/266, CB4 one cell differs, as read on b42c8c644); NEG = CB2 fed CB3's console (expected GRADE 2); NEGPR = PR 3abcc7bcfd6a (no vc4k section, expected STOP before any flash). Board calls stubbed.
+
+== A (STOP rc=3 at 2026-12-15T02:50:43Z | last: 2026-12-15T02:50:43Z CBV SESSION END: board 2, 14f2ef81a resident; n)
+2026-12-15T02:47:15Z armed dry=1 board 2 vkc arm F (Full on e4040462f; groups cb1 cb2 cb3 cb4 cb5 cb6) (PREREG 4d89f3e4af61; leaves 14f2ef81a); waits for $CAPSTONE_HDD/vkc/dryCB/pred.done
+2026-12-15T02:47:15Z the previous session ended: ''
+2026-12-15T02:47:16Z gates PASS: PREREG 4d89f3e4af61 on origin/nested-workloads, lane-doc payload rows and SHA256.txt prediction rows for: cb1 cb2 cb3 cb4 cb5 cb6; grader grade-lineb.py 4bed0393144d150f via cb-grade.py 7b874fe418490484; preflight 18a42a151b49;
+2026-12-15T02:47:16Z IDLE: board free after 0 s
+2026-12-15T02:47:17Z FLASH-F: rc=0: FLASH END caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16 READBACK after flash = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic
+2026-12-15T02:47:17Z FLASH-F: e4040462f RESIDENT
+2026-12-15T02:47:17Z 01 CB1: PREFLIGHT exit 0 GO at 02:47:17Z; bound 9300 s
+2026-12-15T02:47:22Z IDLE: board free after 5 s
+2026-12-15T02:47:49Z 01 CB1: 47 RUN END rc=0 [lx 10:47:47] end: TRAPTEST: done seen; 132423 chars 47 READBACK after = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16k-merge-f2-hpmtag-lrscfix-tagoverla
+2026-12-15T02:47:49Z 01 CB1: READ: TALLY ffmpeg-plain:CAUGHT=13 memcached-plain:CAUGHT=3 wireshark-plain:CAUGHT=10 wmem-malloc:MISSED=23 wmem-pools:CAUGHT= CELLS predicted 72 read 72 equal 72 differ 0 extra 0 missing 0 GRADE 0 CB-GRADE exit 0 
+2026-12-15T02:47:49Z 02 CB2: PREFLIGHT exit 0 GO at 02:47:49Z; bound 7800 s
+2026-12-15T02:47:54Z IDLE: board free after 5 s
+2026-12-15T02:48:21Z 02 CB2: 19 RUN END rc=0 [lx 10:48:19] end: TRAPTEST: done seen; 58105 chars 19 READBACK after = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16k-merge-f2-hpmtag-lrscfix-tagoverlap
+2026-12-15T02:48:21Z 02 CB2: READ: TALLY mc-malloc:CAUGHT=1 mc-malloc:MISSED=8 mc-pools:CAUGHT=8 mc-pools:NO-READING=1 pool-malloc:MISSED=4 pool-pools:CAUG CELLS predicted 26 read 26 equal 26 differ 0 extra 0 missing 0 GRADE 0 CB-GRADE exit 0 
+2026-12-15T02:48:21Z 03 CB3: PREFLIGHT exit 0 GO at 02:48:21Z; bound 7800 s
+2026-12-15T02:48:26Z IDLE: board free after 5 s
+2026-12-15T02:48:53Z 03 CB3: 51 RUN END rc=0 [lx 10:48:51] end: TRAPTEST: done seen; 23350 chars 51 READBACK after = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16k-merge-f2-hpmtag-lrscfix-tagoverlap
+2026-12-15T02:48:53Z 03 CB3: READ: TALLY malloc:MISSED=5 pools:CAUGHT=5 CELLS predicted 10 read 10 equal 10 differ 0 extra 0 missing 0 GRADE 0 CB-GRADE exit 0 
+2026-12-15T02:48:53Z 04 CB4: PREFLIGHT exit 1 BLOCKED at 02:48:53Z by C10's 20 MB working budget only: 23754760 B, the size the Dec-7 campaign's images ran at; bound 10800 s
+2026-12-15T02:48:58Z IDLE: board free after 5 s
+2026-12-15T02:49:39Z 04 CB4: 23 RUN END rc=0 [lx 10:49:23] end: TRAPTEST: done seen; 142696 chars 23 READBACK after = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16k-merge-f2-hpmtag-lrscfix-tagoverla
+2026-12-15T02:49:39Z 04 CB4: READ, A CELL DIFFERS: TALLY pym-malloc:MISSED=20 pym-pools:CAUGHT=20 sq-malloc:MISSED=29 sq-malloc:NO-READING=4 sq-platform:CAUGHT=26 sq-platf CELLS predicted 139 read 139 equal 138 differ 1 extra 0 missing 0 GRADE 1 CB-GRADE exit 
+2026-12-15T02:49:40Z 05 CB5: PREFLIGHT exit 1 BLOCKED at 02:49:40Z by C10's 20 MB working budget only: 23754760 B, the size the Dec-7 campaign's images ran at; bound 13200 s
+2026-12-15T02:49:45Z IDLE: board free after 5 s
+2026-12-15T02:50:10Z 05 CB5: 10 RUN END rc=0 [lx 10:50:10] end: TRAPTEST: done seen; 17267 chars 10 READBACK after = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16k-merge-f2-hpmtag-lrscfix-tagoverlap
+2026-12-15T02:50:10Z 05 CB5: READ: TALLY abrs-malloc:CAUGHT=3 CELLS predicted 3 read 3 equal 3 differ 0 extra 0 missing 0 GRADE 0 CB-GRADE exit 0 
+2026-12-15T02:50:11Z 06 CB6: PREFLIGHT exit 1 BLOCKED at 02:50:11Z by C10's 20 MB working budget only: 25851912 B, the size the Dec-7 campaign's images ran at; bound 8520 s
+2026-12-15T02:50:16Z IDLE: board free after 5 s
+2026-12-15T02:50:42Z 06 CB6: 41 RUN END rc=0 [lx 10:50:41] end: TRAPTEST: done seen; 50698 chars 41 READBACK after = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16k-merge-f2-hpmtag-lrscfix-tagoverlap
+2026-12-15T02:50:42Z 06 CB6: READ: TALLY mruby:CAUGHT=11 perl:CAUGHT=5 CELLS predicted 16 read 16 equal 16 differ 0 extra 0 missing 0 GRADE 0 CB-GRADE exit 0 
+2026-12-15T02:50:43Z FLASH-BACK: rc=0: FLASH END caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16 READBACK after flash = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix
+2026-12-15T02:50:43Z FLASH-BACK: 14f2ef81a RESIDENT
+2026-12-15T02:50:43Z CBV SESSION END: board 2, 14f2ef81a resident; no reading or differs: 04-CB4(differs)
+
+== NEG (STOP rc=3 at 2026-12-15T02:51:22Z | last: 2026-12-15T02:51:22Z CBV SESSION END: board 2, 14f2ef81a resident; n)
+2026-12-15T02:50:43Z armed dry=1 board 2 vkc arm F (Full on e4040462f; groups cb2) (PREREG 4d89f3e4af61; leaves 14f2ef81a); waits for $CAPSTONE_HDD/vkc/dryCB/pred.done
+2026-12-15T02:50:43Z the previous session ended: ''
+2026-12-15T02:50:44Z gates PASS: PREREG 4d89f3e4af61 on origin/nested-workloads, lane-doc payload rows and SHA256.txt prediction rows for: cb2; grader grade-lineb.py 4bed0393144d150f via cb-grade.py 7b874fe418490484; preflight 18a42a151b49; seal e4040462f
+2026-12-15T02:50:49Z IDLE: board free after 5 s
+2026-12-15T02:50:50Z FLASH-F: rc=0: FLASH END caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16 READBACK after flash = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic
+2026-12-15T02:50:50Z FLASH-F: e4040462f RESIDENT
+2026-12-15T02:50:50Z 01 CB2: PREFLIGHT exit 0 GO at 02:50:50Z; bound 7800 s
+2026-12-15T02:50:55Z IDLE: board free after 5 s
+2026-12-15T02:51:21Z 01 CB2: 20 RUN END rc=0 [lx 10:51:20] end: TRAPTEST: done seen; 23350 chars 20 READBACK after = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16k-merge-f2-hpmtag-lrscfix-tagoverlap
+2026-12-15T02:51:21Z 01 CB2: NO READING: GRADE rc=2: CAPTURE $CAPSTONE_HDD/vkc/dryCB/NEG-01-CB2/uart.txt sha256 e2a8992f254d30783afe787103738600f0dd3b658a7f01c59f GRADE 2: the reader found a stage or a step absent (a boot that stopped part-way) CB-G
+2026-12-15T02:51:22Z FLASH-BACK: rc=0: FLASH END caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16 READBACK after flash = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix
+2026-12-15T02:51:22Z FLASH-BACK: 14f2ef81a RESIDENT
+2026-12-15T02:51:22Z CBV SESSION END: board 2, 14f2ef81a resident; no reading or differs: 01-CB2
+
+== old/NEGPR (STOP rc=1 at 2026-12-15T02:46:39Z | last: 2026-12-15T02:46:39Z STOP: the lane doc at 3abcc7bcfd6a has no 'The )
+2026-12-15T02:46:39Z armed dry=1 board 2 vkc arm F (Full on e4040462f; groups cb1) (PREREG 3abcc7bcfd6a; leaves 14f2ef81a); waits for $CAPSTONE_HDD/vkc/dryCB/pred.done
+2026-12-15T02:46:39Z the previous session ended: ''
+2026-12-15T02:46:39Z STOP: the lane doc at 3abcc7bcfd6a has no 'The Line B corpus on vc4k' section; no boot
