@@ -1,0 +1,60 @@
+# stubbed dry run of orch-train.sh (PREREG 90012ca7395a, chain run-one-j-rt.sh a1f0498e18b51242 with dry/fake2), 2026-12-15. Consoles: the Dec-1 CF train twins (trapk/run-trn-CF-*) with the timer (c) line inserted. A = lbm, nab (expected READ both); NEG = the same without the timer line (expected VOID Tier 1, STOP, flash back); NEG2 = nab fed lbm's console (expected no reading for nab, session continues); NEGIR = xzc1 with no INITRD spec (expected STOP before any flash).
+
+== A (DONE rc=0 at 2026-12-15T05:09:27Z | last: 2026-12-15T05:09:27Z TRAIN F SESSION END: board 2, 14f2ef8)
+2026-12-15T05:08:23Z armed dry=1 board 2 vkc arm F (Full on e4040462f; groups lbm nab) (PREREG 90012ca7395a; leaves 14f2ef81a); waits for $CAPSTONE_HDD/vkc/dryTRN/pred.done
+2026-12-15T05:08:23Z the previous session ended: ''
+2026-12-15T05:08:23Z gates PASS: PREREG 90012ca7395a on runtime/b5b2-linux, image rows and (c) DTB for: lbm nab (bounds: lbm=71800 nab=151800 ); graders at the Dec-7 campaign's hashes; chain run-one-j-rt.sh; preflight 18a42a151b49; seal e40
+2026-12-15T05:08:24Z IDLE: board free after 0 s
+2026-12-15T05:08:25Z FLASH-F: rc=0: FLASH END caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16 READBACK after flash = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3
+2026-12-15T05:08:25Z FLASH-F: e4040462f RESIDENT
+2026-12-15T05:08:25Z 01 CF-519.lbm_r-train-native: PREFLIGHT exit 0 GO at 05:08:25Z; bound 71800 s
+2026-12-15T05:08:30Z IDLE: board free after 5 s
+2026-12-15T05:08:56Z 01 CF-519.lbm_r-train-native: 55 RUN END rc=0 [lx 13:08:55] end: TRAPTEST: done seen; 11035 chars 55 READBACK after = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim
+2026-12-15T05:08:56Z 01 CF-519.lbm_r-train-native: READ: B5B2-SPECCHAIN C=ok B5TL1-519.lbm_r-train-native=PASS done=yes; run0: rc 0 790.21 s instret None cycles 
+2026-12-15T05:08:56Z 02 CF-544.nab_r-train-native: PREFLIGHT exit 0 GO at 05:08:56Z; bound 151800 s
+2026-12-15T05:09:01Z IDLE: board free after 5 s
+2026-12-15T05:09:26Z 02 CF-544.nab_r-train-native: 26 RUN END rc=0 [lx 13:09:26] end: TRAPTEST: done seen; 12935 chars 26 READBACK after = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim
+2026-12-15T05:09:26Z 02 CF-544.nab_r-train-native: READ: B5B2-SPECCHAIN C=ok B5TL1-544.nab_r-train-native=PASS done=yes; run0: rc 0 448.3 s instret None cycles N
+2026-12-15T05:09:27Z FLASH-BACK: rc=0: FLASH END caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16 READBACK after flash = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypa
+2026-12-15T05:09:27Z FLASH-BACK: 14f2ef81a RESIDENT
+2026-12-15T05:09:27Z TRAIN F SESSION END: board 2, 14f2ef81a resident; no reading: none
+
+== NEG (STOP rc=1 at 2026-12-15T05:10:06Z | last: 2026-12-15T05:10:06Z FLASH-BACK after the stop: 14f2ef81a )
+2026-12-15T05:09:27Z armed dry=1 board 2 vkc arm F (Full on e4040462f; groups lbm nab) (PREREG 90012ca7395a; leaves 14f2ef81a); waits for $CAPSTONE_HDD/vkc/dryTRN/pred.done
+2026-12-15T05:09:27Z the previous session ended: ''
+2026-12-15T05:09:28Z gates PASS: PREREG 90012ca7395a on runtime/b5b2-linux, image rows and (c) DTB for: lbm nab (bounds: lbm=71800 nab=151800 ); graders at the Dec-7 campaign's hashes; chain run-one-j-rt.sh; preflight 18a42a151b49; seal e40
+2026-12-15T05:09:33Z IDLE: board free after 5 s
+2026-12-15T05:09:34Z FLASH-F: rc=0: FLASH END caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16 READBACK after flash = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3
+2026-12-15T05:09:34Z FLASH-F: e4040462f RESIDENT
+2026-12-15T05:09:34Z 01 CF-519.lbm_r-train-native: PREFLIGHT exit 0 GO at 05:09:34Z; bound 71800 s
+2026-12-15T05:09:39Z IDLE: board free after 5 s
+2026-12-15T05:10:05Z 01 CF-519.lbm_r-train-native: 04 RUN END rc=0 [lx 13:10:04] end: TRAPTEST: done seen; 10949 chars 04 READBACK after = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim
+2026-12-15T05:10:05Z 01 CF-519.lbm_r-train-native: VOID (the console does not show timer (c) (no riscv-timer sstc line)), NO READING
+2026-12-15T05:10:05Z STOP: the Tier 1 CF-519.lbm_r-train-native did not read (the console does not show timer (c) (no riscv-timer sstc line))
+2026-12-15T05:10:06Z FLASH-BACK: rc=0: FLASH END caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16 READBACK after flash = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypa
+2026-12-15T05:10:06Z FLASH-BACK: 14f2ef81a RESIDENT
+2026-12-15T05:10:06Z FLASH-BACK after the stop: 14f2ef81a restored
+
+== NEG2 (STOP rc=3 at 2026-12-15T05:11:18Z | last: 2026-12-15T05:11:18Z TRAIN F SESSION END: board 2, 14f2ef8)
+2026-12-15T05:10:14Z armed dry=1 board 2 vkc arm F (Full on e4040462f; groups lbm nab) (PREREG 90012ca7395a; leaves 14f2ef81a); waits for $CAPSTONE_HDD/vkc/dryTRN/pred.done
+2026-12-15T05:10:14Z the previous session ended: ''
+2026-12-15T05:10:15Z gates PASS: PREREG 90012ca7395a on runtime/b5b2-linux, image rows and (c) DTB for: lbm nab (bounds: lbm=71800 nab=151800 ); graders at the Dec-7 campaign's hashes; chain run-one-j-rt.sh; preflight 18a42a151b49; seal e40
+2026-12-15T05:10:15Z IDLE: board free after 0 s
+2026-12-15T05:10:16Z FLASH-F: rc=0: FLASH END caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16 READBACK after flash = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3
+2026-12-15T05:10:16Z FLASH-F: e4040462f RESIDENT
+2026-12-15T05:10:16Z 01 CF-519.lbm_r-train-native: PREFLIGHT exit 0 GO at 05:10:16Z; bound 71800 s
+2026-12-15T05:10:21Z IDLE: board free after 5 s
+2026-12-15T05:10:46Z 01 CF-519.lbm_r-train-native: 46 RUN END rc=0 [lx 13:10:46] end: TRAPTEST: done seen; 11035 chars 46 READBACK after = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim
+2026-12-15T05:10:46Z 01 CF-519.lbm_r-train-native: READ: B5B2-SPECCHAIN C=ok B5TL1-519.lbm_r-train-native=PASS done=yes; run0: rc 0 790.21 s instret None cycles 
+2026-12-15T05:10:46Z 02 CF-544.nab_r-train-native: PREFLIGHT exit 0 GO at 05:10:46Z; bound 151800 s
+2026-12-15T05:10:51Z IDLE: board free after 5 s
+2026-12-15T05:11:17Z 02 CF-544.nab_r-train-native: 17 RUN END rc=0 [lx 13:11:17] end: TRAPTEST: done seen; 11035 chars 17 READBACK after = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim
+2026-12-15T05:11:17Z 02 CF-544.nab_r-train-native: VOID (no C=ok in the grade (the control)), NO READING
+2026-12-15T05:11:18Z FLASH-BACK: rc=0: FLASH END caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16 READBACK after flash = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypa
+2026-12-15T05:11:18Z FLASH-BACK: 14f2ef81a RESIDENT
+2026-12-15T05:11:18Z TRAIN F SESSION END: board 2, 14f2ef81a resident; no reading: 02-CF-544.nab_r-train-native
+
+== NEGIR (STOP rc=1 at 2026-12-15T05:10:06Z | last: 2026-12-15T05:10:06Z STOP: CF-557.xz_r-train-c1-native: no)
+2026-12-15T05:10:06Z armed dry=1 board 2 vkc arm F (Full on e4040462f; groups xzc1) (PREREG 90012ca7395a; leaves 14f2ef81a); waits for $CAPSTONE_HDD/vkc/dryTRN/pred.done
+2026-12-15T05:10:06Z the previous session ended: ''
+2026-12-15T05:10:06Z STOP: CF-557.xz_r-train-c1-native: no INITRD spec beside the payload; no boot
