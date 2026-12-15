@@ -26,8 +26,8 @@ tests/t3lpf/results-board.txt). Run time only: the Optimized payloads carry no t
 | PHP (repeat) | T3J, 2 (two boots) | 2366.18 | 2409.93 | +1.849 % | IN |
 
 - Every output equal to its twin's, every rc 0, no fault, control ok, in all 16 boots.
-- Within a boot the two runs of a build differ by at most 0.442 % (PHP stock, T3J); a row's two readings differ by at
-  most 0.117 points (mruby, on two boards).
+- The two runs of a build differ by at most 0.442 % (PHP stock, T3J, whose u1 and u2 are in different boots: CPython and
+  PHP split each reading over two boots); a row's two readings differ by at most 0.117 points (mruby, on two boards).
 - Means of the two readings: SQLite +3.56 %, CPython +3.40 %, PostgreSQL +7.74 %, FFmpeg -0.21 %, mruby +3.68 %,
   memcached +0.65 %, PHP +1.89 %. Perl's row is the SPEC port of b5b2-vkc-2026-12-10 (sv-heads against stock,
   perlbench full test, three runs, mean +4.69 %).
