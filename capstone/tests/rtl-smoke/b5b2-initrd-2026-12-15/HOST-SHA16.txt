@@ -9,3 +9,5 @@ a1f0498e18b51242 run-one-j-rt.sh
 d707c8cf4450d37a run-one-j.sh
 fed0540b93cb7fec run_sup_bare-linux6.py
 180360c1550ddf73 test-ir.py
+f6529749458cd7ee ir-twin2.sh
+322ded4f03852551 irprobe-boot.sh

@@ -88,3 +88,25 @@ If 1-6 hold and 7 holds (or is settled by the order check), xz train c1 rides th
 registers those rows in its train PREREG, with run-one-j-rt.sh, LX_INITRD from irkit/c1/IR.txt, and DTB16 467c5c934e1b8d14.
 The compiler lane twins the unsplit 32 MB c1 image (QEMU has no cap). The split c1 image is twinned on the same recipe, and
 its outputs must equal the unsplit twin's.
+
+## Amendment 1 (2026-12-15, 05:45Z, after the twin, before any board boot): the twin holds on the route; two predicted log lines were wrong and are corrected
+
+**Twin reading** (twin/probe-cf-{on,off}.result-lines.txt; ir-twin2.sh, which is ir-twin.sh with the lock taken through
+qemu_lock.py as a snapshot-class session, so the global lock is shared and irtwin.lock is exclusive):
+- **on** (initrdmem=0x98000000,1287680): control rc=7. xz test **PASS**, specdiff 12/12 (B5B2-SPECCHAIN C=ok
+  B5TL1-557.xz_r=PASS done=yes).
+- **off** (the same loader and Image, no initrdmem, so the kernel takes QEMU's own -initrd): control rc=7. xz test **MISS**,
+  specdiff 0/12, and the 12 commands ran in about 40 s against about 460 s with the input present.
+- The negative control fires: the moved input reaches the rootfs only through the second load and `initrdmem`. The xz part of
+  prediction 1 holds, and so does prediction 2.
+
+**Two log-line predictions in prediction 1 were wrong.** Both were taken without checking this kernel's source:
+- "Trying to unpack rootfs image as initramfs" was read 0 times. That text is printed only with CONFIG_BLK_DEV_RAM. These
+  kernels do not set it, so they print "Unpacking initramfs..." instead (init/initramfs.c:705-708 in trapk/fpga-final's
+  linux-6.1). The line was carried over from P1's Addendum 229, whose kernel prints the other branch.
+- "Freeing initrd memory: 1260K" was read as **1256K**. free_initrd_mem rounds the region's end DOWN to a page:
+  0x98000000 + 1,287,680 rounds down to 0x9813a000, which is 1,286,144 B or 1256K. The prediction rounded up.
+
+**Board prediction 5 is corrected accordingly, before the boot.** The console carries "Unpacking initramfs...", followed by
+"Freeing initrd memory: 1256K", and no "Initramfs unpacking failed". Predictions 3, 4, 6 and 7 and the decision rule are
+unchanged.

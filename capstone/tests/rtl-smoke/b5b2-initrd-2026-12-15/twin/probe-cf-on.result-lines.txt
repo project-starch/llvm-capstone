@@ -1,0 +1,15 @@
+# irtwin-probe-cf-on: boot.log result lines (kernel cmdline, initrd lines, control, stage markers, grade)
+[    0.000000] Kernel command line: console=ttyS0 earlycon=sbi rdinit=/init panic=-1 sublet.dom_binfmt=1 initrdmem=0x98000000,1287680
+[    1.156924] Unpacking initramfs...
+[    1.168956] Freeing initrd memory: 1256K
+okTRAPTEST: control smoke.dom rc=7
+TRAPTEST: stage B5TL1-557.xz_r begin
+@@QSTEP-BEGIN B5TL1-557.xz_r
+TRAPTEST: stage B5TL1-557.xz_r bound 7200s
+@@SPEC-STAGE 557.xz_r test arms=capstone-lifetimes commands=12 validations=0
+@@SPEC-DONE 557.xz_r test
+@@QSTEP-END B5TL1-557.xz_r rc=0
+TRAPTEST: stage B5TL1-557.xz_r rc=0
+TRAPTEST: done
+grade: B5B2-SPECCHAIN C=ok B5TL1-557.xz_r=PASS done=yes
+READ 557.xz_r test capstone-lifetimes: 12/12 commands ended, rc!=0: 0, hashes 26, in-band 24, specdiff 12/12 PASS
