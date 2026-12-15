@@ -61,3 +61,127 @@ OUTPUT t3-memcached u2 SAME as the reference (sha d6d520559e856989, 4 graded lin
 CMD t3-memcached u2 rc=0 run 433.54 s
 PAIR t3-memcached run time: stock 433.54 protected 434.47 change +0.215 % (repeat spread stock 0.000 %, protected 0.046 %)
 END ok
+# warm-key.py v1 on mc (above) is unaffected by v1's defect (one stage); v2 on mc:
+t3-memcached w0 3,176,191,026
+t3-memcached u1 3,176,825,035
+t3-memcached p1 3,179,203,968
+t3-memcached p2 3,179,832,036
+t3-memcached u2 3,176,828,513
+windows incl. warm-up 15,888,880,578 image 15,874,457,371 off +0.0909 %
+## ff-on boot.log sha16 15ea3aedf34a1d24
+TABLE sha256 2d19cf5efebfd24fe9589e32d4904558fc874172c0ff984c078c0aa442f351c2 n=78349 lost=0 fw_ok=1 f=1,000,000,004 unit 1/128 fw_fixed 251.0 k_entry 170.0
+CMD t3-ffmpeg u1 rc=5 run 118.73 s ticks 11872 cycles 927,499,999 outside-kernel 891,168,825 program 888,903,171 hpm3 118,719,999,872 K-entries 13,021 MTI 0
+CMD t3-ffmpeg p1 rc=5 run 118.68 s ticks 11867 cycles 927,109,444 outside-kernel 890,902,012 program 888,642,970 hpm3 118,670,008,832 K-entries 12,983 MTI 0
+CMD t3-ffmpeg p2 rc=5 run 118.69 s ticks 11868 cycles 927,187,500 outside-kernel 890,912,494 program 888,648,928 hpm3 118,680,000,000 K-entries 13,009 MTI 0
+CMD t3-ffmpeg u2 rc=5 run 118.72 s ticks 11871 cycles 927,421,874 outside-kernel 891,160,888 program 888,896,800 hpm3 118,709,999,872 K-entries 13,012 MTI 0
+PAIR t3-ffmpeg run time: stock 118.73 protected 118.68 change -0.034 % (repeat spread stock 0.008 %, protected 0.008 %)
+PAIR t3-ffmpeg cycles outside the kernel: stock 891,164,856.50 protected 890,907,253.00 change -0.029 % (repeat spread stock 0.001 %, protected 0.001 %)
+PAIR t3-ffmpeg program instructions: stock 888,899,985.50 protected 888,645,949.00 change -0.029 % (repeat spread stock 0.001 %, protected 0.001 %)
+KEY-MATCH program in every window 3,555,091,869 against the image region 4,437,613,070: -882,521,201 = -19.8873 % (NO MATCH at 0.1 %)
+END
+# warm-key.py v2
+w0 888,904,262
+u1 888,903,171
+p1 888,642,970
+p2 888,648,928
+u2 888,896,800
+windows incl. warm-up 4,443,996,131 image 4,437,613,070 off +0.1438 %
+# T4
+CAPTURE <hdd>/capstone/nested/t3lpf/tktwin/ff-on/boot.log: control ok, done True, watchdog-killed False, faults 0; REF <hdd>/capstone/trapk/run-t3lpf-ff/boot.log
+WARMUP t3-ffmpeg rc=5 run 118.73 s (not counted)
+OUTPUT t3-ffmpeg u1 SAME as the reference (sha 06865ce60d0da2f2, 0 graded lines)
+CMD t3-ffmpeg u1 rc=5 run 118.73 s
+OUTPUT t3-ffmpeg p1 SAME as the reference (sha 06865ce60d0da2f2, 0 graded lines)
+CMD t3-ffmpeg p1 rc=5 run 118.68 s
+OUTPUT t3-ffmpeg p2 SAME as the reference (sha 06865ce60d0da2f2, 0 graded lines)
+CMD t3-ffmpeg p2 rc=5 run 118.69 s
+OUTPUT t3-ffmpeg u2 SAME as the reference (sha 06865ce60d0da2f2, 0 graded lines)
+CMD t3-ffmpeg u2 rc=5 run 118.72 s
+PAIR t3-ffmpeg run time: stock 118.73 protected 118.68 change -0.034 % (repeat spread stock 0.008 %, protected 0.008 %)
+END ok
+## sm-on boot.log sha16 6b851e60384ced14
+TABLE sha256 248b6761087f697b6c765ccd5ae10a33ec76fecabba87ef9e0bd2d4744f9df59 n=330837 lost=0 fw_ok=1 f=1,000,000,001 unit 1/128 fw_fixed 251.0 k_entry 170.0
+CMD t3-sqlite u1 rc=0 run 30.77 s ticks 3076 cycles 240,312,570 outside-kernel 184,545,019 program 181,389,877 hpm3 30,760,008,960 K-entries 18,133 MTI 0
+CMD t3-sqlite p1 rc=0 run 30.96 s ticks 3095 cycles 241,796,875 outside-kernel 185,842,769 program 182,674,229 hpm3 30,950,000,000 K-entries 18,210 MTI 0
+CMD t3-sqlite p2 rc=0 run 30.95 s ticks 3094 cycles 241,718,709 outside-kernel 185,837,782 program 182,671,678 hpm3 30,939,994,752 K-entries 18,196 MTI 0
+CMD t3-sqlite u2 rc=0 run 30.98 s ticks 3097 cycles 241,953,126 outside-kernel 185,211,379 program 182,022,829 hpm3 30,970,000,128 K-entries 18,325 MTI 0
+CMD t3-mruby u1 rc=0 run 570.35 s ticks 57034 cycles 4,455,781,181 outside-kernel 4,324,919,620 program 4,314,561,922 hpm3 570,339,991,168 K-entries 59,527 MTI 0
+CMD t3-mruby p1 rc=0 run 580.02 s ticks 58001 cycles 4,531,328,126 outside-kernel 4,398,318,482 program 4,387,785,914 hpm3 580,010,000,128 K-entries 60,532 MTI 0
+CMD t3-mruby p2 rc=0 run 580.02 s ticks 58001 cycles 4,531,328,195 outside-kernel 4,398,322,246 program 4,387,789,330 hpm3 580,010,008,960 K-entries 60,534 MTI 0
+CMD t3-mruby u2 rc=0 run 570.35 s ticks 57034 cycles 4,455,781,250 outside-kernel 4,324,919,966 program 4,314,561,050 hpm3 570,340,000,000 K-entries 59,534 MTI 0
+PAIR t3-sqlite run time: stock 30.88 protected 30.95 change +0.259 % (repeat spread stock 0.680 %, protected 0.032 %)
+PAIR t3-sqlite cycles outside the kernel: stock 184,878,199.00 protected 185,840,275.50 change +0.520 % (repeat spread stock 0.360 %, protected 0.003 %)
+PAIR t3-sqlite program instructions: stock 181,706,353.00 protected 182,672,953.50 change +0.532 % (repeat spread stock 0.348 %, protected 0.001 %)
+PAIR t3-mruby run time: stock 570.35 protected 580.02 change +1.695 % (repeat spread stock 0.000 %, protected 0.000 %)
+PAIR t3-mruby cycles outside the kernel: stock 4,324,919,793.00 protected 4,398,320,364.00 change +1.697 % (repeat spread stock 0.000 %, protected 0.000 %)
+PAIR t3-mruby program instructions: stock 4,314,561,486.00 protected 4,387,787,622.00 change +1.697 % (repeat spread stock 0.000 %, protected 0.000 %)
+KEY-MATCH program in every window 18,133,456,829 against the image region 22,606,487,560: -4,473,030,731 = -19.7865 % (NO MATCH at 0.1 %)
+END
+# warm-key.py v2
+t3-sqlite w0 181,396,272
+t3-sqlite u1 181,389,877
+t3-sqlite p1 182,674,229
+t3-sqlite p2 182,671,678
+t3-sqlite u2 182,022,829
+t3-mruby w0 4,314,557,399
+t3-mruby u1 4,314,561,922
+t3-mruby p1 4,387,785,914
+t3-mruby p2 4,387,789,330
+t3-mruby u2 4,314,561,050
+windows incl. warm-up 22,629,410,500 image 22,606,487,560 off +0.1014 %
+# warm-key.py v1 (defect: keyed by name) read sm:
+windows incl. warm-up 21,719,255,615 image 22,606,487,560 off -3.9247 %
+# T4
+CAPTURE <hdd>/capstone/nested/t3lpf/tktwin/sm-on/boot.log: control ok, done True, watchdog-killed False, faults 0; REF <hdd>/capstone/trapk/run-t3lpf-sm/boot.log
+WARMUP t3-sqlite rc=0 run 30.78 s (not counted)
+WARMUP t3-mruby rc=0 run 570.35 s (not counted)
+OUTPUT t3-mruby u1 SAME as the reference (sha cfd73bb1de97514b, 0 graded lines)
+CMD t3-mruby u1 rc=0 run 570.35 s
+OUTPUT t3-mruby p1 SAME as the reference (sha cfd73bb1de97514b, 0 graded lines)
+CMD t3-mruby p1 rc=0 run 580.02 s
+OUTPUT t3-mruby p2 SAME as the reference (sha cfd73bb1de97514b, 0 graded lines)
+CMD t3-mruby p2 rc=0 run 580.02 s
+OUTPUT t3-mruby u2 SAME as the reference (sha cfd73bb1de97514b, 0 graded lines)
+CMD t3-mruby u2 rc=0 run 570.35 s
+PAIR t3-mruby run time: stock 570.35 protected 580.02 change +1.695 % (repeat spread stock 0.000 %, protected 0.000 %)
+OUTPUT t3-sqlite u1 SAME as the reference (sha f4b90a561ad76fe2, 32 graded lines)
+CMD t3-sqlite u1 rc=0 run 30.77 s
+OUTPUT t3-sqlite p1 SAME as the reference (sha 759a20edec31ebcc, 32 graded lines)
+CMD t3-sqlite p1 rc=0 run 30.96 s
+OUTPUT t3-sqlite p2 SAME as the reference (sha 31a0a7b1204f5e4b, 32 graded lines)
+CMD t3-sqlite p2 rc=0 run 30.95 s
+OUTPUT t3-sqlite u2 SAME as the reference (sha 0b33173a6a40c1d2, 32 graded lines)
+CMD t3-sqlite u2 rc=0 run 30.98 s
+PAIR t3-sqlite run time: stock 30.88 protected 30.95 change +0.259 % (repeat spread stock 0.680 %, protected 0.032 %)
+END ok
+## pg-on boot.log sha16 1fec9f4265588c30
+TABLE sha256 5a9fb35b88cee8c1e5435c1280949adb3b05c5cd7f1a48d7d35396a2a265cf0f n=347054 lost=0 fw_ok=1 f=1,000,000,001 unit 1/128 fw_fixed 251.0 k_entry 170.0
+CMD t3-postgres u1 rc=0 run 433.68 s ticks 43355 cycles 3,388,046,875 outside-kernel 2,715,892,795 program 2,693,707,795 hpm3 433,670,000,000 K-entries 127,500 MTI 0
+CMD t3-postgres p1 rc=0 run 448.77 s ticks 44865 cycles 3,505,937,500 outside-kernel 2,827,692,163 program 2,805,129,757 hpm3 448,760,000,000 K-entries 129,669 MTI 0
+CMD t3-postgres p2 rc=0 run 449.00 s ticks 44887 cycles 3,507,734,375 outside-kernel 2,828,587,124 program 2,805,984,524 hpm3 448,990,000,000 K-entries 129,900 MTI 0
+CMD t3-postgres u2 rc=0 run 433.48 s ticks 43338 cycles 3,386,484,375 outside-kernel 2,716,041,818 program 2,693,893,184 hpm3 433,470,000,000 K-entries 127,291 MTI 0
+PAIR t3-postgres run time: stock 433.58 protected 448.88 change +3.530 % (repeat spread stock 0.046 %, protected 0.051 %)
+PAIR t3-postgres cycles outside the kernel: stock 2,715,967,306.50 protected 2,828,139,643.50 change +4.130 % (repeat spread stock 0.005 %, protected 0.032 %)
+PAIR t3-postgres program instructions: stock 2,693,800,489.50 protected 2,805,557,140.50 change +4.149 % (repeat spread stock 0.007 %, protected 0.030 %)
+KEY-MATCH program in every window 10,998,715,260 against the image region 13,677,020,589: -2,678,305,329 = -19.5825 % (NO MATCH at 0.1 %)
+END
+# warm-key.py v2
+w0 2,693,901,993
+u1 2,693,707,795
+p1 2,805,129,757
+p2 2,805,984,524
+u2 2,693,893,184
+windows incl. warm-up 13,692,617,253 image 13,677,020,589 off +0.1140 %
+# T4
+CAPTURE <hdd>/capstone/nested/t3lpf/tktwin/pg-on/boot.log: control ok, done True, watchdog-killed False, faults 0; REF <hdd>/capstone/trapk/run-t3lpf-pg/boot.log
+WARMUP t3-postgres rc=0 run 433.61 s (not counted)
+OUTPUT t3-postgres u1 SAME as the reference (sha 7e0a262e3373d86f, 12 graded lines)
+CMD t3-postgres u1 rc=0 run 433.68 s
+OUTPUT t3-postgres p1 SAME as the reference (sha 7e0a262e3373d86f, 12 graded lines)
+CMD t3-postgres p1 rc=0 run 448.77 s
+OUTPUT t3-postgres p2 SAME as the reference (sha 7e0a262e3373d86f, 12 graded lines)
+CMD t3-postgres p2 rc=0 run 449.00 s
+OUTPUT t3-postgres u2 SAME as the reference (sha 7e0a262e3373d86f, 12 graded lines)
+CMD t3-postgres u2 rc=0 run 433.48 s
+PAIR t3-postgres run time: stock 433.58 protected 448.88 change +3.530 % (repeat spread stock 0.046 %, protected 0.051 %)
+END ok

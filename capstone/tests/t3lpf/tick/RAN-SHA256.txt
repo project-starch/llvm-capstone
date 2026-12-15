@@ -3,4 +3,5 @@ afb1a6c2ef91992a68b555a87a633c3575a17f59db63f4785343049f0c2ceb7c  <hdd>/capstone
 e3f1cff0bb39aca1f799f4497a17eb59df1972fb95a1378da86c6836a7a96c00  <hdd>/capstone/nested/t3lpf/build-tick-payloads.sh
 921bc37991173f75adb1d2c54f78e8e9dec7926fa2ee89131ba9c9947bfbbf09  <hdd>/capstone/nested/t3lpf/tick-twin.sh
 e72d40eb44ffc4be49d9aab0678607a496ddea67a5049430bf7ec9c2636f53e6  <hdd>/capstone/nested/t3lpf/tickc/apply-ticklog.py
-a250e56e5b1b751e5db6e20091e324326d4a9e364c06190032ae10a6e4c09d09  <hdd>/capstone/nested/t3lpf/warm-key.py
+a250e56e5b1b751e5db6e20091e324326d4a9e364c06190032ae10a6e4c09d09  <hdd>/capstone/nested/t3lpf/attic/warm-key.v1.py   (v1: windows keyed by name; superseded)
+0eafd021728a75592104156c24618f2782fb5e8df20c52b1287df05e725c3046  <hdd>/capstone/nested/t3lpf/warm-key.py   (v2: keyed by stage and name)

@@ -12754,3 +12754,46 @@ pair's change is mean(p1, p2) / mean(u1, u2) − 1, at N=1 per pair. Program ins
 from here on is `warm-key.py` ≤ 0.1 %: t3-read.py's windows plus the warm-up window, against the plugin's image region.
 t3-read.py stays pinned and unchanged. The board's part 2 is unaffected, because the board has no plugin. Part 1 is
 read as passed on T2-T4 with T1 amended. The failure as written stays recorded here.
+
+### Twins ff, sm and pg with Sstc on: T2-T4 hold; T1 under Amendment 1 reads above 0.1 % on all three, inside Line B's recorded band; and an instrument correction (2026-12-15 13:02-13:37 +08; `tests/t3lpf/tick/results-twin.txt`)
+
+- **Outputs and timer path.** Every output is SAME as the t3lpf twin, with rc as there (4, 8 and 4 commands). The
+  M-path MTI from U is 0 in every command.
+- **Pairs (twin, N=1).**
+
+  | row | cycles outside the kernel | program instructions |
+  |---|---:|---:|
+  | FFmpeg | -0.029 % | -0.029 % |
+  | SQLite | +0.520 % | +0.532 % |
+  | mruby | +1.697 % | +1.697 % |
+  | PostgreSQL | +4.130 % | +4.149 % |
+
+  SQLite's stock repeat spread is 0.36 %, inside Line B's 0.49 % maximum.
+- **T1, `warm-key.py` (v2) ≤ 0.1 %:**
+
+  | twin | reading | at 0.1 % |
+  |---|---:|---|
+  | mc | +0.091 % | match |
+  | sm | +0.101 % | NO MATCH |
+  | pg | +0.114 % | NO MATCH |
+  | ff | +0.144 % | NO MATCH |
+
+  - **The 0.1 % was borrowed without reading its record.** Line B's own KEY-MATCH lines on clean twins
+    (`tests/table3-twin/results-v1.txt`, `results-v2.txt`, `results-c4.txt`, `results-pl1.txt`) read +0.073 to +0.145 %.
+    Five of them are above 0.1 % (+0.1238, +0.1427, +0.1452, and c4a/c4b at +0.1454/+0.1453 %), and none was treated
+    as a stop.
+  - These three readings have the same sign and lie in the same band. Under Sstc as under the SBI timer, the window sum
+    exceeds the image region by about 0.1 %. Its cause is not attributed here.
+  - **The threshold is not moved a second time on these readings.** Part 1 stands as: T2-T4 held, T1 above 0.1 % but
+    inside Line B's recorded band.
+  - Any Amendment 2 would cite its band from Line B's lines above and be agreed with the runtime lane, which owns the
+    tick-log kit, before the PHP and CPython twins are read. No board slot is asked for until then.
+- **Instrument correction, warm-key.py v1 → v2.**
+  - v1 keyed windows by command name, so a two-stage boot kept one stage's windows and one warm-up. sm read -3.925 %
+    from that.
+  - v2 keys by stage and name; mc's reading, a single stage, is unchanged.
+  - v1 is kept in the attic, and RAN-SHA256.txt lists both.
+  - Amendment 1's "t3-read.py's own window and formula, unchanged" holds for v2. v1 dropped windows; it did not change
+    the formula.
+- **Lesson (this lane).** Twice today a criterion was carried over without reading its own prior record: T1's warm-up,
+  then its 0.1 % band. Before pinning a threshold taken from earlier work, read that work's committed readings of it.
