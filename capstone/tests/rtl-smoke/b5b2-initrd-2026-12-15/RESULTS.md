@@ -66,3 +66,18 @@ and "Freeing initrd memory: 15328K".
 - tools/ir-twin-plain.sh is the Plain twin. It uses qemu-crv with `-cpu rv64,sstc=false`, fw-n, the PLM Image, and the
   same loader at 0x98000000, under the same lock as ir-twin2.sh.
 - The runtime lane said the c1 rows are registered once the CF, CS and PLM split twins pass. All three have now passed.
+
+## The unsplit comparison that PREREG "What follows" asks for: the outputs are equal
+
+The compiler lane twinned the unsplit 32 MB c1 payloads, with the input built into the firmware's initramfs and no second
+load. Both twins used the same recipe (962M, fw-y) with its memory probe. Read here from lpftrain/twin/lpt-{CF,CS}-557.xz_r-train-c1-native.grade:
+
+| arm | unsplit payload | grade | `.out` / `.err` | @@MEM-PEAK used_peak_kB / VmHWM_kB |
+|---|---|---|---|---|
+| CF | 4d93087ec4256f8e | PASS, specdiff 1/1 | dba4e005f24ed4cc / 059a6ddd3273530c | 680,360 / 627,808 |
+| CS | 89f0039f02c6e6f4 | PASS, specdiff 1/1 | dba4e005f24ed4cc / 059a6ddd3273530c | 680,600 / 627,808 |
+
+- Both unsplit twins' outputs equal the three split twins' byte for byte.
+- In each, the guest's IMG_2560.cr2.xz hashed to 6e17c28f9efe39ec.
+- The probed run times, 1,226.9 s and 1,305.5 s, are not compared: the probe costs about 65 % of twin wall time.
+- The peak of about 680 MB fits the 962M twin, which is the board's memory size.
