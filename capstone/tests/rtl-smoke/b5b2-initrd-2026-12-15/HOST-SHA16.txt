@@ -1,0 +1,11 @@
+1b3dbafdac77d3f6 fake2-fpga_console.py
+4c2922d4ae36ba11 ir-gate.py
+014094b9e3a0e1ef ir-twin.sh
+c2443cf966979f47 mk-ir-split.py
+9118ad5c1c2005f2 mk-lx6.py
+99131314e9a9739c mk-roj.py
+81746ccacc5c74a9 qemu-ir.sh
+a1f0498e18b51242 run-one-j-rt.sh
+d707c8cf4450d37a run-one-j.sh
+fed0540b93cb7fec run_sup_bare-linux6.py
+180360c1550ddf73 test-ir.py

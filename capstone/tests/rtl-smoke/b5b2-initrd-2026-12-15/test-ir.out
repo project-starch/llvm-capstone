@@ -1,0 +1,22 @@
+PASS no initrd: rc 0 and the same console sequence as linux5
+PASS initrd exact: rc 0; upload, firmware load, initrd load at 0x98000000 (timeout 60 + size/100 KiB), then set $pc and continue
+PASS host refusal, wrong sha: rc 1, HARD STOP, no console use
+PASS host refusal, DTB size differs: rc 1, HARD STOP, no console use
+PASS host refusal, DTB address differs: rc 1, HARD STOP, no console use
+PASS host refusal, DTB names initrdmem, no LX_INITRD: rc 1, HARD STOP, no console use
+PASS host refusal, missing initrd file: rc 1, HARD STOP, no console use
+PASS host refusal, two device trees: rc 1, HARD STOP, no console use
+PASS host refusal, malformed LX_INITRD: rc 1, HARD STOP, no console use
+PASS board refusal, short count: rc 1, no continue, power off, unlock
+PASS board refusal, wrong address: rc 1, no continue, power off, unlock
+PASS board refusal, no bytes-written line: rc 1, no continue, power off, unlock
+PASS board refusal, initrd upload fails: rc 1, no continue, power off, unlock
+PASS ir-gate pass: rc 0
+PASS ir-gate no initrd, none named: rc 0
+PASS ir-gate wrong sha: rc 1
+PASS ir-gate size differs: rc 1
+PASS ir-gate named, not given: rc 1
+PASS ir-gate two trees: rc 1
+PASS ir-gate missing: rc 1
+PASS ir-gate given, none named: rc 1
+== ALL PASS
