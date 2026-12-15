@@ -12725,3 +12725,32 @@ pair's change is mean(p1, p2) / mean(u1, u2) − 1, at N=1 per pair. Program ins
   at a time.
 - Board: eight boots, about 8.6 board-hours, about 3.5 h over three boards. Boards come after the SPEC train campaign,
   when the runtime lane allocates them.
+
+### Result, part 1: the twin control pair. T2, T3 and T4 hold; T1 as written failed, because it left out the warm-up (memcached, sstc on and off, 2026-12-15 12:58-13:01 +08; `tests/t3lpf/tick/results-twin.txt`)
+
+| criterion | registered | mc-on | mc-off | |
+|---|---|---|---|---|
+| T1 KEY-MATCH | ≤ 0.1 % | -19.917 % | -19.917 % | **failed as written** |
+| T2 program instructions, on against off | within 0.1 % per command | -0.0004 to -0.0006 % | | held |
+| T3 M-path MTI from U, share of ticks | ≥ 90 % off, ≤ 1 % on | 0 in every command | 97.6-97.8 % | held |
+| T4 outputs against the t3lpf twin | SAME | 4/4 SAME, rc as there | 4/4 SAME | held |
+
+- **T1's failure is in my criterion, not in the accounting.** The plugin counts every image-region instruction in the
+  boot. That includes the discarded warm-up command (T3_WARMUP=1, `@@T3-WARMUP-END w0`), which runs memcached's stock
+  arm once more. `t3-read.py` sums only the four `@@SPEC-END` windows. The gap, 3.16 G, is one memcached command.
+  - **Checked:** `warm-key.py` applies t3-read.py's own window and program formula, unchanged, to the four windows and the
+    warm-up's. The sum is +0.0909 % (on) and +0.0915 % (off) of the image region.
+  - Line B's tick twins before Amendment 4 had no warm-up, which is why the criterion fitted there. The wq1 twin's
+    committed result lines carry no KEY-MATCH line.
+  - The gate itself was shown to fire: it read NO MATCH on a 20 % gap.
+- **Read together**, T2 and T3 show what part 1 was for:
+  - Under Sstc, the M path carries no timer interrupt from U (0 against about 42,400 per command under the SBI timer).
+  - Program instructions are unchanged to 6 parts per million, so the kernel's share is accounted for the same way on
+    both timer paths.
+  - Cycles outside the kernel fall 0.44 % under Sstc (3,188.3 M against 3,202.4 M on u1). That is the SBI timer's M
+    round trips leaving the program's side of the ledger.
+
+**Amendment 1 (written 2026-12-15 13:10 +08, before any of the other seven twins was read).** T1 for every tick twin
+from here on is `warm-key.py` ≤ 0.1 %: t3-read.py's windows plus the warm-up window, against the plugin's image region.
+t3-read.py stays pinned and unchanged. The board's part 2 is unaffected, because the board has no plugin. Part 1 is
+read as passed on T2-T4 with T1 amended. The failure as written stays recorded here.

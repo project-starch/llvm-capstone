@@ -1,0 +1,63 @@
+# Tick-log twins (nested lane, 2026-12-15), read with t3-read.py aace56c9 (--icount-shift 7 --opcount), warm-key.py, and t3-read-rt.py (T4: outputs against the t3lpf twin)
+## mc-on boot.log sha16 0639e120177941e9
+TABLE sha256 9eebd68e622bbacd843b507845dd3bd51ef86d7de364db65aca199d47782d252 n=220831 lost=0 fw_ok=1 f=1,000,000,001 unit 1/128 fw_fixed 251.0 k_entry 170.0
+CMD t3-memcached u1 rc=0 run 428.91 s ticks 42855 cycles 3,350,781,250 outside-kernel 3,188,289,373 program 3,176,825,035 hpm3 428,900,000,000 K-entries 65,887 MTI 0
+CMD t3-memcached p1 rc=0 run 429.73 s ticks 42934 cycles 3,357,187,500 outside-kernel 3,190,919,040 program 3,179,203,968 hpm3 429,720,000,000 K-entries 67,328 MTI 0
+CMD t3-memcached p2 rc=0 run 429.93 s ticks 42954 cycles 3,358,748,415 outside-kernel 3,191,576,688 program 3,179,832,036 hpm3 429,919,797,120 K-entries 67,498 MTI 0
+CMD t3-memcached u2 rc=0 run 428.91 s ticks 42858 cycles 3,350,781,250 outside-kernel 3,188,290,415 program 3,176,828,513 hpm3 428,900,000,000 K-entries 65,873 MTI 0
+PAIR t3-memcached run time: stock 428.91 protected 429.83 change +0.214 % (repeat spread stock 0.000 %, protected 0.047 %)
+PAIR t3-memcached cycles outside the kernel: stock 3,188,289,894.00 protected 3,191,247,864.00 change +0.093 % (repeat spread stock 0.000 %, protected 0.021 %)
+PAIR t3-memcached program instructions: stock 3,176,826,774.00 protected 3,179,518,002.00 change +0.085 % (repeat spread stock 0.000 %, protected 0.020 %)
+KEY-MATCH program in every window 12,712,689,552 against the image region 15,874,457,371: -3,161,767,819 = -19.9173 % (NO MATCH at 0.1 %)
+END
+# warm-key.py
+w0 3,176,191,026
+u1 3,176,825,035
+p1 3,179,203,968
+p2 3,179,832,036
+u2 3,176,828,513
+windows incl. warm-up 15,888,880,578 image 15,874,457,371 off +0.0909 %
+# T4
+CAPTURE <hdd>/capstone/nested/t3lpf/tktwin/mc-on/boot.log: control ok, done True, watchdog-killed False, faults 0; REF <hdd>/capstone/trapk/run-t3lpf-mc/boot.log
+WARMUP t3-memcached rc=0 run 428.70 s (not counted)
+OUTPUT t3-memcached u1 SAME as the reference (sha d6d520559e856989, 4 graded lines)
+CMD t3-memcached u1 rc=0 run 428.91 s
+OUTPUT t3-memcached p1 SAME as the reference (sha 6832fbebea12e7b3, 4 graded lines)
+CMD t3-memcached p1 rc=0 run 429.73 s
+OUTPUT t3-memcached p2 SAME as the reference (sha 6832fbebea12e7b3, 4 graded lines)
+CMD t3-memcached p2 rc=0 run 429.93 s
+OUTPUT t3-memcached u2 SAME as the reference (sha d6d520559e856989, 4 graded lines)
+CMD t3-memcached u2 rc=0 run 428.91 s
+PAIR t3-memcached run time: stock 428.91 protected 429.83 change +0.214 % (repeat spread stock 0.000 %, protected 0.047 %)
+END ok
+## mc-off boot.log sha16 97ba9fa955d7335f
+TABLE sha256 a9342a11d64084a5e27a10226db7cc1cd510254772ab4697d0f35efdc2eadebb n=223197 lost=0 fw_ok=1 f=1,000,000,001 unit 1/128 fw_fixed 251.0 k_entry 170.0
+CMD t3-memcached u1 rc=0 run 433.54 s ticks 43317 cycles 3,386,953,125 outside-kernel 3,202,441,271 program 3,176,838,443 hpm3 433,530,000,000 K-entries 66,331 MTI 42,355
+CMD t3-memcached p1 rc=0 run 434.37 s ticks 43397 cycles 3,393,437,413 outside-kernel 3,205,086,175 program 3,179,221,854 hpm3 434,359,988,864 K-entries 67,796 MTI 42,372
+CMD t3-memcached p2 rc=0 run 434.57 s ticks 43420 cycles 3,395,000,000 outside-kernel 3,205,754,113 program 3,179,850,881 hpm3 434,560,000,000 K-entries 67,968 MTI 42,400
+CMD t3-memcached u2 rc=0 run 433.54 s ticks 43320 cycles 3,386,953,124 outside-kernel 3,202,445,197 program 3,176,845,872 hpm3 433,529,999,872 K-entries 66,336 MTI 42,339
+PAIR t3-memcached run time: stock 433.54 protected 434.47 change +0.215 % (repeat spread stock 0.000 %, protected 0.046 %)
+PAIR t3-memcached cycles outside the kernel: stock 3,202,443,234.00 protected 3,205,420,144.00 change +0.093 % (repeat spread stock 0.000 %, protected 0.021 %)
+PAIR t3-memcached program instructions: stock 3,176,842,157.50 protected 3,179,536,367.50 change +0.085 % (repeat spread stock 0.000 %, protected 0.020 %)
+KEY-MATCH program in every window 12,712,757,050 against the image region 15,874,457,371: -3,161,700,321 = -19.9169 % (NO MATCH at 0.1 %)
+END
+# warm-key.py
+w0 3,176,223,206
+u1 3,176,838,443
+p1 3,179,221,854
+p2 3,179,850,881
+u2 3,176,845,872
+windows incl. warm-up 15,888,980,256 image 15,874,457,371 off +0.0915 %
+# T4
+CAPTURE <hdd>/capstone/nested/t3lpf/tktwin/mc-off/boot.log: control ok, done True, watchdog-killed False, faults 0; REF <hdd>/capstone/trapk/run-t3lpf-mc/boot.log
+WARMUP t3-memcached rc=0 run 433.34 s (not counted)
+OUTPUT t3-memcached u1 SAME as the reference (sha d6d520559e856989, 4 graded lines)
+CMD t3-memcached u1 rc=0 run 433.54 s
+OUTPUT t3-memcached p1 SAME as the reference (sha 6832fbebea12e7b3, 4 graded lines)
+CMD t3-memcached p1 rc=0 run 434.37 s
+OUTPUT t3-memcached p2 SAME as the reference (sha 6832fbebea12e7b3, 4 graded lines)
+CMD t3-memcached p2 rc=0 run 434.57 s
+OUTPUT t3-memcached u2 SAME as the reference (sha d6d520559e856989, 4 graded lines)
+CMD t3-memcached u2 rc=0 run 433.54 s
+PAIR t3-memcached run time: stock 433.54 protected 434.47 change +0.215 % (repeat spread stock 0.000 %, protected 0.046 %)
+END ok
