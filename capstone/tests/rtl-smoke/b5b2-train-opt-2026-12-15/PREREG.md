@@ -80,3 +80,15 @@ before its boots; edu lane requests take a board first (the lead), so a session 
   1.131, nab 1.036 / 1.035, xz 1.029 / 1.029); Full/+Spatial in [0.99, 1.05] on every stage; every output PASS; no fault.
   A ratio outside its band is checked (outputs, kernel time, peak memory against the twin) before it is reported.
 - **Not established by this kit:** N > 1 (unless amended); anything about the own-allocator ports on train.
+
+## Amendment 1 (runtime lane, 2026-12-15, before its boots): lbm on all three arms, one board each
+
+lbm's twin ran to rc 0 with its output PASS and no OOM line on every arm, each on the payload registered above (the
+console's "bound 70000s" names the rebuilt overlay): CF trapk/run-lpt-CF-519.lbm_r-train-native (regraded by this lane),
+CS trapk/run-lpt-CS-519.lbm_r-train-native, PLM plaintrain/twin/PLM-519.lbm_r-train-native (graded by this lane, PASS).
+Sessions (orch-train.sh, chain run-one-j-rt.sh a1f0498e18b51242, group lbm):
+- TF-lbm: board 2, Full on vc4k (resident since 05:43Z), fallback 14f2ef81a;
+- TP-lbm: board 3, Plain on nb-plain 02aef4d75, fallback 8db8f9cda;
+- TS-lbm: board 1, +Spatial on nb-spatial 282cbfa6b, fallback b42c8c644 (board 1 takes the shortest rows, for the edu lane).
+Prediction: rc 0, PASS on every arm; Full/Plain and +Spatial/Plain in [0.93, 1.13] (test 1.031 ± 0.10); Full/+Spatial in
+[0.99, 1.05]. A pair read on different boards is compared with the test campaign's board spread (≤ 0.10 %).
