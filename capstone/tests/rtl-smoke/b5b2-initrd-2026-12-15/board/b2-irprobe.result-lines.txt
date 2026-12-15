@@ -1,0 +1,45 @@
+# b2-irprobe-20261215T0546: result lines (driver run.log, chain.log, console, grade, per-command seconds)
+[lx 13:45:55] image fw_payload.bin sha256 0f1ff61261b4f06d (17467912 bytes) -> store name lx-0f1ff61261b4.bin
+[lx 13:45:55] initrd initrd.cpio sha256 4b466d837fb9f857 (1287680 bytes) -> store name ir-4b466d837fb9.bin, load at 0x98000000; the DTB's initrdmem matches
+[lx 13:46:02] upload complete (6 s)
+[lx 13:46:02] upload ir-4b466d837fb9.bin complete (0 s)
+[lx 13:46:52] load_image at 0x80000000
+[lx 13:49:20] load complete (149 s)
+[lx 13:49:31] initrd load complete (11 s): 1287680 bytes written at address 0x98000000
+[lx 15:06:41] end: TRAPTEST: done seen; 26582 chars
+LX 2026-12-15 05:45:53 START dry=0 board 2 image 0f1ff61261b4f06d
+LX 2026-12-15 05:45:53 PREFLIGHT exit 0 GO (irkit/probe-xz/preflight.txt)
+LX 2026-12-15 05:45:54 IR-GATE PASS: initrd initrd.cpio sha256 4b466d837fb9f857, 1287680 B at 0x98000000, equal to the DTB initrdmem
+LX 2026-12-15 05:45:55 BOOKED 2420
+LX 2026-12-15 05:45:55 READBACK before = ..._e4040462f.bit rc=3
+LX 2026-12-15 07:06:42 RUN END rc=0 [lx 15:06:41] end: TRAPTEST: done seen; 26582 chars
+LX 2026-12-15 07:06:43 READBACK after = ..._e4040462f.bit rc=3 (0: name and sha256 match; 3: name matches, the console exposes no sha256)
+LX 2026-12-15 07:06:44 GRADE rc=0 B5B2-SPECCHAIN C=ok B5TL1-557.xz_r=PASS done=yes
+LX 2026-12-15 07:06:44 UNBOOKED 2420
+[    0.000000] Kernel command line: earlycon console=ttyS0,57600 rdinit=/init sublet.dom_binfmt=1 initrdmem=0x98000000,1287680
+[   20.208257] Unpacking initramfs...
+[   20.537128] Freeing initrd memory: 1256K
+okTRAPTEST: control smoke.dom rc=7
+TRAPTEST: stage B5TL1-557.xz_r begin
+@@QSTEP-BEGIN B5TL1-557.xz_r
+TRAPTEST: stage B5TL1-557.xz_r bound 7200s
+@@SPEC-STAGE 557.xz_r test arms=capstone-lifetimes commands=12 validations=0
+@@SPEC-END 0 run capstone-lifetimes 0 rc=0 up0=28.81 up1=324.06 sys=0,0,0 nbench=0  :: 
+@@SPEC-END 1 run capstone-lifetimes 1 rc=0 up0=329.49 up1=632.27 sys=0,0,0 nbench=0  :: 
+@@SPEC-END 2 run capstone-lifetimes 2 rc=0 up0=637.72 up1=958.26 sys=0,0,0 nbench=0  :: 
+@@SPEC-END 3 run capstone-lifetimes 3 rc=0 up0=963.70 up1=1793.76 sys=0,0,0 nbench=0  :: 
+@@SPEC-END 4 run capstone-lifetimes 4 rc=0 up0=1799.19 up1=2252.83 sys=0,0,0 nbench=0  :: 
+@@SPEC-END 5 run capstone-lifetimes 5 rc=0 up0=2258.28 up1=3166.36 sys=0,0,0 nbench=0  :: 
+@@SPEC-END 6 run capstone-lifetimes 6 rc=0 up0=3171.81 up1=3362.15 sys=0,0,0 nbench=0  :: 
+@@SPEC-END 7 run capstone-lifetimes 7 rc=0 up0=3367.59 up1=3561.24 sys=0,0,0 nbench=0  :: 
+@@SPEC-END 8 run capstone-lifetimes 8 rc=0 up0=3566.67 up1=3761.63 sys=0,0,0 nbench=0  :: 
+@@SPEC-END 9 run capstone-lifetimes 9 rc=0 up0=3767.09 up1=4041.86 sys=0,0,0 nbench=0  :: 
+@@SPEC-END 10 run capstone-lifetimes 10 rc=0 up0=4047.31 up1=4270.27 sys=0,0,0 nbench=0  :: 
+@@SPEC-END 11 run capstone-lifetimes 11 rc=0 up0=4275.73 up1=4560.84 sys=0,0,0 nbench=0  :: 
+@@SPEC-DONE 557.xz_r test
+@@QSTEP-END B5TL1-557.xz_r rc=0
+TRAPTEST: stage B5TL1-557.xz_r rc=0
+TRAPTEST: done
+READ 557.xz_r test capstone-lifetimes: 12/12 commands ended, rc!=0: 0, hashes 26, in-band 24, specdiff 12/12 PASS
+seconds: 295.25 302.78 320.54 830.06 453.64 908.08 190.34 193.65 194.96 274.77 222.96 285.11
+sum: 4472.14 s over 12 commands

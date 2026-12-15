@@ -1,0 +1,46 @@
+# b5b2-initrd-2026-12-15: RESULTS. The external-initrd route holds on silicon (xz test AS PREDICTED, 4,472.14 s in band)
+
+Board lane, 2026-12-15. PREREG 888427e74bed, Amendment 1 26283a6dbdd0 (both on board/b5b2-initrd).
+
+## Board probe (board 2, vc4k e4040462f, booking 2420, 05:45:55-07:06:44Z; board/b2-irprobe.result-lines.txt)
+
+| # | prediction | reading | |
+|---|---|---|---|
+| 3 | "1287680 bytes written at address 0x98000000"; the seal read back before and after | exactly that line (initrd load 11 s, after the firmware's 149 s); READBACK before and after name ..._e4040462f.bit (rc 3: name matches, the console exposes no sha256) | HOLDS |
+| 4 | shell and control | `TRAPTEST: control smoke.dom rc=7`, C=ok | HOLDS |
+| 5 (Amendment 1) | "Unpacking initramfs...", "Freeing initrd memory: 1256K", no "Initramfs unpacking failed" | exactly those lines, at 20.21 s and 20.54 s | HOLDS |
+| 6 | xz test PASS | B5TL1-557.xz_r=PASS, specdiff 12/12, rc!=0: 0 | HOLDS |
+| 7 | sum of the 12 commands in [4,469.2, 4,480.5] s | **4,472.14 s**, which is -0.062 % from the three Full vc4k readings' mean (4,474.91) | HOLDS |
+
+The order caveat (xz first here, third in g1b) is not needed: the reading lies inside the range of the three g1b readings.
+The input that was delivered by the second load gives the same result in the same time as the input that was built into
+the firmware.
+
+## Twins
+
+- The probe twin, with the negative control (Amendment 1), is in twin/probe-cf-{on,off}.result-lines.txt.
+  - With initrdmem: xz test PASS, specdiff 12/12.
+  - Without initrdmem: 0/12 PASS.
+- **xz train c1, split, CF** (twin/c1-cf-on.result-lines.txt):
+  - Image 83f410da45da04e1, initrd 78ad2a9cb82615c0 with initrdmem=0x98000000,15698944.
+  - The kernel printed "Unpacking initramfs..." and "Freeing initrd memory: 15328K". The control returned 7.
+  - Command 0 ended with rc=0 in 583.9 s, and specdiff read 1/1 PASS (graded with SPEC_STAGE_ROOT=trainlb/stage-root, as
+    the compiler lane grades its train twins).
+  - The input that the guest hashed, IMG_2560.cr2.xz, matches the source file's sha256, 6e17c28f9efe39ec....
+  - The output hashes, `.out` dba4e005f24ed4cc and `.err` 059a6ddd3273530c, are for comparison with the compiler lane's
+    unsplit c1 replays.
+
+## Correction to Amendment 1's header
+
+Its time reads 05:45Z. The commit was made and pushed at 05:41Z (26283a6dbdd0); 05:45Z was a time written ahead. The
+order it claims still holds: the amendment came after the twin and before the board boot, which was armed at 05:45:53Z.
+
+## For the train rows
+
+- Chain: run-one-j-rt.sh a1f0498e18b51242, with LX_INITRD read from the INITRD file beside each split payload.
+- xz c1 artifacts:
+  - CF 880c40cfb02a9b65 and CS 89066585e83521cf;
+  - DTB16 467c5c934e1b8d14;
+  - initrd 78ad2a9cb82615c0, 15,698,944 B.
+- The c1 initrd is 12x the probe's. At the measured rate (1,287,680 B in 11 s) its load takes about 2-2.5 min, within
+  linux6's timeout of 60 s + size / 100 KiB (about 213 s).

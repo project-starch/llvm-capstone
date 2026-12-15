@@ -1,0 +1,21 @@
+# irtwin-c1-cf-on: split xz train c1, CF Image 83f410da45da04e1, initrd 78ad2a9cb82615c0 (initrdmem=0x98000000,15698944): result lines
+[    0.000000] Kernel command line: console=ttyS0 earlycon=sbi rdinit=/init panic=-1 sublet.dom_binfmt=1 initrdmem=0x98000000,15698944
+[    0.797502] Unpacking initramfs...
+[    0.891337] Freeing initrd memory: 15328K
+okTRAPTEST: control smoke.dom rc=7
+TRAPTEST: stage B5TL1-557.xz_r-train-c1-native begin
+@@QSTEP-BEGIN B5TL1-557.xz_r-train-c1-native
+TRAPTEST: stage B5TL1-557.xz_r-train-c1-native bound 30000s
+@@SPEC-STAGE 557.xz_r train arms=capstone-lifetimes commands=1 validations=0
+@@SPEC-END 0 run capstone-lifetimes 0 rc=0 up0=1.51 up1=585.38 sys=0,0,0 nbench=0  :: 
+059a6ddd3273530c8f92fe535318bc528ae9dc800336d80e879660794ea9c443  ./IMG_2560.cr2-40-4.err
+dba4e005f24ed4cc7012f44074d3ec4e10a7a5f4b939f3b21aa786c3179bcbed  ./IMG_2560.cr2-40-4.out
+6e17c28f9efe39ecb29f177999c2af33888e60567c51686878a75de429404868  ./IMG_2560.cr2.xz
+f00c23e127f192ecf1891c1626fe10368e99ce1af6879e4b691c7cf762432376  ./control
+@@SPEC-DONE 557.xz_r train
+@@QSTEP-END B5TL1-557.xz_r-train-c1-native rc=0
+TRAPTEST: stage B5TL1-557.xz_r-train-c1-native rc=0
+TRAPTEST: done
+grade (SPEC_STAGE_ROOT=trainlb/stage-root): B5B2-SPECCHAIN C=ok B5TL1-557.xz_r-train-c1-native=PASS done=yes
+READ 557.xz_r train capstone-lifetimes: 1/1 commands ended, rc!=0: 0, hashes 4, in-band 2, specdiff 1/1 PASS
+source IMG_2560.cr2.xz sha256: 6e17c28f9efe39ecb29f177999c2af33888e60567c51686878a75de429404868
