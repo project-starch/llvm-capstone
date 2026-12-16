@@ -1,0 +1,37 @@
+# stubbed dry run of orch-train2.sh on the xzc1 path (PREREG 9a1b91badb9d, chain run-one-j-rt.sh with dry/fake2), 2026-12-16: consoles = the board lane's split c1 twins (CF, PLM) with the timer (c) line; expected READ, IR-GATE PASS and the initrd load line on both.
+
+== F1 (DONE rc=0 at 2026-12-16T07:39:46Z | last: 2026-12-16T07:39:46Z TRAIN F SESSION END: board 2, 14f2ef8)
+2026-12-16T07:39:12Z armed dry=1 board 2 vkc arm F (Full on e4040462f; groups xzc1) (PREREG 9a1b91badb9d; leaves 14f2ef81a); waits for $CAPSTONE_HDD/vkc/dryTRN2/pred.done
+2026-12-16T07:39:12Z the previous session ended: ''
+2026-12-16T07:39:13Z gates PASS: PREREG 9a1b91badb9d on runtime/b5b2-linux, image rows and (c) DTB for: xzc1 (bounds: xzc1=31800 ); graders at the Dec-7 campaign's hashes; chain run-one-j-rt.sh; preflight 18a42a151b49; seal e4040462f
+2026-12-16T07:39:13Z IDLE: board free after 0 s
+2026-12-16T07:39:14Z FLASH-F: rc=0: FLASH END caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16 READBACK after flash = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3
+2026-12-16T07:39:14Z FLASH-F: e4040462f RESIDENT
+2026-12-16T07:39:14Z 01 CF-557.xz_r-train-c1-native-ir: PREFLIGHT exit 0 GO at 07:39:14Z; bound 31800 s
+2026-12-16T07:39:19Z IDLE: board free after 5 s
+2026-12-16T07:39:45Z 01 CF-557.xz_r-train-c1-native-ir: 45 RUN END rc=0 [lx 15:39:45] end: TRAPTEST: done seen; 11098 chars 45 READBACK after = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcno
+2026-12-16T07:39:45Z 01 CF-557.xz_r-train-c1-native-ir: READ: B5B2-SPECCHAIN C=ok B5TL1-557.xz_r-train-c1-native=PASS done=yes; run0: rc 0 583.87 s instret None cycles 
+2026-12-16T07:39:46Z FLASH-BACK: rc=0: FLASH END caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16 READBACK after flash = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypa
+2026-12-16T07:39:46Z FLASH-BACK: 14f2ef81a RESIDENT
+2026-12-16T07:39:46Z TRAIN F SESSION END: board 2, 14f2ef81a resident; no reading: none
+[lx 15:39:21] initrd initrd.cpio sha256 78ad2a9cb82615c0 (15698944 bytes) -> store name ir-78ad2a9cb826.bin, load at 0x98000000; the DTB's initrdmem matches
+[lx 15:39:25] initrd load complete (0 s): 15698944 bytes written at address 0x98000000
+LX 2026-12-16 07:39:20 IR-GATE PASS: initrd initrd.cpio sha256 78ad2a9cb82615c0, 15698944 B at 0x98000000, equal to the DTB initrdmem
+
+== P1 (DONE rc=0 at 2026-12-16T07:40:20Z | last: 2026-12-16T07:40:20Z TRAIN P SESSION END: board 3, 8db8f9c)
+2026-12-16T07:39:46Z armed dry=1 board 3 vkc arm P (Plain on 02aef4d75; groups xzc1) (PREREG 9a1b91badb9d; leaves 8db8f9cda); waits for $CAPSTONE_HDD/vkc/dryTRN2/pred.done
+2026-12-16T07:39:46Z the previous session ended: ''
+2026-12-16T07:39:47Z gates PASS: PREREG 9a1b91badb9d on runtime/b5b2-linux, image rows and (c) DTB for: xzc1 (bounds: xzc1=31800 ); graders at the Dec-7 campaign's hashes; chain run-one-j-rt.sh; preflight 18a42a151b49; seal 02aef4d75
+2026-12-16T07:39:47Z IDLE: board free after 0 s
+2026-12-16T07:39:48Z FLASH-P: rc=0: FLASH END caplifive_rvbase-matched-ic32k-dtlb64-sstc-ic64b_02aef4d75.bit rc=0 READBACK after flash = caplifive_rvbase-matched-ic32k-dtlb64-sstc-ic64b_02aef4d75.bit rc=0 RESULT 02aef4d75 RESIDENT on board 
+2026-12-16T07:39:48Z FLASH-P: 02aef4d75 RESIDENT
+2026-12-16T07:39:49Z 01 PLM-557.xz_r-train-c1-native-ir: PREFLIGHT exit 0 GO at 07:39:49Z; bound 31800 s
+2026-12-16T07:39:54Z IDLE: board free after 5 s
+2026-12-16T07:40:19Z 01 PLM-557.xz_r-train-c1-native-ir: 19 RUN END rc=0 [lx 15:40:19] end: TRAPTEST: done seen; 9484 chars 19 READBACK after = caplifive_rvbase-matched-ic32k-dtlb64-sstc-ic64b_02aef4d75.bit rc=0 (0: name and sha256 match; 3
+2026-12-16T07:40:19Z 01 PLM-557.xz_r-train-c1-native-ir: READ: B5B2-SPECCHAIN C=ok PLM-557.xz_r-train-c1-native=PASS done=yes; run0: rc 0 373.06 s instret None cycles 
+2026-12-16T07:40:20Z FLASH-BACK: rc=0: FLASH END caplifive_rvbase-matched-ic32k-dtlb64_8db8f9cda.bit rc=0 READBACK after flash = caplifive_rvbase-matched-ic32k-dtlb64_8db8f9cda.bit rc=0 RESULT 8db8f9cda RESIDENT on board 3 (caplifive_rvbase
+2026-12-16T07:40:20Z FLASH-BACK: 8db8f9cda RESIDENT
+2026-12-16T07:40:20Z TRAIN P SESSION END: board 3, 8db8f9cda resident; no reading: none
+LX 2026-12-16 07:39:54 IR-GATE PASS: initrd initrd.cpio sha256 db7482d6c8d5ae67, 15698944 B at 0x98000000, equal to the DTB initrdmem
+[lx 15:39:55] initrd initrd.cpio sha256 db7482d6c8d5ae67 (15698944 bytes) -> store name ir-db7482d6c8d5.bin, load at 0x98000000; the DTB's initrdmem matches
+[lx 15:39:59] initrd load complete (0 s): 15698944 bytes written at address 0x98000000
