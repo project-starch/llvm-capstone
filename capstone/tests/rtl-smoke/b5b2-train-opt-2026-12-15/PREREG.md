@@ -127,3 +127,21 @@ groups in this order: imagick, nab, xzc1, perl.
 **Predictions** as the PREREG (each ratio within ±0.10 of its test-input ratio: imagick 1.131, nab 1.036, xz 1.029, perlbench
 1.259 / 1.247; Full/+Spatial in [0.99, 1.05]); every output PASS. xz c1 alone is read as xz's second command, never as an
 xz row (the PREREG's rule).
+
+## Amendment 3 (runtime lane, 2026-12-16, before its boots): x264 on all three arms
+
+**Twins.** CF and CS x264 train by the compiler lane (lpftrain/twin, 962M): rc 0 on all five commands, 23 output hashes,
+specdiff 3/3 PASS, no OOM line, used peak 403,536 kB on both arms (x264 step; VmHWM 164,320 kB). PLM by this lane
+(plaintrain/twin-grade): 5/5 commands rc 0, 23 hashes, specdiff 3/3 PASS, C=ok. The images are the PREREG's rows (CF fa29fd2d7d885bb8, CS
+79d0473606fc6488, PLM 122a20a86c5ff256, re-hashed today), DTB16 as the PREREG, bound 108,000 + 1,800 s; 23.8 MB, so the
+preflight's 20 MB working budget blocks alone, as on the Dec-7 campaign's x264 images (the orchestrator's existing rule).
+
+**Sessions** (orch-train2.sh unchanged, group x264 alone), one per board, each waiting for that board's Amendment 2
+session to end: board 2 Full (fallback 14f2ef81a), board 3 Plain (fallback 8db8f9cda), board 1 +Spatial (fallback
+b42c8c644). Edu requests still come first.
+
+**Predictions** as the PREREG: Full/Plain and +Spatial/Plain each within ±0.10 of the test-input ratio (0.999 / 0.999);
+Full/+Spatial in [0.99, 1.05]; every output PASS.
+
+mcf and xz c0 stay unregistered: the lead agreed (2026-12-16) to reduced inputs for those two, labelled "-red" and never
+called SPEC train; they come by their own amendment after their twin checks.
