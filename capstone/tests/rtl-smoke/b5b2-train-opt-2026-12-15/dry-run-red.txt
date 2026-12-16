@@ -1,0 +1,60 @@
+# orch-train3.sh stubbed dry run, groups mcfred xzc0red, PREREG e1ec15e8090c (Amendment 4), 2026-12-16 (runtime lane).
+# Fake consoles: the -red twin captures (CF, CS compiler lane, line ends normalised to \r\n; PLM this lane's plaintrain/twin-red), the timer (c) line inserted after 'Linux version'.
+# Both rows graded against trainlb/stage-red (the train root has no -red stage, so a READ PASS shows the root switch took).
+== F1
+armed dry=1 board 2 vkc arm F (Full on e4040462f; groups mcfred xzc0red) (PREREG e1ec15e8090c; leaves 14f2ef81a); waits for $H/vkc/dryTRN4/pred.done
+the previous session ended: ''
+gates PASS: PREREG e1ec15e8090c on runtime/b5b2-linux, image rows and (c) DTB for: mcfred xzc0red (bounds: mcfred=141800 xzc0red=41800 ); graders at the Dec-7 campaign's hashes; chain run-one-j-rt.sh; prefligh
+IDLE: board free after 0 s
+FLASH-F: rc=0: FLASH END caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16 READBACK after flash = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-
+FLASH-F: e4040462f RESIDENT
+01 CF-505.mcf_r-train-native-red: PREFLIGHT exit 0 GO at 15:11:09Z; bound 141800 s
+IDLE: board free after 5 s
+01 CF-505.mcf_r-train-native-red: 40 RUN END rc=0 [lx 23:11:40] end: TRAPTEST: done seen; 11181 chars 40 READBACK after = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-
+01 CF-505.mcf_r-train-native-red: READ: B5B2-SPECCHAIN C=ok B5TL1-505.mcf_r-train-native-red=PASS done=yes; run0: rc 0 814.18 s instret None cycles 
+02 CF-557.xz_r-train-c0-native-red: PREFLIGHT exit 1 BLOCKED at 15:11:40Z by C10's 20 MB working budget only: 25856520 B, the size the Dec-7 campaign's images ran at; bound 41800 s
+IDLE: board free after 5 s
+02 CF-557.xz_r-train-c0-native-red: 10 RUN END rc=0 [lx 23:12:10] end: TRAPTEST: done seen; 11071 chars 10 READBACK after = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32
+02 CF-557.xz_r-train-c0-native-red: READ: B5B2-SPECCHAIN C=ok B5TL1-557.xz_r-train-c0-native-red=PASS done=yes; run0: rc 0 480.63 s instret None cycles 
+FLASH-BACK: rc=0: FLASH END caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16 READBACK after flash = caplifive_ids55-native-tagcache-mlp-fpieee-hpmrepl
+FLASH-BACK: 14f2ef81a RESIDENT
+TRAIN F SESSION END: board 2, 14f2ef81a resident; no reading: none
+DONE rc=0 at 2026-12-16T15:12:11Z | last: 2026-12-16T15:12:11Z TRAIN F SESSION END: board 2, 14f2ef81a resident; no reading: none
+== P1
+armed dry=1 board 3 vkc arm P (Plain on 02aef4d75; groups mcfred xzc0red) (PREREG e1ec15e8090c; leaves 8db8f9cda); waits for $H/vkc/dryTRN4/pred.done
+the previous session ended: ''
+gates PASS: PREREG e1ec15e8090c on runtime/b5b2-linux, image rows and (c) DTB for: mcfred xzc0red (bounds: mcfred=141800 xzc0red=41800 ); graders at the Dec-7 campaign's hashes; chain run-one-j-rt.sh; prefligh
+IDLE: board free after 5 s
+FLASH-P: rc=0: FLASH END caplifive_rvbase-matched-ic32k-dtlb64-sstc-ic64b_02aef4d75.bit rc=0 READBACK after flash = caplifive_rvbase-matched-ic32k-dtlb64-sstc-ic64b_02aef4d75.bit rc=0 RESULT 02aef4d75 RESIDENT
+FLASH-P: 02aef4d75 RESIDENT
+01 PLM-505.mcf_r-train-native-red: PREFLIGHT exit 0 GO at 15:12:18Z; bound 141800 s
+IDLE: board free after 5 s
+01 PLM-505.mcf_r-train-native-red: 49 RUN END rc=0 [lx 23:12:49] end: TRAPTEST: done seen; 9675 chars 49 READBACK after = caplifive_rvbase-matched-ic32k-dtlb64-sstc-ic64b_02aef4d75.bit rc=0 (0: name and sha256
+01 PLM-505.mcf_r-train-native-red: READ: B5B2-SPECCHAIN C=ok PLM-505.mcf_r-train-native-red=PASS done=yes; run0: rc 0 570.22 s instret None cycles 
+02 PLM-557.xz_r-train-c0-native-red: PREFLIGHT exit 1 BLOCKED at 15:12:49Z by C10's 20 MB working budget only: 25856008 B, the size the Dec-7 campaign's images ran at; bound 41800 s
+IDLE: board free after 5 s
+02 PLM-557.xz_r-train-c0-native-red: 19 RUN END rc=0 [lx 23:13:19] end: TRAPTEST: done seen; 9641 chars 19 READBACK after = caplifive_rvbase-matched-ic32k-dtlb64-sstc-ic64b_02aef4d75.bit rc=0 (0: name and sha2
+02 PLM-557.xz_r-train-c0-native-red: READ: B5B2-SPECCHAIN C=ok PLM-557.xz_r-train-c0-native-red=PASS done=yes; run0: rc 0 204.82 s instret None cycles 
+FLASH-BACK: rc=0: FLASH END caplifive_rvbase-matched-ic32k-dtlb64_8db8f9cda.bit rc=0 READBACK after flash = caplifive_rvbase-matched-ic32k-dtlb64_8db8f9cda.bit rc=0 RESULT 8db8f9cda RESIDENT on board 3 (caplif
+FLASH-BACK: 8db8f9cda RESIDENT
+TRAIN P SESSION END: board 3, 8db8f9cda resident; no reading: none
+DONE rc=0 at 2026-12-16T15:13:20Z | last: 2026-12-16T15:13:20Z TRAIN P SESSION END: board 3, 8db8f9cda resident; no reading: none
+== S1
+armed dry=1 board 1 vkc arm S (+Spatial on 282cbfa6b; groups mcfred xzc0red) (PREREG e1ec15e8090c; leaves b42c8c644); waits for $H/vkc/dryTRN4/pred.done
+the previous session ended: ''
+gates PASS: PREREG e1ec15e8090c on runtime/b5b2-linux, image rows and (c) DTB for: mcfred xzc0red (bounds: mcfred=141800 xzc0red=41800 ); graders at the Dec-7 campaign's hashes; chain run-one-j-rt.sh; prefligh
+IDLE: board free after 5 s
+FLASH-S: rc=0: FLASH END caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16 READBACK after flash = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-
+FLASH-S: 282cbfa6b RESIDENT
+01 CS-505.mcf_r-train-native-red: PREFLIGHT exit 0 GO at 15:13:27Z; bound 141800 s
+IDLE: board free after 5 s
+01 CS-505.mcf_r-train-native-red: 58 RUN END rc=0 [lx 23:13:58] end: TRAPTEST: done seen; 11183 chars 58 READBACK after = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-
+01 CS-505.mcf_r-train-native-red: READ: B5B2-SPECCHAIN C=ok B5TL1-505.mcf_r-train-native-red=PASS done=yes; run0: rc 0 802.02 s instret None cycles 
+02 CS-557.xz_r-train-c0-native-red: PREFLIGHT exit 1 BLOCKED at 15:13:58Z by C10's 20 MB working budget only: 25856520 B, the size the Dec-7 campaign's images ran at; bound 41800 s
+IDLE: board free after 5 s
+02 CS-557.xz_r-train-c0-native-red: 28 RUN END rc=0 [lx 23:14:28] end: TRAPTEST: done seen; 11170 chars 28 READBACK after = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32
+02 CS-557.xz_r-train-c0-native-red: READ: B5B2-SPECCHAIN C=ok B5TL1-557.xz_r-train-c0-native-red=PASS done=yes; run0: rc 0 487.63 s instret None cycles 
+FLASH-BACK: rc=0: FLASH END caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16 READBACK after flash = caplifive_ids55-native-tagcache-mlp-fpieee-hpmrepl
+FLASH-BACK: b42c8c644 RESIDENT
+TRAIN S SESSION END: board 1, b42c8c644 resident; no reading: none
+DONE rc=0 at 2026-12-16T15:14:30Z | last: 2026-12-16T15:14:30Z TRAIN S SESSION END: board 1, b42c8c644 resident; no reading: none
