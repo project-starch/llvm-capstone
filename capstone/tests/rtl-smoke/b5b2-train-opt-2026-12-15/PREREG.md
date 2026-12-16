@@ -92,3 +92,38 @@ Sessions (orch-train.sh, chain run-one-j-rt.sh a1f0498e18b51242, group lbm):
 - TS-lbm: board 1, +Spatial on nb-spatial 282cbfa6b, fallback b42c8c644 (board 1 takes the shortest rows, for the edu lane).
 Prediction: rc 0, PASS on every arm; Full/Plain and +Spatial/Plain in [0.93, 1.13] (test 1.031 ± 0.10); Full/+Spatial in
 [0.99, 1.05]. A pair read on different boards is compared with the test campaign's board spread (≤ 0.10 %).
+
+## Amendment 2 (runtime lane, 2026-12-16, before its boots): lbm read; imagick, nab, xz c1 and perlbench on all three arms
+
+**lbm (Amendment 1) read**, every output PASS, Tier 1 C=ok, readbacks named each seal: Full 13,164.57 s (board 2), +Spatial
+13,165.60 s (board 1), Plain 12,806.74 s (board 3): Full/Plain 1.0279, +Spatial/Plain 1.0280, Full/+Spatial 0.9999, all
+inside the predicted bands.
+
+**Twins.** imagick, nab and perlbench: CF and CS by the compiler lane (lpftrain/twin, 962M; nab re-run on twin4 after the
+shared runner's 7,200 s cut), PLM by this lane (plaintrain/twin-grade): rc 0, every output PASS, no OOM line, on all three
+arms. xz c1 rides the board lane's external-initrd route (board/b5b2-initrd PREREG 888427e74bed, probe read AS PREDICTED,
+results a0942f400b2e): split twins CF, CS and PLM PASS with byte-identical outputs, equal to the compiler lane's unsplit
+CF/CS twins. Its payloads (one input file moved to the initrd; initrd loaded at 0x98000000, DTB with initrdmem):
+
+| image | fw_payload.bin sha256 | bytes |
+|---|---|---|
+| CF-557.xz_r-train-c1-native-ir | 880c40cfb02a9b65df75c79eb02920741c0a90ae60d5a8626d87d4052df4c8fd | 17,467,912 |
+| CS-557.xz_r-train-c1-native-ir | 89066585e83521cfa748f3eedef44babb81252e5fc9bd4bc0dcf3f03433ed3df | 17,467,912 |
+| PLM-557.xz_r-train-c1-native-ir | 245284b530ff19a366e027e33f08ea6a17b0ddeac708144e8d639246e07d986a | 17,467,400 |
+
+DTB16 467c5c934e1b8d14 (CF, CS), be09f0a356e2ac4f (PLM); initrd 78ad2a9cb82615c0 (CF, CS), db7482d6c8d5ae67 (PLM), each in
+the INITRD file beside its payload. orch-train2.sh (orch-train.sh with these paths and DTB16s, the INITRD prefix stripped;
+its stubbed dry run is in dry-run-xzc1.txt) runs every session from here.
+
+**Not registered: mcf and xz c0.** Both are OOM-killed at 962M on CF and CS with heap mapping reuse on; PLM mcf passes,
+PLM xz c0 is killed (920 MB anon). With reuse off (twin-only diagnostic) CF mcf passes at 912 MB used and CF xz c0 at
+932 MB. The configuration for those rows is the lead's call (asked 2026-12-15) and comes by amendment.
+
+**Sessions** (orch-train2.sh, chain run-one-j-rt.sh a1f0498e18b51242), one per board, one arm per board as in Amendment 1,
+groups in this order: imagick, nab, xzc1, perl.
+- board 2: Full (vc4k), fallback 14f2ef81a; board 3: Plain (nb-plain), fallback 8db8f9cda; board 1: +Spatial (nb-spatial),
+  fallback b42c8c644. Edu requests still come first: a session yields between rows on request.
+
+**Predictions** as the PREREG (each ratio within ±0.10 of its test-input ratio: imagick 1.131, nab 1.036, xz 1.029, perlbench
+1.259 / 1.247; Full/+Spatial in [0.99, 1.05]); every output PASS. xz c1 alone is read as xz's second command, never as an
+xz row (the PREREG's rule).
