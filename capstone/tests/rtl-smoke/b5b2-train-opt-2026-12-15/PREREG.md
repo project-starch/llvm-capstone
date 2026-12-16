@@ -145,3 +145,61 @@ Full/+Spatial in [0.99, 1.05]; every output PASS.
 
 mcf and xz c0 stay unregistered: the lead agreed (2026-12-16) to reduced inputs for those two, labelled "-red" and never
 called SPEC train; they come by their own amendment after their twin checks.
+
+## Amendment 4 (runtime lane, 2026-12-16, before its boots): reduced-input mcf and xz c0 ("-red") on all three arms
+
+**Not SPEC train.** At 962M the train mcf and xz c0 do not fit the Capstone arms (Amendment 2). The lead agreed (2026-12-16)
+to reduce their inputs rather than turn any part of the protection off; the team had agreed this beforehand. The two rows
+are labelled "-red" everywhere, and are never called SPEC train and never enter a train geomean without the label.
+- **mcf-red:** inp.in cut to its first 7,935 of 13,225 trips, with the deadhead arcs between them (lpftrain/r0/reduce/mcf-cut.py;
+  K = 13,225 reproduces the train inp.in byte for byte). The peak falls off a cliff between K 8,135 and 8,200; no K on the
+  plateau fits the Capstone arm.
+- **xz c0-red:** the c0 command at 16 MiB instead of 40, compressed_min 3,065,404, level 8 unchanged. xz c1 is the train
+  command (Amendment 2).
+- The overlays come from compiler-lane make-red.py: the stage is renamed *-red, the run.sh carries a "# REDUCED INPUT"
+  header, and every other file is asserted equal to the train overlay.
+
+**References and grading.** The reference is the host-native output of the reduced command (lpftrain/r0/reduce/ref). The
+graders read each -red stage against trainlb/stage-red/<arm>/<stage>-red/plan.json (make-stage-red.py): the train plan
+with its specdiff pointed at copies of those references, and xz's command and output names changed. Checks:
+- the six reduced-input twins grade PASS against stage-red;
+- a perturbed mcf.out reference reads FAIL (specdiff 1/2);
+- a -red log graded against the SPEC train references reads MISS (0/2).
+
+**Twins** (962M):
+- CF and CS by the compiler lane, on the built payloads themselves (v3 probe): rc 0, outputs byte-equal to the references,
+  no OOM line. Used peak: mcf 617,748 kB on both; xz 792,228 / 792,556 kB.
+- PLM by the compiler lane, on the Plain Image with the run in an extra initrd: PASS; used peak mcf 405,648 kB, xz 795,912 kB.
+- PLM by this lane, on the built Plain -red payloads themselves (twin-plain-train.py, plaintrain/twin-red; boots stamped
+  with the kernels built for them): rc 0, C=ok, specdiff PASS against stage-red, refcmp.py SAME, no OOM line.
+
+| image | fw_payload.bin sha256 | bytes |
+|---|---|---|
+| CF-505.mcf_r-train-native-red | 002b55e94fccfa4d67ac77b460d0e0e371e4ef4549546f46a5f9de7faf4e5ca9 | 17,467,912 |
+| CS-505.mcf_r-train-native-red | 23e65cb598adc8fc5495fe600f416b309fa7a2d5b48b28d47e9d627b48f44d9a | 17,467,912 |
+| PLM-505.mcf_r-train-native-red | c70418b7bc2fc538ce2e3da740560ca3e3a214b101547b44c20e9e73d123b372 | 17,467,400 |
+| CF-557.xz_r-train-c0-native-red | cc1dabff5bebfa6c28983dbb12a12c89ca8d622408cec4b51696f7ccf80f4e50 | 25,856,520 |
+| CS-557.xz_r-train-c0-native-red | c7312c19d7cda63f7e4a3b8aac36ab361ffe52b4c92137100de4712dd169b2bd | 25,856,520 |
+| PLM-557.xz_r-train-c0-native-red | cd07cf3a64317353d5bfb4ed92d61b99ab31c361315e5c3b9167e1794e4d6e7b | 25,856,008 |
+
+- CF/CS: lpftrain/img-red (compiler lane, build-red.sh). PLM: plaintrain/img-red (this lane, build-red.sh, the recipe of
+  build-plain-train.sh on plaintrain/ovl-red, which is a copy of the compiler lane's plm-ovl-red).
+- Every payload: its overlay.cpio unpacks to its -red overlay, Image at 0x200000, the campaign DTB16, and under the
+  26,000,000-byte cap. Bounds: mcf 140,000 + 1,800 s, xz c0 40,000 + 1,800 s.
+
+**Sessions.** orch-train3.sh runs them: orch-train2.sh plus the groups mcfred and xzc0red, their image directories and the
+stage-red root. Its stubbed dry run is in dry-run-red.txt. There is one session per board, with groups mcfred and then
+xzc0red, and each waits for that board's Amendment 3 (x264) session:
+- board 2: Full, fallback 14f2ef81a;
+- board 3: Plain, fallback 8db8f9cda;
+- board 1: +Spatial, fallback b42c8c644.
+
+Edu requests still come first.
+
+**Reading.** Each -red row is read on its own (Full/Plain, +Spatial/Plain, Full/+Spatial). It is labelled reduced wherever
+it appears. An xz figure for the reduced rows is c0-red + c1 per arm, labelled "xz (c0 reduced)".
+
+**Predictions.**
+- Ratios: each ratio within ±0.10 of its test-input ratio (mcf 1.289 / 1.271, xz 1.029); Full/+Spatial in [0.99, 1.05].
+- Outputs: every output PASS against the reduced references.
+- Memory: no OOM line.

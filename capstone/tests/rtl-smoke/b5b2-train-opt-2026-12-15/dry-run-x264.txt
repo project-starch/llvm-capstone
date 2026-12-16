@@ -1,0 +1,51 @@
+# orch-train2.sh stubbed dry run, group x264, PREREG ed42f5e36f10 (Amendment 3), 2026-12-16 (runtime lane).
+# Fake consoles: the x264 twin captures (CF, CS compiler lane; PLM this lane), the timer (c) line inserted after 'Linux version'.
+# Attempt 1 ran with no fake console for x264 (the start fails twice): it exercises VOID -> Tier 1 STOP -> FLASH-BACK.
+# Attempt 1 (F only shown; P and S read the same):
+  F: VOID (the start failed twice), NO READING; STOP: the Tier 1 CF-525.x264_r-train-native did not read; FLASH-BACK 14f2ef81a restored; STOP rc=1
+# Attempt 2:
+== F1
+armed dry=1 board 2 vkc arm F (Full on e4040462f; groups x264) (PREREG ed42f5e36f10; leaves 14f2ef81a); waits for $H/vkc/dryTRN3/pred.done
+the previous session ended: ''
+gates PASS: PREREG ed42f5e36f10 on runtime/b5b2-linux, image rows and (c) DTB for: x264 (bounds: x264=109800 ); graders at the Dec-7 campaign's hashes; chain run-one-j-rt.sh; preflight 18a42a151b49; seal e4040
+IDLE: board free after 0 s
+FLASH-F: rc=0: FLASH END caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16 READBACK after flash = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-
+FLASH-F: e4040462f RESIDENT
+01 CF-525.x264_r-train-native: PREFLIGHT exit 1 BLOCKED at 13:45:40Z by C10's 20 MB working budget only: 23759368 B, the size the Dec-7 campaign's images ran at; bound 109800 s
+IDLE: board free after 5 s
+01 CF-525.x264_r-train-native: 10 RUN END rc=0 [lx 21:46:10] end: TRAPTEST: done seen; 17969 chars 10 READBACK after = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72
+01 CF-525.x264_r-train-native: READ: B5B2-SPECCHAIN C=ok B5TL1-525.x264_r-train-native=PASS done=yes; run0: rc 0 5046.18 s instret None cycles
+FLASH-BACK: rc=0: FLASH END caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16 READBACK after flash = caplifive_ids55-native-tagcache-mlp-fpieee-hpmrepl
+FLASH-BACK: 14f2ef81a RESIDENT
+TRAIN F SESSION END: board 2, 14f2ef81a resident; no reading: none
+DONE rc=0 at 2026-12-16T13:46:11Z | last: 2026-12-16T13:46:11Z TRAIN F SESSION END: board 2, 14f2ef81a resident; no reading: none
+== P1
+armed dry=1 board 3 vkc arm P (Plain on 02aef4d75; groups x264) (PREREG ed42f5e36f10; leaves 8db8f9cda); waits for $H/vkc/dryTRN3/pred.done
+the previous session ended: ''
+gates PASS: PREREG ed42f5e36f10 on runtime/b5b2-linux, image rows and (c) DTB for: x264 (bounds: x264=109800 ); graders at the Dec-7 campaign's hashes; chain run-one-j-rt.sh; preflight 18a42a151b49; seal 02aef
+IDLE: board free after 5 s
+FLASH-P: rc=0: FLASH END caplifive_rvbase-matched-ic32k-dtlb64-sstc-ic64b_02aef4d75.bit rc=0 READBACK after flash = caplifive_rvbase-matched-ic32k-dtlb64-sstc-ic64b_02aef4d75.bit rc=0 RESULT 02aef4d75 RESIDENT
+FLASH-P: 02aef4d75 RESIDENT
+01 PLM-525.x264_r-train-native: PREFLIGHT exit 1 BLOCKED at 13:46:18Z by C10's 20 MB working budget only: 23758856 B, the size the Dec-7 campaign's images ran at; bound 109800 s
+IDLE: board free after 5 s
+01 PLM-525.x264_r-train-native: 48 RUN END rc=0 [lx 21:46:48] end: TRAPTEST: done seen; 14937 chars 48 READBACK after = caplifive_rvbase-matched-ic32k-dtlb64-sstc-ic64b_02aef4d75.bit rc=0 (0: name and sha256 m
+01 PLM-525.x264_r-train-native: READ: B5B2-SPECCHAIN C=ok PLM-525.x264_r-train-native=PASS done=yes; run0: rc 0 2774.09 s instret None cycles
+FLASH-BACK: rc=0: FLASH END caplifive_rvbase-matched-ic32k-dtlb64_8db8f9cda.bit rc=0 READBACK after flash = caplifive_rvbase-matched-ic32k-dtlb64_8db8f9cda.bit rc=0 RESULT 8db8f9cda RESIDENT on board 3 (caplif
+FLASH-BACK: 8db8f9cda RESIDENT
+TRAIN P SESSION END: board 3, 8db8f9cda resident; no reading: none
+DONE rc=0 at 2026-12-16T13:46:50Z | last: 2026-12-16T13:46:50Z TRAIN P SESSION END: board 3, 8db8f9cda resident; no reading: none
+== S1
+armed dry=1 board 1 vkc arm S (+Spatial on 282cbfa6b; groups x264) (PREREG ed42f5e36f10; leaves b42c8c644); waits for $H/vkc/dryTRN3/pred.done
+the previous session ended: ''
+gates PASS: PREREG ed42f5e36f10 on runtime/b5b2-linux, image rows and (c) DTB for: x264 (bounds: x264=109800 ); graders at the Dec-7 campaign's hashes; chain run-one-j-rt.sh; preflight 18a42a151b49; seal 282cb
+IDLE: board free after 5 s
+FLASH-S: rc=0: FLASH END caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16 READBACK after flash = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-
+FLASH-S: 282cbfa6b RESIDENT
+01 CS-525.x264_r-train-native: PREFLIGHT exit 1 BLOCKED at 13:46:57Z by C10's 20 MB working budget only: 23759368 B, the size the Dec-7 campaign's images ran at; bound 109800 s
+IDLE: board free after 5 s
+01 CS-525.x264_r-train-native: 27 RUN END rc=0 [lx 21:47:27] end: TRAPTEST: done seen; 17914 chars 27 READBACK after = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72
+01 CS-525.x264_r-train-native: READ: B5B2-SPECCHAIN C=ok B5TL1-525.x264_r-train-native=PASS done=yes; run0: rc 0 4893.22 s instret None cycles
+FLASH-BACK: rc=0: FLASH END caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16 READBACK after flash = caplifive_ids55-native-tagcache-mlp-fpieee-hpmrepl
+FLASH-BACK: b42c8c644 RESIDENT
+TRAIN S SESSION END: board 1, b42c8c644 resident; no reading: none
+DONE rc=0 at 2026-12-16T13:47:28Z | last: 2026-12-16T13:47:28Z TRAIN S SESSION END: board 1, b42c8c644 resident; no reading: none
