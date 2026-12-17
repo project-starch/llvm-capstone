@@ -1,0 +1,34 @@
+# orch-train2.sh stubbed dry run for Amendment 5 (Plain x264 again on board 3), PREREG d370bd975002, 2026-12-17 (runtime lane).
+# DRY=1 DRY_RS=b5b2linux/dry/fake DRY_HOLD_BOARD=9; every board call stubbed; graders, gates and the chain ran for real.
+# Pa: fake console = the TP-a3 board capture itself (the crng printk spliced into a SPEC-FILE header): must read NO READING.
+# Pb: the same capture with that one printk line removed: must READ.
+== Pa
+armed dry=1 board 3 vkc arm P (Plain on 02aef4d75; groups x264) (PREREG d370bd975002; leaves 8db8f9cda); waits for $H/vkc/dryTRN5/pred.done
+the previous session ended: ''
+gates PASS: PREREG d370bd975002 on origin/runtime/b5b2-linux, image rows and (c) DTB for: x264 (bounds: x264=109800 ); graders at the Dec-7 campaign's hashes; chain run-one-j-rt.sh; preflight 18a42a151b49; seal 02aef4d75
+IDLE: board free after 0 s
+FLASH-P: rc=0: FLASH END caplifive_rvbase-matched-ic32k-dtlb64-sstc-ic64b_02aef4d75.bit rc=0 READBACK after flash = caplifive_rvbase-matched-ic32k-dtlb64-sstc-ic64b_02aef4d75.bit rc=0 RESULT 02aef4d75 RESIDENT on board 3 (caplifive_rvbase-matched-ic32k-dtlb64-
+FLASH-P: 02aef4d75 RESIDENT
+01 PLM-525.x264_r-train-native: PREFLIGHT exit 1 BLOCKED at 20:00:35Z by C10's 20 MB working budget only: 23758856 B, the size the Dec-7 campaign's images ran at; bound 109800 s
+IDLE: board free after 5 s
+01 PLM-525.x264_r-train-native: 05 RUN END rc=0 [lx 04:01:05] end: TRAPTEST: done seen; 19897 chars 05 READBACK after = caplifive_rvbase-matched-ic32k-dtlb64-sstc-ic64b_02aef4d75.bit rc=0 (0: name and sha256 match; 3: name matches, the console exposes no sha25
+01 PLM-525.x264_r-train-native: NO READING: an output did not PASS (B5B2-SPECCHAIN C=ok PLM-525.x264_r-train-native=NO READING done=yes)
+FLASH-BACK: rc=0: FLASH END caplifive_rvbase-matched-ic32k-dtlb64_8db8f9cda.bit rc=0 READBACK after flash = caplifive_rvbase-matched-ic32k-dtlb64_8db8f9cda.bit rc=0 RESULT 8db8f9cda RESIDENT on board 3 (caplifive_rvbase-matched-ic32k-dtlb64_8db8f9cda.bit read 
+FLASH-BACK: 8db8f9cda RESIDENT
+TRAIN P SESSION END: board 3, 8db8f9cda resident; no reading: 01-PLM-525.x264_r-train-native
+done: STOP rc=3 at 2026-12-17T20:01:06Z | last: 2026-12-17T20:01:06Z TRAIN P SESSION END: board 3, 8db8f9cda resident; no reading: 01-PLM-525.x264_r-train-native
+== Pb
+armed dry=1 board 3 vkc arm P (Plain on 02aef4d75; groups x264) (PREREG d370bd975002; leaves 8db8f9cda); waits for $H/vkc/dryTRN5/pred.done
+the previous session ended: ''
+gates PASS: PREREG d370bd975002 on origin/runtime/b5b2-linux, image rows and (c) DTB for: x264 (bounds: x264=109800 ); graders at the Dec-7 campaign's hashes; chain run-one-j-rt.sh; preflight 18a42a151b49; seal 02aef4d75
+IDLE: board free after 5 s
+FLASH-P: rc=0: FLASH END caplifive_rvbase-matched-ic32k-dtlb64-sstc-ic64b_02aef4d75.bit rc=0 READBACK after flash = caplifive_rvbase-matched-ic32k-dtlb64-sstc-ic64b_02aef4d75.bit rc=0 RESULT 02aef4d75 RESIDENT on board 3 (caplifive_rvbase-matched-ic32k-dtlb64-
+FLASH-P: 02aef4d75 RESIDENT
+01 PLM-525.x264_r-train-native: PREFLIGHT exit 1 BLOCKED at 20:01:13Z by C10's 20 MB working budget only: 23758856 B, the size the Dec-7 campaign's images ran at; bound 109800 s
+IDLE: board free after 5 s
+01 PLM-525.x264_r-train-native: 43 RUN END rc=0 [lx 04:01:43] end: TRAPTEST: done seen; 19859 chars 43 READBACK after = caplifive_rvbase-matched-ic32k-dtlb64-sstc-ic64b_02aef4d75.bit rc=0 (0: name and sha256 match; 3: name matches, the console exposes no sha25
+01 PLM-525.x264_r-train-native: READ: B5B2-SPECCHAIN C=ok PLM-525.x264_r-train-native=PASS done=yes; run0: rc 0 24547.64 s instret None cycle
+FLASH-BACK: rc=0: FLASH END caplifive_rvbase-matched-ic32k-dtlb64_8db8f9cda.bit rc=0 READBACK after flash = caplifive_rvbase-matched-ic32k-dtlb64_8db8f9cda.bit rc=0 RESULT 8db8f9cda RESIDENT on board 3 (caplifive_rvbase-matched-ic32k-dtlb64_8db8f9cda.bit read 
+FLASH-BACK: 8db8f9cda RESIDENT
+TRAIN P SESSION END: board 3, 8db8f9cda resident; no reading: none
+done: DONE rc=0 at 2026-12-17T20:01:45Z | last: 2026-12-17T20:01:45Z TRAIN P SESSION END: board 3, 8db8f9cda resident; no reading: none
