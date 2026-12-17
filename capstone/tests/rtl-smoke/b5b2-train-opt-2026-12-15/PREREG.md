@@ -203,3 +203,28 @@ it appears. An xz figure for the reduced rows is c0-red + c1 per arm, labelled "
 - Ratios: each ratio within ±0.10 of its test-input ratio (mcf 1.289 / 1.271, xz 1.029); Full/+Spatial in [0.99, 1.05].
 - Outputs: every output PASS against the reduced references.
 - Memory: no OOM line.
+
+## Amendment 5 (runtime lane, 2026-12-17, before its boot): Plain x264 again, after the board's Amendment 4 session
+
+**The Amendment 3 Plain row read NO READING** (board 3, TP-a3, 02aef4d75 read back before and after, C=ok, the stage's
+rc=0). The binding grader (grade-spec-chain-v2-plain.py) found one foreign line in the in-band block after removing eight
+interleaved ones: the kernel's `[27203.838934] random: crng init done` printk had landed in the middle of a SPEC-FILE
+header line (`... run_000-142_x264_r_base.capstone-` / `lifetimes_x264.err`). The grader treats a block it cannot
+read as no reading, never as a verdict, which is what it is built to do. The orchestrator's log line says "an output did
+not PASS" for every non-PASS grade, this one included; no output was read as failing.
+
+That reading stands. A copy of the capture with that one printk line removed (and nothing else) grades 5/5 commands rc 0,
+specdiff 3/3 PASS, 24,547.64 s. This is a diagnostic only. It is not a reading, and it enters no ratio.
+
+**Session.** orch-train2.sh, unchanged, group x264 alone, on board 3: Plain on 02aef4d75, fallback 8db8f9cda. It waits for
+board 3's Amendment 4 session (TP-a4) to end. Images, DTB16, bound and grader are Amendment 3's. Edu requests still
+come first.
+
+**Rule, written before any Full or +Spatial x264 reading.** If a Full or +Spatial x264 row also reads NO READING through
+an unreadable in-band block, it is rerun the same way on its own board after that board's Amendment 4 session (by its
+own amendment). Neither the binding grader nor its hash changes during this campaign. The splice-tolerant reader that
+would have read this capture is follow-up work for the next kit, not this one.
+
+**Predictions** as Amendment 3: Full/Plain and +Spatial/Plain within ±0.10 of 0.999; every output PASS. A rerun can splice
+again: the printk is a single, randomly timed line, so a second unreadable block is possible but unlikely, and it would
+be reported as such.
