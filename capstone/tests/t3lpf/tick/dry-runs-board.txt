@@ -1,0 +1,66 @@
+# Dry runs of orch-t3tick.sh (nested lane, 2026-12-18 07:11-07:14 +08), board calls stubbed (runtime lane's dry/fake driver tree, flash-seal9 DRY), consoles = the tick twins; PREREG add5fb15726e on the local branch
+# The first attempt (no DRY_RS) never started its runner and took the VOID -> t1.fail -> FLASH-BACK branch; kept in tickboard/attic.
+## dry1/R1 (DRY_T1_DELTA=78125)
+2026-12-17T23:11:18Z armed dry=1 board 1 t3tick (Full on e4040462f; groups t3mc t3sm; Tier 1 run at <hdd>/capstone/nested/t3lpf/tickboard/dry1/t1) (PREREG add5fb15726e; leaves b42c8c644); waits for /mnt/hdd/ale
+2026-12-17T23:11:18Z the previous session ended: ''
+2026-12-17T23:11:19Z gates PASS: PREREG add5fb15726e on nested-workloads, image rows and (c) DTB daf7b7ffffc3afd2 for: t3mc t3sm; grader t3tick-grade.py c8244977db5c538b; preflight 18a42a151b49; seal e4040462f
+2026-12-17T23:11:19Z IDLE: board free after 0 s
+2026-12-17T23:11:20Z FLASH-F: rc=0: FLASH END caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16 READBACK after flash = caplifive_ids55-native-tagcache-mlp-fpieee-
+2026-12-17T23:11:20Z FLASH-F: e4040462f RESIDENT
+2026-12-17T23:11:20Z 01 TK-SC-LPF-t3mc: PREFLIGHT exit 0 GO at 23:11:20Z; bound 16200 s
+2026-12-17T23:11:25Z IDLE: board free after 5 s
+2026-12-17T23:11:51Z 01 TK-SC-LPF-t3mc: 51 RUN END rc=0 [lx 07:11:51] end: TRAPTEST: done seen; 302730 chars 51 READBACK after = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-
+2026-12-17T23:11:51Z 01 TK-SC-LPF-t3mc: READ: TIER1 PASS GRADE OK 
+2026-12-17T23:11:51Z TIER 1 PASS written to <hdd>/capstone/nested/t3lpf/tickboard/dry1/t1.pass
+2026-12-17T23:11:51Z 02 TK-SC-LPF-t3sm: PREFLIGHT exit 0 GO at 23:11:51Z; bound 30600 s
+2026-12-17T23:11:56Z IDLE: board free after 5 s
+2026-12-17T23:12:22Z 02 TK-SC-LPF-t3sm: 21 RUN END rc=0 [lx 07:12:21] end: TRAPTEST: done seen; 517902 chars 21 READBACK after = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-
+2026-12-17T23:12:22Z 02 TK-SC-LPF-t3sm: READ: GRADE OK 
+2026-12-17T23:12:23Z FLASH-BACK: rc=0: FLASH END caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16 READBACK after flash = caplifive_ids55-native-tagcache-mlp-fpie
+2026-12-17T23:12:23Z FLASH-BACK: b42c8c644 RESIDENT
+2026-12-17T23:12:23Z T3TICK SESSION END: board 1, b42c8c644 resident; no reading: none
+DONE rc=0 at 2026-12-17T23:12:23Z | last: 2026-12-17T23:12:23Z T3TICK SESSION END: board 1, b42c8c644 resident; no reading: none
+## dry1/W2 (DRY_T1_DELTA=unset)
+2026-12-17T23:12:35Z armed dry=1 board 2 t3tick (Full on e4040462f; groups t3phpa t3cpya; Tier 1 wait at <hdd>/capstone/nested/t3lpf/tickboard/dry1/t1) (PREREG add5fb15726e; leaves 14f2ef81a); waits for /mnt/hd
+2026-12-17T23:12:35Z the previous session ended: ''
+2026-12-17T23:12:35Z the Tier 1 passed: 'TK-SC-LPF-t3mc GRADE rc=0 TIER1 PASS on board 1 at 2026-12-17T23:11:51Z (<hdd>/capstone/nested/t3lpf/tickboard/dry1/R1-01-TK-SC-LPF-t3mc.grade.txt)'
+2026-12-17T23:12:36Z gates PASS: PREREG add5fb15726e on nested-workloads, image rows and (c) DTB daf7b7ffffc3afd2 for: t3phpa t3cpya; grader t3tick-grade.py c8244977db5c538b; preflight 18a42a151b49; seal e4040462f
+2026-12-17T23:12:36Z IDLE: board free after 0 s
+2026-12-17T23:12:37Z FLASH-F: rc=0: FLASH END caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16 READBACK after flash = caplifive_ids55-native-tagcache-mlp-fpieee-
+2026-12-17T23:12:37Z FLASH-F: e4040462f RESIDENT
+2026-12-17T23:12:37Z 01 TK-SC-LPF-t3phpa: PREFLIGHT exit 0 GO at 23:12:37Z; bound 30600 s
+2026-12-17T23:12:42Z IDLE: board free after 5 s
+2026-12-17T23:13:08Z 01 TK-SC-LPF-t3phpa: 07 RUN END rc=0 [lx 07:13:07] end: TRAPTEST: done seen; 3369178 chars 07 READBACK after = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r
+2026-12-17T23:13:08Z 01 TK-SC-LPF-t3phpa: READ: HALF ['t3-php-a'] ['p1', 'u1']: the pair is joined across the two half boots GRADE OK 
+2026-12-17T23:13:08Z 02 TK-SC-LPF-t3cpya: PREFLIGHT exit 1 BLOCKED at 23:13:08Z by C10's 20 MB working budget only: 25856520 B, the size the Dec-7 campaign's images ran at; bound 30600 s
+2026-12-17T23:13:08Z IDLE: board free after 0 s
+2026-12-17T23:13:34Z 02 TK-SC-LPF-t3cpya: 33 RUN END rc=0 [lx 07:13:33] end: TRAPTEST: done seen; 1072390 chars 33 READBACK after = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r
+2026-12-17T23:13:34Z 02 TK-SC-LPF-t3cpya: READ: HALF ['t3-cpython-a'] ['p1', 'u1']: the pair is joined across the two half boots GRADE OK 
+2026-12-17T23:13:35Z FLASH-BACK: rc=0: FLASH END caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16 READBACK after flash = caplifive_ids55-native-tagcache-mlp-fpie
+2026-12-17T23:13:35Z FLASH-BACK: 14f2ef81a RESIDENT
+2026-12-17T23:13:35Z T3TICK SESSION END: board 2, 14f2ef81a resident; no reading: none
+DONE rc=0 at 2026-12-17T23:13:35Z | last: 2026-12-17T23:13:35Z T3TICK SESSION END: board 2, 14f2ef81a resident; no reading: none
+## dry3/R1 (DRY_T1_DELTA=unset)
+2026-12-17T23:13:35Z armed dry=1 board 1 t3tick (Full on e4040462f; groups t3mc t3sm; Tier 1 run at <hdd>/capstone/nested/t3lpf/tickboard/dry3/t1) (PREREG add5fb15726e; leaves b42c8c644); waits for /mnt/hdd/ale
+2026-12-17T23:13:35Z the previous session ended: ''
+2026-12-17T23:13:35Z gates PASS: PREREG add5fb15726e on nested-workloads, image rows and (c) DTB daf7b7ffffc3afd2 for: t3mc t3sm; grader t3tick-grade.py c8244977db5c538b; preflight 18a42a151b49; seal e4040462f
+2026-12-17T23:13:41Z IDLE: board free after 5 s
+2026-12-17T23:13:42Z FLASH-F: rc=0: FLASH END caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16 READBACK after flash = caplifive_ids55-native-tagcache-mlp-fpieee-
+2026-12-17T23:13:42Z FLASH-F: e4040462f RESIDENT
+2026-12-17T23:13:42Z 01 TK-SC-LPF-t3mc: PREFLIGHT exit 0 GO at 23:13:42Z; bound 16200 s
+2026-12-17T23:13:47Z IDLE: board free after 5 s
+2026-12-17T23:14:13Z 01 TK-SC-LPF-t3mc: 12 RUN END rc=0 [lx 07:14:12] end: TRAPTEST: done seen; 302730 chars 12 READBACK after = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-
+2026-12-17T23:14:13Z 01 TK-SC-LPF-t3mc: NO READING: GRADE rc=1: TIER1 FAIL (4) GRADE BAD (4): TIER1 FAIL t3-memcached u1 | TIER1 FAIL t3-memcached p1 | TIER1 FAIL t3-memcached p2 | TIER1 FAIL t3-memcached u2 
+2026-12-17T23:14:13Z STOP: the Tier 1 TK-SC-LPF-t3mc failed its grade (GRADE rc=1); no further boot
+2026-12-17T23:14:14Z FLASH-BACK: rc=0: FLASH END caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16 READBACK after flash = caplifive_ids55-native-tagcache-mlp-fpie
+2026-12-17T23:14:14Z FLASH-BACK: b42c8c644 RESIDENT
+2026-12-17T23:14:14Z FLASH-BACK after the stop: b42c8c644 restored
+STOP rc=1 at 2026-12-17T23:14:14Z | last: 2026-12-17T23:14:14Z FLASH-BACK after the stop: b42c8c644 restored
+## dry3/W3 (DRY_T1_DELTA=unset)
+2026-12-17T23:14:14Z armed dry=1 board 3 t3tick (Full on e4040462f; groups t3phpb t3cpyb; Tier 1 wait at <hdd>/capstone/nested/t3lpf/tickboard/dry3/t1) (PREREG add5fb15726e; leaves 8db8f9cda); waits for /mnt/hd
+2026-12-17T23:14:14Z the previous session ended: ''
+2026-12-17T23:14:14Z STOP: the Tier 1 failed (TK-SC-LPF-t3mc GRADE rc=1 on board 1 at 2026-12-17T23:14:13Z (<hdd>/capstone/nested/t3lpf/tickboard/dry3/R1-01-TK-SC-LPF-t3mc.grade.txt)); no boot, no flash
+STOP rc=1 at 2026-12-17T23:14:14Z | last: 2026-12-17T23:14:14Z STOP: the Tier 1 failed (TK-SC-LPF-t3mc GRADE rc=1 on board 1 at 2026-12-17T23:14:13Z (<hdd>/capstone/nested/t3lpf/tickboard/dry3/R1-01-TK-SC-LPF-t3mc.grade.txt)); no boot, no flash
+## argument guards
+T1_MODE=wait with t3mc -> 'T1_MODE=wait: t3mc is the Tier 1 and runs in the run session' (exit 2)
+DRY unset with DRY_T1_DELTA -> 'DRY_T1_DELTA is for dry runs only' (exit 2)

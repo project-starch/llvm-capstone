@@ -5,3 +5,6 @@ e3f1cff0bb39aca1f799f4497a17eb59df1972fb95a1378da86c6836a7a96c00  <hdd>/capstone
 e72d40eb44ffc4be49d9aab0678607a496ddea67a5049430bf7ec9c2636f53e6  <hdd>/capstone/nested/t3lpf/tickc/apply-ticklog.py
 a250e56e5b1b751e5db6e20091e324326d4a9e364c06190032ae10a6e4c09d09  <hdd>/capstone/nested/t3lpf/attic/warm-key.v1.py   (v1: windows keyed by name; superseded)
 0eafd021728a75592104156c24618f2782fb5e8df20c52b1287df05e725c3046  <hdd>/capstone/nested/t3lpf/warm-key.py   (v2: keyed by stage and name)
+c8244977db5c538b9c0520a3167aec89747d89d0dd6d374380049df45427470d  <hdd>/capstone/nested/t3lpf/t3tick-grade.py
+be85d2d0e3cbe1c6fa6841d1be079bb1b43bbf6fb6c7c3b8651161375733a039  <hdd>/capstone/nested/t3lpf/tickboard/orch-t3tick.sh
+7e84e408d85ac9e4a9ea36a548772a8ed3d8aefa143809b16682f3a6f60e34c8  <hdd>/capstone/nested/t3lpf/tickboard/orch-t3v3.base.sh   (the runtime lane's vkc/orch-t3v3.sh, copied; not committed here)

@@ -12854,3 +12854,20 @@ or read).**
 - **The twin set is complete.** All seven Table 3 rows now have a tick-log twin under Sstc that passes T1 (Amendment
   2), T3 and T4. These are twin readings, N=1 per command. Board readings are a separate step, taken after the SPEC
   train campaign, mc first as Tier 1 (criteria (i)-(iii) and outputs SAME, as pre-registered).
+
+### The board sessions, pre-registered (2026-12-18 07:20 +08, before any tick boot; `tests/t3lpf/tick/PREREG-board.md`, add5fb15726e)
+
+- **What the pre-registration adds.** No new criterion. It pins the eight images, their tick twins and the grader
+  (`t3tick-grade.py`), and sets the board plan.
+- **The board plan.**
+  - Board 1 runs t3mc as the Tier 1, then sm, pg and ff.
+  - Boards 2 (phpa, cpya) and 3 (phpb, cpyb) boot only after the Tier 1 PASS file exists. A Tier 1 failure of any
+    kind stops all three, and no cycles column is read on this footing.
+  - Each session arms on the done file of its board's last SPEC train session.
+- **The grader's controls.** Each Tier 1 check fires on a capture built to trip it:
+  - (ii) on Line B's timer (b) board capture, where 92 % of ticks are M-path round trips;
+  - (iii) on a twin read as a capture;
+  - (i) against the wrong twin.
+- **The dry runs.** These were runs of the session (`orch-t3tick.sh`, derived from the runtime lane's orch-t3v3.sh)
+  with board calls stubbed. They exercised the PASS, FAIL, wait-after-pass and wait-after-fail branches
+  (`dry-runs-board.txt`).
