@@ -270,3 +270,48 @@ GRADE OK
 | ftsv run0 (registered first, superseded by Amendment 2) | kcf, SPEC run.sh | -0.024 % |
 Run-time rule (Amendment 2): +3.263 % against the P1 mean +1.922 %, gap 1.341 points > 0.12: run time for perl (makerand) is the P1 mean, +1.922 %, and the gap is reported. Cycles outside the kernel stay from the tick boot, +3.286 %.
 P1's predictions (within about 0.12 of +3.263 %, or near 0 %): neither held. P2's predictions: the kernel/harness branch held (both orders within ±0.5 %); the position branch (mean near +3.3 %, first command high) did not.
+
+## perl (makerand), Amendment 3 (1c0abc52f691): the 2x2, 2026-12-19 02:34-03:18 +08, every capture regraded at source
+### kcf x init-t3, board 1, <hdd>/capstone/vkc/run/b1-PL3-20261219-01-CF-SC-LPF-kpl/uart.txt sha256 9fa2dd5e4cf912c827dc428f970043abfcd96ba67a9ef6cd732cd049b86ae076; t3-read-rt.py against the t3pl twin
+CAPTURE <hdd>/capstone/vkc/run/b1-PL3-20261219-01-CF-SC-LPF-kpl/uart.txt: control ok, done True, watchdog-killed False, faults 0; REF <hdd>/capstone/trapk/run-t3lpf-pl/boot.log
+WARMUP t3-perlmk rc=0 run 247.72 s (not counted)
+OUTPUT t3-perlmk u1 SAME as the reference (sha 539d02dc10fabf70, 0 graded lines)
+CMD t3-perlmk u1 rc=0 run 247.88 s
+OUTPUT t3-perlmk p1 SAME as the reference (sha 539d02dc10fabf70, 0 graded lines)
+CMD t3-perlmk p1 rc=0 run 247.74 s
+OUTPUT t3-perlmk p2 SAME as the reference (sha 539d02dc10fabf70, 0 graded lines)
+CMD t3-perlmk p2 rc=0 run 248.09 s
+OUTPUT t3-perlmk u2 SAME as the reference (sha 539d02dc10fabf70, 0 graded lines)
+CMD t3-perlmk u2 rc=0 run 248.05 s
+PAIR t3-perlmk run time: stock 247.97 protected 247.92 change -0.020 % (repeat spread stock 0.069 %, protected 0.141 %)
+END ok
+### kcf x init-t3, board 2, <hdd>/capstone/vkc/run/b2-PL3-20261219-01-CF-SC-LPF-kpl/uart.txt sha256 d0d72a5f5130db7f9d84d5ddcd2a6e7d616151b37cbe1a6f61614b4bd9e6375f; t3-read-rt.py against the t3pl twin
+CAPTURE <hdd>/capstone/vkc/run/b2-PL3-20261219-01-CF-SC-LPF-kpl/uart.txt: control ok, done True, watchdog-killed False, faults 0; REF <hdd>/capstone/trapk/run-t3lpf-pl/boot.log
+WARMUP t3-perlmk rc=0 run 247.91 s (not counted)
+OUTPUT t3-perlmk u1 SAME as the reference (sha 539d02dc10fabf70, 0 graded lines)
+CMD t3-perlmk u1 rc=0 run 247.72 s
+OUTPUT t3-perlmk p1 SAME as the reference (sha 539d02dc10fabf70, 0 graded lines)
+CMD t3-perlmk p1 rc=0 run 248.29 s
+OUTPUT t3-perlmk p2 SAME as the reference (sha 539d02dc10fabf70, 0 graded lines)
+CMD t3-perlmk p2 rc=0 run 248.33 s
+OUTPUT t3-perlmk u2 SAME as the reference (sha 539d02dc10fabf70, 0 graded lines)
+CMD t3-perlmk u2 rc=0 run 247.70 s
+PAIR t3-perlmk run time: stock 247.71 protected 248.31 change +0.242 % (repeat spread stock 0.008 %, protected 0.016 %)
+END ok
+### fpga-final x run.sh, board 3, <hdd>/capstone/vkc/run/b3-PL3-20261219-01-CF-SC-LPF-fmkA/uart.txt sha256 99875894d6a80461e307f3864c97f77666f309b2878e366bf5bcbddc6dea2b05; mk-read.py
+STAGE B5TL1-500.perlbench_r (stock) QSTEP rc=0 makerand rc=0 run 244.93 s makerand.out 539d02dc10fabf70 = SPEC
+STAGE B5TL1P-500.perlbench_r (heads) QSTEP rc=0 makerand rc=0 run 252.08 s makerand.out 539d02dc10fabf70 = SPEC
+PAIR makerand run time: stock 244.93 heads 252.08 change +2.919 % (first in boot: stock)
+GRADE OK
+### fpga-final x run.sh, board 3, <hdd>/capstone/vkc/run/b3-PL3-20261219-02-CF-SC-LPF-fmkB/uart.txt sha256 d3a609cf5395146c5dbdc13e7fc5451ad176a891e615818df60bbfc1835ce89a; mk-read.py
+STAGE B5TL1P-500.perlbench_r (heads) QSTEP rc=0 makerand rc=0 run 251.91 s makerand.out 539d02dc10fabf70 = SPEC
+STAGE B5TL1-500.perlbench_r (stock) QSTEP rc=0 makerand rc=0 run 245.13 s makerand.out 539d02dc10fabf70 = SPEC
+PAIR makerand run time: stock 245.13 heads 251.91 change +2.766 % (first in boot: heads)
+GRADE OK
+### The 2x2 (pair change, mean of two boots; per-arm seconds)
+| kernel \ harness | run.sh | init-t3 |
+|---|---|---|
+| kcf | +0.030 % (P2: stock 247.80, 247.85; heads 247.87, 247.93) | +0.111 % (kpl: -0.020 %, +0.242 %; stock 247.88/248.05, 247.72/247.70; heads 247.74/248.09, 248.29/248.33) |
+| fpga-final | +2.843 % (fmk: +2.919 %, +2.766 %; stock 244.93, 245.13; heads 252.08, 251.91) | +1.922 % (P1: +1.965 %, +1.879 %; stock 246.53/246.49, 247.05/246.85; heads 251.36/251.35, 251.39/251.79) |
+Registered predictions: kernel-driven (kpl near +0.03, fmk near +1.92) - kpl held, fmk missed by 0.92 points; harness-driven (kpl near +1.92, fmk near +0.03) - missed. By the registered definitions: INTERACTION. kcf reads near 0 under both harnesses; fpga-final reads +1.9 to +2.8 % under both.
+Board 1's FLASH-BACK after kpl hung in the console's 'loading' state (client timeout 19:14Z); a readback-only run then read b42c8c644 by name, and a forced full flash with readback (flash-seal9-force.sh, 19:20-19:23Z) restored it. The kpl reading was taken and graded before the flash-back.

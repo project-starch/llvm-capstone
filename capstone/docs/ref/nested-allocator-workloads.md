@@ -13014,3 +13014,33 @@ or read).**
   - The port has no environment switch: perl-heads.sources.diff has no getenv. So under run.sh on kcf the heads arm
     runs about 3.9 % more instructions in the same time as stock (P2: +0.03 %). Under init-t3 on fpga-final the same
     binaries read +1.9 % in time. Why the time cost of those instructions differs by setting is not known.
+
+### Result: perl (makerand), the 2×2 of kernel × harness. kcf reads near 0 under both harnesses; fpga-final reads +1.9 to +2.8 % under both. By the registered definitions this is an interaction (boards 1-3, 2026-12-19 02:34-03:18 +08; PREREG-board-pl.md Amendment 3, 1c0abc52f691; `tests/t3lpf/tick/results-board.txt`)
+
+Every capture was regraded at source. All outputs are SPEC's makerand.out, and every rc is 0.
+
+| kernel \ harness | SPEC run.sh | init-t3 |
+|---|---:|---:|
+| kcf (fpga-final of 12-01 + pselect loader patch) | +0.030 % (P2) | +0.111 % (kpl: -0.020 %, +0.242 %) |
+| fpga-final (current) | +2.843 % (fmk: +2.919 %, +2.766 %) | +1.922 % (P1) |
+
+- **Predictions.**
+  - Kernel-driven: kpl near +0.03 % **held**, while fmk near +1.92 % **missed** by 0.92 points.
+  - Harness-driven: missed.
+  - So, as registered, the result is an interaction.
+  - The kernel carries most of the difference: on kcf the heads binary's 3.9 % more instructions cost nothing in run
+    time under either harness. On fpga-final, run.sh reads about 0.9 points above init-t3.
+- **Per-arm seconds.**
+  - On kcf, both arms run about 247.7-248.3 s under either harness.
+  - On fpga-final, stock runs 244.9-247.1 s and heads 251.4-252.1 s.
+
+  The kernel moves the two arms in opposite directions: on fpga-final, stock is faster and heads is slower.
+- **Why it matters for the paper.** The perl row's run-time cell (the full test, +4.69 %) was measured on kcf, while the
+  other seven rows were measured on fpga-final. No mechanism is read here. The runtime lane asked for two things:
+  - a source diff of kcf against fpga-final, board-free;
+  - the full-test pair on fpga-final plus the pselect loader patch, in two counterbalanced boots, pre-registered.
+- **Board 1 after kpl.**
+  - The FLASH-BACK hung in the console's 'loading' state, a client timeout at 19:14Z.
+  - A readback-only run then read b42c8c644 by name. The console exposes no sha256.
+  - A forced full flash with readback (`flash-seal9-force.sh`, 19:20-19:23Z) restored the board.
+  - The kpl reading had been taken and graded before the flash-back.
