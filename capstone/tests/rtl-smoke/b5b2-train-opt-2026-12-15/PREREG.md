@@ -228,3 +228,38 @@ would have read this capture is follow-up work for the next kit, not this one.
 **Predictions** as Amendment 3: Full/Plain and +Spatial/Plain within ±0.10 of 0.999; every output PASS. A rerun can splice
 again: the printk is a single, randomly timed line, so a second unreadable block is possible but unlikely, and it would
 be reported as such.
+
+## Amendment 6 (runtime lane, 2026-12-19, POST HOC: written after both Plain x264 diagnostics were seen): the crng printk
+
+**What happened.** The Amendment 5 rerun (TP-a5, board 3, 02aef4d75 read back before and after, C=ok, the stage's rc=0)
+read NO READING the same way as TP-a3. The kernel's once-per-boot `random: crng init done` printk landed in the same
+SPEC-FILE header (`run_000-142_x264_` / `r_base.capstone-lifetimes_x264.out`), at 27,199.93 s of uptime against TP-a3's
+27,203.84 s. **Amendment 5's statement that the printk is "randomly timed", and that a second unreadable block was
+"unlikely", is withdrawn.** On this image the printk arrives at nearly the same uptime, so a rerun does not remedy it.
+Both binding readings (grader 15847123c9ca5236, unchanged) stay on record as NO READING.
+
+**Rule, applied to every capture of this campaign alike.** `strip-crng.py` removes exactly the bytes of that one kernel
+line (`[<uptime>] random: crng init done` and its newline), byte-exact, and refuses a capture with two such lines. The
+unchanged binding grader of the arm then reads the result. `crng-a6-check.sh` applies this to all 25 train captures
+(lbm, Amendments 2-5; Full, +Spatial and Plain) and prints one row each (`$CAPSTONE_HDD/vkc/run/crng-a6.txt`):
+- 12 captures carry the line (39 bytes removed); 13 do not, and their stripped copy is byte-identical to the original;
+- 23 readings are unchanged to the hundredth of a second; the two that change are the two Plain x264 captures, from NO
+  READING to PASS (5/5 commands rc 0, specdiff 3/3): TP-a3 24,547.64 s, TP-a5 24,543.10 s.
+
+**Controls** on the TP-a5 capture (`crng-a6/controls.txt`): a non-crng printk spliced into another header is not
+removed and reads NO READING; one base64 character flipped inside `imagevalidate_frame_100.out` or
+`imagevalidate_frame_50.out` reads MISS. Those two MISSes are caught at decode (zlib / gzip CRC), i.e. they show that a
+corrupted transfer is caught, not that specdiff would catch a validly encoded wrong output. The stronger evidence that
+the rule changes nothing but the splice: after it, the 8 decoded in-band files of both Plain x264 captures equal, name
+and content, those of the Full and +Spatial x264 captures, and all 23 board-side output hashes are identical across the
+four x264 captures. The two split headers belong to `x264.err` and the empty `x264.out`, which specdiff does not compare.
+On Full and +Spatial the same printk fell inside base64 blocks, where the grader's own rule already removes `[t] ...`
+lines; Amendment 6 extends that rule to headers, for this one message. (Audit by claim-auditor, 2026-12-19.)
+
+**The row.** Plain x264 = TP-a5, 24,543.10 s, because Amendment 5 registered TP-a5 as this row's run before its boot.
+TP-a3's 24,547.64 s is printed beside it as a repeat (0.02 % apart) and enters no ratio. Supersedes Amendment 5's
+"rerun" remedy and **reverses Amendment 5's commitment that a splice-tolerant reader is next-kit work** (this rule is
+that reader, for one message); the binding grader and its hash are still unchanged. The lead was asked (2026-12-18) and answered
+"do everything that is needed" (2026-12-19).
+
+**For the next kit (not this one):** decide the console's printk level, or this rule, before the first boot.

@@ -1,0 +1,15 @@
+Amendment 6 controls on the TP-a5 Plain x264 capture (strip-crng.py, then the unchanged grader 15847123c9ca5236):
+n2: crng line kept elsewhere + a NON-crng printk spliced into another SPEC-FILE header -> strip removes only crng -> NO READING (rc 1)
+n1: one base64 char flipped mid-payload of imagevalidate_frame_100.out -> MISS (rc 1)
+n3: one base64 char flipped mid-payload of imagevalidate_frame_50.out -> MISS (rc 1)
+(an earlier n1 that flipped a char in the gzip header area of imagevalidate_frame_100.err read PASS: .err files are not
+ specdiff-compared by this grader, by its design; the rule does not change that)
+n1: INBAND PLM-525.x264_r-train-native: 8 interleaved line(s) removed
+n1: S PLM-525.x264_r-train-native MISS: QSTEP rc=0; read rc=1
+n1: B5B2-SPECCHAIN C=ok PLM-525.x264_r-train-native=MISS done=yes
+n2: INBAND PLM-525.x264_r-train-native: 8 interleaved line(s) removed; 1 foreign line(s) remain: 'date_frame_100.err'
+n2: S PLM-525.x264_r-train-native NO READING: unreadable in-band block: 1 foreign line(s) after removing 8 interleaved
+n2: B5B2-SPECCHAIN C=ok PLM-525.x264_r-train-native=NO READING done=yes
+n3: INBAND PLM-525.x264_r-train-native: 8 interleaved line(s) removed
+n3: S PLM-525.x264_r-train-native MISS: QSTEP rc=0; read rc=1
+n3: B5B2-SPECCHAIN C=ok PLM-525.x264_r-train-native=MISS done=yes

@@ -1,0 +1,17 @@
+capture: 19859 chars; OpenSBI banner present; Run /init present
+  ABSENT: Capstone: register tags kept
+  Boot HART MEDELEG         : 0x000000000000b109
+  ABSENT: sublet: .dom loader registered
+  TRAPTEST: id uid=0(root) gid=0(root)
+  TRAPTEST: up, kernel 6.1.0, mem MemTotal:         955408 kB
+C AS PREDICTED: ok
+TRAPTEST: control plain-smoke rc=7
+INBAND PLM-525.x264_r-train-native: 8 interleaved line(s) removed
+S PLM-525.x264_r-train-native PASS: QSTEP rc=0; read rc=0
+    READ 525.x264_r train capstone-lifetimes: 5/5 commands ended, rc!=0: 0, hashes 23, in-band 8, specdiff 3/3 PASS
+    run0: rc 0 24547.64 s instret None cycles None entries None peak_pages None nodes None collections None (bench line NOT fresh)
+  TRAPTEST: stage PLM-525.x264_r-train-native begin
+  TRAPTEST: stage PLM-525.x264_r-train-native bound 108000s
+  TRAPTEST: stage PLM-525.x264_r-train-native rc=0
+
+B5B2-SPECCHAIN C=ok PLM-525.x264_r-train-native=PASS done=yes

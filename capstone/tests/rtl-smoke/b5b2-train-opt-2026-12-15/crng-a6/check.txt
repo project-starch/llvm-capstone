@@ -1,0 +1,27 @@
+strip-crng.py sha256 70ed2770c0e292b6; graders b976d2884c8c42d5 (Full, +Spatial), 15847123c9ca5236 (Plain)
+b1-TS-a2-20261216-01-CS-538.imagick_r-train-native | removed=1 bytes=39 | binding 29723.26 | after 29723.26 | SAME | capture differs
+b1-TS-a2-20261216-02-CS-544.nab_r-train-native | removed=1 bytes=39 | binding 47569.08 | after 47569.08 | SAME | capture differs
+b1-TS-a2-20261216-03-CS-557.xz_r-train-c1-native-ir | removed=0 bytes=0 | binding 4490.49 | after 4490.49 | SAME | capture identical
+b1-TS-a2-20261216-04-CS-500.perlbench_r-train-native | removed=1 bytes=39 | binding 24366.43 | after 24366.43 | SAME | capture differs
+b1-TS-a3-20261216-01-CS-525.x264_r-train-native | removed=1 bytes=39 | binding 24465.77 | after 24465.77 | SAME | capture differs
+b1-TS-a4-20261216-01-CS-505.mcf_r-train-native-red | removed=0 bytes=0 | binding 8744.73 | after 8744.73 | SAME | capture identical
+b1-TS-a4-20261216-02-CS-557.xz_r-train-c0-native-red | removed=0 bytes=0 | binding 3090.49 | after 3090.49 | SAME | capture identical
+b1-TS-lbm-20261215-01-CS-519.lbm_r-train-native | removed=0 bytes=0 | binding 13165.60 | after 13165.60 | SAME | capture identical
+b2-TF-a2-20261216-01-CF-538.imagick_r-train-native | removed=1 bytes=39 | binding 29715.73 | after 29715.73 | SAME | capture differs
+b2-TF-a2-20261216-02-CF-544.nab_r-train-native | removed=1 bytes=39 | binding 47571.47 | after 47571.47 | SAME | capture differs
+b2-TF-a2-20261216-03-CF-557.xz_r-train-c1-native-ir | removed=0 bytes=0 | binding 4489.94 | after 4489.94 | SAME | capture identical
+b2-TF-a2-20261216-04-CF-500.perlbench_r-train-native | removed=1 bytes=39 | binding 24104.29 | after 24104.29 | SAME | capture differs
+b2-TF-a3-20261216-01-CF-525.x264_r-train-native | removed=1 bytes=39 | binding 24461.16 | after 24461.16 | SAME | capture differs
+b2-TF-a4-20261216-01-CF-505.mcf_r-train-native-red | removed=0 bytes=0 | binding 8872.12 | after 8872.12 | SAME | capture identical
+b2-TF-a4-20261216-02-CF-557.xz_r-train-c0-native-red | removed=0 bytes=0 | binding 3091.94 | after 3091.94 | SAME | capture identical
+b2-TF-lbm-20261215-01-CF-519.lbm_r-train-native | removed=0 bytes=0 | binding 13164.57 | after 13164.57 | SAME | capture identical
+b3-TP-a2-20261216-01-PLM-538.imagick_r-train-native | removed=0 bytes=0 | binding 28716.29 | after 28716.29 | SAME | capture identical
+b3-TP-a2-20261216-02-PLM-544.nab_r-train-native | removed=1 bytes=39 | binding 45040.52 | after 45040.52 | SAME | capture differs
+b3-TP-a2-20261216-03-PLM-557.xz_r-train-c1-native-ir | removed=0 bytes=0 | binding 4054.85 | after 4054.85 | SAME | capture identical
+b3-TP-a2-20261216-04-PLM-500.perlbench_r-train-native | removed=1 bytes=39 | binding 19688.96 | after 19688.96 | SAME | capture differs
+b3-TP-a3-20261216-01-PLM-525.x264_r-train-native | removed=1 bytes=39 | binding NO-READING | after 24547.64 | DIFF | capture differs
+b3-TP-a4-20261216-01-PLM-505.mcf_r-train-native-red | removed=0 bytes=0 | binding 7103.64 | after 7103.64 | SAME | capture identical
+b3-TP-a4-20261216-02-PLM-557.xz_r-train-c0-native-red | removed=0 bytes=0 | binding 3010.76 | after 3010.76 | SAME | capture identical
+b3-TP-a5-20261218-01-PLM-525.x264_r-train-native | removed=1 bytes=39 | binding NO-READING | after 24543.10 | DIFF | capture differs
+b3-TP-lbm-20261215-01-PLM-519.lbm_r-train-native | removed=0 bytes=0 | binding 12806.74 | after 12806.74 | SAME | capture identical
+captures: 25
