@@ -117,3 +117,100 @@ before the boot. The session gates on that commit.
 | grader | sha16 |
 |---|---|
 | t3tick-grade.py | c8244977db5c538b |
+
+## Amendment 2: two further readings, P1 and P2 (written 2026-12-19 01:40 +08, after the t3pl board boot, before either boot below; agreed with the runtime lane)
+
+**Why.** The t3pl board boot (2026-12-19 00:39-01:15 +08; `results-board.txt`, the perl (makerand) block) read:
+- run time +3.263 %;
+- cycles outside the kernel +3.286 %;
+- program instructions +3.933 %.
+
+The registered plain reading, ftsv's run0, is -0.024 %. That is a gap of 3.287 points, and the expectation of ±0.5 % was
+missed. Both readings run the same two natives on the same input. The causes not yet separated are:
+- the kernel: kcf, fpga-final of 2026-12-01 plus the pselect loader patch, against tickc;
+- the harness: SPEC run.sh against init-t3;
+- the position: ftsv's stock run0 is the boot's first command, with no warm-up.
+
+Those results stand as read under the rule as registered. This amendment adds two readings and changes the rule's
+comparison for the run-time cell, for the reason given under P1.
+
+### P1: the plain t3 reading, CF-SC-LPF-t3pl, two boots
+
+- **The image.** `ovl-pl` (the same overlay as t3pl, without ZZ-TICK-dump) on the plain Optimized kernel. It is made by
+  `build-payloads.sh pl`: trapk/fpga-final/make-payload.sh, FW_FAST_RDTIME=y, the sstc DTB. This is how the other seven
+  rows' plain images were made.
+- **Its plain twin** `trapk/run-t3lpf-pl` (`t3twin.sh pl`, 2026-12-19 01:21-01:26 +08) is graded by `t3-read-rt.py`
+  against itself:
+  - exit 0, with every output SPEC's makerand.out (`539d02dc`) and rc 0;
+  - against another row's twin (mc), exit 2 (no reference command).
+- **Two boots on two boards**, u1 p1 p2 u2 after a discarded warm-up, as the other seven rows' plain boots. Each is graded
+  by `t3-read-rt.py` against the plain twin (outputs SAME, rc 0, control, done).
+- **The rule, amended.** The run-time comparison for this cell is the t3pl tick boot's +3.263 % against **the mean of
+  the two P1 readings**, which replaces ftsv's run0.
+  - Within 0.12 points, the cell carries both columns from the tick boot. Beyond that, run time comes from the P1
+    mean, and the gap is reported.
+  - The ftsv run0 comparison stays on record as what was registered. It was missed by 3.287 points.
+  - Reason for the change: P1 is the same harness, kernel family and position as the other seven rows' plain readings,
+    so the rule then compares like with like, as it does for them.
+- **Predictions.**
+  - If the tick kernel leaves makerand's run time comparable, each P1 boot reads within about 0.12 points of +3.263 %.
+  - If the t3pl tick boot is itself anomalous, P1 reads near 0 %.
+  - Each boot's repeat spreads are reported beside it.
+
+### P2: makerand alone under SPEC run.sh on kcf, order swapped across two boots
+
+- **The images.** `lpfports/mk/make-ovl-mk.py` copies ftsv's overlay whole and cuts each stage's run.sh to command 0
+  (makerand, the stage's own native), with `commands=1`. Nothing else in run.sh changes: the env, the copy, the hash and
+  in-band blocks. stages.bound is 3,600 s per stage.
+  - CF-SC-LPF-ftmkA runs stock (ba409ffa) first, then heads (2aeb893a).
+  - CF-SC-LPF-ftmkB runs heads first, then stock.
+  - Both are made by `vc4kab/make-payload-ft.sh kcf` with the sstc DTB, as ftsv was. The kernel's `.text` and
+    `.head.text` equal ftsv's.
+  - There is no twin. The pins are the image hash and SPEC's makerand.out.
+- **The reader** is `mk-read.py`. Per stage, it reads the QSTEP rc, command 0's rc and seconds (up1 - up0), and the
+  sha256 of makerand.out decoded from its in-band block, with interleaved kernel lines removed as INBAND does. It exits 0
+  only with the control line, both stages, every rc 0 and every output equal to SPEC's.
+- **The reader's controls** (2026-12-19):
+  - on ftsv's board capture it reads 247.73 s against 247.67 s, -0.024 %, exit 0. That is the registered reading,
+    reproduced;
+  - one base64 character changed in makerand.out: exit 1;
+  - the heads stage cut away: exit 1;
+  - the control line altered: exit 1;
+  - a printk line spliced into the block: exit 0, = SPEC;
+  - the t3pl tick capture: exit 1, unknown stages.
+- **One session, board 3**, groups `ftmkA ftmkB`: two boots, one reading per arm per boot.
+- **The question, and what each answer predicts.**
+  - **Position (first-command excess):** in each boot the first command reads high, whichever arm it is. ftmkA reads
+    low or negative, as ftsv did, and ftmkB reads high. The mean of the two changes lands near +3.3 %.
+  - **Kernel (kcf) or harness (run.sh):** both orders read near 0 %, within ±0.5 %, and so does their mean.
+  - A reading that fits neither is reported as such.
+- **What P2 cannot settle.** The row's run-time cell is the full test (heads against stock, run0 + run1, about 11,390 s
+  per stage). makerand is 248 s of that. A 3-point under-read on makerand alone would move the full-test ratio by about
+  0.07 points. P2 bounds the harness, kernel and position effect on a short command. It says nothing about test.pl,
+  which runs second in both ftsv stages, so P2 is never quoted as protecting the +4.69 % full-test cell. That cell's own
+  caveat stays as recorded: its stage order is not counterbalanced, and heads ran second.
+
+### The sessions and rows
+
+The session is `orch-pl2.sh`. It is the runtime lane's orch-t3v3.sh (`7e84e408d85ac9e4`) with these changes only:
+- it gates on this file at a commit on origin/nested-workloads;
+- the readers pinned below;
+- the groups `t3pl`, `ftmkA` and `ftmkB`;
+- bounds of 16,200 s for t3pl and 7,200 s for ftmk*.
+
+| board | waits for | groups | leaves |
+|---|---|---|---|
+| 1 | b1-T3KP-20261219.done | t3pl | b42c8c644 |
+| 2 | b2-T3K-20261218.done | t3pl | 14f2ef81a |
+| 3 | b3-T3K-20261218.done | ftmkA ftmkB | 8db8f9cda |
+
+| image | fw_payload.bin sha256 | twin boot.log sha16 |
+|---|---|---|
+| CF-SC-LPF-t3pl | b78422d8c072ac5e174f3751991963f79465fbb17b857da7bb926e40a66d440a | 70bc162061a447d5 |
+| CF-SC-LPF-ftmkA | 1b785cff6f0d20c43ff03787bf951294e1fa92479969e123eef3faa09fbf0440 | - |
+| CF-SC-LPF-ftmkB | bca4e0eefec9cab192f96d6f73ebf0b5a9186a7891d1e8327a37eccf1c9e209f | - |
+
+| reader | sha16 |
+|---|---|
+| t3-read-rt.py | 7f33fa7fbaa8d97f |
+| mk-read.py | 89084302988a8224 |

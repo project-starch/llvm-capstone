@@ -1,0 +1,32 @@
+# mk-read.py 89084302988a8224 controls (nested lane, 2026-12-19 01:35 +08). Captures: ftsv's board capture (runtime session b3-PT-20261210T1646, 04-CF-SC-LPF-ftsv/uart.txt) and copies of it edited as named; the t3pl tick board capture.
+## pos-ftsv
+STAGE B5TL1-500.perlbench_r (stock) QSTEP rc=0 makerand rc=0 run 247.73 s makerand.out 539d02dc10fabf70 = SPEC
+STAGE B5TL1P-500.perlbench_r (heads) QSTEP rc=0 makerand rc=0 run 247.67 s makerand.out 539d02dc10fabf70 = SPEC
+PAIR makerand run time: stock 247.73 heads 247.67 change -0.024 % (first in boot: stock)
+GRADE OK
+exit 0
+## neg-corrupt
+STAGE B5TL1-500.perlbench_r (stock) QSTEP rc=0 makerand rc=0 run 247.73 s makerand.out None DIFFERS
+STAGE B5TL1P-500.perlbench_r (heads) QSTEP rc=0 makerand rc=0 run 247.67 s makerand.out 539d02dc10fabf70 = SPEC
+PAIR makerand run time: stock 247.73 heads 247.67 change -0.024 % (first in boot: stock)
+GRADE BAD: B5TL1-500.perlbench_r: makerand.out unreadable (error) | B5TL1-500.perlbench_r: qstep 0, rc 0, output not SPEC
+exit 1
+## neg-onestage
+STAGE B5TL1-500.perlbench_r (stock) QSTEP rc=0 makerand rc=0 run 247.73 s makerand.out 539d02dc10fabf70 = SPEC
+GRADE BAD: stages read: ['stock'] of 1 spans
+exit 1
+## neg-noctl
+STAGE B5TL1-500.perlbench_r (stock) QSTEP rc=0 makerand rc=0 run 247.73 s makerand.out 539d02dc10fabf70 = SPEC
+STAGE B5TL1P-500.perlbench_r (heads) QSTEP rc=0 makerand rc=0 run 247.67 s makerand.out 539d02dc10fabf70 = SPEC
+PAIR makerand run time: stock 247.73 heads 247.67 change -0.024 % (first in boot: stock)
+GRADE BAD: C: no control line
+exit 1
+## pos-splice
+STAGE B5TL1-500.perlbench_r (stock) QSTEP rc=0 makerand rc=0 run 247.73 s makerand.out 539d02dc10fabf70 = SPEC
+STAGE B5TL1P-500.perlbench_r (heads) QSTEP rc=0 makerand rc=0 run 247.67 s makerand.out 539d02dc10fabf70 = SPEC
+PAIR makerand run time: stock 247.73 heads 247.67 change -0.024 % (first in boot: stock)
+GRADE OK
+exit 0
+## neg-t3pl
+GRADE BAD: unknown stage T1-perlmk | unknown stage ZZ-TICK-dump | stages read: [] of 2 spans
+exit 1

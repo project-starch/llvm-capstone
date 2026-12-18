@@ -11,3 +11,7 @@ be85d2d0e3cbe1c6fa6841d1be079bb1b43bbf6fb6c7c3b8651161375733a039  <hdd>/capstone
 b29f763a1186f7ab4babaafda385df7c95fb0ed5e9a16d1aaada7014195b98b6  <hdd>/capstone/nested/t3lpf/t3tick-join.py   (joins the PHP/CPython halves; copy committed here)
 367374f9ef0b058ddc722784f5c4cfb183f4b1ff9d4ccc2bfc5f11e70a8c3a10  <hdd>/capstone/nested/t3lpf/make-t3-lpf.py
 a5c70211d3382f1d03743e0c7ac709df0b21e1b958ac12f88b05ae41eb4b67ea  <hdd>/capstone/nested/t3lpf/tickboard/orch-t3tick-pl.sh
+89084302988a822417c7349c39d785ec1bc40a126ca23950b811a42183323edf  <hdd>/capstone/nested/lpfports/mk/mk-read.py
+273a3b219e0a27bc45fb741185bb2044b2e09dbca9e498c430398abfc4c81ffa  <hdd>/capstone/nested/lpfports/mk/make-ovl-mk.py
+dc42bbf6f7f6afa8b574605b27891122d60cdd83a6019c5f5cc62d6c3c46546b  <hdd>/capstone/nested/t3lpf/tickboard/orch-pl2.sh
+7f33fa7fbaa8d97f186376ad62c8f8840c064451338acc80349cc22fdd03aff2  <hdd>/capstone/nested/t3lpf/t3-read-rt.py   (P1's reader; committed as ../t3-read-rt.py)

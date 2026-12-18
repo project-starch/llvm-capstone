@@ -101,3 +101,22 @@ OUTPUT t3-cpython u2 SAME as the reference (sha d9af245ebf6d2901, 7 graded lines
 CMD t3-cpython u2 rc=0 run 136.95 s
 END ok
 reader exit 0
+
+## t3lpf-pl (plain twin of CF-SC-LPF-t3pl, Table 3's perl (makerand) row, PREREG-board-pl.md Amendment 2), boot.log sha16 70bc162061a447d5, 2026-12-19 01:21-01:26 +08
+CAPTURE <hdd>/capstone/trapk/run-t3lpf-pl/boot.log: control ok, done True, watchdog-killed False, faults 0; REF <hdd>/capstone/trapk/run-t3lpf-pl/boot.log
+WARMUP t3-perlmk rc=0 run 50.06 s (not counted)
+OUTPUT t3-perlmk u1 SAME as the reference (sha 539d02dc10fabf70, 0 graded lines)
+CMD t3-perlmk u1 rc=0 run 50.53 s
+OUTPUT t3-perlmk p1 SAME as the reference (sha 539d02dc10fabf70, 0 graded lines)
+CMD t3-perlmk p1 rc=0 run 54.38 s
+OUTPUT t3-perlmk p2 SAME as the reference (sha 539d02dc10fabf70, 0 graded lines)
+CMD t3-perlmk p2 rc=0 run 51.17 s
+OUTPUT t3-perlmk u2 SAME as the reference (sha 539d02dc10fabf70, 0 graded lines)
+CMD t3-perlmk u2 rc=0 run 50.42 s
+PAIR t3-perlmk run time: stock 50.48 protected 52.77 change +4.557 % (repeat spread stock 0.218 %, protected 6.082 %)
+END ok
+# negative control: the same capture against t3lpf-mc's twin as the reference
+CMD t3-perlmk p2 no reference command
+CMD t3-perlmk u2 no reference command
+END bad=0 missing=4
+exit 2
