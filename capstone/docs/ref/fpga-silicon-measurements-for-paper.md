@@ -8847,3 +8847,47 @@ train inputs. Times are each stage's `runN:` lines summed, as on test (x264: run
 - **Against test (final above):** mcf 1.289 -> 1.249 and xz 1.029 -> 1.073 (both reduced), imagick 1.131 -> 1.035; the
   others within 0.04.
 - **Does not establish:** N > 1 on train, a train row's repeat spread, full mcf and xz c0 train inputs.
+
+## Table 3's cycles column on Optimized: cycles outside the kernel, protected against stock nested allocator; PostgreSQL +9.54 %, SQLite +4.67 %, mruby +3.50 %, CPython +3.10 %, PHP +2.60 %, memcached +0.07 %, FFmpeg -0.10 %; perl on makerand only, +3.29 % (its run time disagrees across harnesses) (vc4k e4040462f, tick-log kernel under Sstc, boards 1-3, 2026-12-18/19)
+
+The nested lane's kit (nested-workloads): PREREG add5fb15726e and the perl (makerand) PREREG 8cb7ad2d655f with its
+Amendments 1 b5e34d2347b7 and 2 9663d16d4ff0, each pushed before its boots; results 2cd4af5b60b6 (seven rows) and
+f0e4e283e54a (perl). Images: the t3lpf rows of the
+section "Table 3 on Optimized" rebuilt on the tickc tick-log kernel (HZ = 100, 250,000-cycle records), the Sstc DTB
+daf7b7ff; u1 p1 p2 u2 per boot after a discarded warm-up; PHP and CPython split over two boots and joined. Every capture
+regraded at source by the nested lane (t3tick-grade.py c8244977) and read at source by the runtime lane.
+
+| application | cycles outside the kernel | program instructions (board) | run time, tick boot | run time reported from |
+|---|---:|---:|---:|---|
+| PostgreSQL (pgbench-derived) | +9.538 % | +4.205 % | +7.683 % | the tick boot |
+| SQLite (speedtest1) | +4.665 % | +0.708 % | +3.622 % | the tick boot |
+| mruby (ao_render) | +3.498 % | +1.712 % | +3.518 % | the plain boots (gap 0.165 points) |
+| CPython (pyperformance, 7) | +3.096 % | +1.713 % | +2.979 % | the plain boots (gap 0.425 points) |
+| PHP (a tenth of bench.php) | +2.599 % | +0.753 % | +1.897 % | the tick boot |
+| memcached (mc-crusher, 128 MiB) | +0.074 % | +0.095 % | +0.506 % | the plain boots (gap 0.144 points) |
+| FFmpeg (300-frame decode) | -0.098 % | -0.064 % | -0.216 % | the tick boot |
+| perl (makerand) | +3.286 % | +3.933 % | +3.263 % | the plain t3 boots, +1.922 % (gap 1.341 points); the row's own run time is the full test |
+
+- **Instrument check (Tier 1, pre-registered):** on t3mc (board 1) and on t3pl every command reads program instructions
+  within 0.05 % of its twin, no timer interrupt from U-mode (MTI 0 of every tick), median record delta 250,000 ± 4 cycles.
+  The same three checks hold on every other capture (a supplement, not a registered criterion).
+- **Run-time rule (pre-registered):** a row carries both columns from the tick boot when its tick-boot run-time change is
+  within 0.12 points of the two plain readings' mean (section "Table 3 on Optimized"); otherwise run time stays from the
+  plain boots and the gap is reported.
+- **perl (makerand) is a different workload from the row's run time** (the SPEC perlbench full test, +4.69 %). makerand
+  exercises the nested allocator little. The full test cannot be measured this way: one test.pl command (about 11,000 s)
+  exceeds the tick log's 2^20 records (10,485 s at HZ = 100).
+- **perl (makerand), three harnesses on the same two natives** (stock ba409ffa, heads 2aeb893a; makerand.out equal to
+  SPEC's in every run):
+  - tick boot (tickc): run time +3.263 %, cycles outside the kernel +3.286 %, program instructions +3.933 % (twin +3.944 %);
+  - plain t3 boots (Amendment 2, P1; boards 1 and 2): +1.965 % and +1.879 %, mean +1.922 %. The registered predictions
+    (within 0.12 points of +3.263 %, or near 0 %) both MISSED; the tick kernel's extra 1.34 points on this row are
+    unexplained (the other rows' gaps are at most 0.43 points);
+  - SPEC run.sh under the kcf loader kernel (P2; board 3), order swapped across two boots: +0.028 % (stock first) and
+    +0.032 % (heads first). This is the registered "kernel or harness" branch: no first-command position effect. Why the
+    same natives show no protection cost on makerand under that harness and kernel, against +1.9 % under t3's, is
+    UNRESOLVED.
+  - The row's run-time cell (full test, +4.69 %) comes from that same SPEC run.sh harness on kcf. makerand is about 248 s
+    of about 11,390 s per stage, so this bounds nothing about test.pl; the full test's own caveat (stage order not
+    counterbalanced, heads second) stands.
+- **Does not establish:** a perl cycles cell on the full test; why PostgreSQL's cycles rise more than its run time.
