@@ -93,3 +93,27 @@ The session is `orch-t3tick-pl.sh`. It is `orch-t3tick.sh` with three changes on
 
 The row's image, twin and grader become this file's rows in an amendment below, written after the twin is read and
 before the boot. The session gates on that commit.
+
+## Amendment 1: the rows (written 2026-12-19 after the twin was read, before any board boot)
+
+**The twin, `tktwin/pl-on`, holds T1, T3 and T4** (`results-twin.txt`, "pl-on"):
+- **T1.** `warm-key.py` v2 reads +0.0920 %. That is inside Amendment 2's [0, +0.15 %] band and also under the original
+  0.1 %.
+- **T3.** There are 0 M-path machine-timer interrupts from U in every window.
+- **T4.** All four outputs, and the warm-up's, are SPEC's makerand.out (`539d02dc`), with rc 0 and empty stderr.
+- **The twin's pair** (QEMU, -icount, not a run-time measurement): program instructions +3.944 %, cycles outside the
+  kernel +3.944 %, repeat spreads 0.021 % or less. Line B's Full-ports twin read +3.695 %.
+
+**The grader on this twin** (the controls B and B' of `PREREG-board.md`, rerun for this row):
+- read as a capture at shift 7, it gives TIER1 FAIL on (iii) in all four commands (78,125), exit 1;
+- with `--expect-delta 78125`, it gives TIER1 PASS and GRADE OK, exit 0, with all four outputs SAME.
+
+**Rows.** The session gates on these:
+
+| image | fw_payload.bin sha256 | tick twin boot.log sha16 (Sstc on) |
+|---|---|---|
+| TK-SC-LPF-t3pl | da683235b00766f74ae03f0b37e6ae983010a7b03806b99c34310679faf84f7c | ee95ae926c5c5818 |
+
+| grader | sha16 |
+|---|---|
+| t3tick-grade.py | c8244977db5c538b |

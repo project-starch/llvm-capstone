@@ -284,3 +284,40 @@ PAIR t3-php run time: stock 2,551.69 protected 2,568.52 change +0.660 %
 PAIR t3-cpython cycles outside the kernel: stock 8,051,456,528 protected 8,189,247,444 change +1.711 % (repeat spread stock 0.0003 %, protected 0.0001 %)
 PAIR t3-cpython program instructions: stock 8,023,059,379.5 protected 8,160,517,868.5 change +1.713 %
 PAIR t3-cpython run time: stock 1,094.64 protected 1,113.00 change +1.677 %
+
+## pl-on boot.log sha16 ee95ae926c5c5818 (Table 3's perl (makerand) row, PREREG-board-pl.md; 2026-12-19 00:30:59-00:35:48 +08, lock request to done; PREREG 8cb7ad2d655f committed 00:32:58, pushed while it ran)
+TABLE sha256 cdc3335191932ee123bdb41cf96a965ae27d80b6f49e69bb851b41122ba5341a n=217010 lost=0 fw_ok=1 f=1,000,000,001 unit 1/128 fw_fixed 251.0 k_entry 170.0
+CMD t3-perlmk u1 rc=0 run 377.03 s ticks 37702 cycles 2,945,468,821 outside-kernel 2,860,529,893 program 2,853,802,705 hpm3 377,020,009,088 K-entries 38,662 MTI 0
+CMD t3-perlmk p1 rc=0 run 391.84 s ticks 39183 cycles 3,061,171,876 outside-kernel 2,973,016,786 program 2,966,029,294 hpm3 391,830,000,128 K-entries 40,158 MTI 0
+CMD t3-perlmk p2 rc=0 run 392.05 s ticks 39204 cycles 3,062,812,501 outside-kernel 2,973,679,024 program 2,966,660,908 hpm3 392,040,000,128 K-entries 40,334 MTI 0
+CMD t3-perlmk u2 rc=0 run 377.03 s ticks 37702 cycles 2,945,468,710 outside-kernel 2,860,526,157 program 2,853,800,187 hpm3 377,019,994,880 K-entries 38,655 MTI 0
+PAIR t3-perlmk run time: stock 377.03 protected 391.94 change +3.956 % (repeat spread stock 0.000 %, protected 0.054 %)
+PAIR t3-perlmk cycles outside the kernel: stock 2,860,528,025.00 protected 2,973,347,905.00 change +3.944 % (repeat spread stock 0.000 %, protected 0.022 %)
+PAIR t3-perlmk program instructions: stock 2,853,801,446.00 protected 2,966,345,101.00 change +3.944 % (repeat spread stock 0.000 %, protected 0.021 %)
+KEY-MATCH program in every window 11,640,293,094 against the image region 14,480,789,147: -2,840,496,053 = -19.6156 % (NO MATCH at 0.1 %)
+END
+# warm-key.py v2
+t3-perlmk w0 2,853,811,374
+t3-perlmk u1 2,853,802,705
+t3-perlmk p1 2,966,029,294
+t3-perlmk p2 2,966,660,908
+t3-perlmk u2 2,853,800,187
+windows incl. warm-up 14,494,104,468 image 14,480,789,147 off +0.0920 %
+# T4: outputs against SPEC's makerand.out 539d02dc (no plain t3lpf perl twin exists)
+  @@T3W-OUT w0 sha256=539d02dc10fabf7096fdc8331ec144d1e42f813913ec48e4f611bce3f840950e bytes=43841
+  @@B5-OUT u1 sha256=539d02dc10fabf7096fdc8331ec144d1e42f813913ec48e4f611bce3f840950e bytes=43841
+  @@B5-ERR u1 bytes=0
+  @@B5-OUT p1 sha256=539d02dc10fabf7096fdc8331ec144d1e42f813913ec48e4f611bce3f840950e bytes=43841
+  @@B5-ERR p1 bytes=0
+  @@B5-OUT p2 sha256=539d02dc10fabf7096fdc8331ec144d1e42f813913ec48e4f611bce3f840950e bytes=43841
+  @@B5-ERR p2 bytes=0
+  @@B5-OUT u2 sha256=539d02dc10fabf7096fdc8331ec144d1e42f813913ec48e4f611bce3f840950e bytes=43841
+  @@B5-ERR u2 bytes=0
+  @@QSTEP-END T1-perlmk rc=0
+  @@QSTEP-END ZZ-TICK-dump rc=0
+  TRAPTEST: done
+# grader controls on this twin: B (shift 7, no --expect-delta) and B' (--expect-delta 78125)
+B  TIER1 FAIL (4)
+B  GRADE BAD (4): TIER1 FAIL t3-perlmk u1 | TIER1 FAIL t3-perlmk p1 | TIER1 FAIL t3-perlmk p2 | TIER1 FAIL t3-perlmk u2
+B' TIER1 PASS
+B' GRADE OK
