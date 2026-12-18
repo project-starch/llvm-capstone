@@ -1,0 +1,35 @@
+# Dry runs of orch-pl3.sh (nested lane, 2026-12-19 02:32-02:34 +08), board calls stubbed (runtime lane's dry/fake tree, flash-seal9 DRY), PREREG 1c0abc52f691 on the local branch. Consoles: kpl = the plain t3pl twin with the riscv-timer sstc line added; fmkA = P2's real ftmkA capture; fmkB = ftsv's capture with one base64 character changed.
+## drypl3/E1
+2026-12-18T18:31:53Z armed dry=1 board 1 vkc arm F (Full on e4040462f; groups kpl) (PREREG 1c0abc52f691; leaves b42c8c644); waits for <hdd>/capstone/nested/t3lpf/tickboard/drypl3/pred.done
+2026-12-18T18:31:53Z the previous session ended: ''
+2026-12-18T18:31:53Z gates PASS: PREREG 1c0abc52f691 on nested-workloads, image rows and (c) DTB daf7b7ffffc3afd2 for: kpl; readers t3-read-rt.py 7f33fa7fbaa8d97f, mk-read.py 89084302988a8224; preflight 18a42a151b49; seal e4040462f
+2026-12-18T18:31:53Z IDLE: board free after 0 s
+2026-12-18T18:31:54Z FLASH-F: rc=0: FLASH END caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16 READBACK after flash = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stc RESULT e4040462f RESIDENT on board 1 (caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfi 
+2026-12-18T18:31:54Z FLASH-F: e4040462f RESIDENT
+2026-12-18T18:31:54Z 01 CF-SC-LPF-kpl: PREFLIGHT exit 0 GO at 18:31:54Z; bound 16200 s
+2026-12-18T18:31:59Z IDLE: board free after 5 s
+2026-12-18T18:32:25Z 01 CF-SC-LPF-kpl: 25 RUN END rc=0 [lx 02:32:25] end: TRAPTEST: done seen; 11249 chars 25 READBACK after = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16k-merge-f2-hpmtag-lrscfix-tagoverlap6c-pagedtbl-r76-r 25 GRADE rc=0 END ok 
+2026-12-18T18:32:25Z 01 CF-SC-LPF-kpl: READ: OUTPUT t3-perlmk u2 SAME as the reference (sha 539d02dc10fabf70, 0 graded lines) CMD t3-perlmk u2 rc=0 run 50.42 s PAIR t3-perlmk run time: stock 50.48 protected 52.77 change +4.557 % (repeat spread stock 0.218 %, protected 6.082 %) END ok 
+2026-12-18T18:32:26Z FLASH-BACK: rc=0: FLASH END caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16 READBACK after flash = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stc RESULT b42c8c644 RESIDENT on board 1 (caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfi 
+2026-12-18T18:32:26Z FLASH-BACK: b42c8c644 RESIDENT
+2026-12-18T18:32:26Z PL3 SESSION END: board 1, b42c8c644 resident; no reading: none
+## drypl3/E3
+2026-12-18T18:32:26Z armed dry=1 board 3 vkc arm F (Full on e4040462f; groups fmkA fmkB) (PREREG 1c0abc52f691; leaves 8db8f9cda); waits for <hdd>/capstone/nested/t3lpf/tickboard/drypl3/pred.done
+2026-12-18T18:32:26Z the previous session ended: ''
+2026-12-18T18:32:26Z gates PASS: PREREG 1c0abc52f691 on nested-workloads, image rows and (c) DTB daf7b7ffffc3afd2 for: fmkA fmkB; readers t3-read-rt.py 7f33fa7fbaa8d97f, mk-read.py 89084302988a8224; preflight 18a42a151b49; seal e4040462f
+2026-12-18T18:32:31Z IDLE: board free after 5 s
+2026-12-18T18:32:32Z FLASH-F: rc=0: FLASH END caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16 READBACK after flash = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stc RESULT e4040462f RESIDENT on board 3 (caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfi 
+2026-12-18T18:32:32Z FLASH-F: e4040462f RESIDENT
+2026-12-18T18:32:33Z 01 CF-SC-LPF-fmkA: PREFLIGHT exit 1 BLOCKED at 18:32:33Z by C10's 20 MB working budget only: 23759368 B, the size the Dec-7 campaign's images ran at; bound 7200 s
+2026-12-18T18:32:38Z IDLE: board free after 5 s
+2026-12-18T18:33:03Z 01 CF-SC-LPF-fmkA: 03 RUN END rc=0 [lx 02:33:03] end: TRAPTEST: done seen; 140731 chars 03 READBACK after = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16k-merge-f2-hpmtag-lrscfix-tagoverlap6c-pagedtbl-r76-r 03 GRADE rc=0 GRADE OK 
+2026-12-18T18:33:03Z 01 CF-SC-LPF-fmkA: READ: STAGE B5TL1-500.perlbench_r (stock) QSTEP rc=0 makerand rc=0 run 247.80 s makerand.out 539d02dc10fabf70 = SPEC STAGE B5TL1P-500.perlbench_r (heads) QSTEP rc=0 makerand rc=0 run 247.87 s makerand.out 539d02dc10fabf70 = SPEC PAIR makerand run time: stock 247.80 heads 247.87 change +0.028 % (first in boot: stock) GRADE OK 
+2026-12-18T18:33:03Z 02 CF-SC-LPF-fmkB: PREFLIGHT exit 1 BLOCKED at 18:33:03Z by C10's 20 MB working budget only: 23759368 B, the size the Dec-7 campaign's images ran at; bound 7200 s
+2026-12-18T18:33:08Z IDLE: board free after 5 s
+2026-12-18T18:33:33Z 02 CF-SC-LPF-fmkB: 33 RUN END rc=0 [lx 02:33:33] end: TRAPTEST: done seen; 264054 chars 33 READBACK after = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16k-merge-f2-hpmtag-lrscfix-tagoverlap6c-pagedtbl-r76-r 33 GRADE rc=1 GRADE BAD: B5TL1-500.perlbench_r: makerand.out unreadable (error) | B5TL1-500.perlbench_r: qstep 0, rc 0, output not SPEC 
+2026-12-18T18:33:33Z 02 CF-SC-LPF-fmkB: NO READING: GRADE rc=1: STAGE B5TL1P-500.perlbench_r (heads) QSTEP rc=0 makerand rc=0 run 247.67 s makerand.out 539d02dc10fabf70 = SPEC PAIR makerand run time: stock 247.73 heads 247.67 change -0.024 % (first in boot: stock) GRADE BAD: B5TL1-500.perlbench_r: makerand.out unreadable (error) | B5TL1-500.perlbench_r: qstep 0, rc 0, output not SPE 
+2026-12-18T18:33:34Z FLASH-BACK: rc=0: FLASH END caplifive_rvbase-matched-ic32k-dtlb64_8db8f9cda.bit rc=0 READBACK after flash = caplifive_rvbase-matched-ic32k-dtlb64_8db8f9cda.bit rc=0 RESULT 8db8f9cda RESIDENT on board 3 (caplifive_rvbase-matched-ic32k-dtlb64_8db8f9cda.bit read back); fallback b42c8c 
+2026-12-18T18:33:34Z FLASH-BACK: 8db8f9cda RESIDENT
+2026-12-18T18:33:34Z PL3 SESSION END: board 3, 8db8f9cda resident; no reading: 02-CF-SC-LPF-fmkB
+## drypl3/E4 (VKC_GROUPS=t3pl): refused
+unknown group t3pl
