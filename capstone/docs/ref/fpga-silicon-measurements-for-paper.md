@@ -8812,3 +8812,38 @@ the corpus's own footing (fpga kernel, timer (b), wide-grant DTB).
 - The one differing cell is the registered timing pair, SQLite malloc 11: NO-READING on both sides (board infra, twin
   inconclusive). No CAUGHT/MISSED verdict differs, and every tally equals the b42c8c644 reading line for line.
 - **Does not establish:** the corpus on the run times' footing (timer (c), LPF images), which would need new twins.
+
+## SPEC train on Optimized (Dec 11), N = 1: geomean Full 1.1132, +Spatial 1.1114, temporal +0.16 %; every stage at or below 1.30; mcf and xz c0 on reduced inputs; Plain x264 by a post-hoc reading rule (runtime lane, boards 1-3, 2026-12-15/18)
+
+Kit b5b2-train-opt-2026-12-15 (runtime/b5b2-linux): PREREG and Amendments 1-5, each pushed before its boots; Amendment 6
+(post hoc) and RESULTS 9acc68fcfd15, audited by claim-auditor before commit. Arms: Full vc4k e4040462f (board 2),
++Spatial nb-spatial 282cbfa6b (board 1), Plain nb-plain 02aef4d75 (board 3); the test campaign's images rebuilt with the
+train inputs. Times are each stage's `runN:` lines summed, as on test (x264: run0 only).
+
+| stage | Plain (s) | +Spatial (s) | Full (s) | +Spatial/Plain | Full/Plain | Full/+Spatial |
+|---|---:|---:|---:|---:|---:|---:|
+| perlbench | 19,688.96 | 24,366.43 | 24,104.29 | 1.2376 | 1.2243 | **0.9892** |
+| mcf (reduced input) | 7,103.64 | 8,744.73 | 8,872.12 | 1.2310 | 1.2490 | 1.0146 |
+| lbm | 12,806.74 | 13,165.60 | 13,164.57 | 1.0280 | 1.0279 | 0.9999 |
+| x264 (Plain under Amendment 6) | 24,543.10 | 24,465.77 | 24,461.16 | 0.9968 | 0.9967 | 0.9998 |
+| imagick | 28,716.29 | 29,723.26 | 29,715.73 | 1.0351 | 1.0348 | 0.9997 |
+| nab | 45,040.52 | 47,569.08 | 47,571.47 | 1.0561 | 1.0562 | 1.0001 |
+| xz (c0 reduced) = c0-red + c1 | 7,065.61 | 7,580.98 | 7,581.88 | 1.0729 | 1.0731 | 1.0001 |
+| gcc train01 (not rerun; the final above, N = 3/3/4) | | | | 1.2714 | 1.2836 | 1.0096 |
+| **geomean, 8 stages** | | | | **1.1114** | **1.1132** | **1.0016** |
+
+- **Reduced inputs (the lead, 2026-12-16):** mcf's and xz c0's train inputs are OOM-killed in 962 MiB, so both run reduced
+  inputs, labelled "reduced" wherever quoted; they are not SPEC train. xz c0-red alone: 1.0265 / 1.0270 / 1.0005.
+- **Mixed geomean:** six train rows at N = 1 (two reduced) and gcc train01 from the test campaign's final.
+- **Predictions:** every arm-to-Plain ratio within ±0.10 of its test ratio (x264 only under Amendment 6); Full/+Spatial
+  in [0.99, 1.05] except perlbench, 0.9892, out of band and not attributed (outputs PASS, no fault; per-run 0.988-1.025,
+  no common sign; kernel time and memory not readable from these captures).
+- **Plain x264, Amendment 6 (post hoc).** Both Plain boots read NO READING under the binding grader: the kernel's
+  `random: crng init done` printk split a SPEC-FILE header at the same uptime (27,203.84 s, 27,199.93 s), so the
+  registered rerun could not help. The rule removes exactly that kernel line from every capture of the campaign before the
+  unchanged grader. The 23 other readings are unchanged. The decoded outputs of both Plain captures then equal Full's and
+  +Spatial's. The row is the registered rerun, 24,543.10 s; the first boot reads 24,547.64 s (repeat). Both binding NO
+  READINGs stay on record.
+- **Against test (final above):** mcf 1.289 -> 1.249 and xz 1.029 -> 1.073 (both reduced), imagick 1.131 -> 1.035; the
+  others within 0.04.
+- **Does not establish:** N > 1 on train, a train row's repeat spread, full mcf and xz c0 train inputs.
