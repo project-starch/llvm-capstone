@@ -321,3 +321,28 @@ B  TIER1 FAIL (4)
 B  GRADE BAD (4): TIER1 FAIL t3-perlmk u1 | TIER1 FAIL t3-perlmk p1 | TIER1 FAIL t3-perlmk p2 | TIER1 FAIL t3-perlmk u2
 B' TIER1 PASS
 B' GRADE OK
+
+## 2x2 functional twins (PREREG-board-pl.md Amendment 3), twin-2x2.sh, 2026-12-19; QEMU times are not a measurement
+### mk2x2-kpl boot.log dff31c3d03e45971, t3-read-rt.py against the t3pl twin
+CAPTURE <hdd>/capstone/trapk/run-mk2x2-kpl/boot.log: control ok, done True, watchdog-killed False, faults 0; REF <hdd>/capstone/trapk/run-t3lpf-pl/boot.log
+WARMUP t3-perlmk rc=0 run 50.21 s (not counted)
+OUTPUT t3-perlmk u1 SAME as the reference (sha 539d02dc10fabf70, 0 graded lines)
+CMD t3-perlmk u1 rc=0 run 50.41 s
+OUTPUT t3-perlmk p1 SAME as the reference (sha 539d02dc10fabf70, 0 graded lines)
+CMD t3-perlmk p1 rc=0 run 53.75 s
+OUTPUT t3-perlmk p2 SAME as the reference (sha 539d02dc10fabf70, 0 graded lines)
+CMD t3-perlmk p2 rc=0 run 51.15 s
+OUTPUT t3-perlmk u2 SAME as the reference (sha 539d02dc10fabf70, 0 graded lines)
+CMD t3-perlmk u2 rc=0 run 49.91 s
+PAIR t3-perlmk run time: stock 50.16 protected 52.45 change +4.565 % (repeat spread stock 0.997 %, protected 4.957 %)
+END ok
+### mk2x2-fmkA boot.log 34f4c96c47eae106, mk-read.py
+STAGE B5TL1-500.perlbench_r (stock) QSTEP rc=0 makerand rc=0 run 50.27 s makerand.out 539d02dc10fabf70 = SPEC
+STAGE B5TL1P-500.perlbench_r (heads) QSTEP rc=0 makerand rc=0 run 50.92 s makerand.out 539d02dc10fabf70 = SPEC
+PAIR makerand run time: stock 50.27 heads 50.92 change +1.293 % (first in boot: stock)
+GRADE OK
+### mk2x2-fmkB boot.log 4a48f03c8d531af9, mk-read.py
+STAGE B5TL1P-500.perlbench_r (heads) QSTEP rc=0 makerand rc=0 run 50.95 s makerand.out 539d02dc10fabf70 = SPEC
+STAGE B5TL1-500.perlbench_r (stock) QSTEP rc=0 makerand rc=0 run 50.10 s makerand.out 539d02dc10fabf70 = SPEC
+PAIR makerand run time: stock 50.10 heads 50.95 change +1.697 % (first in boot: heads)
+GRADE OK

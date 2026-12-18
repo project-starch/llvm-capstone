@@ -214,3 +214,67 @@ The session is `orch-pl2.sh`. It is the runtime lane's orch-t3v3.sh (`7e84e408d8
 |---|---|
 | t3-read-rt.py | 7f33fa7fbaa8d97f |
 | mk-read.py | 89084302988a8224 |
+
+## Amendment 3: the 2×2, kernel × harness (written 2026-12-19 before either new boot; asked by the runtime lane)
+
+**Why.** For the same two natives on makerand, the board run-time change depends on the setting. The twin, in both
+settings, reads +3.94 % in program instructions (`mk-opcount-twin.txt`).
+
+| | run.sh (SPEC harness) | init-t3 |
+|---|---|---|
+| **kcf** (fpga-final of 2026-12-01 + pselect loader patch) | P2: **+0.030 %** (stock 247.80 / 247.85 s, heads 247.87 / 247.93 s) | **new: kpl** |
+| **fpga-final** (current, the plain Optimized kernel) | **new: fmkA, fmkB** | P1: **+1.922 %** (stock 246.53 / 246.49, 247.05 / 246.85 s; heads 251.36 / 251.35, 251.39 / 251.79 s) |
+
+**The two new cells.**
+- **kcf × init-t3: CF-SC-LPF-kpl, two boots on two boards.**
+  - It is `ovl-pl` (the P1 overlay, init-t3, a warm-up, then u1 p1 p2 u2) on the kcf loader kernel, made by
+    `vc4kab/make-payload-ft.sh kcf` with the sstc DTB.
+  - Its kernel `.text` and `.head.text` equal ftsv's.
+  - It is read by `t3-read-rt.py` against the plain t3pl twin (70bc162061a447d5), whose outputs are SPEC's makerand.out.
+- **fpga-final × run.sh: CF-SC-LPF-fmkA (stock first) and CF-SC-LPF-fmkB (heads first), two boots on one board.**
+  - These are P2's overlays (ftsv's run.sh cut to makerand) on trapk/fpga-final, made by its make-payload.sh with
+    FW_FAST_RDTIME=y and the sstc DTB, as the t3lpf plain images were.
+  - They are read by `mk-read.py`.
+- **Held equal** in all four cells:
+  - base-rootfs.cpio, which is byte-equal between kcf and fpga-final;
+  - the firmware recipe (sbi-keep, KEEP=y, FW_FAST_RDTIME=y);
+  - the sstc DTB;
+  - the seal (vc4k e4040462f);
+  - the natives and the input.
+
+**Predictions** for each new cell's pair change, as the mean of its two boots. "Near" means within 0.5 points. The two
+known cells are 1.9 points apart.
+- **Kernel-driven:** the result follows the kernel column. kpl reads near P2 (≈ +0.03 %), and fmk near P1
+  (≈ +1.92 %).
+- **Harness-driven:** the result follows the harness row. kpl reads near P1 (≈ +1.92 %), and fmk near P2 (≈ +0.03 %).
+- **Interaction:** neither pattern holds. Examples: both new cells near the same value, or only one of them matching
+  either pattern. This is reported as an interaction, with the four cells' numbers.
+
+The per-arm absolute seconds of every command are reported for each cell, because the arms moved in opposite
+directions between P1 and P2: stock is 247.8 s against 246.5-247.1 s, and heads is 247.9 s against 251.4-251.8 s.
+
+**What this does not change.** The cell's run time under Amendment 2 is +1.922 %, the P1 mean, with cycles at +3.286 %.
+The 2×2 is diagnostic, and no cell of Table 3 is re-read from it. Whatever the result, the setting-dependence is
+reported beside the perl row's cells.
+
+**The functional twins** (`twin-2x2.sh`, 2026-12-19; QEMU times are not a measurement):
+- mk2x2-kpl (`dff31c3d03e45971`): `t3-read-rt.py` against the t3pl twin exits 0, with all four outputs SAME.
+- mk2x2-fmkA (`34f4c96c47eae106`) and mk2x2-fmkB (`4a48f03c8d531af9`): `mk-read.py` exits 0 on each, with
+  makerand.out = SPEC in every stage.
+
+**The sessions** use `orch-pl3.sh`, which is `orch-pl2.sh` with the groups kpl, fmkA and fmkB in place of P1's and
+P2's. It gates on this file.
+
+| board | waits for | groups | leaves |
+|---|---|---|---|
+| 1 | b1-PL2-20261219.done | kpl | b42c8c644 |
+| 2 | b2-PL2-20261219.done | kpl | 14f2ef81a |
+| 3 | b3-PL2-20261219.done | fmkA fmkB | 8db8f9cda |
+
+| image | fw_payload.bin sha256 | twin boot.log sha16 |
+|---|---|---|
+| CF-SC-LPF-kpl | f86fe7f65fcacedd1fc9e3d0e7e63eb4f09b38c873b8d41eb792d0e318d92a49 | 70bc162061a447d5 |
+| CF-SC-LPF-fmkA | d2b522741cc0219d23319112afcb523bcc167cb469c0e47ddbe21bb72e9db2b3 | - |
+| CF-SC-LPF-fmkB | c4a147365020b4e06e295bdbe719c7ac346fe5944caf55e3cf345e68a052715c | - |
+
+The readers' rows are Amendment 2's: t3-read-rt.py `7f33fa7fbaa8d97f`, mk-read.py `89084302988a8224`.
