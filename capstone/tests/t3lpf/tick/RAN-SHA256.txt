@@ -8,3 +8,4 @@ a250e56e5b1b751e5db6e20091e324326d4a9e364c06190032ae10a6e4c09d09  <hdd>/capstone
 c8244977db5c538b9c0520a3167aec89747d89d0dd6d374380049df45427470d  <hdd>/capstone/nested/t3lpf/t3tick-grade.py
 be85d2d0e3cbe1c6fa6841d1be079bb1b43bbf6fb6c7c3b8651161375733a039  <hdd>/capstone/nested/t3lpf/tickboard/orch-t3tick.sh
 7e84e408d85ac9e4a9ea36a548772a8ed3d8aefa143809b16682f3a6f60e34c8  <hdd>/capstone/nested/t3lpf/tickboard/orch-t3v3.base.sh   (the runtime lane's vkc/orch-t3v3.sh, copied; not committed here)
+b29f763a1186f7ab4babaafda385df7c95fb0ed5e9a16d1aaada7014195b98b6  <hdd>/capstone/nested/t3lpf/t3tick-join.py   (joins the PHP/CPython halves; copy committed here)

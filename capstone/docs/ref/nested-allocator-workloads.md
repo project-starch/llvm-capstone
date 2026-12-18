@@ -12871,3 +12871,53 @@ or read).**
 - **The dry runs.** These were runs of the session (`orch-t3tick.sh`, derived from the runtime lane's orch-t3v3.sh)
   with board calls stubbed. They exercised the PASS, FAIL, wait-after-pass and wait-after-fail branches
   (`dry-runs-board.txt`).
+
+### Result: Table 3's cycles column on silicon. Tier 1 passes; every capture grades OK; three of seven rows miss the 0.12-point run-time rule, so their run time stays from the plain boots (boards 1-3, vc4k e4040462f, 2026-12-18 09:55-18:56 +08; `tests/t3lpf/tick/results-board.txt`)
+
+- **How it ran.** The three sessions ran as `PREREG-board.md` (add5fb15726e) set them out.
+  - Board 1 flashed at 09:55 +08 and booted t3mc as the Tier 1. The PASS file was written at 10:25, then board 1 ran
+    sm, pg and ff and flashed b42c8c644 back at 13:03.
+  - Board 2 saw the PASS at 10:26 and ran phpa and cpya. It flashed 14f2ef81a back at 14:34.
+  - Board 3 armed on its SPEC train session's done file. That session ended with STOP rc=3, because x264 gave no
+    reading. Board 3 ran phpb and cpyb from 14:49 and flashed 8db8f9cda back at 18:56.
+- **Tier 1 (pre-registered on t3mc): PASS.** This lane regraded the capture at source, with the same result. In all
+  four commands:
+  - (i) program instructions are -0.020 to -0.040 % from the twin's;
+  - (ii) 0 M-path machine-timer interrupts from U;
+  - (iii) the median record delta is 250,002-250,004 cycles.
+- **Every capture grades OK at source.** Each one was regraded at source with `t3tick-grade.py` c8244977db5c538b.
+  - Every output is SAME as the twin's, and every rc is the twin's (FFmpeg exits 5 in every command, as its twin does).
+  - No window is TRUNCATED.
+  - The four PHP/CPython halves read HALF and are joined across the boots by `t3tick-join.py`. That is u1 and p1 from
+    the -a boot (board 2), and p2 and u2 from the -b boot (board 3).
+- **The same three checks on the other seven captures.** These were run afterwards as a supplement and were not
+  pre-registered.
+  - (ii) and (iii) hold everywhere: 0 interrupts from U, and median deltas of 249,986-249,999.
+  - (i) holds for every command but one, SQLite u2 at -0.355 %. The board's u2 is within 0.002 % of the board's u1.
+    The twin's u2 is 0.35 % above the twin's u1, which is the 0.348 % stock repeat spread `results-twin.txt`
+    already records. The outlier is the twin reading. It is also why SQLite's board program change (+0.708 %) differs
+    from its twin's (+0.532 %); the other six rows agree within 0.06 points.
+
+| row | cycles outside the kernel | program instructions (twin) | run time, tick boot | run time, plain mean | gap | run time from |
+|---|---:|---:|---:|---:|---:|---|
+| memcached | +0.074 % | +0.095 % (+0.085 %) | +0.506 % | +0.650 % | 0.144 | plain boots |
+| SQLite | +4.665 % | +0.708 % (+0.532 %) | +3.622 % | +3.561 % | 0.061 | tick boot |
+| mruby | +3.498 % | +1.712 % (+1.697 %) | +3.518 % | +3.683 % | 0.165 | plain boots |
+| PostgreSQL | +9.538 % | +4.205 % (+4.149 %) | +7.683 % | +7.736 % | 0.053 | tick boot |
+| FFmpeg | -0.098 % | -0.064 % (-0.029 %) | -0.216 % | -0.210 % | 0.006 | tick boot |
+| PHP | +2.599 % | +0.753 % (+0.753 %) | +1.897 % | +1.893 % | 0.004 | tick boot |
+| CPython | +3.096 % | +1.713 % (+1.713 %) | +2.979 % | +3.405 % | 0.425 | plain boots |
+
+- **The run-time rule.** Three rows miss it, so their run time stays from the plain boots (`../results-board.txt`) and
+  the gap is reported:
+  - memcached, 0.144 points;
+  - mruby, 0.165 points (its two plain readings themselves differ by 0.117);
+  - CPython, 0.425 points.
+
+  In CPython's tick boot, both arms run longer than in its plain boots: stock 966.48 s against 957.09 and 957.28;
+  protected 995.27 s against 989.80 and 989.74. Stock grows more. This section reads no mechanism into that.
+- **Small cells.** FFmpeg (-0.098 %) and memcached (+0.074 %) are below the about 0.15 % that the T1 key resolves on
+  the twins (section above). Each is also about the size of its own repeat spread: FFmpeg's protected spread is
+  0.122 %, memcached's stock spread 0.068 %. Neither is read as a difference.
+- **What this is.** N=1 boot per row (two half boots for PHP and CPython), with two repeats per arm in each, on
+  vc4k e4040462f. The plain-boot run-time column and its readings are unchanged.
