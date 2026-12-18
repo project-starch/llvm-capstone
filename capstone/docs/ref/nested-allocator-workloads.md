@@ -12921,3 +12921,48 @@ or read).**
   0.122 %, memcached's stock spread 0.068 %. Neither is read as a difference.
 - **What this is.** N=1 boot per row (two half boots for PHP and CPython), with two repeats per arm in each, on
   vc4k e4040462f. The plain-boot run-time column and its readings are unchanged.
+
+### Result: the perl (makerand) cell. Tier 1 passes and the capture grades OK; cycles outside the kernel +3.286 %. The pre-registered run-time comparison misses by 3.287 points, and the expectation of ±0.5 % is missed; the gap is unexplained (board 1, vc4k e4040462f, 2026-12-19 00:39-01:15 +08; `tests/t3lpf/tick/PREREG-board-pl.md`, `results-board.txt`)
+
+- **Scope.** Table 3 has eight rows. The seven-row result above did not say so: its pre-registration inherited the
+  seven-row scope of the Optimized-footing rebuild, and perl's row on this footing is the lpf-ports sv-heads pair. The
+  runtime lane asked for the eighth cell on 2026-12-19. The full test cannot fit the tick log, because 2^20 records are
+  10,485 s and one test.pl command runs about 11,100 s on the board. The runtime lane chose makerand only, as Line B
+  did. The cell is labelled "perl (makerand)", with three caveats stated before the boot:
+  - it is a different workload from the row's run-time cell;
+  - makerand barely exercises the nested allocator;
+  - the run-time rule was restated against ftsv's single run0 reading.
+- **Before the boot.**
+  - `make-t3-lpf.py` v12 adds the app perlmk, running the lpf-ports natives ba409ffa (stock) and 2aeb893a (heads).
+    Its control remakes ovl-mc file for file.
+  - The PREREG was pushed at 00:32 +08 (8cb7ad2d655f), while the twin ran.
+  - The twin pl-on held T1 (+0.0920 %), T3 (MTI 0) and T4 (every output is SPEC's makerand.out). Its pair reads
+    program instructions +3.944 %.
+  - Amendment 1 (b5e34d2347b7) pinned the rows. The dry runs (d8a9436132d7) took the PASS branch, the FAIL branch with
+    FLASH-BACK, and the gate's refusal of t3pl against the seven-row PREREG.
+- **The boot.**
+  - Tier 1 PASS in all four commands: (i) -0.021 to -0.042 % from the twin; (ii) MTI 0; (iii) median deltas of
+    249,998-250,000. This lane regraded it at source, with the same result.
+  - Every output is SAME as the twin's.
+
+  | row | cycles outside the kernel | program instructions (twin) | run time, tick boot | run time, plain (ftsv run0) | gap |
+  |---|---:|---:|---:|---:|---:|
+  | perl (makerand) | +3.286 % | +3.933 % (+3.944 %) | +3.263 % | -0.024 % | 3.287 |
+
+- **As registered, run time stays from ftsv run0 and the gap is reported. The expectation, cycles within ±0.5 %, was
+  missed.**
+  - Both readings run the same natives on the same input and arguments: ftsv's run0 executes each stage's
+    `bin/native/perlbench_r_base.native`, which are ba409ffa and 2aeb893a.
+  - What differs:
+    - the kernel: kcf is a cp -a of fpga-final as it was on 2026-12-01 plus the pselect loader patch, while tickc is
+      fpga-final of 2026-12-15 plus the tick log;
+    - the harness: SPEC run.sh, which exports CAPSTONE_VM_STATS and PATH, against init-t3;
+    - the position: ftsv's stock run0 is the boot's first command, with no warm-up;
+    - ftsv's readings are N=1 each and carry no counters.
+  - A -0.024 % run time with +3.9 % program instructions would need the heads arm's CPI to fall about 3.8 %. On t3pl
+    it falls 0.6 %.
+  - Which difference causes the gap is not known. Two further readings were agreed with the runtime lane, each
+    pre-registered before its boots:
+    - the plain t3 reading this row lacks (CF-SC-LPF-t3pl on fpga-final, two boots);
+    - a counterbalanced makerand-only pair under SPEC run.sh on kcf. The row's full-test run-time cell comes from
+      that harness.

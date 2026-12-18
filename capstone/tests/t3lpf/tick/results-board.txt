@@ -2,6 +2,9 @@
 # PREREG-board.md (add5fb15726e). Every capture regraded by the nested lane at source with t3tick-grade.py c8244977db5c538b
 # (the hash of the file that ran). Paths: <hdd> = the HDD work tree, as in RAN-SHA256.txt. Each block: the capture's uart.txt sha256, then the
 # grader's own lines. The CAPTURE line's TABLE sha256 is the tick table extracted from the capture, not the capture.
+# The four PHP/CPython halves read END bad and READER rc=1: that is the reader's flag for an incomplete pair (two of the four
+# commands in each boot), which the grader accepts as HALF; their GRADE OK lines are the verdict.
+# Table 3 has eight rows. Seven are below; the eighth, perl (makerand), is the last block (PREREG-board-pl.md).
 
 ## t3mc: board 1, <hdd>/capstone/vkc/run/b1-T3K-20261218-01-TK-SC-LPF-t3mc/uart.txt sha256 afc088ba4bf7d37e4819bcfa3a434f5e8c6e824f15067c3c589a1897645d74a4
 CAPTURE <hdd>/capstone/vkc/run/b1-T3K-20261218-01-TK-SC-LPF-t3mc/uart.txt TABLE sha256 6a8c640d74c24c081dd0c5c98b48fa52820f10da30776c9acb51d9593c788183 n=117988 lost=0 fw_ok=1 f=25,000,000 last-interrupt 1190.56 s
@@ -194,3 +197,29 @@ TIER1 PASS
 | FFmpeg | -0.098 % | -0.064 % | -0.029 % | -0.216 % | -0.210 % | 0.006 | the tick boot |
 | PHP | +2.599 % | +0.753 % | +0.753 % | +1.897 % | +1.893 % | 0.004 | the tick boot |
 | CPython | +3.096 % | +1.713 % | +1.713 % | +2.979 % | +3.405 % | 0.425 | the plain boots (gap reported) |
+
+## perl (makerand), t3pl: board 1, <hdd>/capstone/vkc/run/b1-T3KP-20261219-01-TK-SC-LPF-t3pl/uart.txt sha256 563a1c4be41d70ca2fd8fda0899a0961dc48fe1d758a297e0ca7328bc46c6112
+# PREREG-board-pl.md (8cb7ad2d655f, Amendment 1 b5e34d2347b7); this boot is its own Tier 1; 2026-12-19 00:39-01:15 +08
+CAPTURE <hdd>/capstone/vkc/run/b1-T3KP-20261219-01-TK-SC-LPF-t3pl/uart.txt TABLE sha256 2300459d795d32033565cc5012cba0a67c62e1cecbaedff720b9a83ea73ff463 n=136569 lost=0 fw_ok=1 f=25,000,000 last-interrupt 1374.87 s
+OUTPUT t3-perlmk u1 SAME as the twin (1 graded lines)
+CMD t3-perlmk u1 rc=0 run 243.92 s (board/twin 0.647) ticks 24390 cycles 6,097,749,781 outside-kernel 5,919,715,079 program 2,853,184,298
+OUTPUT t3-perlmk p1 SAME as the twin (1 graded lines)
+CMD t3-perlmk p1 rc=0 run 251.70 s (board/twin 0.642) ticks 25169 cycles 6,292,249,799 outside-kernel 6,110,081,958 program 2,965,401,664
+OUTPUT t3-perlmk p2 SAME as the twin (1 graded lines)
+CMD t3-perlmk p2 rc=0 run 251.79 s (board/twin 0.642) ticks 25178 cycles 6,294,499,963 outside-kernel 6,111,623,664 program 2,965,407,890
+OUTPUT t3-perlmk u2 SAME as the twin (1 graded lines)
+CMD t3-perlmk u2 rc=0 run 243.66 s (board/twin 0.646) ticks 24365 cycles 6,091,249,984 outside-kernel 5,913,124,915 program 2,853,184,323
+PAIR t3-perlmk run time: stock 243.79 protected 251.75 change +3.263 % (repeat spread stock 0.107 %, protected 0.036 %)
+PAIR t3-perlmk cycles outside the kernel: stock 5,916,419,997.00 protected 6,110,852,811.00 change +3.286 % (repeat spread stock 0.111 %, protected 0.025 %)
+PAIR t3-perlmk program instructions: stock 2,853,184,310.50 protected 2,965,404,777.00 change +3.933 % (repeat spread stock 0.000 %, protected 0.000 %)
+END ok
+READER rc=0
+TIER1 t3-perlmk u1: (i) program board/twin -0.0217 % ok; (ii) MTI from U 0 of 24,390 ticks = 0.000 % ok; (iii) median record delta 250,000.0 (expected 250,000) ok
+TIER1 t3-perlmk p1: (i) program board/twin -0.0212 % ok; (ii) MTI from U 0 of 25,169 ticks = 0.000 % ok; (iii) median record delta 249,998.0 (expected 250,000) ok
+TIER1 t3-perlmk p2: (i) program board/twin -0.0422 % ok; (ii) MTI from U 0 of 25,178 ticks = 0.000 % ok; (iii) median record delta 249,999.0 (expected 250,000) ok
+TIER1 t3-perlmk u2: (i) program board/twin -0.0216 % ok; (ii) MTI from U 0 of 24,365 ticks = 0.000 % ok; (iii) median record delta 249,999.0 (expected 250,000) ok
+TIER1 PASS
+GRADE OK
+| row | cycles outside the kernel | program instructions, board (twin) | run time, tick boot | run time, plain (ftsv run0, N=1) | gap (points) | run time reported from |
+|---|---|---|---|---|---|---|
+| perl (makerand) | +3.286 % | +3.933 % (+3.944 %) | +3.263 % | -0.024 % | 3.287 | the plain reading (gap reported; unexplained) |
