@@ -13004,3 +13004,13 @@ or read).**
   run-time change across three kernel and harness settings, with a fixed +3.9 % in instructions. So a single-setting
   run-time change for this pair carries a setting-dependence of that order, and the full test was measured in one
   setting.
+- **The protected path does run under run.sh on kcf.** The runtime lane asked this; it was checked on the twin, with no
+  board (2026-12-19; `tests/t3lpf/tick/mk-opcount-twin.txt`).
+  - Images: single-stage kcf images of the P2 overlay, stock only and heads only, each running makerand once under
+    ftsv's run.sh. They boot on the CF twin (fw-y, sstc off), with the opcount plugin.
+  - Prediction, written before reading: about +3.9 % if the protected path is taken, about 0 % if not.
+  - Reading: the heads image region executes **+3.936 %** more instructions than stock (2,963,519,687 against
+    2,851,299,064). The t3 tick twin reads +3.944 %. Both outputs are SPEC's.
+  - The port has no environment switch: perl-heads.sources.diff has no getenv. So under run.sh on kcf the heads arm
+    runs about 3.9 % more instructions in the same time as stock (P2: +0.03 %). Under init-t3 on fpga-final the same
+    binaries read +1.9 % in time. Why the time cost of those instructions differs by setting is not known.

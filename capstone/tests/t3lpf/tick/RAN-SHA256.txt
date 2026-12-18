@@ -15,3 +15,5 @@ a5c70211d3382f1d03743e0c7ac709df0b21e1b958ac12f88b05ae41eb4b67ea  <hdd>/capstone
 273a3b219e0a27bc45fb741185bb2044b2e09dbca9e498c430398abfc4c81ffa  <hdd>/capstone/nested/lpfports/mk/make-ovl-mk.py
 dc42bbf6f7f6afa8b574605b27891122d60cdd83a6019c5f5cc62d6c3c46546b  <hdd>/capstone/nested/t3lpf/tickboard/orch-pl2.sh
 7f33fa7fbaa8d97f186376ad62c8f8840c064451338acc80349cc22fdd03aff2  <hdd>/capstone/nested/t3lpf/t3-read-rt.py   (P1's reader; committed as ../t3-read-rt.py)
+f80b00dc3480cabea563bd5969dd5f94d2f3b445fcba6e9d733af858e77f5d01  <hdd>/capstone/nested/lpfports/mk/make-ovl-mk.v2.py
+f81b4909c3e811d210c88af56defa42863f3224913e2bf2d3816c0659cf9a4f7  <hdd>/capstone/nested/lpfports/mk/twin-mkop.sh
