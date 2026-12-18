@@ -8884,9 +8884,27 @@ regraded at source by the nested lane (t3tick-grade.py c8244977) and read at sou
     (within 0.12 points of +3.263 %, or near 0 %) both MISSED; the tick kernel's extra 1.34 points on this row are
     unexplained (the other rows' gaps are at most 0.43 points);
   - SPEC run.sh under the kcf loader kernel (P2; board 3), order swapped across two boots: +0.028 % (stock first) and
-    +0.032 % (heads first). This is the registered "kernel or harness" branch: no first-command position effect. Why the
-    same natives show no protection cost on makerand under that harness and kernel, against +1.9 % under t3's, is
-    UNRESOLVED.
+    +0.032 % (heads first). This is the registered "kernel or harness" branch: no first-command position effect.
+  - The protected path does run under that harness: in the twin, heads executes +3.936 % image-region instructions over
+    stock under run.sh on kcf (nested-workloads b6ce9d22820a; t3's twin +3.944 %), outputs equal to SPEC's.
+  - Kernel against harness (Amendment 3, 1c0abc52f691; boards 1-3, 2026-12-19), the same natives and input:
+
+    | makerand run time, heads against stock | kcf kernel | fpga-final kernel |
+    |---|---:|---:|
+    | init-t3 (u1 p1 p2 u2) | -0.020 %, +0.242 % | +1.965 %, +1.879 % |
+    | SPEC run.sh, order swapped | +0.028 %, +0.032 % | +2.919 %, +2.766 % |
+
+    By the registered definitions this is an interaction (the fpga-final run.sh cell misses the kernel prediction,
+    +1.92 % within 0.5 points, by about 0.9); the kernel column carries most of it.
+  - **The kernel axis is binary layout, not behaviour** (nested-workloads 6a24a61655c5): kcf and fpga-final have the same
+    source apart from the pselect loader patch (four files, unreachable from makerand) and an equal .config, while
+    fpga-final plus that patch builds a `.text` byte-equal to kcf's. Three builds (kcf, fpga-final, tickc) give three
+    `.text` hashes and makerand readings of about 0.1 %, 1.9-2.8 % and 3.3 %. The mechanism (cache, TLB placement or
+    other) is not shown. Per-arm seconds: tests/t3lpf/tick/results-board.txt lines 311-315 at 6a24a61655c5.
+  - **Consequence: this pair's run-time change moves by about 3 points across functionally identical kernel builds.**
+    The perl row's run time (full test, +4.69 %) comes from the kcf build; this does not show which build is
+    representative, and every perl run-time figure carries this caveat. Prior art: Line B's placement control moved perl
+    by 11.38 s from relinking alone. The instruction count (+3.9 % on makerand) does not depend on layout.
   - The row's run-time cell (full test, +4.69 %) comes from that same SPEC run.sh harness on kcf. makerand is about 248 s
     of about 11,390 s per stage, so this bounds nothing about test.pl; the full test's own caveat (stage order not
     counterbalanced, heads second) stands.
