@@ -223,3 +223,50 @@ GRADE OK
 | row | cycles outside the kernel | program instructions, board (twin) | run time, tick boot | run time, plain (ftsv run0, N=1) | gap (points) | run time reported from |
 |---|---|---|---|---|---|---|
 | perl (makerand) | +3.286 % | +3.933 % (+3.944 %) | +3.263 % | -0.024 % | 3.287 | the plain reading (gap reported; unexplained) |
+
+## perl (makerand), Amendment 2 (9663d16d4ff0): P1 and P2, 2026-12-19 01:30-02:15 +08, every capture regraded at source
+### P1 board 1, <hdd>/capstone/vkc/run/b1-PL2-20261219-01-CF-SC-LPF-t3pl/uart.txt sha256 3b13b387911faa6517ff586b53f8102484cb5f9bf75286c9de13b23b163f283a; t3-read-rt.py 7f33fa7fbaa8d97f against the plain twin 70bc162061a447d5
+CAPTURE <hdd>/capstone/vkc/run/b1-PL2-20261219-01-CF-SC-LPF-t3pl/uart.txt: control ok, done True, watchdog-killed False, faults 0; REF <hdd>/capstone/trapk/run-t3lpf-pl/boot.log
+WARMUP t3-perlmk rc=0 run 246.48 s (not counted)
+OUTPUT t3-perlmk u1 SAME as the reference (sha 539d02dc10fabf70, 0 graded lines)
+CMD t3-perlmk u1 rc=0 run 246.53 s
+OUTPUT t3-perlmk p1 SAME as the reference (sha 539d02dc10fabf70, 0 graded lines)
+CMD t3-perlmk p1 rc=0 run 251.36 s
+OUTPUT t3-perlmk p2 SAME as the reference (sha 539d02dc10fabf70, 0 graded lines)
+CMD t3-perlmk p2 rc=0 run 251.35 s
+OUTPUT t3-perlmk u2 SAME as the reference (sha 539d02dc10fabf70, 0 graded lines)
+CMD t3-perlmk u2 rc=0 run 246.49 s
+PAIR t3-perlmk run time: stock 246.51 protected 251.35 change +1.965 % (repeat spread stock 0.016 %, protected 0.004 %)
+END ok
+### P1 board 2, <hdd>/capstone/vkc/run/b2-PL2-20261219-01-CF-SC-LPF-t3pl/uart.txt sha256 c7e8fc8e48c486d59a7607a90a0da3ca8542c4ddf10de01fc74c1e697b0ec639; t3-read-rt.py 7f33fa7fbaa8d97f against the plain twin 70bc162061a447d5
+CAPTURE <hdd>/capstone/vkc/run/b2-PL2-20261219-01-CF-SC-LPF-t3pl/uart.txt: control ok, done True, watchdog-killed False, faults 0; REF <hdd>/capstone/trapk/run-t3lpf-pl/boot.log
+WARMUP t3-perlmk rc=0 run 246.89 s (not counted)
+OUTPUT t3-perlmk u1 SAME as the reference (sha 539d02dc10fabf70, 0 graded lines)
+CMD t3-perlmk u1 rc=0 run 247.05 s
+OUTPUT t3-perlmk p1 SAME as the reference (sha 539d02dc10fabf70, 0 graded lines)
+CMD t3-perlmk p1 rc=0 run 251.39 s
+OUTPUT t3-perlmk p2 SAME as the reference (sha 539d02dc10fabf70, 0 graded lines)
+CMD t3-perlmk p2 rc=0 run 251.79 s
+OUTPUT t3-perlmk u2 SAME as the reference (sha 539d02dc10fabf70, 0 graded lines)
+CMD t3-perlmk u2 rc=0 run 246.85 s
+PAIR t3-perlmk run time: stock 246.95 protected 251.59 change +1.879 % (repeat spread stock 0.081 %, protected 0.159 %)
+END ok
+### P2 board 3, <hdd>/capstone/vkc/run/b3-PL2-20261219-01-CF-SC-LPF-ftmkA/uart.txt sha256 ec99847127b4951dfb51f08979e10ef90a9c7aab99cfa4e10d82b384271a8370; mk-read.py 89084302988a8224
+STAGE B5TL1-500.perlbench_r (stock) QSTEP rc=0 makerand rc=0 run 247.80 s makerand.out 539d02dc10fabf70 = SPEC
+STAGE B5TL1P-500.perlbench_r (heads) QSTEP rc=0 makerand rc=0 run 247.87 s makerand.out 539d02dc10fabf70 = SPEC
+PAIR makerand run time: stock 247.80 heads 247.87 change +0.028 % (first in boot: stock)
+GRADE OK
+### P2 board 3, <hdd>/capstone/vkc/run/b3-PL2-20261219-02-CF-SC-LPF-ftmkB/uart.txt sha256 71356d5a00baa9cb700a99040f797c33635351c7503b3998c2950ae4bfa8d1df; mk-read.py 89084302988a8224
+STAGE B5TL1P-500.perlbench_r (heads) QSTEP rc=0 makerand rc=0 run 247.93 s makerand.out 539d02dc10fabf70 = SPEC
+STAGE B5TL1-500.perlbench_r (stock) QSTEP rc=0 makerand rc=0 run 247.85 s makerand.out 539d02dc10fabf70 = SPEC
+PAIR makerand run time: stock 247.85 heads 247.93 change +0.032 % (first in boot: heads)
+GRADE OK
+### Summary (same two natives, ba409ffa stock and 2aeb893a heads, same makerand input; program instructions +3.933 % on the tick boot)
+| reading | kernel, harness | run-time change |
+|---|---|---|
+| t3pl tick boot (Amendment 1) | tickc, init-t3 | +3.263 % |
+| P1, board 1 / board 2 / mean | fpga-final, init-t3 | +1.965 % / +1.879 % / +1.922 % |
+| P2, ftmkA (stock first) / ftmkB (heads first) / mean | kcf, SPEC run.sh | +0.028 % / +0.032 % / +0.030 % |
+| ftsv run0 (registered first, superseded by Amendment 2) | kcf, SPEC run.sh | -0.024 % |
+Run-time rule (Amendment 2): +3.263 % against the P1 mean +1.922 %, gap 1.341 points > 0.12: run time for perl (makerand) is the P1 mean, +1.922 %, and the gap is reported. Cycles outside the kernel stay from the tick boot, +3.286 %.
+P1's predictions (within about 0.12 of +3.263 %, or near 0 %): neither held. P2's predictions: the kernel/harness branch held (both orders within ±0.5 %); the position branch (mean near +3.3 %, first command high) did not.

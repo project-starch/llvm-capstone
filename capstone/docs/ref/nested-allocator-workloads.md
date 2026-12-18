@@ -12966,3 +12966,41 @@ or read).**
     - the plain t3 reading this row lacks (CF-SC-LPF-t3pl on fpga-final, two boots);
     - a counterbalanced makerand-only pair under SPEC run.sh on kcf. The row's full-test run-time cell comes from
       that harness.
+
+### Result: perl (makerand), P1 and P2. The same two natives read +0.03 %, +1.92 % or +3.26 % in run time depending on kernel and harness. Position is ruled out; kernel against harness is not separated (boards 1-3, 2026-12-19 01:30-02:15 +08; PREREG-board-pl.md Amendment 2, 9663d16d4ff0; `tests/t3lpf/tick/results-board.txt`)
+
+- **Every capture regraded at source.**
+  - P1: two boots of CF-SC-LPF-t3pl, graded by t3-read-rt.py against the plain twin.
+  - P2: ftmkA and ftmkB, graded by mk-read.py.
+  - All grade exit 0. Every output is SPEC's makerand.out, and every rc is 0.
+
+  | reading | kernel, harness | stock s (u1, u2) | heads s (p1, p2) | run-time change |
+  |---|---|---|---|---:|
+  | t3pl tick boot | tickc, init-t3 | 243.92, 243.66 | 251.70, 251.79 | +3.263 % |
+  | P1 board 1 | fpga-final, init-t3 | 246.53, 246.49 | 251.36, 251.35 | +1.965 % |
+  | P1 board 2 | fpga-final, init-t3 | 247.05, 246.85 | 251.39, 251.79 | +1.879 % |
+  | P2 ftmkA, stock first | kcf, SPEC run.sh | 247.80 | 247.87 | +0.028 % |
+  | P2 ftmkB, heads first | kcf, SPEC run.sh | 247.85 | 247.93 | +0.032 % |
+  | ftsv run0 (registered first) | kcf, SPEC run.sh | 247.73 | 247.67 | -0.024 % |
+
+  The program-instruction change is +3.933 % on the tick boot and +3.944 % on its twin. The board cannot count
+  instructions in the other readings.
+- **P2 settles position.** Under run.sh on kcf, heads reads +0.03 % whichever arm runs first, so ftsv's -0.024 % was not
+  a first-command excess. The kernel/harness branch of the prediction held and the position branch did not. P2 cannot
+  say whether the kernel (kcf) or the harness (run.sh) causes the 1.9-point difference from P1.
+- **P1's predictions both failed.** It read neither within 0.12 points of the tick boot's +3.263 % nor near 0 %. The two
+  P1 boards agree within 0.09 points.
+  - The heads arm runs about the same time on tickc and fpga-final, about 251.5 s.
+  - The stock arm runs about 1.1 % faster on the tickc boot (243.8 s against 246.5-247.1 s). That one boot accounts for
+    the gap.
+  - Under kcf and run.sh, heads runs about 1.4 % faster than under fpga-final and init-t3, while stock is within 0.5 %.
+  - This section reads no mechanism into these differences.
+- **The cell, under the amended rule.** The gap is 3.263 against 1.922, which is 1.341 points, beyond 0.12. So:
+  - perl (makerand)'s run time is the P1 mean, **+1.922 %**, and the gap is reported;
+  - cycles outside the kernel stay from the tick boot, **+3.286 %**, with program instructions +3.933 % beside them.
+  The three caveats of PREREG-board-pl.md still apply to the cell.
+- **What this means for the row's run-time cell** (the full test, +4.69 %, under run.sh on kcf): nothing directly. As
+  pre-registered, makerand is about 2 % of each stage's time. But the same two natives read 0 to 3.3 % apart in
+  run-time change across three kernel and harness settings, with a fixed +3.9 % in instructions. So a single-setting
+  run-time change for this pair carries a setting-dependence of that order, and the full test was measured in one
+  setting.
