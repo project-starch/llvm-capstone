@@ -2,7 +2,9 @@
 """make-t3-lpf.py (nested lane, 2026-12-14): make-t3.py v11 for Table 3 on the Optimized footing (LPFA). Two changes:
 every image is read from nested/t3lpf (the LPF SDK and flags; strip/, mcdrv/, cpython/) instead of nested/b5b2, and
 there is no ZZ-TICK-dump stage, because the Optimized kernel (trapk/fpga-final) has no tick log; run time is read from
-the @@SPEC-END windows. Inputs, argv, checks and the v11 warm-up (T3_WARMUP=1) are make-t3.py's. Its docstring follows.
+the @@SPEC-END windows. Inputs, argv, checks and the v11 warm-up (T3_WARMUP=1) are make-t3.py's.
+v12 (2026-12-19) adds the app perlmk (the lpf-ports sv-heads LPF natives on makerand); every other app is unchanged.
+Its docstring follows.
 make-t3.py OUT APP[,APP...] (nested lane, 2026-11-30): the overlay of a Table 3 boot on the tick-log kernel
 (nested/b5b2/tickfinal). Each application is one stage of four commands, u1 p1 p2 u2 (stock, protected nested
 allocator, both Full builds), each in a fresh tmpfs directory /tmp/nt/sr with its image xz-unpacked there, printing
@@ -42,6 +44,7 @@ PGARGS = ('--single -D /tmp/nt/sr/pg/cluster -c shared_buffers=4MB -c max_connec
 FFIN = Path('<hdd>/capstone/nested/ffmpeg/work/input-10s.mkv')
 PHPIN = Path('<hdd>/capstone/nested/appd/php10s/stage/in/bench10-check.php')
 PLX = Path('<hdd>/capstone/nested/b5b2/ports/exes')
+PLF = Path('<hdd>/capstone/nested/lpfports/exes')  # v12: the lpf-ports LPF natives (app perlmk)
 PLMK = Path('<hdd>/capstone/trapk/fpga/spec/SP-B5TL1-g4mk/ovl/stages/B5TL1-500.perlbench_r/stage/in/makerand.pl')
 MRB = Path('<hdd>/capstone/nested/oneop/fig10/mruby/prot/source/src/mruby/benchmark/bm_ao_render.rb')
 WT = '<hdd>/capstone/wt-nested'
@@ -173,6 +176,12 @@ for k, app in enumerate(apps):
         h.update(stage(S / f'T{k + 1}-{app}', f't3-{app}', {'php': IMG / 'strip/php-nested.dom'}, {'bench10-check.php': PHPIN}, P))
     elif app == 'perl':
         h.update(stage(S / f'T{k + 1}-perl', 't3-perl', {'pl_u': PLX / 'perl-stock.strip.dom', 'pl_p': PLX / 'perl-full.strip.dom'},
+                       {'makerand.pl': PLMK}, pair('pl_u', 'pl_p', '-I. -I./lib makerand.pl', 'st.out')))
+    elif app == 'perlmk':
+        # 2026-12-19: Table 3's perl row on the Optimized footing as makerand only (the full test's one command, ~11,100 s on
+        # the board, exceeds the tick log's 2^20 records): the lpf-ports sv-heads pair, LPF natives perl-stock
+        # (ba409ffa4881319e) against perl-heads (2aeb893af5a2b2b4), on SPEC's test makerand.pl, runcpu's command line.
+        h.update(stage(S / f'T{k + 1}-perlmk', 't3-perlmk', {'pl_u': PLF / 'perl-stock.strip.dom', 'pl_p': PLF / 'perl-heads.strip.dom'},
                        {'makerand.pl': PLMK}, pair('pl_u', 'pl_p', '-I. -I./lib makerand.pl', 'st.out')))
     elif app == 'postgres':
         h.update(stage(S / f'T{k + 1}-postgres', 't3-postgres', {'pg_u': IMG / 'strip/postgres-stock.dom', 'pg_p': IMG / 'strip/postgres-prot.dom'},
