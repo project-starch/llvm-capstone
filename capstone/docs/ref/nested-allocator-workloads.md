@@ -13044,3 +13044,19 @@ Every capture was regraded at source. All outputs are SPEC's makerand.out, and e
   - A readback-only run then read b42c8c644 by name. The console exposes no sha256.
   - A forced full flash with readback (`flash-seal9-force.sh`, 19:20-19:23Z) restored the board.
   - The kpl reading had been taken and graded before the flash-back.
+- **What "kernel" means in this 2×2: the two kernels share source and differ in binary layout** (board-free, 2026-12-19,
+  asked by the runtime lane).
+  - `diff -rq` of the kcf tree (c4/agpft/kcf, the kernel ftsv, P2 and kpl ran) against the live trapk/fpga-final tree,
+    with build outputs excluded, finds five differences. Four are exactly the pselect loader patch's files:
+    `arch/riscv/include/asm/sublet-uaccess.h`, `arch/riscv/kernel/sublet/uaccess.c`, `arch/riscv/kernel/sublet/loader.c`
+    and `fs/select.c`. The fifth is `.config`, which is equal apart from CONFIG_INITRAMFS_SOURCE.
+  - The patch's only functional change is that it admits pselect6 with a sigset pack (`loader.c` in the `__NR_pselect6`
+    case: `return 0` instead of `a->arg[5] ? -ENOSYS : 0`). makerand.pl contains no select, sleep or alarm.
+  - The built kernels' `.text` differ: kcf `c63b02447a9b572c`, fpga-final `af62c8d971048cb0`, tickc `2cedf12e59dc5e07`.
+    The three readings of the same makerand pair are +0.03-0.11 %, +1.9-2.8 % and +3.26 %.
+  - A cp -a of today's fpga-final with the patch applied (c4/agpft/kff) builds a kernel whose `.text` and `.head.text`
+    are byte-equal to kcf's. So "the full test on fpga-final plus the pselect patch" is the kcf kernel again. Its two
+    counterbalanced images are built (CF-SC-LPF-kffA, -kffB) but are **not armed**.
+  - Base rootfs, firmware recipe, DTB, seal, natives and input are equal across the cells. So for this workload the
+    kernel axis of the 2×2 is a difference in the kernel's binary layout, not in its behaviour. Which mechanism makes
+    run time sensitive to it (cache or TLB placement, or something else) is not shown here.
