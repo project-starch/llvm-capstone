@@ -37,7 +37,7 @@ the test campaign's final and the Plain x264 cell read under post-hoc Amendment 
 Full/Plain, imported); of the rows measured here, mcf (reduced) on Full/Plain (1.249) and perlbench on +Spatial/Plain
 (1.238).
 
-**The geomean is not a pure train geomean.** It mixes six train rows at N = 1, two of them on reduced inputs (mcf, xz c0),
+**The geomean is not a pure train geomean.** It mixes seven train rows at N = 1 (corrected 2026-12-19 from "six"), two of them on reduced inputs (mcf, xz c0),
 with gcc train01 taken from the b5b2-vkc final (N = 3/3/4), as the PREREG's Reading section defines. The choice of the
 Plain x264 capture does not move it: with TP-a3 or the mean of both, x264 Full/Plain is 0.9965 or 0.9966 and every printed
 geomean digit is unchanged.
