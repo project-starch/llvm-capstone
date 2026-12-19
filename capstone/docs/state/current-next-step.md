@@ -6,7 +6,7 @@
   3.3 % across three kernel builds; kcf and fpga-final differ only in code placement (nested-workloads 6a24a61655c5).
 - **Paper:** nested-allocators-paper PR #24 (Table 3 Cycles column, Appendix F on Perl and code placement) and the
   optional PR #25 (a §7.3 paragraph on train), both stacked on #23, which stays unmerged. Overleaf is pasted by hand.
-- **Open, the lead's call:** train N = 1 -> 3 (about 3 board-days per extra run); whether the paper mentions train;
+- **Open, the lead's call:** train N = 1 -> 3 (about 44 h of sessions per board per extra run, so about 2 days on three boards in parallel, 4 for N = 3); whether the paper mentions train;
   Takeaway 4's "at most 7.7 %" beside the +9.5 % cycles cell.
 - **Not established:** perlbench train Full/+Spatial 0.9892 (outside its band); a full-test perl cycles cell; why
   PostgreSQL's cycles rise more than its run time; the mechanism behind perl's layout sensitivity.
