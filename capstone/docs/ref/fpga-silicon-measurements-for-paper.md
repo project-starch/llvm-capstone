@@ -8834,7 +8834,8 @@ train inputs. Times are each stage's `runN:` lines summed, as on test (x264: run
 
 - **Reduced inputs (the lead, 2026-12-16):** mcf's and xz c0's train inputs are OOM-killed in 962 MiB, so both run reduced
   inputs, labelled "reduced" wherever quoted; they are not SPEC train. xz c0-red alone: 1.0265 / 1.0270 / 1.0005.
-- **Mixed geomean:** six train rows at N = 1 (two reduced) and gcc train01 from the test campaign's final.
+- **Mixed geomean:** seven train rows at N = 1 (two reduced) and gcc train01 from the test campaign's final. (Corrected
+  2026-12-19: this line first said six.)
 - **Predictions:** every arm-to-Plain ratio within ±0.10 of its test ratio (x264 only under Amendment 6); Full/+Spatial
   in [0.99, 1.05] except perlbench, 0.9892, out of band and not attributed (outputs PASS, no fault; per-run 0.988-1.025,
   no common sign; kernel time and memory not readable from these captures).
@@ -8899,7 +8900,9 @@ regraded at source by the nested lane (t3tick-grade.py c8244977) and read at sou
   - **The kernel axis is binary layout, not behaviour** (nested-workloads 6a24a61655c5): kcf and fpga-final have the same
     source apart from the pselect loader patch (four files, unreachable from makerand) and an equal .config, while
     fpga-final plus that patch builds a `.text` byte-equal to kcf's. Three builds (kcf, fpga-final, tickc) give three
-    `.text` hashes and makerand readings of about 0.1 %, 1.9-2.8 % and 3.3 %. The mechanism (cache, TLB placement or
+    `.text` hashes and makerand readings of about 0.1 %, 1.9-2.9 % and 3.3 % (the range was first printed as 1.9-2.8 %;
+    the fpga-final cells read 1.879-2.919 %). Only kcf and fpga-final share a source apart from the loader patch; tickc
+    adds the tick log. The mechanism (cache, TLB placement or
     other) is not shown. Per-arm seconds: tests/t3lpf/tick/results-board.txt lines 311-315 at 6a24a61655c5.
   - **Consequence: this pair's run-time change moves by about 3 points across functionally identical kernel builds.**
     The perl row's run time (full test, +4.69 %) comes from the kcf build; this does not show which build is

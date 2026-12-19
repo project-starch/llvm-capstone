@@ -1,3 +1,16 @@
+## 2026-12-19: Optimized is measured end to end; paper PRs #24 and #25 wait for the lead
+
+- **Done:** SPEC train on Optimized at N = 1 (geomean Full 1.1132, +Spatial 1.1114 against Plain; mcf and xz c0 on
+  reduced inputs; Plain x264 under the post-hoc Amendment 6), and Table 3's cycles column (tick-log kernel tickc). Both
+  are in the measurements doc (dev 4a3b2a16e325, df20c7f043e8, 069d6d642ab8). perl's makerand cost moves 0.1 / 1.9-2.9 /
+  3.3 % across three kernel builds; kcf and fpga-final differ only in code placement (nested-workloads 6a24a61655c5).
+- **Paper:** nested-allocators-paper PR #24 (Table 3 Cycles column, Appendix F on Perl and code placement) and the
+  optional PR #25 (a §7.3 paragraph on train), both stacked on #23, which stays unmerged. Overleaf is pasted by hand.
+- **Open, the lead's call:** train N = 1 -> 3 (about 3 board-days per extra run); whether the paper mentions train;
+  Takeaway 4's "at most 7.7 %" beside the +9.5 % cycles cell.
+- **Not established:** perlbench train Full/+Spatial 0.9892 (outside its band); a full-test perl cycles cell; why
+  PostgreSQL's cycles rise more than its run time; the mechanism behind perl's layout sensitivity.
+
 ## 2026-11-30: status of the Line B completion plan
 
 - **Done:** the SPEC test campaign, every phase read and landed (dev a95c81fccb52): Full over +Spatial 1.0086 in
