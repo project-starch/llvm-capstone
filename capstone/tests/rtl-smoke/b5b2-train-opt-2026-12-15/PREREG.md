@@ -263,3 +263,40 @@ that reader, for one message); the binding grader and its hash are still unchang
 "do everything that is needed" (2026-12-19).
 
 **For the next kit (not this one):** decide the console's printk level, or this rule, before the first boot.
+
+## Amendment 7 (runtime lane, 2026-12-19, before its boots): N = 3, perlbench first
+
+**Decision.** The PREREG left N > 1 to the lead. Asked on 2026-12-19 whether to raise train to N = 3 (about four days on
+three boards, perlbench first), the lead answered "continue" ("Продолжай"). This amendment adds two runs (r2, r3) per arm
+and stage. Nothing about a stage changes: images, payload hashes, (c) DTBs, bounds, graders, chain, orchestrators
+(orch-train2.sh, orch-train3.sh, unchanged) and the board of each arm (Full board 2, +Spatial board 1, Plain board 3; the
+N = 1 rows ran there). No test or workload is touched.
+
+**Sessions, per board, each waiting for the previous one's done file** (TAG0 as before: board 2 14f2ef81a, board 1
+b42c8c644, board 3 8db8f9cda; IDLE_MAX_S = 21600, so an edu booking between boots is waited for, not a stop):
+1. `a7-1`, orch-train2.sh, groups `perl perl`: perlbench r2 and r3 (one boot each). Waits for the board's last N = 1
+   session (b2-TF-a4, b1-TS-a4, b3-TP-a5).
+2. `a7-2`, orch-train2.sh, groups `lbm imagick nab xzc1 x264` (r2). x264 last: Plain's x264 is expected to read NO
+   READING under the binding grader (the crng printk, Amendment 6), which ends the session rc=3 after its flash-back.
+3. `a7-3`, orch-train3.sh, groups `mcfred xzc0red` (r2).
+4. `a7-4`, as a7-2 (r3). 5. `a7-5`, as a7-3 (r3).
+
+The lead can stop the campaign at any session boundary; perlbench, the only row outside its band, reads first
+(about 14 h).
+
+**Reading, fixed now for every capture of these sessions.** Each capture is read twice: by the arm's binding grader
+(recorded as is), and by the same grader after `strip-crng.py` (70ed2770c0e292b6), Amendment 6's rule, now declared
+before the boots instead of after. The row value is the stripped reading; any capture where the two differ is listed.
+Per arm and stage the time is the mean of its three runs (the N = 1 run, r2, r3); ratios are ratios of means; each stage
+prints its three runs and their spread, (max − min) / mean. gcc train01 stays the b5b2-vkc final (N = 3/3/4). The N = 1
+table stays on record beside the N = 3 one.
+
+**Predictions** (written before any r2 or r3 boot):
+- every stage's three runs within 0.3 % of their mean on every arm (the test campaign's repeats: 0.1 %, imagick 0.2 %);
+- every Full/Plain and +Spatial/Plain ratio at N = 3 within ±0.01 of its N = 1 value, and both geomeans within ±0.005;
+- perlbench: if the N = 1 Full/+Spatial (0.9892) was run-to-run noise, the N = 3 ratio enters [0.99, 1.05]. If the
+  runs repeat within 0.3 % and the ratio stays below 0.99, it is a stable reading on these images, reported as outside
+  the band and not attributed (perl's run time is known to move with code placement: measurements doc dev 069d6d642ab8);
+- every output PASS after the strip; no fault.
+
+**Not established by this amendment:** a cause for any ratio outside its band; anything about other kernel builds.
