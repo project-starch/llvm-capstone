@@ -11,7 +11,7 @@ val() { python3 -I -c "
 import re,sys; t=open(sys.argv[1],errors='replace').read(); ok=re.search(r'^B5B2-SPECCHAIN C=ok \S+=PASS done=yes$',t,re.M)
 r=[float(x) for x in re.findall(r'^\s*run\d+: rc 0 ([0-9.]+) s',t,re.M)]; print('%.2f'%sum(r) if ok and r else 'NO-READING')" "$1"; }
 n=0; bad=0
-for d in $(cd $RUN && ls -d b[123]-T[FSP]-a7-[1-5]-2026*-0[0-9]-* 2>/dev/null); do
+for d in $(cd $RUN && ls -d b[123]-T[FSP]-a7-[1-6]-2026*-0[0-9]-* 2>/dev/null); do
   [ -d $RUN/$d ] && [ -f $RUN/$d/uart.txt ] && [ -f $RUN/$d.grade.txt ] || continue
   img=${d#*-[0-9][0-9]-}; arm=${img%%-*}; stn=${img#*-}; stn=${stn%-ir}
   if [ $arm = PLM ]; then GG=$GP ST=PLM-$stn; else GG=$G ST=B5TL1-$stn; fi

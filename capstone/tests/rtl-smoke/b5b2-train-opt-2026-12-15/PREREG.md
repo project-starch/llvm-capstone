@@ -300,3 +300,18 @@ table stays on record beside the N = 3 one.
 - every output PASS after the strip; no fault.
 
 **Not established by this amendment:** a cause for any ratio outside its band; anything about other kernel builds.
+
+### Amendment 7, addendum 1 (2026-12-22, written before the make-up boot)
+
+**+Spatial reduced xz c0 r2 is VOID (infra).** b1-TS-a7-3 group 02 (`CS-557.xz_r-train-c0-native-red`) failed to
+start twice: both attempts uploaded the image (sha256 c7312c19d7cda63f), power-cycled and stopped at the GDB attach
+after `reset halt`, first timing out on the gdb prompt, then on the `gdb_state` event. Neither printed an OpenSBI
+banner or a UART byte. The session ended rc=3 and flashed back b42c8c644, read back. Board 1 had one earlier failed
+start of the same signature on 12-21 (a7-2 group 04, xz c1), recovered by its one rerun. No program ran, so this is
+not a reading of any kind.
+
+**Make-up.** Session `a7-6` on board 1: orch-train3.sh, groups `xzc0red`, waiting for b1-TS-a7-5's done file; image,
+bound, grader, chain, TAG0 and IDLE_MAX_S as a7-3. Its reading is +Spatial's reduced xz c0 r2. read-a7.sh's glob
+widens from `a7-[1-5]` to `a7-[1-6]`; train-table-n3.py already reads `a7-*`. If the make-up also fails to start, the
+cell is reported with the readings it has, labelled with their count. No other cell, prediction or reading rule
+changes.
