@@ -315,3 +315,19 @@ bound, grader, chain, TAG0 and IDLE_MAX_S as a7-3. Its reading is +Spatial's red
 widens from `a7-[1-5]` to `a7-[1-6]`; train-table-n3.py already reads `a7-*`. If the make-up also fails to start, the
 cell is reported with the readings it has, labelled with their count. No other cell, prediction or reading rule
 changes.
+
+### Amendment 7, addendum 2 (2026-12-22, written before the make-up boot)
+
+**+Spatial imagick r3 is VOID (infra).** b1-TS-a7-4 group 02 (`CS-538.imagick_r-train-native`) failed to start twice
+with addendum 1's signature: both attempts uploaded the image (sha256 2e75b7f39a73ad81) and power-cycled; the first
+timed out on the gdb prompt after `reset halt`, the second on the `gdb_state` event before it. Neither printed an
+OpenSBI banner or a UART byte. Group 01 (lbm, read) ran before it and group 03 (nab) started normally right after it,
+on the same bitstream, so the session continues as the orchestrator is written. No program ran, so this is not a
+reading of any kind. Board 1 has now had five failed starts on 12-21/12-22 (a7-2 group 04 once, a7-3 group 02 twice,
+a7-4 group 02 twice), each at the first boot after a completed run, while other such boots started normally (a7-2
+groups 02, 03 and 05); no other board has had one in Amendment 7. That is a record of where they fell, not a cause.
+
+**Make-up.** Session `a7-7` on board 1: orch-train3.sh, groups `imagick`, waiting for b1-TS-a7-6's done file; image,
+bound, grader, chain, TAG0 and IDLE_MAX_S as a7-4. Its reading is +Spatial's imagick r3. read-a7.sh's glob widens to
+`a7-[1-7]`; train-table-n3.py already reads `a7-*`. If the make-up also fails to start, the cell is reported with the
+readings it has, labelled with their count. No other cell, prediction or reading rule changes.
