@@ -1,0 +1,22 @@
+capture: 20797 chars; OpenSBI banner present; Run /init present
+  Capstone: register tags kept across M traps, causes 24-30 delegated
+  Boot HART MEDELEG         : 0x000000007f00b109
+  sublet: .dom loader registered
+  TRAPTEST: id uid=0(root) gid=0(root)
+  TRAPTEST: up, kernel 6.1.0, mem MemTotal:         955420 kB
+C AS PREDICTED: okTRAPTEST: control smoke.dom rc=7
+INBAND B5TL1-525.x264_r-train-native: 8 interleaved line(s) removed
+S B5TL1-525.x264_r-train-native PASS: QSTEP rc=0; read rc=0
+    READ 525.x264_r train capstone-lifetimes: 5/5 commands ended, rc!=0: 0, hashes 23, in-band 8, specdiff 3/3 PASS
+    run0: rc 0 24448.64 s instret None cycles None entries None peak_pages None nodes None collections None (bench line NOT fresh)
+  TRAPTEST: stage B5TL1-525.x264_r-train-native begin
+  TRAPTEST: stage B5TL1-525.x264_r-train-native bound 108000s
+  TRAPTEST: stage B5TL1-525.x264_r-train-native rc=0
+  TRAPTEST: dmesg [    0.000000] Kernel command line: earlycon console=ttyS0,57600 rdinit=/init sublet.dom_binfmt=1
+  TRAPTEST: dmesg [    0.199084] captag: bulk=0 (requires firmware S-mode CBZE permission)
+  TRAPTEST: dmesg [    1.111438] sublet: 63-bit Sublet format, exact bounds 0
+  TRAPTEST: dmesg [    1.815822] sublet: .dom loader registered
+  TRAPTEST: dmesg [   35.391036] sublet: smoke.dom[32] enters 0x3ff7ff0000, table 0x8245c000
+  TRAPTEST: dmesg [ 1616.622760] sublet: x264_r_base.nat[109] enters 0x3ff7e00000, table 0x824ae000
+
+B5B2-SPECCHAIN C=ok B5TL1-525.x264_r-train-native=PASS done=yes
