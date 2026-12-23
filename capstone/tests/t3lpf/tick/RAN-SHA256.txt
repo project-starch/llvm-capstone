@@ -22,3 +22,5 @@ a3c765485595600249810d654aa404dffd20c6d09c98abf1a4c24b78c6e3db27  <hdd>/capstone
 f14ed8f7702ffeef91024717f2131eae72478a0145bb4f5964d455bdc26459f1  <hdd>/capstone/nested/t3lpf/tickboard/flash-seal9-force.sh
 562ed323eca7390c71c6a5bea1058bea02b261161b856a800f58d2a6f7eeba2c  <hdd>/capstone/nested/lpfports/mk/make-payload-ft2.sh
 aced2d3da6f015e7523fb7a03e9cf99207719210b5277f9e4a1c20710caf15a8  <hdd>/capstone/c4/agpft/sublet-pselect-sigset-loader.patch   (git show 1d4ecda3f49f, applied to c4/agpft/kff)
+7f30cbf14e9a15b65092507b4be973a1e12cf54dd4519eb5b557e5ff6c3819ca  <hdd>/capstone/nested/lpfports/mk/twin-kff.sh
+23c13b936dd53a2aad8b4254979bb3d188213f3a44f973e38fe7cc0e5e9111cd  <hdd>/capstone/nested/t3lpf/tickboard/orch-t3n2.sh

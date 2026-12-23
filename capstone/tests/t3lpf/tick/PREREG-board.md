@@ -84,3 +84,57 @@ These are the lane doc's definitions, unchanged.
 - **Twin cells.** Every cell below about 0.15 % (FFmpeg) is reported as indistinguishable from zero by the T1 key
   (Amendment 2).
 - **Regrading.** Every capture is regraded by this lane at source with the same grader before any number is committed.
+
+## Amendment 1: a second tick boot per row (N = 2) (written 2026-12-24 before any of these boots; asked by the runtime lane)
+
+**Why.** Every cycles cell of Table 3 on this footing is N = 1 (`results-board.txt`, 2026-12-18 and 2026-12-19).
+PostgreSQL's two columns disagree the most: cycles outside the kernel read +9.538 % against a tick-boot run time of
++7.683 % (plain mean +7.736 %). The tick boot alone cannot say whether that 1.86-point gap reproduces. A second boot of
+each image makes every cell N = 2.
+
+**Images, twins and grader: unchanged.**
+- The rows are this file's eight and `PREREG-board-pl.md` Amendment 1's TK-SC-LPF-t3pl row.
+- Every payload and every twin boot.log was re-hashed on 2026-12-24 and matches its row.
+- The grader is `t3tick-grade.py` `c8244977db5c538b`.
+
+**The session: `orch-t3n2.sh`.** It is `orch-t3tick-pl.sh` with these changes only:
+- No Tier 1: no boot gets `--tier1`, and no pass file is written or waited for. The footing's Tier 1 passed on t3mc on
+  2026-12-18, and the seal, kernel, firmware recipe and DTB it covered are unchanged.
+- It gates on this file at PR. The file must carry this amendment's heading and the grader row, and t3pl's image row is
+  read from `PREREG-board-pl.md` at the same PR.
+- Everything else is orch-t3tick.sh's:
+  - flash e4040462f with readback, then flash the fallback back;
+  - the preflight (the C10 size rule only);
+  - the timer (c) console line and the readback after each run;
+  - bounds of 30,600 s for t3sm and the PHP and CPython halves, and 16,200 s otherwise.
+- **A boot is READ when its GRADE is rc=0** against its own tick twin: every output SAME, every rc the twin's, no window
+  TRUNCATED, and a PHP/CPython half accepted as HALF.
+
+**Order.** Boards are the runtime lane's choice, and each boot's board is reported. Group order across the sessions:
+1. t3pg first;
+2. then t3mc, t3sm, t3ff;
+3. then t3phpa, t3phpb, t3cpya, t3cpyb;
+4. then t3pl.
+
+**Tier 1 criteria per boot, read afterwards** (`t3tick-grade.py --tier1` at regrade, as the 2026-12-18 supplement did):
+- (ii) MTI from U at most 1 % and (iii) the median record delta within 250,000 ± 1 % are required for a boot's cycles to
+  be read.
+- (i) is reported but is not required. SQLite's twin u2 is a known outlier of 0.348 % (`results-twin.txt`), so (i)
+  fails on t3sm u2 by construction, as it did in the supplement.
+
+**What is read.**
+- **The cycles cell is the mean of the two boots' pair changes.** Both readings and their difference go beside it. PHP
+  and CPython are joined per boot pair as before: u1 and p1 from -a, p2 and u2 from -b.
+- **The N = 1 readings and their run-time-rule verdicts stay on record.**
+- **The run-time rule is applied to the mean** of the two tick boots' run-time changes, against the same plain mean,
+  with the same 0.12 points. Where that verdict differs from the N = 1 verdict, both are reported.
+
+**Predictions.**
+- **Each row's second boot reads within 0.25 points of its first,** in cycles outside the kernel and in run time.
+  - The first boots' repeat spreads within a boot are at most 0.454 % per arm (SQLite protected).
+  - A row beyond 0.25 points is reported as not reproduced at N = 2, with both readings.
+- **PostgreSQL.** If the 1.86-point gap between cycles and run time is real, the second boot reads cycles near +9.5 %
+  and run time near +7.7 % again, a gap within 0.25 points of 1.86. A gap below 1.0 point means the first boot's cycles
+  were not representative.
+- **Program instructions** are expected within 0.02 points of the first boot in every row, since the binaries and
+  inputs are the same.

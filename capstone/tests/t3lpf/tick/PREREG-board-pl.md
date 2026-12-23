@@ -278,3 +278,102 @@ P2's. It gates on this file.
 | CF-SC-LPF-fmkB | c4a147365020b4e06e295bdbe719c7ac346fe5944caf55e3cf345e68a052715c | - |
 
 The readers' rows are Amendment 2's: t3-read-rt.py `7f33fa7fbaa8d97f`, mk-read.py `89084302988a8224`.
+
+## Amendment 4: the full test in both stage orders, CF-SC-LPF-kffA and -kffB (written 2026-12-24 07:30-08:30 +08, before either twin was read and before any boot; asked by the runtime lane)
+
+**Why.** Table 3's perl run-time cell is the SPEC full test, heads against stock, **+4.69 %**. It is the mean of three
+boots of CF-SC-LPF-ftsv (`e2d8a27e`) on the kcf loader kernel, under SPEC run.sh, recomputed here from the captures:
+
+| session | board | stock run0 + run1 (s) | heads run0 + run1 (s) | stage change | makerand | test.pl |
+|---|---|---|---|---|---|---|
+| b3-PT-20261210T1646 | 3 | 247.73 + 11,142.69 | 247.67 + 11,674.37 | +4.667 % | -0.024 % | +4.772 % |
+| b3-PT2-20261210T1646 | 3 | 247.81 + 11,141.83 | 247.90 + 11,676.46 | +4.695 % | +0.036 % | +4.798 % |
+| b2-PT3-20261210T1646 | 2 | 247.59 + 11,145.02 | 247.89 + 11,681.38 | +4.711 % | +0.121 % | +4.813 % |
+
+The mean is +4.691 %, and the three readings span 0.044 points. In every boot the stock stage ran first and heads
+second, so the cell carries the caveat "stage order not counterbalanced, heads second". This amendment tests that caveat.
+
+**The images.** Both are built by `make-payload-ft2.sh kff` (6a24a61655c5).
+- **The kernel, c4/agpft/kff,** is a cp -a of trapk/fpga-final taken 2026-12-19 plus the pselect loader patch
+  (1d4ecda3f49f). Its vmlinux.o `.text` (`c63b02447a9b572c`) and `.head.text` (`410d6f36805be3e7`) are byte-equal to
+  kcf's, the kernel all three ftsv boots ran.
+- **CF-SC-LPF-kffA (stock first).**
+  - Its overlay is ftsv's overlay file for file, and `overlay.cpio` and `initramfs.cpio` are byte-equal to ftsv's.
+  - Its Image differs from ftsv's Image in 46 bytes only: the two copies of the kernel version banner (build number and
+    date, the same length).
+  - So kffA is ftsv again, built a second time.
+- **CF-SC-LPF-kffB (heads first).**
+  - Its overlay (`lpfports/mk/ovl-ftsvB`) is ftsv's with one file changed, `stages.order`, which lists the heads stage
+    first. `stages.bound` stays at 21,600 s per stage.
+  - Its Image has kffA's `.text` placement (`_stext` 0xffffffff80002000) and the same rodata offset. It differs from
+    kffA's only inside the gzip-compressed embedded initramfs, which is in init memory and freed after boot.
+  - After boot, the only difference from kffA is the content of `stages.order`.
+
+**The twins, before any boot.** `lpfports/mk/twin-kff.sh` runs each image as ftsv's twin was run (`../../lpf-ports/twin.sh`:
+run-trap-q-long.sh, fw-y, 962M, the CF auipcgp twin, Sstc off, under the QEMU lock). It grades with
+`grade-spec-chain-v2.py`, then `results-ft.py` and `ft-read-gate.py` on each stage, with kffB's stages in its boot order.
+Both twins were started 2026-12-24 07:21 +08, unread.
+- **Prediction:** each stage of each twin reads as ftsv's twin did:
+  - MISS, specdiff 1/2 (leaky-magic.t), with `makerand.out` `539d02dc` and `test.out` `d9e88cdc`, and FT-READ-GATE PASS;
+  - one cause-28 fault per stage at pc `0x3ff7c01528`, with ra `0x3ff7c32908` in the stock stage and `0x3ff7c32ad0`
+    in the heads stage.
+- A twin that reads otherwise stops the work before any boot.
+- The twins' boot.log hashes become the rows' twin column in Amendment 4a, written after the twins are read and before
+  any boot. The session gates on that commit.
+
+**The boots.** Two boots, kffA and kffB, on two boards (the runtime lane's choice of board), each in its own session:
+flash vc4k e4040462f with readback, one boot, then flash the board's fallback back.
+- **The session** is the runtime lane's `orch-vkc2.sh` ftsv path, applied to these two images:
+  - stages in each image's boot order;
+  - SPEC_STAGE_ROOT `lpfports/root-ftsv`;
+  - the gate is this file at the Amendment 4a commit on origin/nested-workloads.
+- **A boot is READ only when all of these hold:**
+  - the payload hash matches its row and the DTB is the (c) DTB;
+  - the console carries the riscv-timer sstc line, and the readback after the run names e4040462f;
+  - the grade carries C=ok, and both stages read MISS (specdiff 1/2);
+  - FT-READ-GATE PASS on both stages.
+- **The graders,** as orch-vkc2.sh pins them:
+  - `grade-spec-chain-v2.py` `b976d2884c8c42d5`;
+  - `results-ft.py` `f56047dac0156a0c`;
+  - `ft-read-gate.py` `0886435ece7b5c44`.
+- **Bound: 30,000 s per boot,** orch-vkc2.sh's bound for ftsv.
+  - The three ftsv boots ended at board uptime 23,745-23,752 s, and the b3-PT session ran 24,031 s from start to unbook.
+  - A bound of 23,000 s would cut every boot inside the heads stage's test.pl.
+- **Optional second pair.** If the boards are free, the runtime lane may run kffA and kffB again with the boards
+  swapped. The predictions below then apply to each order's mean over its two boots.
+- **Regrading.** Every capture is regraded by this lane at source with the same three graders before any number is
+  committed. The per-stage output hashes and the fault lines are reported beside each boot.
+
+**What is read.** For each boot:
+- the stage change, (heads run0 + run1) / (stock run0 + run1) - 1;
+- makerand's change and test.pl's change separately;
+- every command's absolute seconds, and its position in the boot.
+
+Δ = kffA's stage change minus kffB's.
+
+**Predictions.** The threshold of 0.15 points is about three times the span of the three ftsv readings.
+- **R (replication).** kffA reads within 0.15 points of +4.691 %, the ftsv mean.
+  - If it does not, the report says that ftsv's reading was not reproduced on an image that differs from it only in
+    its version banner. The order comparison is then reported against kffA, and carries that spread.
+- **No position effect:** |Δ| ≤ 0.15 points.
+  - The caveat is then closed at that resolution, and +4.69 % stands.
+  - The mean of the two orders is reported beside it.
+- **Heads second reads high:** Δ > 0.15 points.
+  - The order-free estimate is the mean of kffA and kffB, and Δ/2 is the share of position.
+  - That mean replaces the caveat as the number reported beside +4.69 %.
+- **Heads second reads low:** Δ < -0.15 points. Same treatment, reported as such.
+- **Expectation, not a gate:** no position effect. P2 read makerand at +0.028 % with stock first and +0.032 % with
+  heads first, on kcf under run.sh. makerand is about 2 % of the boot, and test.pl is not covered by P2.
+
+**What this cannot settle.**
+- **Kernel layout.** Both images keep kcf's `.text`, the build the +4.69 % was measured on. This amendment says nothing
+  about how the full test would read on the fpga-final layout, which moved makerand by about 2 to 3 points (Amendment 3).
+- **Board.** With one boot per order on two boards, order and board are confounded. The bound on that is the three ftsv
+  readings: board 2 read +4.711 % and board 3 read +4.667 % and +4.695 %. The optional swapped pair removes the
+  confound.
+- **N.** Each order has N = 1 unless the second pair runs.
+
+| image | fw_payload.bin sha256 | twin boot.log sha16 |
+|---|---|---|
+| CF-SC-LPF-kffA | 6b54a35e76b0d0ef11aca1a6bc062651e5a7d4159d18d6b22e55ff9728b05b50 | (Amendment 4a) |
+| CF-SC-LPF-kffB | d2dec5eb0609ff0df3baa6ae64109fd7304a37b2b46ae9e40af01aa698decc13 | (Amendment 4a) |
