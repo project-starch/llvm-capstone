@@ -1,3 +1,17 @@
+## 2026-12-23: SPEC train at N = 3 done; the boards are free
+
+- **Done:** SPEC train on Optimized at N = 3 (Amendment 7, the lead's "continue" of 2026-12-19): geomean Full 1.1131,
+  +Spatial 1.1113 against Plain, Full/+Spatial 1.0016; every stage at or below 1.30; every N = 1 ratio repeats within
+  0.0011, spreads at most 0.133 %, 48 of 48 outputs PASS (measurements doc, this landing; kit RESULTS
+  runtime/b5b2-linux 1d989726d8d5). Board 1 had seven failed starts at the GDB attach, two of them VOIDs made up
+  (ISSUES I-19, not attributed).
+- **Paper:** PR #25's train paragraph quotes N = 1; whether it moves to the N = 3 numbers is the lead's call (the
+  printed digits differ by at most 0.0011).
+- **Boards:** 1-3 free since 2026-12-23 (board 1 b42c8c644, board 2 14f2ef81a, board 3 8db8f9cda resident). The next candidate is a perl
+  full-test cycles cell for Table 3, which needs a tick-log change first (one test.pl command, about 11,000 s, exceeds
+  the log); the lead's call.
+- **Not established:** perlbench train Full/+Spatial 0.9893 (outside its band at N = 3 too, stable); the cause of I-19.
+
 ## 2026-12-19: Optimized is measured end to end; paper PRs #24 and #25 wait for the lead
 
 - **Done:** SPEC train on Optimized at N = 1 (geomean Full 1.1132, +Spatial 1.1114 against Plain; mcf and xz c0 on

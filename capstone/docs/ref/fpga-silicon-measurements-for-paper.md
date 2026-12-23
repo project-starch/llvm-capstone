@@ -8912,3 +8912,39 @@ regraded at source by the nested lane (t3tick-grade.py c8244977) and read at sou
     of about 11,390 s per stage, so this bounds nothing about test.pl; the full test's own caveat (stage order not
     counterbalanced, heads second) stands.
 - **Does not establish:** a perl cycles cell on the full test; why PostgreSQL's cycles rise more than its run time.
+
+## SPEC train on Optimized (Dec 11), N = 3: geomean Full 1.1131, +Spatial 1.1113, temporal +0.16 %; every stage at or below 1.30; every N = 1 ratio repeats within 0.0011 (runtime lane, boards 1-3, 2026-12-19/23)
+
+Kit b5b2-train-opt-2026-12-15 (runtime/b5b2-linux): Amendment 7 (ee416b8d3616, the lead's "continue" of 2026-12-19,
+pushed before any r2 or r3 boot) added two runs per arm and stage on the N = 1 boards, images and orchestrators; addenda
+1 (ecc360a1da60) and 2 (58ddbc0f484c) registered two make-up sessions before their boots. RESULTS 1d989726d8d5. Each arm
+and stage is the mean of three runs (the N = 1 run, r2, r3); ratios are ratios of means; every capture is read after
+`strip-crng.py` (Amendment 6's rule, declared before these boots).
+
+| stage | Plain (s) | +Spatial (s) | Full (s) | spread P / S / F | +Spatial/Plain | Full/Plain | Full/+Spatial |
+|---|---:|---:|---:|---|---:|---:|---:|
+| perlbench | 19,687.31 | 24,357.12 | 24,096.34 | 0.082 / 0.058 / 0.072 % | 1.2372 | 1.2240 | **0.9893** |
+| mcf (reduced input) | 7,107.95 | 8,745.76 | 8,870.22 | 0.133 / 0.034 / 0.042 % | 1.2304 | 1.2479 | 1.0142 |
+| lbm | 12,807.11 | 13,166.69 | 13,163.92 | 0.010 / 0.015 / 0.018 % | 1.0281 | 1.0279 | 0.9998 |
+| x264 | 24,542.57 | 24,459.52 | 24,461.86 | 0.028 / 0.070 / 0.062 % | 0.9966 | 0.9967 | 1.0001 |
+| imagick | 28,717.57 | 29,723.02 | 29,714.80 | 0.007 / 0.002 / 0.012 % | 1.0350 | 1.0347 | 0.9997 |
+| nab | 45,037.90 | 47,570.32 | 47,569.92 | 0.016 / 0.016 / 0.015 % | 1.0562 | 1.0562 | 1.0000 |
+| xz (c0 reduced) = c0-red + c1 | 7,064.31 | 7,581.68 | 7,581.85 | see RESULTS | 1.0732 | 1.0733 | 1.0000 |
+| gcc train01 (not rerun; the test final, N = 3/3/4) | | | | | 1.2714 | 1.2836 | 1.0096 |
+| **geomean, 8 stages** | | | | | **1.1113** | **1.1131** | **1.0016** |
+
+- **Every output PASS**, 48 of 48 captures after the strip (47 under the binding grader; +Spatial x264 r2 reads NO
+  READING under it and 24,448.64 s after the strip, the value Amendment 7's rule declares). No fault line in any capture.
+- **Predictions held:** every stage's three runs within 0.3 % (widest Plain mcf reduced, 0.133 %); every arm-to-Plain
+  ratio within ±0.01 of its N = 1 value (largest move mcf reduced Full/Plain, 1.2490 -> 1.2479); both geomeans within
+  0.0001 of N = 1.
+- **perlbench Full/+Spatial stays below the [0.99, 1.05] band** at 0.9893 (N = 1: 0.9892), with each arm's runs within
+  0.08 %: a stable reading on these images, not attributed (perl's run time moves with binary layout, see the Table 3
+  cycles section above).
+- **Two VOIDs on board 1, both made up:** reduced xz c0 r2 and imagick r3 each lost a run to a start that failed twice at
+  the GDB attach (no banner, no program ran); the make-ups read 3,092.41 s and 29,722.68 s. Board 1 had seven failed
+  starts in all (ISSUES I-19, not attributed); boards 2 and 3 none.
+- **Mixed geomean, as at N = 1:** seven train rows at N = 3 (two reduced) and gcc train01 from the test final. Each arm
+  ran on one board, so arm and board are not separated.
+- **Does not establish:** a cause for perlbench's Full/+Spatial; full mcf and xz c0 train inputs; kernel time and memory
+  per row.

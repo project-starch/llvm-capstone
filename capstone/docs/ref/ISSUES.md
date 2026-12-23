@@ -8,7 +8,7 @@ Convention: **R-n** = RTL/hardware, **C-n** = our compiler/toolchain, **I-n** = 
 software). An S-n is promoted to R-n/C-n only when the origin is demonstrated, never on suspicion.
 Status: `OPEN` · `CHARACTERISED` (mechanism known, unfixed) · `WORKED AROUND` · `FIXED` · `CLOSED`.
 
-Last updated 2026-10-16 (audit pass over the headings against caplifive_sublet_d93a8d66b; see docs/history/16-10-2026_07-00-00_rtl-audit-sublet.md). I-17 added 2026-11-28. Line B dispositions 2026-11-28 (rtl lane): S-21, S-22, S-25, S-26, S-29, R-44 and R-69 carry their Line B status against b42c8c644, R-77's status leads with "not measured on silicon", and S-35 states its owed control; the other headings have not been re-audited against the Line B seals (b42c8c644, 14f2ef81a). The registry was split on 2026-09-09: this file was meant to list only what is still OPEN, and now also carries FIXED entries whose evidence is recent; resolved and retracted entries are in [`ISSUES-ARCHIVE.md`](ISSUES-ARCHIVE.md), verbatim and by ID. R-26 and R-27 archived 2026-09-09 (fixed in RTL, in the flashed bitstream 66c4e7517).
+Last updated 2026-10-16 (audit pass over the headings against caplifive_sublet_d93a8d66b; see docs/history/16-10-2026_07-00-00_rtl-audit-sublet.md). I-17 added 2026-11-28; I-19 added 2026-12-23. Line B dispositions 2026-11-28 (rtl lane): S-21, S-22, S-25, S-26, S-29, R-44 and R-69 carry their Line B status against b42c8c644, R-77's status leads with "not measured on silicon", and S-35 states its owed control; the other headings have not been re-audited against the Line B seals (b42c8c644, 14f2ef81a). The registry was split on 2026-09-09: this file was meant to list only what is still OPEN, and now also carries FIXED entries whose evidence is recent; resolved and retracted entries are in [`ISSUES-ARCHIVE.md`](ISSUES-ARCHIVE.md), verbatim and by ID. R-26 and R-27 archived 2026-09-09 (fixed in RTL, in the flashed bitstream 66c4e7517).
 
 ---
 
@@ -13864,6 +13864,45 @@ x264b), and board 1 in general (its 9-hour x264b boots on 14f2ef81a and b42c8c64
 READING for three of them. **Fixed 2026-11-30 (board lane):** from orch-plm4.sh on, a boot is READ only when its RUN END
 is rc=0 with "TRAPTEST: done seen" AND its grade says done=yes. Applied to the captures (2026-12-01), the rule reads
 plm3's 01 READ and 02-04 NO READING (RUN END rc=3, done=NO), and plm4's 01-04 READ.
+
+### I-19 — on board 1, an image start stops at the GDB attach after the power cycle and upload, seven times in the train campaign's Amendment 7 (12-21 to 12-23), each within a minute of the previous run's stop or of a failed start; boards 2 and 3 none `OPEN — infra, filed 2026-12-23; not I-17's message; cause unknown, not attributed`
+
+**What is seen.** The console's power cycle and the image upload complete; the start then stops before any console
+byte, in one of three places: a timeout on the gdb prompt after `reset halt`, a timeout on the `gdb_state` event, or
+(once) no reply to the initrd `load_image` within 213 s after the firmware loaded. No OpenSBI banner, no capture. None
+printed I-17's `waiting for busy to go low (abstractcs=...)`. The seal (282cbfa6b, +Spatial) read back unchanged.
+
+**The instances** (b5b2-train-opt, board 1, the orchestrator's FAILED START / VOID lines, UTC):
+1. 12-21 08:01Z, b1-TS-a7-2 group 04 (xz c1 r2): recovered by the one rerun.
+2-3. 12-21 19:37Z and 19:39Z (VOID), b1-TS-a7-3 group 02 (reduced xz c0 r2); make-up a7-6 read (PREREG Amendment 7
+   addendum 1, ecc360a1da60).
+4-5. 12-21 23:29Z and 23:31Z (VOID), b1-TS-a7-4 group 02 (imagick r3); make-up a7-7 read (addendum 2, 58ddbc0f484c).
+   Group 03 booted next without a check and read.
+6. 12-22 12:56Z, b1-TS-a7-4 group 04 (xz c1 r3), the initrd `load_image` variant: recovered by the rerun.
+7. 12-23 00:33Z, b1-TS-a7-5 group 02 (reduced xz c0 r3): recovered by the rerun.
+Each first attempt is kept beside its row as `*.failed-start-1`.
+
+**Where they fell.** Every failed start came within a minute of the previous run's GDB stop, or right after another
+failed start. The five starts after a flash (gap of 5 min or more) all started. Five other stop-to-start transitions
+about 50 s apart on board 1 also started, and board 2 runs the same ~50 s transitions with no failure. So a short gap
+is not enough to produce one.
+
+**What the console host's logs show** (read-only, 2026-12-23):
+- network: every 2-minute probe passed in all five episodes' windows (not I-18's Wi-Fi loss);
+- the console app's teardown: "openocd survived terminate/kill, using pkill" and "WARNING openocd STILL running; the
+  JTAG adapter is held and the next start will fail" in three of the five episodes, not in the other two; two of the
+  three are followed by "OpenOCD GDB server did not become ready within 15s". The same warning is in board 2's host
+  log six times and board 3's twice since their last restart, with no failed start;
+- the last episode: GDB connected to OpenOCD on :3333, sent `monitor reset halt`, and got no reply for 60 s.
+
+**What it is not.** Not I-17's message (no abstractcs busy line). Not I-18 (network probes passed).
+
+**What to do with a new instance.** As I-17: report it; a rerun that also fails stops the session, and the board is
+checked before any other boot. The b5b2-train-opt orchestrators do not implement that rule (they stop only on a VOID
+in a session's first group); instance 4-5 is the case where it would have applied. The host is the board owner's;
+nothing on it was changed.
+
+Recorded in the kit's RESULTS (runtime/b5b2-linux 1d989726d8d5, "Board 1's failed starts" and "Deviation from I-17's rule").
 
 ## Compiler / toolchain (ours)
 
