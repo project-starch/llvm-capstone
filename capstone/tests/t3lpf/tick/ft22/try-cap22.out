@@ -1,0 +1,14 @@
+1
+36:#define TICKLOG_CAP (1UL << 22)
+build rc=0
+System.map EQUAL
+section sizes EQUAL
+   text	   data	    bss	    dec	    hex	filename
+3383666	6235924	 347714	9967304	 9816c8	vmlinux
+   text	   data	    bss	    dec	    hex	filename
+3383666	6235924	 347714	9967304	 9816c8	vmlinux
+text bytes differing: 2
+rodata bytes differing: 10
+756c403fa7d813a6
+752d4a1ca8fd5804
+TRY-DONE

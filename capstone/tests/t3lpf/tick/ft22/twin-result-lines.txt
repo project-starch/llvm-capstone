@@ -1,0 +1,61 @@
+[    8.050133] riscv-timer: ticklog: firmware M-path counters on (error 0 value 0x544b)
+[   10.197158] riscv-timer: ticklog: 4194304 records of 44 bytes (version 3)
+TRAPTEST: up, kernel 6.1.0, mem MemTotal:         956048 kB
+okTRAPTEST: control smoke.dom rc=7
+@@PSEL native rc=138
+@@PSEL protected rc=138
+TRAPTEST: stage B5TL1-500.perlbench_r begin
+TRAPTEST: stage B5TL1-500.perlbench_r bound 21600s
+@@SPEC-END 0 run capstone-lifetimes 0 rc=0 up0=130.46 up1=513.88 sys=0,0,0 nbench=0  :: 
+@@SPEC-END 1 run capstone-lifetimes 1 rc=0 up0=518.62 up1=11910.49 sys=0,0,0 nbench=0  :: 
+@@QSTEP-END B5TL1-500.perlbench_r rc=0
+TRAPTEST: stage B5TL1-500.perlbench_r rc=0
+TRAPTEST: stage B5TL1-500.perlbench_r min-MemAvailable-kB-so-far 679640 6896.24 MemAvailable-now-kB 738692
+TRAPTEST: stage B5TL1P-500.perlbench_r begin
+TRAPTEST: stage B5TL1P-500.perlbench_r bound 21600s
+@@SPEC-END 0 run capstone-lifetimes 0 rc=0 up0=12129.13 up1=12527.59 sys=0,0,0 nbench=0  :: 
+@@SPEC-END 1 run capstone-lifetimes 1 rc=0 up0=12532.03 up1=24224.02 sys=0,0,0 nbench=0  :: 
+@@QSTEP-END B5TL1P-500.perlbench_r rc=0
+TRAPTEST: stage B5TL1P-500.perlbench_r rc=0
+TRAPTEST: stage B5TL1P-500.perlbench_r min-MemAvailable-kB-so-far 673280 19051.36 MemAvailable-now-kB 738408
+TRAPTEST: stage ZZ-TICK-dump begin
+TRAPTEST: stage ZZ-TICK-dump bound 14400s
+[24430.394471] riscv-timer: ticklog: frozen n=2438786 lost=0
+@@TICKLOG-SHA 368e6adc810fb4d68c2331ab40a376685c9c355509649dfcca1ecc7f8b56dd07 bytes=107307208
+@@QSTEP-END ZZ-TICK-dump rc=0
+TRAPTEST: stage ZZ-TICK-dump rc=0
+TRAPTEST: stage ZZ-TICK-dump min-MemAvailable-kB-so-far 673280 19051.36 MemAvailable-now-kB 737904
+TRAPTEST: done
+
+## grade-spec-chain-v2.py b976d2884c8c42d5 (SPEC_STAGE_ROOT lpfports/root-ftsv)
+C AS PREDICTED: okTRAPTEST: control smoke.dom rc=7
+S B5TL1-500.perlbench_r MISS: QSTEP rc=0; read rc=1
+    READ 500.perlbench_r test capstone-lifetimes: 2/2 commands ended, rc!=0: 0, hashes 560, in-band 4, specdiff 1/2 PASS
+    run0: rc 0 383.42 s instret None cycles None entries None peak_pages None nodes None collections None (bench line NOT fresh)
+    run1: rc 0 11391.87 s instret None cycles None entries None peak_pages None nodes None collections None (bench line NOT fresh)
+S B5TL1P-500.perlbench_r MISS: QSTEP rc=0; read rc=1
+    READ 500.perlbench_r test capstone-lifetimes: 2/2 commands ended, rc!=0: 0, hashes 560, in-band 4, specdiff 1/2 PASS
+    run0: rc 0 398.46 s instret None cycles None entries None peak_pages None nodes None collections None (bench line NOT fresh)
+    run1: rc 0 11691.99 s instret None cycles None entries None peak_pages None nodes None collections None (bench line NOT fresh)
+S ZZ-TICK-dump MISS: QSTEP rc=0; read rc=1
+B5B2-SPECCHAIN C=ok B5TL1-500.perlbench_r=MISS B5TL1P-500.perlbench_r=MISS ZZ-TICK-dump=MISS done=yes
+## ft-read-gate.py 0886435ece7b5c44, B5TL1-500.perlbench_r
+ok   results-ft.py rc=0
+ok   control smoke.dom rc=7
+ok   @@PSEL native rc=138
+ok   @@PSEL protected rc=138
+ok   @@PSEL protected = native
+ok   @@PSEL protected fails=0
+ok   makerand.out 539d02dc
+ok   test.out d9e88cdc
+FT-READ-GATE PASS
+## ft-read-gate.py 0886435ece7b5c44, B5TL1P-500.perlbench_r
+ok   results-ft.py rc=0
+ok   control smoke.dom rc=7
+ok   @@PSEL native rc=138
+ok   @@PSEL protected rc=138
+ok   @@PSEL protected = native
+ok   @@PSEL protected fails=0
+ok   makerand.out 539d02dc
+ok   test.out d9e88cdc
+FT-READ-GATE PASS
