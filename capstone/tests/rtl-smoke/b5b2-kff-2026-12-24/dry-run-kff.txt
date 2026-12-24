@@ -1,0 +1,50 @@
+# orch-kff.sh stubbed dry runs, 2026-12-24 (nested-workloads PREREG-board-pl.md Amendment 4, 248736acc715). Every board call stubbed (DRY=1, dry holder board 9, fake console = the real ftsv capture b2-PT3-20261210T1646 group 04, 267,376 B). The gate read a LOCAL-ONLY commit 6319bce0035d (248736acc715 plus a dummy '## Amendment 4a' and a dummy twin sha16 0123456789abcdef in both rows; never pushed), because 4a does not exist yet.
+# K2: FAKE_LINES left at the stub's default 600 lines -> console truncated at 38,287 chars -> both boots NO READING, session rc=3 (the NO READING branch). K3: FAKE_LINES=1000000 -> both boots READ, DONE rc=0 (the READ branch; kffB's stages listed heads first against a stock-first console, so this shows the graders are order-insensitive, not that the order is right). K4: the real 248736acc715 (no 4a) -> gate STOP, no flash (the refusal branch).
+== K2 (STOP rc=3 at 2026-12-24T00:49:30Z | last: 2026-12-24T00:49:30Z KFF SESSION END: board 1, b42c8c644 resident; no reading: 01-CF-SC-LPF-kffA 02-CF-SC-LPF-kffB)
+2026-12-23T23:44:51Z armed dry=1 board 1 kff arm F (Full on e4040462f; groups kffA kffB) (PREREG 6319bce0035d45ede1257be83773ed3a13d04f4a; leaves b42c8c644); waits for $DRY/pred.done
+2026-12-23T23:44:51Z the previous session ended: ''
+2026-12-23T23:44:52Z gates PASS: PREREG 6319bce0035d45ede1257be83773ed3a13d04f4a on refs/dry/kff, image rows and (c) DTB daf7b7ffffc3afd2 for: kffA kffB; graders and gates at the Dec-7 campaign's hashes; preflight 18a42a151b49; seal e4040462f
+2026-12-23T23:48:58Z IDLE: board free after 245 s
+2026-12-23T23:48:59Z FLASH-F: rc=0: FLASH END caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16 READBACK after flash = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stc RESULT e4040462f RESIDENT on board 1 (caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfi 
+2026-12-23T23:48:59Z FLASH-F: e4040462f RESIDENT
+2026-12-23T23:48:59Z 01 CF-SC-LPF-kffA: PREFLIGHT exit 1 BLOCKED at 23:48:59Z by C10's 20 MB working budget only: 23759368 B, the size the Dec-7 campaign's images ran at; bound 30000 s
+2026-12-24T00:09:11Z IDLE: board free after 1205 s
+2026-12-24T00:29:17Z 01 CF-SC-LPF-kffA: 17 RUN END rc=3 [lx 08:29:17] end: SILENCE 1200 s without a new byte; 38287 chars 17 READBACK after = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16k-merge-f2-hpmtag-lrscfix-tagoverlap6c-pagedtbl-r76-r 17 GRADE rc=1 B5B2-SPECCHAIN C=ok B5TL1-500.perlbench_r=NO READING B5TL1P-500.perlbench_r=NO READING done=NO 
+2026-12-24T00:29:17Z 01 CF-SC-LPF-kffA: ft-read-gate B5TL1-500.perlbench_r rc=1: FT-READ-GATE FAIL: results-ft.py rc=0; makerand.out 539d02dc; test.out d9e88cdc
+2026-12-24T00:29:17Z 01 CF-SC-LPF-kffA: ft-read-gate B5TL1P-500.perlbench_r rc=1: FT-READ-GATE FAIL: results-ft.py rc=0; makerand.out 539d02dc; test.out d9e88cdc
+2026-12-24T00:29:17Z 01 CF-SC-LPF-kffA: NO READING: the full test's read gate failed ( B5TL1-500.perlbench_r: FT-READ-GATE FAIL: results-ft.py rc=0; makerand.out 539d02dc; test.out d9e88cdc B5TL1-500.perlbench_r: the grade does not read MISS (specdiff 1/2) for this stage B5TL1P-500.perlbench_r: FT-READ-GATE FAIL: results-ft.py rc=0; makerand.out 539d02dc; test.out d9e88cdc B5TL1P-500.perlbench_r: the grade does not read MISS (specdiff 1/2) for this stage)
+2026-12-24T00:29:17Z 02 CF-SC-LPF-kffB: PREFLIGHT exit 1 BLOCKED at 00:29:17Z by C10's 20 MB working budget only: 23759368 B, the size the Dec-7 campaign's images ran at; bound 30000 s
+2026-12-24T00:29:23Z IDLE: board free after 5 s
+2026-12-24T00:49:29Z 02 CF-SC-LPF-kffB: 29 RUN END rc=3 [lx 08:49:29] end: SILENCE 1200 s without a new byte; 38287 chars 29 READBACK after = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16k-merge-f2-hpmtag-lrscfix-tagoverlap6c-pagedtbl-r76-r 29 GRADE rc=1 B5B2-SPECCHAIN C=ok B5TL1-500.perlbench_r=NO READING B5TL1P-500.perlbench_r=NO READING done=NO 
+2026-12-24T00:49:29Z 02 CF-SC-LPF-kffB: ft-read-gate B5TL1P-500.perlbench_r rc=1: FT-READ-GATE FAIL: results-ft.py rc=0; makerand.out 539d02dc; test.out d9e88cdc
+2026-12-24T00:49:29Z 02 CF-SC-LPF-kffB: ft-read-gate B5TL1-500.perlbench_r rc=1: FT-READ-GATE FAIL: results-ft.py rc=0; makerand.out 539d02dc; test.out d9e88cdc
+2026-12-24T00:49:29Z 02 CF-SC-LPF-kffB: NO READING: the full test's read gate failed ( B5TL1P-500.perlbench_r: FT-READ-GATE FAIL: results-ft.py rc=0; makerand.out 539d02dc; test.out d9e88cdc B5TL1P-500.perlbench_r: the grade does not read MISS (specdiff 1/2) for this stage B5TL1-500.perlbench_r: FT-READ-GATE FAIL: results-ft.py rc=0; makerand.out 539d02dc; test.out d9e88cdc B5TL1-500.perlbench_r: the grade does not read MISS (specdiff 1/2) for this stage)
+2026-12-24T00:49:30Z FLASH-BACK: rc=0: FLASH END caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16 READBACK after flash = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stc RESULT b42c8c644 RESIDENT on board 1 (caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfi 
+2026-12-24T00:49:30Z FLASH-BACK: b42c8c644 RESIDENT
+2026-12-24T00:49:30Z KFF SESSION END: board 1, b42c8c644 resident; no reading: 01-CF-SC-LPF-kffA 02-CF-SC-LPF-kffB
+== K3 (DONE rc=0 at 2026-12-24T00:53:23Z | last: 2026-12-24T00:53:23Z KFF SESSION END: board 1, b42c8c644 resident; no reading: none)
+2026-12-24T00:51:23Z armed dry=1 board 1 kff arm F (Full on e4040462f; groups kffA kffB) (PREREG 6319bce0035d45ede1257be83773ed3a13d04f4a; leaves b42c8c644); waits for $DRY/pred.done
+2026-12-24T00:51:23Z the previous session ended: ''
+2026-12-24T00:51:24Z gates PASS: PREREG 6319bce0035d45ede1257be83773ed3a13d04f4a on refs/dry/kff, image rows and (c) DTB daf7b7ffffc3afd2 for: kffA kffB; graders and gates at the Dec-7 campaign's hashes; preflight 18a42a151b49; seal e4040462f
+2026-12-24T00:51:29Z IDLE: board free after 5 s
+2026-12-24T00:51:30Z FLASH-F: rc=0: FLASH END caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16 READBACK after flash = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stc RESULT e4040462f RESIDENT on board 1 (caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfi 
+2026-12-24T00:51:30Z FLASH-F: e4040462f RESIDENT
+2026-12-24T00:51:30Z 01 CF-SC-LPF-kffA: PREFLIGHT exit 1 BLOCKED at 00:51:30Z by C10's 20 MB working budget only: 23759368 B, the size the Dec-7 campaign's images ran at; bound 30000 s
+2026-12-24T00:52:01Z IDLE: board free after 30 s
+2026-12-24T00:52:26Z 01 CF-SC-LPF-kffA: 26 RUN END rc=0 [lx 08:52:26] end: TRAPTEST: done seen; 264054 chars 26 READBACK after = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16k-merge-f2-hpmtag-lrscfix-tagoverlap6c-pagedtbl-r76-r 26 GRADE rc=1 B5B2-SPECCHAIN C=ok B5TL1-500.perlbench_r=MISS B5TL1P-500.perlbench_r=MISS done=yes 
+2026-12-24T00:52:26Z 01 CF-SC-LPF-kffA: ft-read-gate B5TL1-500.perlbench_r rc=0: FT-READ-GATE PASS
+2026-12-24T00:52:26Z 01 CF-SC-LPF-kffA: ft-read-gate B5TL1P-500.perlbench_r rc=0: FT-READ-GATE PASS
+2026-12-24T00:52:26Z 01 CF-SC-LPF-kffA: READ: B5B2-SPECCHAIN C=ok B5TL1-500.perlbench_r=MISS B5TL1P-500.perlbench_r=MISS done=yes; run0: rc 0 247.59 s instret None cycles 
+2026-12-24T00:52:26Z 02 CF-SC-LPF-kffB: PREFLIGHT exit 1 BLOCKED at 00:52:26Z by C10's 20 MB working budget only: 23759368 B, the size the Dec-7 campaign's images ran at; bound 30000 s
+2026-12-24T00:52:57Z IDLE: board free after 30 s
+2026-12-24T00:53:22Z 02 CF-SC-LPF-kffB: 22 RUN END rc=0 [lx 08:53:22] end: TRAPTEST: done seen; 264054 chars 22 READBACK after = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16k-merge-f2-hpmtag-lrscfix-tagoverlap6c-pagedtbl-r76-r 22 GRADE rc=1 B5B2-SPECCHAIN C=ok B5TL1-500.perlbench_r=MISS B5TL1P-500.perlbench_r=MISS done=yes 
+2026-12-24T00:53:22Z 02 CF-SC-LPF-kffB: ft-read-gate B5TL1P-500.perlbench_r rc=0: FT-READ-GATE PASS
+2026-12-24T00:53:22Z 02 CF-SC-LPF-kffB: ft-read-gate B5TL1-500.perlbench_r rc=0: FT-READ-GATE PASS
+2026-12-24T00:53:22Z 02 CF-SC-LPF-kffB: READ: B5B2-SPECCHAIN C=ok B5TL1-500.perlbench_r=MISS B5TL1P-500.perlbench_r=MISS done=yes; run0: rc 0 247.59 s instret None cycles 
+2026-12-24T00:53:23Z FLASH-BACK: rc=0: FLASH END caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16 READBACK after flash = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stc RESULT b42c8c644 RESIDENT on board 1 (caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfi 
+2026-12-24T00:53:23Z FLASH-BACK: b42c8c644 RESIDENT
+2026-12-24T00:53:23Z KFF SESSION END: board 1, b42c8c644 resident; no reading: none
+== K4 (STOP rc=1 at 2026-12-24T00:53:36Z | last: 2026-12-24T00:53:36Z STOP: PREREG-board-pl.md at 248736acc715 has no single Amendment 4a (the twins' rows); no boot)
+2026-12-24T00:53:35Z armed dry=1 board 1 kff arm F (Full on e4040462f; groups kffA kffB) (PREREG 248736acc715; leaves b42c8c644); waits for $DRY/pred.done
+2026-12-24T00:53:35Z the previous session ended: ''
+2026-12-24T00:53:36Z STOP: PREREG-board-pl.md at 248736acc715 has no single Amendment 4a (the twins' rows); no boot
