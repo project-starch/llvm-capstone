@@ -1,0 +1,68 @@
+# Dry runs of orch-t3n2.sh (nested lane, 2026-12-24 08:50-09:16 +08), board calls stubbed (runtime lane's dry/fake tree with FAKE_LINES=1000000, flash-seal9 DRY, dry board 9), PREREG 248736acc715 on origin/nested-workloads. Consoles: N1 = each row's own tick twin boot.log; N2 = t3ff's twin cut 2,000 bytes after its first @@TICKLOG-BEGIN; N3 = a commit without Amendment 1. Two earlier attempts are void and not shown: one had no DRY_RS (no console), one replayed real board captures through the fake's 600-line default (SILENCE).
+## dryn2/N1
+2026-12-24T00:50:51Z armed dry=1 board 1 t3tick N2 (Full on e4040462f; groups t3pg t3mc t3sm t3ff t3phpa t3phpb t3cpya t3cpyb t3pl; no Tier 1) (PREREG 248736acc715; leaves b42c8c644); waits for <hdd>/capstone/nested/t3lpf/tickboard/dryn2/pred.done
+2026-12-24T00:50:51Z the previous session ended: ''
+2026-12-24T00:50:52Z gates PASS: PREREG 248736acc715 on origin/nested-workloads, image rows and (c) DTB daf7b7ffffc3afd2 for: t3pg t3mc t3sm t3ff t3phpa t3phpb t3cpya t3cpyb t3pl; grader t3tick-grade.py c8244977db5c538b; preflight 18a42a151b49; seal e4040462f
+2026-12-24T00:50:52Z IDLE: board free after 0 s
+2026-12-24T00:50:53Z FLASH-F: rc=0: FLASH END caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16 READBACK after flash = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stc RESULT e4040462f RESIDENT on board 1 (caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfi 
+2026-12-24T00:50:53Z FLASH-F: e4040462f RESIDENT
+2026-12-24T00:50:54Z 01 TK-SC-LPF-t3pg: PREFLIGHT exit 1 BLOCKED at 00:50:54Z by C10's 20 MB working budget only: 25856520 B, the size the Dec-7 campaign's images ran at; bound 16200 s
+2026-12-24T00:50:59Z IDLE: board free after 5 s
+2026-12-24T00:51:24Z 01 TK-SC-LPF-t3pg: 24 RUN END rc=0 [lx 08:51:24] end: TRAPTEST: done seen; 1965977 chars 24 READBACK after = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16k-merge-f2-hpmtag-lrscfix-tagoverlap6c-pagedtbl-r76-r 24 GRADE rc=0 GRADE OK 
+2026-12-24T00:51:24Z 01 TK-SC-LPF-t3pg: READ: GRADE OK 
+2026-12-24T00:51:24Z 02 TK-SC-LPF-t3mc: PREFLIGHT exit 0 GO at 00:51:24Z; bound 16200 s
+2026-12-24T00:51:34Z IDLE: board free after 10 s
+2026-12-24T00:52:00Z 02 TK-SC-LPF-t3mc: 00 RUN END rc=0 [lx 08:52:00] end: TRAPTEST: done seen; 302730 chars 00 READBACK after = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16k-merge-f2-hpmtag-lrscfix-tagoverlap6c-pagedtbl-r76-r 00 GRADE rc=0 GRADE OK 
+2026-12-24T00:52:00Z 02 TK-SC-LPF-t3mc: READ: GRADE OK 
+2026-12-24T00:52:00Z 03 TK-SC-LPF-t3sm: PREFLIGHT exit 0 GO at 00:52:00Z; bound 30600 s
+2026-12-24T00:52:30Z IDLE: board free after 30 s
+2026-12-24T00:52:56Z 03 TK-SC-LPF-t3sm: 55 RUN END rc=0 [lx 08:52:55] end: TRAPTEST: done seen; 517902 chars 55 READBACK after = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16k-merge-f2-hpmtag-lrscfix-tagoverlap6c-pagedtbl-r76-r 56 GRADE rc=0 GRADE OK 
+2026-12-24T00:52:56Z 03 TK-SC-LPF-t3sm: READ: GRADE OK 
+2026-12-24T00:52:56Z 04 TK-SC-LPF-t3ff: PREFLIGHT exit 0 GO at 00:52:56Z; bound 16200 s
+2026-12-24T00:53:26Z IDLE: board free after 30 s
+2026-12-24T00:53:51Z 04 TK-SC-LPF-t3ff: 51 RUN END rc=0 [lx 08:53:51] end: TRAPTEST: done seen; 160671 chars 51 READBACK after = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16k-merge-f2-hpmtag-lrscfix-tagoverlap6c-pagedtbl-r76-r 51 GRADE rc=0 GRADE OK 
+2026-12-24T00:53:51Z 04 TK-SC-LPF-t3ff: READ: GRADE OK 
+2026-12-24T00:53:51Z 05 TK-SC-LPF-t3phpa: PREFLIGHT exit 0 GO at 00:53:51Z; bound 30600 s
+2026-12-24T00:53:56Z IDLE: board free after 5 s
+2026-12-24T00:54:23Z 05 TK-SC-LPF-t3phpa: 22 RUN END rc=0 [lx 08:54:22] end: TRAPTEST: done seen; 3369178 chars 22 READBACK after = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16k-merge-f2-hpmtag-lrscfix-tagoverlap6c-pagedtbl-r76-r 23 GRADE rc=0 GRADE OK 
+2026-12-24T00:54:23Z 05 TK-SC-LPF-t3phpa: READ: HALF ['t3-php-a'] ['p1', 'u1']: the pair is joined across the two half boots GRADE OK 
+2026-12-24T00:54:23Z 06 TK-SC-LPF-t3phpb: PREFLIGHT exit 0 GO at 00:54:23Z; bound 30600 s
+2026-12-24T00:54:23Z IDLE: board free after 0 s
+2026-12-24T00:54:49Z 06 TK-SC-LPF-t3phpb: 48 RUN END rc=0 [lx 08:54:48] end: TRAPTEST: done seen; 3315520 chars 48 READBACK after = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16k-merge-f2-hpmtag-lrscfix-tagoverlap6c-pagedtbl-r76-r 49 GRADE rc=0 GRADE OK 
+2026-12-24T00:54:49Z 06 TK-SC-LPF-t3phpb: READ: HALF ['t3-php-b'] ['p2', 'u2']: the pair is joined across the two half boots GRADE OK 
+2026-12-24T00:54:49Z 07 TK-SC-LPF-t3cpya: PREFLIGHT exit 1 BLOCKED at 00:54:49Z by C10's 20 MB working budget only: 25856520 B, the size the Dec-7 campaign's images ran at; bound 30600 s
+2026-12-24T00:54:49Z IDLE: board free after 0 s
+2026-12-24T00:55:15Z 07 TK-SC-LPF-t3cpya: 14 RUN END rc=0 [lx 08:55:14] end: TRAPTEST: done seen; 1072390 chars 14 READBACK after = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16k-merge-f2-hpmtag-lrscfix-tagoverlap6c-pagedtbl-r76-r 15 GRADE rc=0 GRADE OK 
+2026-12-24T00:55:15Z 07 TK-SC-LPF-t3cpya: READ: HALF ['t3-cpython-a'] ['p1', 'u1']: the pair is joined across the two half boots GRADE OK 
+2026-12-24T00:55:15Z 08 TK-SC-LPF-t3cpyb: PREFLIGHT exit 1 BLOCKED at 00:55:15Z by C10's 20 MB working budget only: 25856520 B, the size the Dec-7 campaign's images ran at; bound 30600 s
+2026-12-24T00:55:20Z IDLE: board free after 5 s
+2026-12-24T00:55:45Z 08 TK-SC-LPF-t3cpyb: 45 RUN END rc=0 [lx 08:55:45] end: TRAPTEST: done seen; 1081430 chars 45 READBACK after = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16k-merge-f2-hpmtag-lrscfix-tagoverlap6c-pagedtbl-r76-r 45 GRADE rc=0 GRADE OK 
+2026-12-24T00:55:45Z 08 TK-SC-LPF-t3cpyb: READ: HALF ['t3-cpython-b'] ['p2', 'u2']: the pair is joined across the two half boots GRADE OK 
+2026-12-24T00:55:45Z 09 TK-SC-LPF-t3pl: PREFLIGHT exit 0 GO at 00:55:45Z; bound 16200 s
+2026-12-24T00:55:51Z IDLE: board free after 5 s
+2026-12-24T00:56:16Z 09 TK-SC-LPF-t3pl: 16 RUN END rc=0 [lx 08:56:16] end: TRAPTEST: done seen; 280629 chars 16 READBACK after = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16k-merge-f2-hpmtag-lrscfix-tagoverlap6c-pagedtbl-r76-r 16 GRADE rc=0 GRADE OK 
+2026-12-24T00:56:16Z 09 TK-SC-LPF-t3pl: READ: GRADE OK 
+2026-12-24T00:56:17Z FLASH-BACK: rc=0: FLASH END caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16 READBACK after flash = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stc RESULT b42c8c644 RESIDENT on board 1 (caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfi 
+2026-12-24T00:56:17Z FLASH-BACK: b42c8c644 RESIDENT
+2026-12-24T00:56:17Z T3TICK N2 SESSION END: board 1, b42c8c644 resident; no reading: none
+N1.done: DONE rc=0 at 2026-12-24T00:56:17Z | last: 2026-12-24T00:56:17Z T3TICK N2 SESSION END: board 1, b42c8c644 resident; no reading: none
+## dryn2/N2
+2026-12-24T00:56:17Z armed dry=1 board 2 t3tick N2 (Full on e4040462f; groups t3ff; no Tier 1) (PREREG 248736acc715; leaves 14f2ef81a); waits for <hdd>/capstone/nested/t3lpf/tickboard/dryn2/pred.done
+2026-12-24T00:56:17Z the previous session ended: ''
+2026-12-24T00:56:18Z gates PASS: PREREG 248736acc715 on origin/nested-workloads, image rows and (c) DTB daf7b7ffffc3afd2 for: t3ff; grader t3tick-grade.py c8244977db5c538b; preflight 18a42a151b49; seal e4040462f
+2026-12-24T00:56:23Z IDLE: board free after 5 s
+2026-12-24T00:56:24Z FLASH-F: rc=0: FLASH END caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16 READBACK after flash = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stc RESULT e4040462f RESIDENT on board 2 (caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfi 
+2026-12-24T00:56:24Z FLASH-F: e4040462f RESIDENT
+2026-12-24T00:56:24Z 01 TK-SC-LPF-t3ff: PREFLIGHT exit 0 GO at 00:56:24Z; bound 16200 s
+2026-12-24T00:56:29Z IDLE: board free after 5 s
+2026-12-24T01:16:36Z 01 TK-SC-LPF-t3ff: 36 RUN END rc=3 [lx 09:16:36] end: SILENCE 1200 s without a new byte; 13877 chars 36 READBACK after = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16k-merge-f2-hpmtag-lrscfix-tagoverlap6c-pagedtbl-r76-r 36 GRADE rc=2 GRADE: the capture is unreadable 
+2026-12-24T01:16:36Z 01 TK-SC-LPF-t3ff: NO READING: GRADE rc=2: GRADE: the capture is unreadable 
+2026-12-24T01:16:37Z FLASH-BACK: rc=0: FLASH END caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16 READBACK after flash = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stc RESULT 14f2ef81a RESIDENT on board 2 (caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfi 
+2026-12-24T01:16:37Z FLASH-BACK: 14f2ef81a RESIDENT
+2026-12-24T01:16:37Z T3TICK N2 SESSION END: board 2, 14f2ef81a resident; no reading: 01-TK-SC-LPF-t3ff
+N2.done: STOP rc=3 at 2026-12-24T01:16:37Z | last: 2026-12-24T01:16:37Z T3TICK N2 SESSION END: board 2, 14f2ef81a resident; no reading: 01-TK-SC-LPF-t3ff
+## dryn2/N3
+2026-12-24T01:16:37Z armed dry=1 board 3 t3tick N2 (Full on e4040462f; groups t3pg; no Tier 1) (PREREG 6a24a61655c5; leaves 8db8f9cda); waits for <hdd>/capstone/nested/t3lpf/tickboard/dryn2/pred.done
+2026-12-24T01:16:37Z the previous session ended: ''
+2026-12-24T01:16:37Z STOP: PREREG-board.md at 6a24a61655c5 has no Amendment 1 (N = 2); no boot
+N3.done: STOP rc=1 at 2026-12-24T01:16:37Z | last: 2026-12-24T01:16:37Z STOP: PREREG-board.md at 6a24a61655c5 has no Amendment 1 (N = 2); no boot

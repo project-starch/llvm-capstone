@@ -377,3 +377,36 @@ flash vc4k e4040462f with readback, one boot, then flash the board's fallback ba
 |---|---|---|
 | CF-SC-LPF-kffA | 6b54a35e76b0d0ef11aca1a6bc062651e5a7d4159d18d6b22e55ff9728b05b50 | (Amendment 4a) |
 | CF-SC-LPF-kffB | d2dec5eb0609ff0df3baa6ae64109fd7304a37b2b46ae9e40af01aa698decc13 | (Amendment 4a) |
+
+## Amendment 4a: the twins' rows (written 2026-12-24 10:50-11:10 +08, after both twins were read, before any boot)
+
+Both twins ran under `twin-kff.sh` as Amendment 4 states: kffA 2026-12-24 07:21-08:27 +08, kffB 09:40-10:44 +08 (it
+waited on the QEMU lock behind another twin). Their result lines are in `results-twin.txt`.
+
+**Every prediction held, in both twins.**
+- **Grade.** `B5B2-SPECCHAIN C=ok`, both stages MISS, done=yes. Each MISS is specdiff 1/2: test.out fails on
+  leaky-magic.t only, and makerand.out passes. Each stage's 2/2 commands end with rc 0.
+- **FT-READ-GATE PASS on all four stages:** `@@PSEL` native rc 138 = protected rc 138, makerand.out `539d02dc`,
+  test.out `d9e88cdc`.
+- **Outputs.** All four stages give byte-equal files: makerand.err `e3b0c442`, makerand.out `539d02dc`, test.err
+  `94638056`, test.out `d9e88cdc`, test.out.mis `2cb134c2`.
+- **Faults.** One cause-28 fault per stage, at pc `0x3ff7c01528`, each with its own ra:
+
+| twin | first stage | fault 1: uptime, pid, ra | second stage | fault 2: uptime, pid, ra |
+|---|---|---|---|---|
+| kffA | stock | 340.6 s, 242, `0x3ff7c32908` | heads | 2,180.7 s, 1245, `0x3ff7c32ad0` |
+| kffB | heads | 287.0 s, 242, `0x3ff7c32ad0` | stock | 2,254.1 s, 1245, `0x3ff7c32908` |
+
+- **Order.** In kffB the heads stage runs first. Its fault carries the heads ra and the heads code range
+  (`0x3ff7c00000-0x3ff7e41000`), and the stock stage follows with the stock ones (`-0x3ff7e3f000`). So the order change
+  reached the boot as intended, and changed nothing else the twin can see.
+
+The QEMU seconds are not a measurement. As in Amendment 4, a twin cannot say anything about run time.
+
+| image | fw_payload.bin sha256 | twin boot.log sha16 |
+|---|---|---|
+| CF-SC-LPF-kffA | 6b54a35e76b0d0ef11aca1a6bc062651e5a7d4159d18d6b22e55ff9728b05b50 | 2219aa785922a91a |
+| CF-SC-LPF-kffB | d2dec5eb0609ff0df3baa6ae64109fd7304a37b2b46ae9e40af01aa698decc13 | 2bb24362f6bce343 |
+
+Each payload was re-hashed after its twin and matches its row. The boots gate on this commit, with everything else as
+in Amendment 4.
