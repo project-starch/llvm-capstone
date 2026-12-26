@@ -460,3 +460,91 @@ GRADE OK
 #   mruby     +3.499 % vs +3.683 %, gap 0.184: plain boots (as at N = 1)
 #   PostgreSQL +7.684 % vs +7.736 %, gap 0.052: the tick boot (as at N = 1)
 #   FFmpeg    -0.220 % vs -0.210 %, gap 0.010: the tick boot (as at N = 1)
+
+## N = 2 on boards 1 and 2 (PREREG-board.md Amendment 1, 248736acc715): sessions b1-T3N2-20261224 and b2-T3N2-20261224, 2026-12-26
+# Regraded at source with t3tick-grade.py c8244977db5c538b and --tier1. The halves read END bad / READER rc=1 as at N = 1 (the
+# reader's flag for an incomplete pair); each is accepted as HALF and reads GRADE OK with TIER1 PASS on its two commands.
+### t3phpa: board 1, <hdd>/capstone/vkc/run/b1-T3N2-20261224-01-TK-SC-LPF-t3phpa/uart.txt sha256 269fe2fbc8becb8d386af533ea5cbb38b11053adbcb080f4fd40ee824d0f6c64
+CAPTURE <hdd>/capstone/vkc/run/b1-T3N2-20261224-01-TK-SC-LPF-t3phpa/uart.txt TABLE sha256 95b075ecea04e74e6f46449975d015081f02e148d7c1bda6f35b59e5b8b7cca7 n=722772 lost=0 fw_ok=1 f=25,000,000 last-interrupt 7236.88 s
+OUTPUT t3-php-a u1 SAME as the twin (1 graded lines)
+CMD t3-php-a u1 rc=0 run 2366.18 s (board/twin 0.927) ticks 236616 cycles 59,154,249,816 outside-kernel 43,699,570,922 program 16,465,139,602
+OUTPUT t3-php-a p1 SAME as the twin (1 graded lines)
+CMD t3-php-a p1 rc=0 run 2417.25 s (board/twin 0.941) ticks 241724 cycles 60,431,000,019 outside-kernel 44,917,265,726 program 16,589,465,007
+PAIR t3-php: incomplete (['p1', 'u1'])
+END bad
+READER rc=1
+HALF ['t3-php-a'] ['p1', 'u1']: the pair is joined across the two half boots
+TIER1 t3-php-a u1: (i) program board/twin -0.0085 % ok; (ii) MTI from U 0 of 236,616 ticks = 0.000 % ok; (iii) median record delta 249,999.0 (expected 250,000) ok
+TIER1 t3-php-a p1: (i) program board/twin -0.0046 % ok; (ii) MTI from U 0 of 241,724 ticks = 0.000 % ok; (iii) median record delta 249,999.0 (expected 250,000) ok
+TIER1 PASS
+GRADE OK
+### t3phpb: board 2, <hdd>/capstone/vkc/run/b2-T3N2-20261224-01-TK-SC-LPF-t3phpb/uart.txt sha256 07a474362410f0085c3566e9d678653282056790fbad4ea7d54031c6bdf5cb23
+CAPTURE <hdd>/capstone/vkc/run/b2-T3N2-20261224-01-TK-SC-LPF-t3phpb/uart.txt TABLE sha256 46059eb3012f997e008f8c82e3195e82307d757518c148418045b75767967626 n=728349 lost=0 fw_ok=1 f=25,000,000 last-interrupt 7292.66 s
+OUTPUT t3-php-b p2 SAME as the twin (1 graded lines)
+CMD t3-php-b p2 rc=0 run 2416.72 s (board/twin 0.941) ticks 241670 cycles 60,417,749,528 outside-kernel 44,890,898,434 program 16,589,466,255
+OUTPUT t3-php-b u2 SAME as the twin (1 graded lines)
+CMD t3-php-b u2 rc=0 run 2367.39 s (board/twin 0.928) ticks 236738 cycles 59,184,500,418 outside-kernel 43,730,883,772 program 16,465,773,430
+PAIR t3-php: incomplete (['p2', 'u2'])
+END bad
+READER rc=1
+HALF ['t3-php-b'] ['p2', 'u2']: the pair is joined across the two half boots
+TIER1 t3-php-b p2: (i) program board/twin -0.0084 % ok; (ii) MTI from U 0 of 241,670 ticks = 0.000 % ok; (iii) median record delta 249,999.0 (expected 250,000) ok
+TIER1 t3-php-b u2: (i) program board/twin -0.0046 % ok; (ii) MTI from U 0 of 236,738 ticks = 0.000 % ok; (iii) median record delta 249,999.0 (expected 250,000) ok
+TIER1 PASS
+GRADE OK
+### t3cpya: board 1, <hdd>/capstone/vkc/run/b1-T3N2-20261224-02-TK-SC-LPF-t3cpya/uart.txt sha256 44e6d2d351704f7fd3faa3c9d51461de7b8bf92da1598bb327132e423265053c
+CAPTURE <hdd>/capstone/vkc/run/b1-T3N2-20261224-02-TK-SC-LPF-t3cpya/uart.txt TABLE sha256 dc13b49a01cdb47eea314abdbebbf1f8c17a3a4a0d15d120d9ec6c309845f088 n=332673 lost=0 fw_ok=1 f=25,000,000 last-interrupt 3336.54 s
+OUTPUT t3-cpython-a u1 SAME as the twin (8 graded lines)
+CMD t3-cpython-a u1 rc=0 run 966.55 s (board/twin 0.883) ticks 96643 cycles 24,163,499,516 outside-kernel 21,906,643,129 program 8,022,277,304
+OUTPUT t3-cpython-a p1 SAME as the twin (8 graded lines)
+CMD t3-cpython-a p1 rc=0 run 994.55 s (board/twin 0.894) ticks 99438 cycles 24,863,499,850 outside-kernel 22,565,804,085 program 8,159,706,744
+PAIR t3-cpython: incomplete (['p1', 'u1'])
+END bad
+READER rc=1
+HALF ['t3-cpython-a'] ['p1', 'u1']: the pair is joined across the two half boots
+TIER1 t3-cpython-a u1: (i) program board/twin -0.0097 % ok; (ii) MTI from U 0 of 96,643 ticks = 0.000 % ok; (iii) median record delta 249,997.0 (expected 250,000) ok
+TIER1 t3-cpython-a p1: (i) program board/twin -0.0100 % ok; (ii) MTI from U 0 of 99,438 ticks = 0.000 % ok; (iii) median record delta 249,997.0 (expected 250,000) ok
+TIER1 PASS
+GRADE OK
+### t3cpyb: board 2, <hdd>/capstone/vkc/run/b2-T3N2-20261224-02-TK-SC-LPF-t3cpyb/uart.txt sha256 a79e789f2b01a6c85119ce5ea2e7c3d94332f2031e922f312240fab7771a3a0a
+CAPTURE <hdd>/capstone/vkc/run/b2-T3N2-20261224-02-TK-SC-LPF-t3cpyb/uart.txt TABLE sha256 d5b88fcd517cfb2c5758f1632108f63aa1922a50b5f60fbf9464b85db0182dea n=335740 lost=0 fw_ok=1 f=25,000,000 last-interrupt 3367.25 s
+OUTPUT t3-cpython-b p2 SAME as the twin (8 graded lines)
+CMD t3-cpython-b p2 rc=0 run 995.71 s (board/twin 0.895) ticks 99554 cycles 24,892,499,982 outside-kernel 22,590,868,869 program 8,159,709,837
+OUTPUT t3-cpython-b u2 SAME as the twin (8 graded lines)
+CMD t3-cpython-b u2 rc=0 run 966.55 s (board/twin 0.883) ticks 96643 cycles 24,163,499,500 outside-kernel 21,909,610,130 program 8,022,281,137
+PAIR t3-cpython: incomplete (['p2', 'u2'])
+END bad
+READER rc=1
+HALF ['t3-cpython-b'] ['p2', 'u2']: the pair is joined across the two half boots
+TIER1 t3-cpython-b p2: (i) program board/twin -0.0098 % ok; (ii) MTI from U 0 of 99,554 ticks = 0.000 % ok; (iii) median record delta 249,998.0 (expected 250,000) ok
+TIER1 t3-cpython-b u2: (i) program board/twin -0.0097 % ok; (ii) MTI from U 0 of 96,643 ticks = 0.000 % ok; (iii) median record delta 249,998.0 (expected 250,000) ok
+TIER1 PASS
+GRADE OK
+### PHP and CPython at N = 2, halves joined by t3tick-join.py (u1 p1 from the -a boot on board 1, p2 u2 from the -b boot on board 2)
+PAIR t3-php cycles outside the kernel (halves joined: u1 p1 from -a, p2 u2 from -b): stock 43,715,227,347.00 protected 44,904,082,080.00 change +2.720 % (repeat spread stock 0.072 %, protected 0.059 %)
+PAIR t3-php program instructions (halves joined: u1 p1 from -a, p2 u2 from -b): stock 16,465,456,516.00 protected 16,589,465,631.00 change +0.753 % (repeat spread stock 0.004 %, protected 0.000 %)
+PAIR t3-php run time (halves joined: u1 p1 from -a, p2 u2 from -b): stock 2,366.78 protected 2,416.98 change +2.121 % (repeat spread stock 0.051 %, protected 0.022 %)
+PAIR t3-cpython cycles outside the kernel (halves joined: u1 p1 from -a, p2 u2 from -b): stock 21,908,126,629.50 protected 22,578,336,477.00 change +3.059 % (repeat spread stock 0.014 %, protected 0.111 %)
+PAIR t3-cpython program instructions (halves joined: u1 p1 from -a, p2 u2 from -b): stock 8,022,279,220.50 protected 8,159,708,290.50 change +1.713 % (repeat spread stock 0.000 %, protected 0.000 %)
+PAIR t3-cpython run time (halves joined: u1 p1 from -a, p2 u2 from -b): stock 966.55 protected 995.13 change +2.957 % (repeat spread stock 0.000 %, protected 0.117 %)
+### N = 1 against N = 2 for PHP and CPython (N = 1: -a on board 2, -b on board 3; N = 2: -a on board 1, -b on board 2)
+| row | cycles outside the kernel N=1 / N=2 | points | run time N=1 / N=2 | points | program instructions N=1 / N=2 | reproduced at 0.25 |
+|---|---|---|---|---|---|---|
+| PHP | +2.599 % / +2.720 % | +0.121 | +1.897 % / +2.121 % | +0.224 | +0.753 % / +0.753 % | yes |
+| CPython | +3.096 % / +3.059 % | -0.037 | +2.979 % / +2.957 % | -0.022 | +1.713 % / +1.713 % | yes |
+# Run-time rule on the mean of the two tick boots, against the same plain means, 0.12 points:
+#   PHP     +2.009 % vs +1.893 %, gap 0.116: the tick boot (as at N = 1, gap 0.004)
+#   CPython +2.968 % vs +3.405 %, gap 0.437: plain boots (as at N = 1)
+### The cycles column at N = 2 (mean of the two tick boots' pair changes; SQLite and mruby continue under Amendment 1b)
+| row | N = 1 | N = 2 | mean | difference (points) |
+|---|---|---|---|---|
+| memcached | +0.074 % | +0.070 % | +0.072 % | -0.004 |
+| SQLite | +4.665 % | +4.108 % | +4.387 % | -0.557 (not reproduced; Amendment 1b) |
+| mruby | +3.498 % | +3.454 % | +3.476 % | -0.044 |
+| PostgreSQL | +9.538 % | +9.539 % | +9.539 % | +0.001 |
+| FFmpeg | -0.098 % | -0.093 % | -0.096 % | +0.005 |
+| PHP | +2.599 % | +2.720 % | +2.660 % | +0.121 |
+| CPython | +3.096 % | +3.059 % | +3.078 % | -0.037 |
+| perl (makerand) | +3.286 % | +3.368 % | +3.327 % | +0.082 |
+# Eight rows: seven reproduce within 0.25 points in cycles and run time; SQLite does not. FFmpeg (-0.096 %) and memcached
+# (+0.072 %) stay below the T1 key's ~0.15 % and are reported as indistinguishable from zero (Amendment 2 of the lane doc).
