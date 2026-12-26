@@ -548,3 +548,52 @@ Both hashes name the running copies (`ft22/RAN-SHA256.txt`). `orch-ft22.sh` is c
 `ft-tick-read.py` has its one absolute path sanitized, so it hashes differently and must not be used to grade.
 
 The dry runs of `orch-ft22.sh` are appended to `ft22/dry-runs-ft22.txt` and committed before the session is armed.
+
+## Amendment 5a: a second board boot of TK-SC-LPF-ft22 (written 2026-12-27 05:10-05:30 +08, after Amendment 5's boot was read, before this boot; asked by the runtime lane)
+
+**Why.** Amendment 5's boot is the only full-test perl tick reading, and every other row in the cycles column has two or
+more. This boot makes it N = 2 on the same board. It also tests the cause given for Amendment 5's P1 miss
+(`results-board.txt`): /init's user-mode tick loop runs inside the command windows, and the reader counts it as program
+instructions.
+
+**What is the same.** The same image, the same reader and the same session as Amendment 5:
+- the image row, the reader row and the orchestrator hash are the ones in Amendment 5. This amendment does not repeat
+  them, because `orch-ft22.sh` requires each row to appear in the document exactly once;
+- the same bound (40,000 s), READ criteria and regrade at source;
+- `orch-ft22.sh` runs unchanged. Its gates look for exactly one `## Amendment 5: ` heading, which this heading does not
+  match;
+- the board is board 3 again, with e4040462f flashed and 8db8f9cda left after the session.
+
+**What is read.** As in Amendment 5: per command, run time, cycles outside the kernel and program instructions, and the
+change, heads against stock. In addition, `ft22/count-window-ticks.py` (885be8b94751cbe2) gives the number of tick-loop
+passes in each makerand window: s for stock, h for heads. Each window is about 245-252 s long and the loop's period is
+about 120.5 s, so each count is 2 or 3.
+
+**Predictions.**
+- **P1a, makerand program instructions:** +3.932 + 0.022 × (h − s) points, ± 0.01.
+  - So +3.932 % when the counts are equal, +3.955 % when stock has one fewer pass, and +3.910 % when heads has one fewer.
+  - The 0.022 is one pass of about 0.63 M instructions, measured three ways on Amendment 5's boot (0.63-0.65 M).
+  - If P1a fails, the cause given for Amendment 5's miss is incomplete, and that is reported.
+- **P2a, test.pl program instructions:** within 0.2 points of +2.612 %, as P2.
+- **P3a, the stage's run time and cycles outside the kernel:** each within 0.25 points of Amendment 5's boot (+4.622 %,
+  +4.680 %).
+  - Basis: on one board, the long rows repeat closely. mruby's five tick boots span 0.04-0.05 points.
+  - The full test runs about 11,000 s per arm, against mruby's 420 s.
+  - SQLite's 0.42-point span comes from a 25 s command, and is no guide for this row.
+
+**The cell.** The full-test perl cycles cell, on tickc22p, is the mean of the two READ boots, with their span reported
+beside it:
+- span ≤ 0.25 points: the mean is the cell;
+- span between 0.25 and 0.5 points: the mean is the cell, and the span is reported with it as the boot-level
+  uncertainty;
+- span > 0.5 points: the two boots disagree. Both readings are reported, and the cell is not formed from them alone.
+
+The same holds for run time. The layout caveat stays: these readings belong to tickc22p, and they are compared with ftsv's
++4.691 % and with kffA's and kffB's under that caveat.
+
+**What this cannot settle.**
+- **Board-to-board spread:** both boots are on board 3.
+- **Position:** heads runs second in both.
+- **Layout:** as in Amendment 5.
+
+The dry run of `orch-ft22.sh` against this commit is appended to `ft22/dry-runs-ft22.txt` before the session is armed.
