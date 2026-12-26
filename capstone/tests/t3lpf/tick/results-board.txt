@@ -735,3 +735,50 @@ ZZ-TICK-dump=MISS is the pre-registered grade: "ZZ-TICK-dump reads MISS because 
 #   (1.13 times slower than t3pg's flat 5,778, inside the 1.7x allowance). The run ended 8,100 s inside the 40,000 s
 #   bound. Longest gap between tick lines over the whole boot 121.2 s, against the 1,200 s silence stop.
 # N = 1, one board: no spread is measured.
+
+## perl full test in both stage orders, Amendment 4 (session gate commit 00409a761348): CF-SC-LPF-kffA and -kffB, two boots each, boards 1 and 2 swapped, regraded at source
+Sessions b1-KFF-20261224 and b2-KFF-20261224 (the runtime lane's), 2026-12-26 17:21 to 2026-12-27 06:51 +08. Board 1 ran
+kffA then kffB, board 2 kffB then kffA, so each order ran once on each board (the optional second pair).
+Regraded by this lane at source with the pinned graders (grade-spec-chain-v2.py b976d2884c8c42d5, results-ft.py
+f56047dac0156a0c, ft-read-gate.py 0886435ece7b5c44), SPEC_STAGE_ROOT lpfports/root-ftsv, stages in boot order:
+  boot     board first  uart sha16        grade                                              FT-READ-GATE
+  kffA #1  1     stock  53f70361a4757b1e  C=ok B5TL1=MISS B5TL1P=MISS done=yes (specdiff 1/2) PASS, PASS (equal to the session's)
+  kffB #1  2     heads  a72d00295a15e2f3  C=ok B5TL1P=MISS B5TL1=MISS done=yes (specdiff 1/2) PASS, PASS (equal to the session's)
+  kffB #2  1     heads  f36be645da9266ce  C=ok B5TL1P=MISS B5TL1=MISS done=yes (specdiff 1/2) PASS, PASS (equal to the session's)
+  kffA #2  2     stock  3ca4a4e86447d23d  C=ok B5TL1=MISS B5TL1P=MISS done=yes (specdiff 1/2) PASS, PASS (equal to the session's)
+READ: all four boots meet the READ list (payload rows and (c) DTB at the session gates, sstc line, readback e4040462f
+  after each run, C=ok, both stages MISS on specdiff 1/2, FT-READ-GATE PASS on both stages).
+Outputs, all eight stages: makerand.out 539d02dc10fabf70, test.out d9e88cdc9c12ac02 (leaky-magic.t only), PSEL 138 = 138.
+Faults, one cause-28 per stage at pc 0x3ff7c01528, ra by stage as in the twins (stock 0x3ff7c32908, heads 0x3ff7c32ad0):
+  kffA #1: 1,723.8 s pid 253 stock, 13,387.5 s pid 1337 heads    kffB #1: 1,805.6 s pid 254 heads, 13,856.9 s pid 1341 stock
+  kffB #2: 1,803.6 s pid 254 heads, 13,842.5 s pid 1341 stock    kffA #2: 1,724.9 s pid 253 stock, 13,394.4 s pid 1337 heads
+Every command, seconds [up0, up1] of board uptime, in boot order:
+  kffA #1: stock makerand 247.89 [59.10, 306.99], stock test.pl 11,142.67 [312.47, 11,455.14], heads makerand 247.76 [11,643.36, 11,891.12], heads test.pl 11,684.64 [11,896.25, 23,580.89]
+  kffB #1: heads makerand 247.70 [59.48, 307.18], heads test.pl 11,694.64 [312.58, 12,007.22], stock makerand 247.41 [12,194.15, 12,441.56], stock test.pl 11,140.96 [12,446.71, 23,587.67]
+  kffB #2: heads makerand 247.93 [59.52, 307.45], heads test.pl 11,679.51 [312.90, 11,992.41], stock makerand 247.62 [12,179.65, 12,427.27], stock test.pl 11,145.59 [12,432.43, 23,578.02]
+  kffA #2: stock makerand 247.93 [59.13, 307.06], stock test.pl 11,149.61 [312.51, 11,462.12], heads makerand 247.72 [11,651.13, 11,898.85], heads test.pl 11,681.87 [11,904.03, 23,585.90]
+Heads against stock, (heads run0 + run1) / (stock run0 + run1) - 1 (kff-read.py, on the four captures):
+  boot     board  stage     makerand  test.pl
+  kffA #1  1      +4.757 %  -0.052 %  +4.864 %
+  kffA #2  2      +4.668 %  -0.085 %  +4.774 %
+  kffB #1  2      +4.864 %  +0.117 %  +4.970 %
+  kffB #2  1      +4.689 %  +0.125 %  +4.790 %
+  kffA mean (stock first)   +4.713 %  -0.069 %  +4.819 %   (span of its two boots 0.089 / 0.032 / 0.090)
+  kffB mean (heads first)   +4.777 %  +0.121 %  +4.880 %   (span 0.175 / 0.008 / 0.179)
+  Delta = kffA - kffB       -0.064    -0.190    -0.061
+  mean of the two orders    +4.745 %  +0.026 %  +4.849 %
+# R, kffA within 0.15 points of +4.691 %: kffA mean +4.713 %, R = +0.022 (held; each kffA boot alone, +0.066 and -0.023).
+# No position effect, |Delta| <= 0.15: Delta = -0.064 (held). The caveat "stage order not counterbalanced, heads second"
+#   is closed at 0.15 points, and +4.69 % stands. The mean of the two orders, +4.745 %, is reported beside it.
+# What the threshold rested on, read against these boots: 0.15 was set at about three times the three ftsv boots' span
+#   (0.044). The four kff boots span 0.196 points (+4.668 to +4.864), and kffB's two boots alone 0.175. Boot-to-boot
+#   spread on these boards is therefore about 0.2 points, not 0.05, and Delta's own uncertainty with two boots per
+#   order is of that order. Delta = -0.064 is inside it; a position effect smaller than about 0.15-0.2 points is not
+#   excluded. Board: board 1 read A - B = +0.068, board 2 -0.196; the board-and-order interaction is inside the same spread.
+# makerand alone (not a prediction; the expectation cited P2's +0.028 / +0.032): the arm that runs second is ~0.1 %
+#   faster in all four boots (stock first: heads -0.052/-0.085; heads first: heads +0.117/+0.125), so Delta = -0.190 on
+#   makerand. That is ~0.25 s of 248 s and ~2 % of the stage, so it moves the stage by under 0.005 points. It is
+#   reported, not explained.
+# N = 2 per order, one boot of each order on each board.
+Both sessions ended on their fallbacks: board 2 14f2ef81a resident 2026-12-27 06:51:10 +08, board 1 b42c8c644 06:53:37 +08.
+kff-read.py (70b915ed96e182a5) prints the per-boot and per-order lines above from the four captures; their sha256 are in RAN-SHA256.txt.

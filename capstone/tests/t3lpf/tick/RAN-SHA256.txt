@@ -24,3 +24,8 @@ f14ed8f7702ffeef91024717f2131eae72478a0145bb4f5964d455bdc26459f1  <hdd>/capstone
 aced2d3da6f015e7523fb7a03e9cf99207719210b5277f9e4a1c20710caf15a8  <hdd>/capstone/c4/agpft/sublet-pselect-sigset-loader.patch   (git show 1d4ecda3f49f, applied to c4/agpft/kff)
 7f30cbf14e9a15b65092507b4be973a1e12cf54dd4519eb5b557e5ff6c3819ca  <hdd>/capstone/nested/lpfports/mk/twin-kff.sh
 23c13b936dd53a2aad8b4254979bb3d188213f3a44f973e38fe7cc0e5e9111cd  <hdd>/capstone/nested/t3lpf/tickboard/orch-t3n2.sh
+70b915ed96e182a51c387db4220dd3f41f9e4c09c630828936d4fd96cfc57a4a  kff-read.py (Amendment 4 reading, 2026-12-27; negative control: kffB capture in the kffA slot exits 2)
+53f70361a4757b1e389c6a7c39c834820a9b549351c0adfd1324ff1c7cc5f283  b1-KFF-20261224-01-CF-SC-LPF-kffA uart.txt (board capture, not committed)
+a72d00295a15e2f3aac3b07476af7bde548f5dd619ce3c8e1d83714a02ddf102  b2-KFF-20261224-01-CF-SC-LPF-kffB uart.txt (board capture, not committed)
+f36be645da9266cee49c250c928e2e6508bbf33f6d0c0040d315db44eda8bcb7  b1-KFF-20261224-02-CF-SC-LPF-kffB uart.txt (board capture, not committed)
+3ca4a4e86447d23d0ad470763ffbd490f956fa33290d4f58d74aab0f16d16639  b2-KFF-20261224-02-CF-SC-LPF-kffA uart.txt (board capture, not committed)
