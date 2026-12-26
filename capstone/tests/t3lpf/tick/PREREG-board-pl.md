@@ -597,3 +597,76 @@ The same holds for run time. The layout caveat stays: these readings belong to t
 - **Layout:** as in Amendment 5.
 
 The dry run of `orch-ft22.sh` against this commit is appended to `ft22/dry-runs-ft22.txt` before the session is armed.
+
+## Amendment 5b: one TK-SC-LPF-ft22 boot on board 1 and one on board 2 (written 2026-12-27 07:00-07:30 +08, after Amendment 4's four kff boots were read, before Amendment 5a's boot is read and before either boot below; proposed by this lane to the runtime lane)
+
+**Why.** Amendment 5a gives the full-test perl tick cell N = 2, both on board 3, and lists board-to-board spread among
+what it cannot settle. Amendment 4's reading (`results-board.txt`, d0ad64516ee9) has since measured that spread on run
+time: four kff boots on boards 1 and 2 span 0.196 points, and two boots of the same image on the two boards differ by
+0.089 (kffA) and 0.175 points (kffB). That is about four times the 0.044 of the three ftsv boots. One boot on each of
+boards 1 and 2 puts the tick cell on three boards.
+
+**What is the same.** The same image, reader, session and READ criteria as Amendments 5 and 5a:
+- the image row, the reader row and the orchestrator hash are Amendment 5's, not repeated here, for the reason 5a gives;
+- `orch-ft22.sh` runs unchanged (4300174cb001cbd0). Its gates look for exactly one `## Amendment 5: ` heading, which this
+  heading does not match;
+- the bound is 40,000 s. Amendment 5's boot ended 8,100 s inside it, on board 3;
+- every capture is regraded at source with the pinned graders and `ft-tick-read.py`, and `ft22/count-window-ticks.py`
+  (885be8b94751cbe2) counts the tick-loop passes in each makerand window (s for stock, h for heads).
+
+**What differs.** Only the board:
+- board 1: BRD=1, e4040462f flashed with readback, b42c8c644 left after the session;
+- board 2: BRD=2, e4040462f flashed with readback, 14f2ef81a left after the session.
+Each board runs one boot in its own session, armed by the runtime lane.
+
+**Predictions, for each boot separately.**
+- **P1b, makerand program instructions:** +3.932 + 0.022 × (h − s) points, ± 0.01, as P1a. Program instructions do not
+  depend on the board apart from the tick-loop passes, so this holds on every board or the cause given for Amendment
+  5's miss is incomplete.
+- **P2b, test.pl program instructions:** within 0.2 points of +2.612 %, as P2 and P2a.
+- **P3b, the stage's run time and cycles outside the kernel:** each within 0.3 points of Amendment 5's boot (+4.622 %,
+  +4.680 %).
+  - Basis: the kff boots of one image on boards 1 and 2 differ by up to 0.175 points. 0.3 allows that plus board 3's
+    own boot-to-boot spread, which Amendment 5a measures.
+  - A boot outside 0.3 points is a board effect larger than Amendment 4 saw, and is reported as such.
+
+**What each boot reads if board spread is all of the residual, or none of it (asked by the runtime lane).** The
+residual is the gap between board 3's ft22 stage change and the kcf-layout readings. The reference is board 3's mean
+over its READ ft22 boots, written B3 (run time +4.622 % and cycles +4.680 % from Amendment 5 alone). The board offsets
+come from the stock-first kcf boots against board 3's (ftsv b3 +4.667 and +4.695, mean +4.681):
+- board 1: kffA #1, +4.757, offset +0.076;
+- board 2: ftsv b2 +4.711 and kffA #2 +4.668, mean +4.690, offset +0.009.
+
+| hypothesis | board 1 run time / cycles | board 2 run time / cycles |
+|---|---|---|
+| board spread is all of it (kcf offsets carry over) | B3 + 0.076 (+4.698 / +4.756) | B3 + 0.009 (+4.631 / +4.689) |
+| board spread is none of it | B3 (+4.622 / +4.680) | B3 (+4.622 / +4.680) |
+
+- **These boots cannot tell the two apart.** The hypotheses differ by 0.076 points on board 1 and 0.009 on board 2.
+  One boot of one image on two boards has differed by 0.089 and 0.175 points (Amendment 4). Each offset is itself one
+  or two boots. The report does not assign the residual to board or layout from these boots, whichever value they read.
+- **What the boots do discriminate:**
+  - a board effect larger than Amendment 4 saw: P3b fails (a boot more than 0.3 points from Amendment 5's);
+  - program instructions: if the tick loop is the whole cause of Amendment 5's P1 miss, P1b holds on boards 1 and 2
+    with their own pass counts. If it fails on a board while holding on board 3, the cause has a part that depends on
+    the board, and that is reported.
+
+**The cell.** If either boot here is READ, this rule replaces Amendment 5a's. The full-test perl cycles cell on tickc22p
+is the mean of every READ ft22 boot (board 3's one or two, and boards 1 and 2), with its span over boots:
+- span ≤ 0.3 points: the mean is the cell;
+- span between 0.3 and 0.5 points: the mean is the cell, and the span is reported with it as the boot-level
+  uncertainty;
+- span > 0.5 points: the boots disagree. Every reading is reported, and no cell is formed from them.
+
+The same holds for run time. Board 3's mean (Amendment 5a's cell) is reported beside it. The layout caveat stays: these
+readings belong to tickc22p, and they are compared with ftsv's +4.691 % and with Amendment 4's +4.713 % (stock first)
+under it. If neither boot here is READ, Amendment 5a's rule stands.
+
+**What this cannot settle.**
+- **Position:** heads runs second in every ft22 boot. Amendment 4 measured position on run time (Delta -0.064 points)
+  on the kcf layout, not on tickc22p and not on cycles.
+- **Layout:** as in Amendment 5.
+- **N per board:** one boot each on boards 1 and 2.
+
+The dry runs of `orch-ft22.sh` against this commit, one per board, are appended to `ft22/dry-runs-ft22.txt` before
+either session is armed.
