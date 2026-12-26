@@ -66,3 +66,30 @@ N2.done: STOP rc=3 at 2026-12-24T01:16:37Z | last: 2026-12-24T01:16:37Z T3TICK N
 2026-12-24T01:16:37Z the previous session ended: ''
 2026-12-24T01:16:37Z STOP: PREREG-board.md at 6a24a61655c5 has no Amendment 1 (N = 2); no boot
 N3.done: STOP rc=1 at 2026-12-24T01:16:37Z | last: 2026-12-24T01:16:37Z STOP: PREREG-board.md at 6a24a61655c5 has no Amendment 1 (N = 2); no boot
+
+# Amendment 1b's session (nested lane, 2026-12-26 16:58-16:59 +08): orch-t3n2.sh unchanged, VKC_GROUPS="t3sm t3sm t3sm", BRD=3,
+# board calls stubbed as above, console = board 3's real N = 2 t3sm capture (uart.txt e74b0652c5a94fbf), PREREG 00409a761348
+# (Amendment 1's gate; Amendment 1b does not change it). The repeated group gets its own output dir per boot (01, 02, 03).
+## dryn3/M1
+2026-12-26T08:58:05Z armed dry=1 board 3 t3tick N2 (Full on e4040462f; groups t3sm t3sm t3sm; no Tier 1) (PREREG 00409a761348; leaves 8db8f9cda); waits for <hdd>/capstone/nested/t3lpf/tickboard/dryn3/pred.done
+2026-12-26T08:58:05Z the previous session ended: ''
+2026-12-26T08:58:07Z gates PASS: PREREG 00409a761348 on origin/nested-workloads, image rows and (c) DTB daf7b7ffffc3afd2 for: t3sm t3sm t3sm; grader t3tick-grade.py c8244977db5c538b; preflight 18a42a151b49; seal e4040462f
+2026-12-26T08:58:07Z IDLE: board free after 0 s
+2026-12-26T08:58:08Z FLASH-F: rc=0: FLASH END caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16 READBACK after flash = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stc RESULT e4040462f RESIDENT on board 3 (caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfi 
+2026-12-26T08:58:08Z FLASH-F: e4040462f RESIDENT
+2026-12-26T08:58:08Z 01 TK-SC-LPF-t3sm: PREFLIGHT exit 0 GO at 08:58:08Z; bound 30600 s
+2026-12-26T08:58:13Z IDLE: board free after 5 s
+2026-12-26T08:58:38Z 01 TK-SC-LPF-t3sm: 38 RUN END rc=0 [lx 16:58:38] end: TRAPTEST: done seen; 4083217 chars 38 READBACK after = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16k-merge-f2-hpmtag-lrscfix-tagoverlap6c-pagedtbl-r76-r 38 GRADE rc=0 GRADE OK 
+2026-12-26T08:58:38Z 01 TK-SC-LPF-t3sm: READ: GRADE OK 
+2026-12-26T08:58:39Z 02 TK-SC-LPF-t3sm: PREFLIGHT exit 0 GO at 08:58:39Z; bound 30600 s
+2026-12-26T08:58:44Z IDLE: board free after 5 s
+2026-12-26T08:59:09Z 02 TK-SC-LPF-t3sm: 09 RUN END rc=0 [lx 16:59:09] end: TRAPTEST: done seen; 4083217 chars 09 READBACK after = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16k-merge-f2-hpmtag-lrscfix-tagoverlap6c-pagedtbl-r76-r 09 GRADE rc=0 GRADE OK 
+2026-12-26T08:59:09Z 02 TK-SC-LPF-t3sm: READ: GRADE OK 
+2026-12-26T08:59:09Z 03 TK-SC-LPF-t3sm: PREFLIGHT exit 0 GO at 08:59:09Z; bound 30600 s
+2026-12-26T08:59:14Z IDLE: board free after 5 s
+2026-12-26T08:59:40Z 03 TK-SC-LPF-t3sm: 39 RUN END rc=0 [lx 16:59:39] end: TRAPTEST: done seen; 4083217 chars 39 READBACK after = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16k-merge-f2-hpmtag-lrscfix-tagoverlap6c-pagedtbl-r76-r 40 GRADE rc=0 GRADE OK 
+2026-12-26T08:59:40Z 03 TK-SC-LPF-t3sm: READ: GRADE OK 
+2026-12-26T08:59:41Z FLASH-BACK: rc=0: FLASH END caplifive_rvbase-matched-ic32k-dtlb64_8db8f9cda.bit rc=0 READBACK after flash = caplifive_rvbase-matched-ic32k-dtlb64_8db8f9cda.bit rc=0 RESULT 8db8f9cda RESIDENT on board 3 (caplifive_rvbase-matched-ic32k-dtlb64_8db8f9cda.bit read back); fallback b42c8c 
+2026-12-26T08:59:41Z FLASH-BACK: 8db8f9cda RESIDENT
+2026-12-26T08:59:41Z T3TICK N2 SESSION END: board 3, 8db8f9cda resident; no reading: none
+M1.done: DONE rc=0 at 2026-12-26T08:59:41Z | last: 2026-12-26T08:59:41Z T3TICK N2 SESSION END: board 3, 8db8f9cda resident; no reading: none

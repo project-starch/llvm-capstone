@@ -138,3 +138,67 @@ each image makes every cell N = 2.
   were not representative.
 - **Program instructions** are expected within 0.02 points of the first boot in every row, since the binaries and
   inputs are the same.
+
+## Amendment 1b: three more t3sm boots on board 3 (written 2026-12-26 17:00-17:30 +08, after board 3's N = 2 boots were read, before any of these boots; board 3 offered by the runtime lane)
+
+**Why.** SQLite did not reproduce at N = 2, which is a failed prediction of Amendment 1. Its board 3 boot of
+2026-12-26 read:
+- cycles outside the kernel +4.108 %, against +4.665 % on board 1 on 2026-12-18 (-0.557 points);
+- run time +3.220 %, against +3.622 % (-0.402 points);
+- program instructions +0.707 %, against +0.708 %.
+
+The binaries and inputs are the same. Between the two boots the stock cycles outside the kernel moved +0.45 %, and the
+protected ones -0.09 %. Within each boot the stock repeats agree to 0.05 %.
+
+The other rows read on board 3 all reproduced within 0.09 points: memcached, mruby, PostgreSQL, FFmpeg and perl
+(makerand). PostgreSQL's 1.86-point gap between cycles and run time reproduced to 0.001 points. The readings are in
+`results-board.txt`.
+
+Two boots on two boards cannot tell apart three readings of SQLite's difference:
+- boot-to-boot variance on one board;
+- a board difference;
+- an outlier boot.
+
+**Images, twin and grader: unchanged.**
+- TK-SC-LPF-t3sm, `818b84d7…`, with twin `6b851e60384ced14`.
+- `t3tick-grade.py` `c8244977db5c538b`.
+
+**The session.** `orch-t3n2.sh` (Amendment 1), unchanged:
+- BRD=3, TAG0=8db8f9cda, `VKC_GROUPS="t3sm t3sm t3sm"`, PR = this commit;
+- three boots in one session, each with the 30,600 s bound, about 3 h in all;
+- a boot is READ when its GRADE is rc=0 against its own tick twin, as in Amendment 1.
+
+The session's gate (Amendment 1's heading and the rows) is unchanged by this amendment. Its stubbed dry run on board 3's
+real N = 2 t3sm capture is in `dry-runs-n2.txt`.
+
+**Read at regrade** (`--tier1`, as Amendment 1):
+- (ii) and (iii) are required;
+- (i) is reported, since it fails on t3-sqlite u2 by construction.
+
+**What is read.**
+- **SQLite's and mruby's cycles cells** are the mean over every READ t3sm tick boot: N = 1, N = 2 and these three, up
+  to five boots. Each boot's reading goes beside the mean, with two summaries:
+  - the board 3 boots' mean and span (up to four);
+  - board 1's single reading.
+- **The run-time rule** is applied to the mean of all READ t3sm tick boots, against the same plain means (SQLite
+  +3.561 %, mruby +3.683 %), with the same 0.12 points. The N = 1 and N = 2 verdicts stay on record:
+  - SQLite at N = 1 read the tick boot (gap 0.061);
+  - SQLite on the two-boot mean reads the plain boots (gap 0.140).
+
+**Predictions (SQLite cycles outside the kernel; S = the span of the four board 3 readings).**
+- **S ≤ 0.25 points.**
+  - One board repeats tightly, and board 1's +4.665 % differs from board 3 by board or by an outlier boot.
+  - With one board 1 boot, these two cannot be told apart, and the report says so.
+- **S > 0.5 points.**
+  - SQLite's cycles cell carries boot-level variance of that size on one board.
+  - The cell is the mean of all READ boots, with the span over all of them reported as its uncertainty.
+- **0.25 < S ≤ 0.5:** reported as such, with both summaries.
+- **The same three bands are read for SQLite's run time,** and are reported beside the cycles.
+- **mruby:** each new boot within 0.25 points of the mean of its first two (cycles +3.476 %, run time +3.499 %).
+- **Program instructions:** within 0.02 points of +0.707 % (SQLite) and +1.712 % (mruby) in every boot.
+
+**What this cannot settle.**
+- **Board.** Board 1 is in the runtime lane's kff session. Without a second board 1 boot, the board difference and an
+  outlier boot stay confounded.
+- **Cause.** The tick log counts cycles; it does not say why a 25-second command's stock arm moved 0.45 % between boots.
+  SQLite is the shortest command in Table 3 (25.6 s, about 2,560 ticks per command).

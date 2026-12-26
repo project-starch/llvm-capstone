@@ -315,3 +315,148 @@ GRADE OK
 | fpga-final | +2.843 % (fmk: +2.919 %, +2.766 %; stock 244.93, 245.13; heads 252.08, 251.91) | +1.922 % (P1: +1.965 %, +1.879 %; stock 246.53/246.49, 247.05/246.85; heads 251.36/251.35, 251.39/251.79) |
 Registered predictions: kernel-driven (kpl near +0.03, fmk near +1.92) - kpl held, fmk missed by 0.92 points; harness-driven (kpl near +1.92, fmk near +0.03) - missed. By the registered definitions: INTERACTION. kcf reads near 0 under both harnesses; fpga-final reads +1.9 to +2.8 % under both.
 Board 1's FLASH-BACK after kpl hung in the console's 'loading' state (client timeout 19:14Z); a readback-only run then read b42c8c644 by name, and a forced full flash with readback (flash-seal9-force.sh, 19:20-19:23Z) restored it. The kpl reading was taken and graded before the flash-back.
+
+## N = 2 on board 3 (PREREG-board.md Amendment 1, 248736acc715): session b3-T3N2-20261224, 2026-12-26 13:16-16:55 +08
+# Each capture regraded by the nested lane at source with t3tick-grade.py c8244977db5c538b and --tier1 (Amendment 1: (ii) and (iii)
+# required, (i) reported). Every GRADE without --tier1 is OK. t3sm's GRADE BAD is (i) on t3-sqlite u2 only, the twin outlier
+# already recorded above (the board's u2 program 181,380,437 is within 0.002 % of its u1 181,376,662).
+### t3pg: board 3, <hdd>/capstone/vkc/run/b3-T3N2-20261224-01-TK-SC-LPF-t3pg/uart.txt sha256 1e19a2b736b266d79d8a68575944828c13c24ccbbf1df790c26d8514b4382ca3
+CAPTURE <hdd>/capstone/vkc/run/b3-T3N2-20261224-01-TK-SC-LPF-t3pg/uart.txt TABLE sha256 9608a98f5b1157b088b2f6845c0f62762cbfed35f5cca6e655698cd4e25d38f9 n=336562 lost=0 fw_ok=1 f=25,000,000 last-interrupt 3375.91 s
+OUTPUT t3-postgres u1 SAME as the twin (18 graded lines)
+CMD t3-postgres u1 rc=0 run 511.57 s (board/twin 1.180) ticks 51148 cycles 12,789,000,228 outside-kernel 9,433,794,485 program 2,694,083,721
+OUTPUT t3-postgres p1 SAME as the twin (18 graded lines)
+CMD t3-postgres p1 rc=0 run 550.93 s (board/twin 1.228) ticks 55080 cycles 13,772,999,319 outside-kernel 10,333,481,602 program 2,806,754,587
+OUTPUT t3-postgres p2 SAME as the twin (18 graded lines)
+CMD t3-postgres p2 rc=0 run 550.89 s (board/twin 1.227) ticks 55076 cycles 13,771,999,840 outside-kernel 10,335,290,550 program 2,807,055,229
+OUTPUT t3-postgres u2 SAME as the twin (18 graded lines)
+CMD t3-postgres u2 rc=0 run 511.62 s (board/twin 1.180) ticks 51152 cycles 12,790,250,099 outside-kernel 9,435,048,869 program 2,694,045,601
+PAIR t3-postgres run time: stock 511.59 protected 550.91 change +7.685 % (repeat spread stock 0.010 %, protected 0.007 %)
+PAIR t3-postgres cycles outside the kernel: stock 9,434,421,677.00 protected 10,334,386,076.00 change +9.539 % (repeat spread stock 0.013 %, protected 0.018 %)
+PAIR t3-postgres program instructions: stock 2,694,064,661.00 protected 2,806,904,908.00 change +4.188 % (repeat spread stock 0.001 %, protected 0.011 %)
+END ok
+READER rc=0
+TIER1 t3-postgres u1: (i) program board/twin +0.0140 % ok; (ii) MTI from U 0 of 51,148 ticks = 0.000 % ok; (iii) median record delta 249,996.0 (expected 250,000) ok
+TIER1 t3-postgres p1: (i) program board/twin +0.0579 % ok; (ii) MTI from U 0 of 55,080 ticks = 0.000 % ok; (iii) median record delta 249,989.0 (expected 250,000) ok
+TIER1 t3-postgres p2: (i) program board/twin +0.0382 % ok; (ii) MTI from U 0 of 55,076 ticks = 0.000 % ok; (iii) median record delta 249,990.0 (expected 250,000) ok
+TIER1 t3-postgres u2: (i) program board/twin +0.0057 % ok; (ii) MTI from U 0 of 51,152 ticks = 0.000 % ok; (iii) median record delta 249,993.0 (expected 250,000) ok
+TIER1 PASS
+GRADE OK
+### t3mc: board 3, <hdd>/capstone/vkc/run/b3-T3N2-20261224-02-TK-SC-LPF-t3mc/uart.txt sha256 1634e5743920adfda47024b71f09940f4762dd066ec76e849a5bf8f6ee53de20
+CAPTURE <hdd>/capstone/vkc/run/b3-T3N2-20261224-02-TK-SC-LPF-t3mc/uart.txt TABLE sha256 cbcff9affe4b1625fe402851bbfd05b486d8841d46613d0a60e262a601d34c6a n=117998 lost=0 fw_ok=1 f=25,000,000 last-interrupt 1190.77 s
+OUTPUT t3-memcached u1 SAME as the twin (5 graded lines)
+CMD t3-memcached u1 rc=0 run 228.42 s (board/twin 0.533) ticks 22810 cycles 5,710,243,373 outside-kernel 5,121,221,647 program 3,175,571,881
+OUTPUT t3-memcached p1 SAME as the twin (5 graded lines)
+CMD t3-memcached p1 rc=0 run 229.61 s (board/twin 0.534) ticks 22927 cycles 5,739,999,542 outside-kernel 5,125,450,013 program 3,178,578,272
+OUTPUT t3-memcached p2 SAME as the twin (5 graded lines)
+CMD t3-memcached p2 rc=0 run 229.56 s (board/twin 0.534) ticks 22920 cycles 5,738,750,289 outside-kernel 5,124,951,141 program 3,178,578,424
+OUTPUT t3-memcached u2 SAME as the twin (5 graded lines)
+CMD t3-memcached u2 rc=0 run 228.47 s (board/twin 0.533) ticks 22813 cycles 5,711,499,402 outside-kernel 5,121,998,214 program 3,175,574,462
+PAIR t3-memcached run time: stock 228.45 protected 229.59 change +0.499 % (repeat spread stock 0.022 %, protected 0.022 %)
+PAIR t3-memcached cycles outside the kernel: stock 5,121,609,930.50 protected 5,125,200,577.00 change +0.070 % (repeat spread stock 0.015 %, protected 0.010 %)
+PAIR t3-memcached program instructions: stock 3,175,573,171.50 protected 3,178,578,348.00 change +0.095 % (repeat spread stock 0.000 %, protected 0.000 %)
+END ok
+READER rc=0
+TIER1 t3-memcached u1: (i) program board/twin -0.0394 % ok; (ii) MTI from U 0 of 22,810 ticks = 0.000 % ok; (iii) median record delta 250,002.0 (expected 250,000) ok
+TIER1 t3-memcached p1: (i) program board/twin -0.0197 % ok; (ii) MTI from U 0 of 22,927 ticks = 0.000 % ok; (iii) median record delta 250,004.0 (expected 250,000) ok
+TIER1 t3-memcached p2: (i) program board/twin -0.0394 % ok; (ii) MTI from U 0 of 22,920 ticks = 0.000 % ok; (iii) median record delta 250,003.0 (expected 250,000) ok
+TIER1 t3-memcached u2: (i) program board/twin -0.0395 % ok; (ii) MTI from U 0 of 22,813 ticks = 0.000 % ok; (iii) median record delta 250,004.0 (expected 250,000) ok
+TIER1 PASS
+GRADE OK
+### t3sm: board 3, <hdd>/capstone/vkc/run/b3-T3N2-20261224-03-TK-SC-LPF-t3sm/uart.txt sha256 e74b0652c5a94fbf35ee526af071085e26a6ca5a5e0882235c243b29cc0727f9
+CAPTURE <hdd>/capstone/vkc/run/b3-T3N2-20261224-03-TK-SC-LPF-t3sm/uart.txt TABLE sha256 91bce13844c23406177b5b6296f8871e1b22799b0241193378b6974311929ce2 n=240516 lost=0 fw_ok=1 f=25,000,000 last-interrupt 2414.33 s
+OUTPUT t3-sqlite u1 SAME as the twin (32 graded lines)
+CMD t3-sqlite u1 rc=0 run 25.62 s (board/twin 0.833) ticks 2561 cycles 640,249,522 outside-kernel 460,885,025 program 181,376,662
+OUTPUT t3-sqlite p1 SAME as the twin (32 graded lines)
+CMD t3-sqlite p1 rc=0 run 26.45 s (board/twin 0.854) ticks 2644 cycles 660,999,632 outside-kernel 479,811,398 program 182,660,936
+OUTPUT t3-sqlite p2 SAME as the twin (32 graded lines)
+CMD t3-sqlite p2 rc=0 run 26.45 s (board/twin 0.855) ticks 2644 cycles 660,999,609 outside-kernel 479,731,673 program 182,661,910
+OUTPUT t3-sqlite u2 SAME as the twin (32 graded lines)
+CMD t3-sqlite u2 rc=0 run 25.63 s (board/twin 0.827) ticks 2561 cycles 640,500,128 outside-kernel 460,792,839 program 181,380,437
+OUTPUT t3-mruby u1 SAME as the twin (1 graded lines)
+CMD t3-mruby u1 rc=0 run 417.70 s (board/twin 0.732) ticks 41769 cycles 10,442,249,820 outside-kernel 10,022,338,301 program 4,313,307,663
+OUTPUT t3-mruby p1 SAME as the twin (1 graded lines)
+CMD t3-mruby p1 rc=0 run 432.11 s (board/twin 0.745) ticks 43210 cycles 10,802,499,985 outside-kernel 10,364,872,869 program 4,387,164,049
+OUTPUT t3-mruby p2 SAME as the twin (1 graded lines)
+CMD t3-mruby p2 rc=0 run 432.72 s (board/twin 0.746) ticks 43271 cycles 10,817,749,578 outside-kernel 10,379,033,409 program 4,387,158,620
+OUTPUT t3-mruby u2 SAME as the twin (1 graded lines)
+CMD t3-mruby u2 rc=0 run 418.05 s (board/twin 0.733) ticks 41804 cycles 10,450,999,918 outside-kernel 10,029,063,952 program 4,313,306,269
+PAIR t3-sqlite run time: stock 25.62 protected 26.45 change +3.220 % (repeat spread stock 0.039 %, protected 0.000 %)
+PAIR t3-sqlite cycles outside the kernel: stock 460,838,932.00 protected 479,771,535.50 change +4.108 % (repeat spread stock 0.020 %, protected 0.017 %)
+PAIR t3-sqlite program instructions: stock 181,378,549.50 protected 182,661,423.00 change +0.707 % (repeat spread stock 0.002 %, protected 0.001 %)
+PAIR t3-mruby run time: stock 417.88 protected 432.41 change +3.480 % (repeat spread stock 0.084 %, protected 0.141 %)
+PAIR t3-mruby cycles outside the kernel: stock 10,025,701,126.50 protected 10,371,953,139.00 change +3.454 % (repeat spread stock 0.067 %, protected 0.137 %)
+PAIR t3-mruby program instructions: stock 4,313,306,966.00 protected 4,387,161,334.50 change +1.712 % (repeat spread stock 0.000 %, protected 0.000 %)
+END ok
+READER rc=0
+TIER1 t3-sqlite u1: (i) program board/twin -0.0073 % ok; (ii) MTI from U 0 of 2,561 ticks = 0.000 % ok; (iii) median record delta 249,986.0 (expected 250,000) ok
+TIER1 t3-sqlite p1: (i) program board/twin -0.0073 % ok; (ii) MTI from U 0 of 2,644 ticks = 0.000 % ok; (iii) median record delta 249,990.0 (expected 250,000) ok
+TIER1 t3-sqlite p2: (i) program board/twin -0.0053 % ok; (ii) MTI from U 0 of 2,644 ticks = 0.000 % ok; (iii) median record delta 249,993.0 (expected 250,000) ok
+TIER1 t3-sqlite u2: (i) program board/twin -0.3529 % FAIL; (ii) MTI from U 0 of 2,561 ticks = 0.000 % ok; (iii) median record delta 249,990.0 (expected 250,000) ok
+TIER1 t3-mruby u1: (i) program board/twin -0.0291 % ok; (ii) MTI from U 0 of 41,769 ticks = 0.000 % ok; (iii) median record delta 249,996.0 (expected 250,000) ok
+TIER1 t3-mruby p1: (i) program board/twin -0.0142 % ok; (ii) MTI from U 0 of 43,210 ticks = 0.000 % ok; (iii) median record delta 249,995.0 (expected 250,000) ok
+TIER1 t3-mruby p2: (i) program board/twin -0.0144 % ok; (ii) MTI from U 0 of 43,271 ticks = 0.000 % ok; (iii) median record delta 249,995.0 (expected 250,000) ok
+TIER1 t3-mruby u2: (i) program board/twin -0.0291 % ok; (ii) MTI from U 0 of 41,804 ticks = 0.000 % ok; (iii) median record delta 249,995.0 (expected 250,000) ok
+TIER1 FAIL (1)
+GRADE BAD (1): TIER1 FAIL t3-sqlite u2
+### t3ff: board 3, <hdd>/capstone/vkc/run/b3-T3N2-20261224-04-TK-SC-LPF-t3ff/uart.txt sha256 d7e531c6e0adef7d6e71a16484a6f1cfba1ed75a0c586c5171f1147e29073e45
+CAPTURE <hdd>/capstone/vkc/run/b3-T3N2-20261224-04-TK-SC-LPF-t3ff/uart.txt TABLE sha256 467fedb313b93acff805919ab218961f5bb4241d8468cd944f4eb67ce9417e5a n=44554 lost=0 fw_ok=1 f=25,000,000 last-interrupt 454.71 s
+OUTPUT t3-ffmpeg u1 SAME as the twin (1 graded lines)
+CMD t3-ffmpeg u1 rc=5 run 69.29 s (board/twin 0.584) ticks 6928 cycles 1,731,999,848 outside-kernel 1,601,096,849 program 888,902,815
+OUTPUT t3-ffmpeg p1 SAME as the twin (1 graded lines)
+CMD t3-ffmpeg p1 rc=5 run 69.26 s (board/twin 0.584) ticks 6925 cycles 1,731,249,990 outside-kernel 1,600,624,745 program 888,646,533
+OUTPUT t3-ffmpeg p2 SAME as the twin (1 graded lines)
+CMD t3-ffmpeg p2 rc=5 run 69.00 s (board/twin 0.581) ticks 6899 cycles 1,724,750,025 outside-kernel 1,598,520,066 program 888,017,038
+OUTPUT t3-ffmpeg u2 SAME as the twin (1 graded lines)
+CMD t3-ffmpeg u2 rc=5 run 69.28 s (board/twin 0.584) ticks 6926 cycles 1,731,750,230 outside-kernel 1,601,015,864 program 888,900,257
+PAIR t3-ffmpeg run time: stock 69.28 protected 69.13 change -0.224 % (repeat spread stock 0.014 %, protected 0.376 %)
+PAIR t3-ffmpeg cycles outside the kernel: stock 1,601,056,356.50 protected 1,599,572,405.50 change -0.093 % (repeat spread stock 0.005 %, protected 0.132 %)
+PAIR t3-ffmpeg program instructions: stock 888,901,536.00 protected 888,331,785.50 change -0.064 % (repeat spread stock 0.000 %, protected 0.071 %)
+END ok
+READER rc=0
+TIER1 t3-ffmpeg u1: (i) program board/twin -0.0000 % ok; (ii) MTI from U 0 of 6,928 ticks = 0.000 % ok; (iii) median record delta 249,990.5 (expected 250,000) ok
+TIER1 t3-ffmpeg p1: (i) program board/twin +0.0004 % ok; (ii) MTI from U 0 of 6,925 ticks = 0.000 % ok; (iii) median record delta 249,987.0 (expected 250,000) ok
+TIER1 t3-ffmpeg p2: (i) program board/twin -0.0711 % ok; (ii) MTI from U 0 of 6,899 ticks = 0.000 % ok; (iii) median record delta 249,984.0 (expected 250,000) ok
+TIER1 t3-ffmpeg u2: (i) program board/twin +0.0004 % ok; (ii) MTI from U 0 of 6,926 ticks = 0.000 % ok; (iii) median record delta 249,987.0 (expected 250,000) ok
+TIER1 PASS
+GRADE OK
+### t3pl: board 3, <hdd>/capstone/vkc/run/b3-T3N2-20261224-05-TK-SC-LPF-t3pl/uart.txt sha256 276331ee52e28f44b5f3db31a15870ee7285bdf4dd915fdae3b5795a2ae2129f
+CAPTURE <hdd>/capstone/vkc/run/b3-T3N2-20261224-05-TK-SC-LPF-t3pl/uart.txt TABLE sha256 4e716cf78aeddea7d308cfe67d0f3cafdf34a127e029a9c0ee73e0dcd64c64dd n=136527 lost=0 fw_ok=1 f=25,000,000 last-interrupt 1374.43 s
+OUTPUT t3-perlmk u1 SAME as the twin (1 graded lines)
+CMD t3-perlmk u1 rc=0 run 243.57 s (board/twin 0.646) ticks 24356 cycles 6,088,999,933 outside-kernel 5,910,517,647 program 2,853,188,140
+OUTPUT t3-perlmk p1 SAME as the twin (1 graded lines)
+CMD t3-perlmk p1 rc=0 run 251.79 s (board/twin 0.643) ticks 25177 cycles 6,294,499,446 outside-kernel 6,112,240,418 program 2,965,402,295
+OUTPUT t3-perlmk p2 SAME as the twin (1 graded lines)
+CMD t3-perlmk p2 rc=0 run 251.75 s (board/twin 0.642) ticks 25174 cycles 6,293,499,880 outside-kernel 6,111,318,195 program 2,965,405,760
+OUTPUT t3-perlmk u2 SAME as the twin (1 graded lines)
+CMD t3-perlmk u2 rc=0 run 243.75 s (board/twin 0.647) ticks 24374 cycles 6,093,499,973 outside-kernel 5,914,799,574 program 2,853,190,228
+PAIR t3-perlmk run time: stock 243.66 protected 251.77 change +3.328 % (repeat spread stock 0.074 %, protected 0.016 %)
+PAIR t3-perlmk cycles outside the kernel: stock 5,912,658,610.50 protected 6,111,779,306.50 change +3.368 % (repeat spread stock 0.072 %, protected 0.015 %)
+PAIR t3-perlmk program instructions: stock 2,853,189,184.00 protected 2,965,404,027.50 change +3.933 % (repeat spread stock 0.000 %, protected 0.000 %)
+END ok
+READER rc=0
+TIER1 t3-perlmk u1: (i) program board/twin -0.0215 % ok; (ii) MTI from U 0 of 24,356 ticks = 0.000 % ok; (iii) median record delta 249,999.0 (expected 250,000) ok
+TIER1 t3-perlmk p1: (i) program board/twin -0.0211 % ok; (ii) MTI from U 0 of 25,177 ticks = 0.000 % ok; (iii) median record delta 249,999.0 (expected 250,000) ok
+TIER1 t3-perlmk p2: (i) program board/twin -0.0423 % ok; (ii) MTI from U 0 of 25,174 ticks = 0.000 % ok; (iii) median record delta 249,998.0 (expected 250,000) ok
+TIER1 t3-perlmk u2: (i) program board/twin -0.0214 % ok; (ii) MTI from U 0 of 24,374 ticks = 0.000 % ok; (iii) median record delta 249,999.0 (expected 250,000) ok
+TIER1 PASS
+GRADE OK
+### N = 1 against N = 2 for these five rows (points = N = 2 minus N = 1; Amendment 1 predicts |points| <= 0.25)
+| row | cycles outside the kernel N=1 / N=2 | points | run time N=1 / N=2 | points | program instructions N=1 / N=2 | reproduced at 0.25 |
+|---|---|---|---|---|---|---|
+| memcached | +0.074 % / +0.070 % | -0.004 | +0.506 % / +0.499 % | -0.007 | +0.095 % / +0.095 % | yes |
+| SQLite | +4.665 % / +4.108 % | -0.557 | +3.622 % / +3.220 % | -0.402 | +0.708 % / +0.707 % | **no** |
+| mruby | +3.498 % / +3.454 % | -0.044 | +3.518 % / +3.480 % | -0.038 | +1.712 % / +1.712 % | yes |
+| PostgreSQL | +9.538 % / +9.539 % | +0.001 | +7.683 % / +7.685 % | +0.002 | +4.205 % / +4.188 % | yes |
+| FFmpeg | -0.098 % / -0.093 % | +0.005 | -0.216 % / -0.224 % | -0.008 | -0.064 % / -0.064 % | yes |
+| perl (makerand) | +3.286 % / +3.368 % | +0.082 | +3.263 % / +3.328 % | +0.065 | +3.933 % / +3.933 % | yes |
+# N = 1 ran on board 1 (t3pl also board 1), N = 2 on board 3. PostgreSQL's gap between cycles and run time reads 1.854
+# points at N = 2 against 1.855 at N = 1: it reproduces (Amendment 1's prediction: within 0.25 of 1.86).
+# SQLite does not reproduce: its program instructions agree to 0.001 points, while stock cycles outside the kernel moved
+# +0.45 % between the two boots (458,776,949 -> 460,838,932) and protected -0.09 % (480,179,950.5 -> 479,771,535.5).
+# Within each boot the stock repeats agree to 0.05 %. Amendment 1b registers three more t3sm boots for it.
+# Run-time rule on the mean of the two tick boots (Amendment 1), against the same plain means, 0.12 points:
+#   memcached +0.5025 % vs +0.650 %, gap 0.1475: plain boots (as at N = 1)
+#   SQLite    +3.421 % vs +3.561 %, gap 0.140: plain boots (N = 1 read the tick boot, gap 0.061; both stay on record)
+#   mruby     +3.499 % vs +3.683 %, gap 0.184: plain boots (as at N = 1)
+#   PostgreSQL +7.684 % vs +7.736 %, gap 0.052: the tick boot (as at N = 1)
+#   FFmpeg    -0.220 % vs -0.210 %, gap 0.010: the tick boot (as at N = 1)
