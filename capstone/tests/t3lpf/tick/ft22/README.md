@@ -86,3 +86,16 @@ cell's reader. The QEMU seconds are not a measurement.
     then need a bound of at least 36,000 s.
   - **A reader.** No grader reads a full-test tick capture yet. t3tick-grade.py expects init-t3's stages.
   - **Layout.** Anything about which layout is "the" layout. tickc22p is a fourth one.
+
+## 5. The reader, the row twin and the board pre-registration (2026-12-26, `../PREREG-board-pl.md` Amendment 5)
+
+These close two of the gaps listed above, the reader and the dump-time estimate. The pre-registration covers memory,
+layout and N.
+- **`ft-tick-read.py`** reads a full-test tick capture with `t3-read-board.py`'s arithmetic on the full test's own
+  markers. Its fifteen controls are in `reader-controls.txt`, made by `controls.sh`, and all fifteen give the expected
+  exit status.
+- **`tick-twin-ft22-on.sh`** is the twin run with the payload's own /init, so without the memory sampler. Its counts
+  are within 0.09 % of the opcount reference for makerand on both arms. The memory twin's were 0.90 % high, which is
+  the sampler. Result lines: `twin-on-result-lines.txt`.
+- **`orch-ft22.sh`** is the board session: the runtime lane's orch-kff.sh, with the reader as a read gate and a bound
+  of 40,000 s.

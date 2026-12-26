@@ -1,0 +1,88 @@
+[    8.050133] riscv-timer: ticklog: firmware M-path counters on (error 0 value 0x544b)
+[   10.197158] riscv-timer: ticklog: 4194304 records of 44 bytes (version 3)
+TRAPTEST: up, kernel 6.1.0, mem MemTotal:         956048 kB
+okTRAPTEST: control smoke.dom rc=7
+@@PSEL native PSEL select 1 errno=0 isset=1
+@@PSEL native PSEL pselect-timeout 0 errno=0 mask-kept=1
+@@PSEL native PSEL pselect-masked 0 errno=0
+@@PSEL native PSEL before-unmask fails=0
+@@PSEL native User defined signal 1
+@@PSEL native rc=138
+@@PSEL protected PSEL select 1 errno=0 isset=1
+@@PSEL protected PSEL pselect-timeout 0 errno=0 mask-kept=1
+@@PSEL protected PSEL pselect-masked 0 errno=0
+@@PSEL protected PSEL before-unmask fails=0
+@@PSEL protected User defined signal 1
+@@PSEL protected rc=138
+TRAPTEST: stage B5TL1-500.perlbench_r begin
+TRAPTEST: stage B5TL1-500.perlbench_r bound 21600s
+@@SPEC-END 0 run capstone-lifetimes 0 rc=0 up0=130.06 up1=507.10 sys=0,0,0 nbench=0  ::
+@@SPEC-END 1 run capstone-lifetimes 1 rc=0 up0=511.80 up1=11717.89 sys=0,0,0 nbench=0  ::
+@@QSTEP-END B5TL1-500.perlbench_r rc=0
+TRAPTEST: stage B5TL1-500.perlbench_r rc=0
+TRAPTEST: stage B5TL1P-500.perlbench_r begin
+TRAPTEST: stage B5TL1P-500.perlbench_r bound 21600s
+@@SPEC-END 0 run capstone-lifetimes 0 rc=0 up0=11932.02 up1=12323.86 sys=0,0,0 nbench=0  ::
+@@SPEC-END 1 run capstone-lifetimes 1 rc=0 up0=12328.34 up1=23831.44 sys=0,0,0 nbench=0  ::
+@@QSTEP-END B5TL1P-500.perlbench_r rc=0
+TRAPTEST: stage B5TL1P-500.perlbench_r rc=0
+TRAPTEST: stage ZZ-TICK-dump begin
+TRAPTEST: stage ZZ-TICK-dump bound 14400s
+[24035.091674] riscv-timer: ticklog: frozen n=2399138 lost=0
+@@TICKLOG-SHA 760d5177e703f172ada8c052b7ff22887cf1a98d28c5ff6a8d66c32966485c60 bytes=105562696
+@@QSTEP-END ZZ-TICK-dump rc=0
+TRAPTEST: stage ZZ-TICK-dump rc=0
+TRAPTEST: done
+
+## grade-spec-chain-v2.py b976d2884c8c42d5 (SPEC_STAGE_ROOT lpfports/root-ftsv)
+C AS PREDICTED: okTRAPTEST: control smoke.dom rc=7
+S B5TL1-500.perlbench_r MISS: QSTEP rc=0; read rc=1
+    READ 500.perlbench_r test capstone-lifetimes: 2/2 commands ended, rc!=0: 0, hashes 560, in-band 4, specdiff 1/2 PASS
+    run0: rc 0 377.04 s instret None cycles None entries None peak_pages None nodes None collections None (bench line NOT fresh)
+    run1: rc 0 11206.09 s instret None cycles None entries None peak_pages None nodes None collections None (bench line NOT fresh)
+S B5TL1P-500.perlbench_r MISS: QSTEP rc=0; read rc=1
+    READ 500.perlbench_r test capstone-lifetimes: 2/2 commands ended, rc!=0: 0, hashes 560, in-band 4, specdiff 1/2 PASS
+    run0: rc 0 391.84 s instret None cycles None entries None peak_pages None nodes None collections None (bench line NOT fresh)
+    run1: rc 0 11503.1 s instret None cycles None entries None peak_pages None nodes None collections None (bench line NOT fresh)
+S ZZ-TICK-dump MISS: QSTEP rc=0; read rc=1
+B5B2-SPECCHAIN C=ok B5TL1-500.perlbench_r=MISS B5TL1P-500.perlbench_r=MISS ZZ-TICK-dump=MISS done=yes
+## ft-read-gate.py 0886435ece7b5c44, B5TL1-500.perlbench_r
+ok   results-ft.py rc=0
+ok   control smoke.dom rc=7
+ok   @@PSEL native rc=138
+ok   @@PSEL protected rc=138
+ok   @@PSEL protected = native
+ok   @@PSEL protected fails=0
+ok   makerand.out 539d02dc
+ok   test.out d9e88cdc
+FT-READ-GATE PASS
+## ft-read-gate.py 0886435ece7b5c44, B5TL1P-500.perlbench_r
+ok   results-ft.py rc=0
+ok   control smoke.dom rc=7
+ok   @@PSEL native rc=138
+ok   @@PSEL protected rc=138
+ok   @@PSEL protected = native
+ok   @@PSEL protected fails=0
+ok   makerand.out 539d02dc
+ok   test.out d9e88cdc
+FT-READ-GATE PASS
+## ft-tick-read.py 9634bf46ca362f3f --icount-shift 7 --expect-delta 78125
+CAPTURE <hdd>/capstone/nested/t3lpf/tktwin/ft22-on/boot.log TABLE sha256 760d5177e703f172ada8c052b7ff22887cf1a98d28c5ff6a8d66c32966485c60 n=2399138 cap=4194304 lost=0 fw_ok=1 f=1,000,000,000 last-interrupt 24035.06 s unit 1/128
+CMD B5TL1-500.perlbench_r makerand rc=0 up0=130.06 up1=507.10 run 377.04 s ticks 37703 (100.00/s) cycles 2,945,546,876 outside-kernel 2,860,563,572 program 2,853,834,122
+TIER1 B5TL1-500.perlbench_r makerand: (ii) MTI from U 0 of 37,703 ticks = 0.000 % ok; (iii) median record delta 78,125.0 (expected 78,125) ok
+CMD B5TL1-500.perlbench_r test.pl rc=0 up0=511.80 up1=11717.89 run 11206.09 s ticks 1118950 (99.85/s) cycles 87,547,500,000 outside-kernel 82,415,067,392 program 82,082,778,548
+TIER1 B5TL1-500.perlbench_r test.pl: (ii) MTI from U 0 of 1,118,950 ticks = 0.000 % ok; (iii) median record delta 78,125.0 (expected 78,125) ok
+CMD B5TL1P-500.perlbench_r makerand rc=0 up0=11932.02 up1=12323.86 run 391.84 s ticks 39183 (100.00/s) cycles 3,061,171,876 outside-kernel 2,973,041,353 program 2,966,053,339
+TIER1 B5TL1P-500.perlbench_r makerand: (ii) MTI from U 0 of 39,183 ticks = 0.000 % ok; (iii) median record delta 78,125.0 (expected 78,125) ok
+CMD B5TL1P-500.perlbench_r test.pl rc=0 up0=12328.34 up1=23831.44 run 11503.10 s ticks 1148633 (99.85/s) cycles 89,867,890,632 outside-kernel 84,569,979,701 program 84,226,554,335
+TIER1 B5TL1P-500.perlbench_r test.pl: (ii) MTI from U 0 of 1,148,633 ticks = 0.000 % ok; (iii) median record delta 78,125.0 (expected 78,125) ok
+PAIR makerand run time: stock 377.04 heads 391.84 change +3.925 % (first in boot: stock)
+PAIR makerand cycles outside the kernel: stock 2,860,563,572.00 heads 2,973,041,353.00 change +3.932 % (first in boot: stock)
+PAIR makerand program instructions: stock 2,853,834,122.00 heads 2,966,053,339.00 change +3.932 % (first in boot: stock)
+PAIR test.pl run time: stock 11,206.09 heads 11,503.10 change +2.650 % (first in boot: stock)
+PAIR test.pl cycles outside the kernel: stock 82,415,067,392.00 heads 84,569,979,701.00 change +2.615 % (first in boot: stock)
+PAIR test.pl program instructions: stock 82,082,778,548.00 heads 84,226,554,335.00 change +2.612 % (first in boot: stock)
+PAIR stage run time: stock 11,583.13 heads 11,894.94 change +2.692 % (first in boot: stock)
+PAIR stage cycles outside the kernel: stock 85,275,630,964.00 heads 87,543,021,054.00 change +2.659 % (first in boot: stock)
+PAIR stage program instructions: stock 84,936,612,670.00 heads 87,192,607,674.00 change +2.656 % (first in boot: stock)
+GRADE OK

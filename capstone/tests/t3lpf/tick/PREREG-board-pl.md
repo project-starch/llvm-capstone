@@ -410,3 +410,141 @@ The QEMU seconds are not a measurement. As in Amendment 4, a twin cannot say any
 
 Each payload was re-hashed after its twin and matches its row. The boots gate on this commit, with everything else as
 in Amendment 4.
+
+## Amendment 5: one board boot of TK-SC-LPF-ft22, the full test with a 2^22 tick log (written 2026-12-26 18:20-19:00 +08, after the row twin was read, before any boot; asked by the runtime lane)
+
+**Why.** The cycles column of Table 3 reads perl on makerand alone ("perl (makerand)"), because the tickc table holds
+2^20 records, about 10,485 s at HZ=100, and the full test runs about 23,750 s. `ft22/README.md` built the image that can
+read the whole full test: TK-SC-LPF-ft22 on tickc22p (tickc + TICKLOG_CAP 2^22 + the pselect6 loader patch). Its memory
+twin showed that the table fits and survives the console. This amendment registers one board boot of that image, its
+reader, and the session that runs it. Whether the reading enters Table 3 is the project lead's call.
+
+**The image.** TK-SC-LPF-ft22, as in `ft22/README.md` section 3: fw_payload.bin `8a8fabf5…50d0f5` (re-hashed
+2026-12-26), the (c) DTB `daf7b7ffffc3afd2`. Its stages are ftsv's two perl stages, stock then heads (`stages.bound`
+21,600 s each), then ZZ-TICK-dump (14,400 s).
+
+**The row twin, `tktwin/ft22-on`** (`ft22/tick-twin-ft22-on.sh`, 2026-12-26 17:08-18:18 +08).
+- It is the memory twin's script with its one twin-only change undone: the overlay keeps the payload's own /init, so the
+  twin boots the payload's initramfs content. The overlay cpio was checked against the payload's: 669 entries, equal
+  names, modes and data.
+- Its boot.log sha16 is `155c680a948751a6`, the row's twin column. Result lines: `ft22/twin-on-result-lines.txt`.
+- **Grade.** `B5B2-SPECCHAIN C=ok`, both perl stages MISS on specdiff 1/2 (leaky-magic.t), FT-READ-GATE PASS on each
+  (`@@PSEL` native = protected = 138, makerand.out `539d02dc`, test.out `d9e88cdc`). ZZ-TICK-dump reads MISS because
+  it is not a SPEC stage, as in the memory twin.
+- **Table.** n = 2,399,138 of 4,194,304, lost 0, the sha256 and size match `@@TICKLOG-SHA`.
+- **Read by ft-tick-read.py** (`--icount-shift 7 --expect-delta 78125`): GRADE OK, every Tier 1 part 2 check ok.
+
+| command | program instructions, stock | heads | change |
+|---|---|---|---|
+| makerand | 2,853,834,122 | 2,966,053,339 | +3.932 % |
+| test.pl | 82,082,778,548 | 84,226,554,335 | +2.612 % |
+| stage (both) | 84,936,612,670 | 87,192,607,674 | +2.656 % |
+
+- **Check against an independent reference.** makerand's program instructions under run.sh, counted by the opcount
+  plugin over the image region (`mk-opcount-twin.txt`), are 2,851,299,064 stock and 2,963,519,687 heads. The tick
+  reading is +0.089 % and +0.085 % above them; the bound set before the twin ran was 0.2 %.
+- **Why that check was needed.** The memory twin read +0.90 % above opcount on both arms. Its sampler (awk every 15 s)
+  runs in user mode during the commands. The twin without it closes the gap to under 0.1 %, as predicted. So the memory
+  twin's counts carry the sampler, and only `ft22-on` is the row twin.
+
+**The reader, `ft22/ft-tick-read.py`.** No grader read a full-test tick capture before: `t3tick-grade.py` expects
+init-t3's stages, and `t3-read-board.py`'s marker regex cannot read the full test's `@@SPEC-END` lines.
+- It is `t3-read-board.py`'s arithmetic (49a75ffd39bc187c) on the full test's markers. It decodes the table with the
+  pinned `read-ticklog.py` (502e7573da1e8adb) and requires cap 4,194,304, lost 0 and n < cap.
+- Each command's window is the ticks between its `@@SPEC-END` up0 and up1. Both stages must each carry one
+  `@@SPEC-STAGE … commands=2` line and one `@@SPEC-END` for each of commands 0 and 1.
+- It prints run time, cycles, cycles outside the kernel and program instructions per command, then PAIR lines for
+  makerand, test.pl and the stage. Each PAIR line names the stage that ran first.
+- Tier 1 part 2 holds per command: (ii) M-path MTI from U at most 1 % of the window's ticks; (iii) the median record
+  delta within 250,000 ± 1 % (HZ=100 at 25 MHz).
+- A failed or truncated command gives exit 1. An unreadable table or capture gives exit 2.
+- **Controls** (`ft22/reader-controls.txt`, `ft22/controls.sh`): fifteen, each with the expected exit status, and all
+  fifteen as expected.
+
+| control | expected | got |
+|---|---|---|
+| ft22-on, ft22-mem (twin unit and delta) | 0 | 0, 0 |
+| table re-encoded unchanged (a control for the edits) | 0 | 0 |
+| table cut; one sha digit flipped; a `@@SPEC-END` removed; a stage duplicated; lost = 1 with a matching sha | 2 | 2 each |
+| the last up1 moved past the table | 1 | 1 (TRUNCATED) |
+| no icount shift; the board delta on a twin | 1 | 1 ((iii) fails) |
+| the t3pl twin; the t3pl board capture (cap 2^20) | 2 | 2 |
+| MTI from U on every 50th record | 1 | 1 ((ii) 2.000 %) |
+| the two stage names swapped | 0 | 0, "first in boot: heads", signs inverted |
+
+- **What the controls cannot show.** Control n10 is a real board capture (\r, kernel lines spliced into program lines),
+  and the reader decoded its table and stopped at the cap check. So the table decode on board format is exercised.
+  What is not exercised is the matching of `@@QSTEP-BEGIN`, `@@SPEC-STAGE` and `@@SPEC-END` on a board-format full-test
+  capture, because none with a 2^22 table exists yet. A defect there gives NO READING with the capture kept, and the
+  capture can be regraded. It does not lose the boot's data.
+
+**The session, `ft22/orch-ft22.sh`.** The runtime lane's `orch-kff.sh` (4a3549d3fb32), changed in these places only
+(its header lists them):
+- the group is ft22 only;
+- the gate is this file at PR on origin/nested-workloads. It must carry this amendment's heading once, the image's row
+  with the sha16 of `tktwin/ft22-on/boot.log` once, and the `ft-tick-read.py` row with that file's own sha16 once;
+- the chain grader gets the dump stage in its stage list, because it refuses an unlisted stage. The full-test gate
+  (results-ft.py + ft-read-gate.py) runs on the two perl stages only;
+- after FT-READ-GATE PASS on both stages, `ft-tick-read.py` reads `uart.txt`. A non-zero exit makes the boot NO READING;
+- `DRY_FTR_ARGS` passes the twin unit and delta to the reader, and is refused outside a dry run.
+Flash vc4k e4040462f with readback, one boot, then flash the board's fallback back. The runtime lane chooses the board
+and arms the session.
+
+**Bound: 40,000 s.**
+- The perl stages end near 24,000 s of board uptime: the three ftsv boots ended at 23,745-23,752 s.
+- The dump is the unknown. On 2026-12-26's board captures, base64 ran 12.0-20.8 characters per tick record (t3pl,
+  t3sm, t3mc, t3ff, t3pg). The board table should hold about 2.4 M records, like the twins, so the dump is about 29-50
+  M characters.
+- The console ran a flat 5,778 characters/s on t3pg from 0.3 to 7 MB of capture, so it is UART-limited. At that rate
+  the dump takes 5,000-8,700 s; at the slowest rate seen before (5.1 KB/s), up to 9,800 s.
+- So a boot ends near 29,000-34,000 s. A bound of 40,000 s leaves 6,000 s spare. The dump stage's own 14,400 s bound is
+  above the dump's highest estimate.
+- **Not measured:** that the console rate stays flat to 50 MB. The rate was measured up to 7 MB, 4 to 7 times less
+  than the expected dump, and the console client appends each chunk to one growing string, whose copy cost grows with
+  the capture. A slowdown of up to about 1.7 times at the high estimate still fits the bound.
+- **Silence.** The supervisor stops a run after 1,200 s with no new byte. The tick kernel prints a `TRAPTEST: tick` line
+  about every 120 s, and the twin's longest gap between timestamped lines is 121 s.
+
+**A boot is READ only when all of these hold:**
+- the payload hash matches its row and the DTB is the (c) DTB;
+- the console carries the riscv-timer sstc line, and the readback after the run names e4040462f;
+- the grade carries C=ok, and both perl stages read MISS (specdiff 1/2);
+- FT-READ-GATE PASS on both perl stages;
+- `ft-tick-read.py` exits 0: cap 2^22, lost 0, n < cap, every command rc 0 and inside the table, Tier 1 part 2 on all
+  four commands.
+
+This lane regrades the capture at source with the same graders and the reader before any number is committed.
+
+**What is read.** Per command, run time, cycles outside the kernel and program instructions. Then the change, heads
+against stock, for makerand, test.pl and the stage.
+
+**Predictions.**
+- **P1, program instructions, makerand:** +3.93 ± 0.02 %. Both twins read +3.932 %, and the t3pl board +3.933 %.
+- **P2, program instructions, test.pl:** within 0.2 points of the row twin's +2.612 %. test.pl runs timing-dependent
+  tests, so the board's path can differ from the twin's a little; the memory twin read +2.603 %.
+- **No point prediction for run time or cycles outside the kernel.** makerand's run-time change has moved with the
+  kernel's layout alone (`results-board.txt`, the 2×2): +0.03 % on kcf, +1.9 to +2.8 % on fpga-final, +3.263 % on tickc.
+  tickc22p is a fourth layout. Its `.text` is tickc's with 11,504 symbols shifted by +52 bytes from
+  `sublet_kslot_tagged` on. Earlier layouts do not predict how this one reads.
+- **The comparison, reported with the layout caveat:** the stage's run-time change against ftsv's +4.691 % (kcf, three
+  boots) and against kffA's and kffB's (kcf, Amendment 4). Each of those also carries its own layout.
+
+**What this cannot settle.**
+- **N = 1, one board.** No spread is measured.
+- **Layout.** A cycles reading on tickc22p belongs to tickc22p, and the report says so.
+- **Board memory.** Only the twin measured memory: about 657 MiB available at the sampled minimum, with QEMU's map.
+- **Position.** Heads runs second, as in ftsv and kffA.
+
+| image | fw_payload.bin sha256 | twin boot.log sha16 |
+|---|---|---|
+| TK-SC-LPF-ft22 | 8a8fabf57c73b20b99cebbbd08f56297f82287eb4ce7daf6c697bc9fb550d0f5 | 155c680a948751a6 |
+
+| file | sha16 |
+|---|---|
+| ft-tick-read.py | 9634bf46ca362f3f |
+| orch-ft22.sh | 4300174cb001cbd0 |
+
+Both hashes name the running copies (`ft22/RAN-SHA256.txt`). `orch-ft22.sh` is committed byte-equal. The committed
+`ft-tick-read.py` has its one absolute path sanitized, so it hashes differently and must not be used to grade.
+
+The dry runs of `orch-ft22.sh` are appended to `ft22/dry-runs-ft22.txt` and committed before the session is armed.

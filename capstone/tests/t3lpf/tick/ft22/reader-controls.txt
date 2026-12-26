@@ -1,0 +1,16 @@
+CTL pos-ft22-on expect rc=0 got rc=0 AS-EXPECTED :: GRADE OK
+CTL pos-ft22-mem expect rc=0 got rc=0 AS-EXPECTED :: GRADE OK
+CTL c6-reencoded expect rc=0 got rc=0 AS-EXPECTED :: GRADE OK
+CTL n1-cut-table expect rc=2 got rc=2 AS-EXPECTED :: read-ticklog: UNREADABLE: no @@TICKLOG-SHA line or no BEGIN/END block
+CTL n2-sha-flip expect rc=2 got rc=2 AS-EXPECTED :: read-ticklog: UNREADABLE: sha256/size 368e6adc810fb4d6/107307208 != 068e6adc810fb4d6/107307208
+CTL n3-no-spec-end expect rc=2 got rc=2 AS-EXPECTED :: GRADE: the capture is unreadable
+CTL n4-up1-past-table expect rc=1 got rc=1 AS-EXPECTED :: GRADE BAD (1): TRUNCATED B5TL1P-500.perlbench_r test.pl
+CTL n5-dup-stage expect rc=2 got rc=2 AS-EXPECTED :: GRADE: the capture is unreadable
+CTL n6-lost-1 expect rc=2 got rc=2 AS-EXPECTED :: GRADE: the capture is unreadable
+CTL n7-no-icount-shift expect rc=1 got rc=1 AS-EXPECTED :: GRADE BAD (4): TIER1 FAIL B5TL1-500.perlbench_r makerand | TIER1 FAIL B5TL1-500.perlbench_r test.pl | TIER1 FAIL B5TL1P-500.perlbench_r makerand | TIE
+CTL n8-board-delta-on-twin expect rc=1 got rc=1 AS-EXPECTED :: GRADE BAD (4): TIER1 FAIL B5TL1-500.perlbench_r makerand | TIER1 FAIL B5TL1-500.perlbench_r test.pl | TIER1 FAIL B5TL1P-500.perlbench_r makerand | TIE
+CTL n9-t3pl-twin expect rc=2 got rc=2 AS-EXPECTED :: GRADE: the capture is unreadable
+CTL n10-t3pl-board expect rc=2 got rc=2 AS-EXPECTED :: GRADE: the capture is unreadable
+CTL n11-mti-every-50th expect rc=1 got rc=1 AS-EXPECTED :: GRADE BAD (4): TIER1 FAIL B5TL1-500.perlbench_r makerand | TIER1 FAIL B5TL1-500.perlbench_r test.pl | TIER1 FAIL B5TL1P-500.perlbench_r makerand | TIE
+CTL c12-stages-swapped expect rc=0 got rc=0 AS-EXPECTED :: GRADE OK
+CTL-DONE
