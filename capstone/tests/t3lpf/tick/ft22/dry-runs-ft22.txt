@@ -96,3 +96,59 @@ IDLE: board free after 5 s
 FLASH-BACK: rc=0: FLASH END caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16 READBACK after flash = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stc RESULT
 FLASH-BACK: b42c8c644 RESIDENT
 FT22 SESSION END: board 1, b42c8c644 resident; no reading: 01-TK-SC-LPF-ft22
+
+# Amendment 5b (de734be65666) dry runs, 2026-12-27 06:57-06:59 +08, orch-ft22.sh unchanged (4300174cb001cbd0). Script: dry-run-ft22-5b.sh.
+RESULT D9 rc=0
+RESULT D10 rc=0
+RESULT D11 rc=3
+## D9
+armed dry=1 board 1 ft22 arm F (Full on e4040462f; groups ft22) (PREREG de734be65666; leaves b42c8c644); waits for <hdd>/capstone/nested/t3lpf/ft22read/dry/pred.done
+the previous session ended: 'pred done (dry)'
+gates PASS: PREREG de734be65666 on origin/nested-workloads, image rows and (c) DTB daf7b7ffffc3afd2 for: ft22; graders and gates at the Dec-7 campaign's hashes; ft-tick-read.py 9634bf46ca362f3f; preflight 18a42a151b49; seal e4040462f
+IDLE: board free after 0 s
+FLASH-F: rc=0: FLASH END caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16 READBACK after flash = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic
+FLASH-F: e4040462f RESIDENT
+01 TK-SC-LPF-ft22: PREFLIGHT exit 1 BLOCKED at 22:57:05Z by C10's 20 MB working budget only: 23759368 B, the size the Dec-7 campaign's images ran at; bound 40000 s
+IDLE: board free after 5 s
+01 TK-SC-LPF-ft22: 35 RUN END rc=0 [lx 06:57:35] end: TRAPTEST: done seen; 6678818 chars 35 READBACK after = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16k-merge-f2-hpmtag-lrscf
+01 TK-SC-LPF-ft22: ft-read-gate B5TL1-500.perlbench_r rc=0: FT-READ-GATE PASS
+01 TK-SC-LPF-ft22: ft-read-gate B5TL1P-500.perlbench_r rc=0: FT-READ-GATE PASS
+01 TK-SC-LPF-ft22: ft-tick-read rc=0: GRADE OK; PAIR stage run time: stock 11,583.13 heads 11,894.94 change +2.692 % (first in boot: stock) PAIR stage cycles outside the kernel: stock 85,275,630,964.00 heads 87,543,021,054.00 change +2.659
+01 TK-SC-LPF-ft22: READ: B5B2-SPECCHAIN C=ok B5TL1-500.perlbench_r=MISS B5TL1P-500.perlbench_r=MISS ZZ-TICK-dump=MISS done=yes; run0: rc 0 377.04 s instret None cycles 
+FLASH-BACK: rc=0: FLASH END caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16 READBACK after flash = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix
+FLASH-BACK: b42c8c644 RESIDENT
+FT22 SESSION END: board 1, b42c8c644 resident; no reading: none
+## D10
+armed dry=1 board 2 ft22 arm F (Full on e4040462f; groups ft22) (PREREG de734be65666; leaves 14f2ef81a); waits for <hdd>/capstone/nested/t3lpf/ft22read/dry/pred.done
+the previous session ended: 'pred done (dry)'
+gates PASS: PREREG de734be65666 on origin/nested-workloads, image rows and (c) DTB daf7b7ffffc3afd2 for: ft22; graders and gates at the Dec-7 campaign's hashes; ft-tick-read.py 9634bf46ca362f3f; preflight 18a42a151b49; seal e4040462f
+IDLE: board free after 5 s
+FLASH-F: rc=0: FLASH END caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16 READBACK after flash = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic
+FLASH-F: e4040462f RESIDENT
+01 TK-SC-LPF-ft22: PREFLIGHT exit 1 BLOCKED at 22:57:46Z by C10's 20 MB working budget only: 23759368 B, the size the Dec-7 campaign's images ran at; bound 40000 s
+IDLE: board free after 5 s
+01 TK-SC-LPF-ft22: 17 RUN END rc=0 [lx 06:58:17] end: TRAPTEST: done seen; 6678818 chars 17 READBACK after = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16k-merge-f2-hpmtag-lrscf
+01 TK-SC-LPF-ft22: ft-read-gate B5TL1-500.perlbench_r rc=0: FT-READ-GATE PASS
+01 TK-SC-LPF-ft22: ft-read-gate B5TL1P-500.perlbench_r rc=0: FT-READ-GATE PASS
+01 TK-SC-LPF-ft22: ft-tick-read rc=0: GRADE OK; PAIR stage run time: stock 11,583.13 heads 11,894.94 change +2.692 % (first in boot: stock) PAIR stage cycles outside the kernel: stock 85,275,630,964.00 heads 87,543,021,054.00 change +2.659
+01 TK-SC-LPF-ft22: READ: B5B2-SPECCHAIN C=ok B5TL1-500.perlbench_r=MISS B5TL1P-500.perlbench_r=MISS ZZ-TICK-dump=MISS done=yes; run0: rc 0 377.04 s instret None cycles 
+FLASH-BACK: rc=0: FLASH END caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16 READBACK after flash = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix
+FLASH-BACK: 14f2ef81a RESIDENT
+FT22 SESSION END: board 2, 14f2ef81a resident; no reading: none
+## D11
+armed dry=1 board 2 ft22 arm F (Full on e4040462f; groups ft22) (PREREG de734be65666; leaves 14f2ef81a); waits for <hdd>/capstone/nested/t3lpf/ft22read/dry/pred.done
+the previous session ended: 'pred done (dry)'
+gates PASS: PREREG de734be65666 on origin/nested-workloads, image rows and (c) DTB daf7b7ffffc3afd2 for: ft22; graders and gates at the Dec-7 campaign's hashes; ft-tick-read.py 9634bf46ca362f3f; preflight 18a42a151b49; seal e4040462f
+IDLE: board free after 5 s
+FLASH-F: rc=0: FLASH END caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16 READBACK after flash = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic
+FLASH-F: e4040462f RESIDENT
+01 TK-SC-LPF-ft22: PREFLIGHT exit 1 BLOCKED at 22:58:28Z by C10's 20 MB working budget only: 23759368 B, the size the Dec-7 campaign's images ran at; bound 40000 s
+IDLE: board free after 5 s
+01 TK-SC-LPF-ft22: 58 RUN END rc=0 [lx 06:58:58] end: TRAPTEST: done seen; 6678818 chars 58 READBACK after = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16k-merge-f2-hpmtag-lrscf
+01 TK-SC-LPF-ft22: ft-read-gate B5TL1-500.perlbench_r rc=0: FT-READ-GATE PASS
+01 TK-SC-LPF-ft22: ft-read-gate B5TL1P-500.perlbench_r rc=0: FT-READ-GATE PASS
+01 TK-SC-LPF-ft22: ft-tick-read rc=1: GRADE BAD (4): TIER1 FAIL B5TL1-500.perlbench_r makerand | TIER1 FAIL B5TL1-500.perlbench_r test.pl | TIER1 FAIL B5TL1P-500.perlbench_r makerand | TIER1 FAIL B5; PAIR stage run time: stock 11,583.13 he
+01 TK-SC-LPF-ft22: NO READING: the full test's read gate or the tick reader failed (ft-tick-read.py rc=1: GRADE BAD (4): TIER1 FAIL B5TL1-500.perlbench_r makerand | TIER1 FAIL B5TL1-500.perlbench_r test.pl | TIER1 FAIL B5TL1P-500.perlbench
+FLASH-BACK: rc=0: FLASH END caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16 READBACK after flash = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix
+FLASH-BACK: 14f2ef81a RESIDENT
+FT22 SESSION END: board 2, 14f2ef81a resident; no reading: 01-TK-SC-LPF-ft22
