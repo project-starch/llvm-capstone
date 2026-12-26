@@ -548,3 +548,134 @@ PAIR t3-cpython run time (halves joined: u1 p1 from -a, p2 u2 from -b): stock 96
 | perl (makerand) | +3.286 % | +3.368 % | +3.327 % | +0.082 |
 # Eight rows: seven reproduce within 0.25 points in cycles and run time; SQLite does not. FFmpeg (-0.096 %) and memcached
 # (+0.072 %) stay below the T1 key's ~0.15 % and are reported as indistinguishable from zero (Amendment 2 of the lane doc).
+
+## Amendment 1b (cc337d7f95bf): three more t3sm boots on board 3, session b3-T3N2b-20261226, 2026-12-26 17:16-19:58 +08
+# Each capture regraded by the nested lane at source with t3tick-grade.py c8244977db5c538b and --tier1 against tktwin/sm-on.
+# The session read each boot GRADE OK (without --tier1); with --tier1 each is GRADE BAD on (i) at t3-sqlite u2 only, the
+# twin outlier recorded above; (ii) and (iii), which Amendment 1b requires, hold on every command.
+### t3sm 1b-01: board 3, <hdd>/capstone/vkc/run/b3-T3N2b-20261226-01-TK-SC-LPF-t3sm/uart.txt sha256 8f19ac72b20fb7c6c8c3f5befe8ca4bc0c9381ec08584e0288ec888874febaa1
+CAPTURE <hdd>/capstone/vkc/run/b3-T3N2b-20261226-01-TK-SC-LPF-t3sm/uart.txt TABLE sha256 0fdc91274ff6527ab343c3390544e5e78af447e55a24fe262131cc192f479141 n=240431 lost=0 fw_ok=1 f=25,000,000 last-interrupt 2413.50 s
+OUTPUT t3-sqlite u1 SAME as the twin (32 graded lines)
+CMD t3-sqlite u1 rc=0 run 25.56 s (board/twin 0.831) ticks 2555 cycles 638,749,549 outside-kernel 458,994,450 program 181,377,527
+OUTPUT t3-sqlite p1 SAME as the twin (32 graded lines)
+CMD t3-sqlite p1 rc=0 run 26.44 s (board/twin 0.854) ticks 2642 cycles 660,750,053 outside-kernel 479,856,751 program 182,659,846
+OUTPUT t3-sqlite p2 SAME as the twin (32 graded lines)
+CMD t3-sqlite p2 rc=0 run 26.41 s (board/twin 0.853) ticks 2640 cycles 659,999,851 outside-kernel 479,749,621 program 182,664,374
+OUTPUT t3-sqlite u2 SAME as the twin (32 graded lines)
+CMD t3-sqlite u2 rc=0 run 25.55 s (board/twin 0.825) ticks 2554 cycles 638,499,388 outside-kernel 459,018,217 program 181,379,282
+OUTPUT t3-mruby u1 SAME as the twin (1 graded lines)
+CMD t3-mruby u1 rc=0 run 418.11 s (board/twin 0.733) ticks 41809 cycles 10,452,500,804 outside-kernel 10,030,122,362 program 4,313,307,163
+OUTPUT t3-mruby p1 SAME as the twin (1 graded lines)
+CMD t3-mruby p1 rc=0 run 432.50 s (board/twin 0.746) ticks 43248 cycles 10,812,249,763 outside-kernel 10,374,442,256 program 4,387,164,005
+OUTPUT t3-mruby p2 SAME as the twin (1 graded lines)
+CMD t3-mruby p2 rc=0 run 432.14 s (board/twin 0.745) ticks 43213 cycles 10,803,249,961 outside-kernel 10,365,588,652 program 4,387,157,658
+OUTPUT t3-mruby u2 SAME as the twin (1 graded lines)
+CMD t3-mruby u2 rc=0 run 417.35 s (board/twin 0.732) ticks 41734 cycles 10,433,500,075 outside-kernel 10,012,696,492 program 4,313,307,796
+PAIR t3-sqlite run time: stock 25.56 protected 26.42 change +3.404 % (repeat spread stock 0.039 %, protected 0.114 %)
+PAIR t3-sqlite cycles outside the kernel: stock 459,006,333.50 protected 479,803,186.00 change +4.531 % (repeat spread stock 0.005 %, protected 0.022 %)
+PAIR t3-sqlite program instructions: stock 181,378,404.50 protected 182,662,110.00 change +0.708 % (repeat spread stock 0.001 %, protected 0.002 %)
+PAIR t3-mruby run time: stock 417.73 protected 432.32 change +3.493 % (repeat spread stock 0.182 %, protected 0.083 %)
+PAIR t3-mruby cycles outside the kernel: stock 10,021,409,427.00 protected 10,370,015,454.00 change +3.479 % (repeat spread stock 0.174 %, protected 0.085 %)
+PAIR t3-mruby program instructions: stock 4,313,307,479.50 protected 4,387,160,831.50 change +1.712 % (repeat spread stock 0.000 %, protected 0.000 %)
+END ok
+READER rc=0
+TIER1 t3-sqlite u1: (i) program board/twin -0.0068 % ok; (ii) MTI from U 0 of 2,555 ticks = 0.000 % ok; (iii) median record delta 249,987.0 (expected 250,000) ok
+TIER1 t3-sqlite p1: (i) program board/twin -0.0079 % ok; (ii) MTI from U 0 of 2,642 ticks = 0.000 % ok; (iii) median record delta 249,992.0 (expected 250,000) ok
+TIER1 t3-sqlite p2: (i) program board/twin -0.0040 % ok; (ii) MTI from U 0 of 2,640 ticks = 0.000 % ok; (iii) median record delta 249,990.0 (expected 250,000) ok
+TIER1 t3-sqlite u2: (i) program board/twin -0.3536 % FAIL; (ii) MTI from U 0 of 2,554 ticks = 0.000 % ok; (iii) median record delta 249,994.0 (expected 250,000) ok
+TIER1 t3-mruby u1: (i) program board/twin -0.0291 % ok; (ii) MTI from U 0 of 41,809 ticks = 0.000 % ok; (iii) median record delta 249,996.0 (expected 250,000) ok
+TIER1 t3-mruby p1: (i) program board/twin -0.0142 % ok; (ii) MTI from U 0 of 43,248 ticks = 0.000 % ok; (iii) median record delta 249,995.0 (expected 250,000) ok
+TIER1 t3-mruby p2: (i) program board/twin -0.0144 % ok; (ii) MTI from U 0 of 43,213 ticks = 0.000 % ok; (iii) median record delta 249,995.0 (expected 250,000) ok
+TIER1 t3-mruby u2: (i) program board/twin -0.0290 % ok; (ii) MTI from U 0 of 41,734 ticks = 0.000 % ok; (iii) median record delta 249,996.0 (expected 250,000) ok
+TIER1 FAIL (1)
+GRADE BAD (1): TIER1 FAIL t3-sqlite u2
+### t3sm 1b-02: board 3, <hdd>/capstone/vkc/run/b3-T3N2b-20261226-02-TK-SC-LPF-t3sm/uart.txt sha256 758217d5ea71303aa78fc7aaf3a19880e38dc48963ee61d70eefc7c1dd779562
+CAPTURE <hdd>/capstone/vkc/run/b3-T3N2b-20261226-02-TK-SC-LPF-t3sm/uart.txt TABLE sha256 3d035019230312cd5a5571722cb77e31dfcae8c132d802c644d5a4fc3368c798 n=240669 lost=0 fw_ok=1 f=25,000,000 last-interrupt 2415.87 s
+OUTPUT t3-sqlite u1 SAME as the twin (32 graded lines)
+CMD t3-sqlite u1 rc=0 run 25.61 s (board/twin 0.832) ticks 2560 cycles 640,000,280 outside-kernel 460,489,425 program 181,376,958
+OUTPUT t3-sqlite p1 SAME as the twin (32 graded lines)
+CMD t3-sqlite p1 rc=0 run 26.40 s (board/twin 0.853) ticks 2638 cycles 659,749,031 outside-kernel 479,614,084 program 182,659,064
+OUTPUT t3-sqlite p2 SAME as the twin (32 graded lines)
+CMD t3-sqlite p2 rc=0 run 26.55 s (board/twin 0.858) ticks 2654 cycles 663,499,693 outside-kernel 481,482,722 program 182,657,356
+OUTPUT t3-sqlite u2 SAME as the twin (32 graded lines)
+CMD t3-sqlite u2 rc=0 run 25.62 s (board/twin 0.827) ticks 2561 cycles 640,250,226 outside-kernel 460,959,084 program 181,379,617
+OUTPUT t3-mruby u1 SAME as the twin (1 graded lines)
+CMD t3-mruby u1 rc=0 run 418.11 s (board/twin 0.733) ticks 41809 cycles 10,452,500,166 outside-kernel 10,030,629,937 program 4,313,307,616
+OUTPUT t3-mruby p1 SAME as the twin (1 graded lines)
+CMD t3-mruby p1 rc=0 run 432.43 s (board/twin 0.746) ticks 43242 cycles 10,810,499,797 outside-kernel 10,373,058,481 program 4,387,160,105
+OUTPUT t3-mruby p2 SAME as the twin (1 graded lines)
+CMD t3-mruby p2 rc=0 run 432.74 s (board/twin 0.746) ticks 43272 cycles 10,818,250,327 outside-kernel 10,379,157,575 program 4,387,163,966
+OUTPUT t3-mruby u2 SAME as the twin (1 graded lines)
+CMD t3-mruby u2 rc=0 run 418.06 s (board/twin 0.733) ticks 41805 cycles 10,451,249,471 outside-kernel 10,028,774,000 program 4,313,307,214
+PAIR t3-sqlite run time: stock 25.62 protected 26.47 change +3.357 % (repeat spread stock 0.039 %, protected 0.567 %)
+PAIR t3-sqlite cycles outside the kernel: stock 460,724,254.50 protected 480,548,403.00 change +4.303 % (repeat spread stock 0.102 %, protected 0.389 %)
+PAIR t3-sqlite program instructions: stock 181,378,287.50 protected 182,658,210.00 change +0.706 % (repeat spread stock 0.001 %, protected 0.001 %)
+PAIR t3-mruby run time: stock 418.08 protected 432.58 change +3.468 % (repeat spread stock 0.012 %, protected 0.072 %)
+PAIR t3-mruby cycles outside the kernel: stock 10,029,701,968.50 protected 10,376,108,028.00 change +3.454 % (repeat spread stock 0.019 %, protected 0.059 %)
+PAIR t3-mruby program instructions: stock 4,313,307,415.00 protected 4,387,162,035.50 change +1.712 % (repeat spread stock 0.000 %, protected 0.000 %)
+END ok
+READER rc=0
+TIER1 t3-sqlite u1: (i) program board/twin -0.0071 % ok; (ii) MTI from U 0 of 2,560 ticks = 0.000 % ok; (iii) median record delta 249,994.0 (expected 250,000) ok
+TIER1 t3-sqlite p1: (i) program board/twin -0.0083 % ok; (ii) MTI from U 0 of 2,638 ticks = 0.000 % ok; (iii) median record delta 249,988.0 (expected 250,000) ok
+TIER1 t3-sqlite p2: (i) program board/twin -0.0078 % ok; (ii) MTI from U 0 of 2,654 ticks = 0.000 % ok; (iii) median record delta 249,991.0 (expected 250,000) ok
+TIER1 t3-sqlite u2: (i) program board/twin -0.3534 % FAIL; (ii) MTI from U 0 of 2,561 ticks = 0.000 % ok; (iii) median record delta 249,990.0 (expected 250,000) ok
+TIER1 t3-mruby u1: (i) program board/twin -0.0291 % ok; (ii) MTI from U 0 of 41,809 ticks = 0.000 % ok; (iii) median record delta 249,996.0 (expected 250,000) ok
+TIER1 t3-mruby p1: (i) program board/twin -0.0143 % ok; (ii) MTI from U 0 of 43,242 ticks = 0.000 % ok; (iii) median record delta 249,995.0 (expected 250,000) ok
+TIER1 t3-mruby p2: (i) program board/twin -0.0143 % ok; (ii) MTI from U 0 of 43,272 ticks = 0.000 % ok; (iii) median record delta 249,995.0 (expected 250,000) ok
+TIER1 t3-mruby u2: (i) program board/twin -0.0291 % ok; (ii) MTI from U 0 of 41,805 ticks = 0.000 % ok; (iii) median record delta 249,996.0 (expected 250,000) ok
+TIER1 FAIL (1)
+GRADE BAD (1): TIER1 FAIL t3-sqlite u2
+### t3sm 1b-03: board 3, <hdd>/capstone/vkc/run/b3-T3N2b-20261226-03-TK-SC-LPF-t3sm/uart.txt sha256 df6083a816b783a1a7eb06972bc5e5ccb3177a52080fc94eeb3d892faa2310f9
+CAPTURE <hdd>/capstone/vkc/run/b3-T3N2b-20261226-03-TK-SC-LPF-t3sm/uart.txt TABLE sha256 9f3f3c3c06dba94b037c216d5475c5fbe04bf7c66e03166f2c8db86911989ce7 n=240509 lost=0 fw_ok=1 f=25,000,000 last-interrupt 2414.28 s
+OUTPUT t3-sqlite u1 SAME as the twin (32 graded lines)
+CMD t3-sqlite u1 rc=0 run 25.53 s (board/twin 0.830) ticks 2552 cycles 637,999,695 outside-kernel 458,771,927 program 181,376,108
+OUTPUT t3-sqlite p1 SAME as the twin (32 graded lines)
+CMD t3-sqlite p1 rc=0 run 26.41 s (board/twin 0.853) ticks 2639 cycles 660,000,444 outside-kernel 479,462,247 program 182,662,673
+OUTPUT t3-sqlite p2 SAME as the twin (32 graded lines)
+CMD t3-sqlite p2 rc=0 run 26.41 s (board/twin 0.853) ticks 2640 cycles 660,000,004 outside-kernel 479,533,109 program 182,664,350
+OUTPUT t3-sqlite u2 SAME as the twin (32 graded lines)
+CMD t3-sqlite u2 rc=0 run 25.63 s (board/twin 0.827) ticks 2562 cycles 640,499,973 outside-kernel 460,925,113 program 181,380,430
+OUTPUT t3-mruby u1 SAME as the twin (1 graded lines)
+CMD t3-mruby u1 rc=0 run 417.65 s (board/twin 0.732) ticks 41763 cycles 10,441,000,139 outside-kernel 10,020,796,807 program 4,313,309,871
+OUTPUT t3-mruby p1 SAME as the twin (1 graded lines)
+CMD t3-mruby p1 rc=0 run 432.35 s (board/twin 0.745) ticks 43234 cycles 10,808,500,039 outside-kernel 10,371,062,779 program 4,387,159,264
+OUTPUT t3-mruby p2 SAME as the twin (1 graded lines)
+CMD t3-mruby p2 rc=0 run 432.66 s (board/twin 0.746) ticks 43265 cycles 10,816,250,176 outside-kernel 10,377,302,797 program 4,387,162,715
+OUTPUT t3-mruby u2 SAME as the twin (1 graded lines)
+CMD t3-mruby u2 rc=0 run 417.95 s (board/twin 0.733) ticks 41794 cycles 10,448,499,763 outside-kernel 10,026,350,471 program 4,313,307,325
+PAIR t3-sqlite run time: stock 25.58 protected 26.41 change +3.245 % (repeat spread stock 0.391 %, protected 0.000 %)
+PAIR t3-sqlite cycles outside the kernel: stock 459,848,520.00 protected 479,497,678.00 change +4.273 % (repeat spread stock 0.468 %, protected 0.015 %)
+PAIR t3-sqlite program instructions: stock 181,378,269.00 protected 182,663,511.50 change +0.709 % (repeat spread stock 0.002 %, protected 0.001 %)
+PAIR t3-mruby run time: stock 417.80 protected 432.51 change +3.520 % (repeat spread stock 0.072 %, protected 0.072 %)
+PAIR t3-mruby cycles outside the kernel: stock 10,023,573,639.00 protected 10,374,182,788.00 change +3.498 % (repeat spread stock 0.055 %, protected 0.060 %)
+PAIR t3-mruby program instructions: stock 4,313,308,598.00 protected 4,387,160,989.50 change +1.712 % (repeat spread stock 0.000 %, protected 0.000 %)
+END ok
+READER rc=0
+TIER1 t3-sqlite u1: (i) program board/twin -0.0076 % ok; (ii) MTI from U 0 of 2,552 ticks = 0.000 % ok; (iii) median record delta 249,989.0 (expected 250,000) ok
+TIER1 t3-sqlite p1: (i) program board/twin -0.0063 % ok; (ii) MTI from U 0 of 2,639 ticks = 0.000 % ok; (iii) median record delta 249,990.0 (expected 250,000) ok
+TIER1 t3-sqlite p2: (i) program board/twin -0.0040 % ok; (ii) MTI from U 0 of 2,640 ticks = 0.000 % ok; (iii) median record delta 249,990.0 (expected 250,000) ok
+TIER1 t3-sqlite u2: (i) program board/twin -0.3529 % FAIL; (ii) MTI from U 0 of 2,562 ticks = 0.000 % ok; (iii) median record delta 249,991.0 (expected 250,000) ok
+TIER1 t3-mruby u1: (i) program board/twin -0.0290 % ok; (ii) MTI from U 0 of 41,763 ticks = 0.000 % ok; (iii) median record delta 249,995.0 (expected 250,000) ok
+TIER1 t3-mruby p1: (i) program board/twin -0.0143 % ok; (ii) MTI from U 0 of 43,234 ticks = 0.000 % ok; (iii) median record delta 249,996.0 (expected 250,000) ok
+TIER1 t3-mruby p2: (i) program board/twin -0.0143 % ok; (ii) MTI from U 0 of 43,265 ticks = 0.000 % ok; (iii) median record delta 249,996.0 (expected 250,000) ok
+TIER1 t3-mruby u2: (i) program board/twin -0.0291 % ok; (ii) MTI from U 0 of 41,794 ticks = 0.000 % ok; (iii) median record delta 249,996.0 (expected 250,000) ok
+TIER1 FAIL (1)
+GRADE BAD (1): TIER1 FAIL t3-sqlite u2
+### SQLite and mruby over every READ t3sm tick boot (N = 1 board 1 2026-12-18; N = 2 and 1b-01..03 board 3 2026-12-26)
+| row | quantity | N=1 (b1) | N=2 (b3) | 1b-01 | 1b-02 | 1b-03 | board 3 mean | board 3 span S | all five mean | all five span |
+|---|---|---|---|---|---|---|---|---|---|---|
+| SQLite | cycles outside the kernel | +4.665 % | +4.108 % | +4.531 % | +4.303 % | +4.273 % | +4.304 % | 0.423 | +4.376 % | 0.557 |
+| SQLite | run time | +3.622 % | +3.220 % | +3.404 % | +3.357 % | +3.245 % | +3.307 % | 0.184 | +3.370 % | 0.402 |
+| mruby | cycles outside the kernel | +3.498 % | +3.454 % | +3.479 % | +3.454 % | +3.498 % | +3.471 % | 0.044 | +3.477 % | 0.044 |
+| mruby | run time | +3.518 % | +3.480 % | +3.493 % | +3.468 % | +3.520 % | +3.490 % | 0.052 | +3.496 % | 0.052 |
+| SQLite | program instructions | +0.708 % | +0.707 % | +0.708 % | +0.706 % | +0.709 % | | | | |
+| mruby | program instructions | +1.712 % | +1.712 % | +1.712 % | +1.712 % | +1.712 % | | | | |
+# Amendment 1b, SQLite cycles outside the kernel: S = 0.423 points, band 0.25 < S <= 0.5: reported as such, with both summaries:
+#   board 3 mean +4.304 % over four boots (span 0.423); board 1 single +4.665 %, 0.134 points above board 3's highest.
+#   The cell is the mean of all five READ boots, +4.376 %, span 0.557 points.
+# SQLite run time: S = 0.184, band S <= 0.25; board 3 mean +3.307 %, board 1 single +3.622 %; all five mean +3.370 %, span 0.402.
+# mruby cycles outside the kernel: new boots +0.003, -0.022, +0.022 points from +3.476 %: each within 0.25 (held); all five mean +3.477 %.
+# mruby run time: new boots -0.006, -0.031, +0.021 points from +3.499 %: each within 0.25 (held); all five mean +3.496 %.
+# Program instructions: SQLite +0.708, +0.706, +0.709 against +0.707 %; mruby +1.712, +1.712, +1.712 against +1.712 %: every boot within 0.02 (held)
+# Run-time rule on the five-boot mean, 0.12 points: SQLite tick +3.370 % vs plain +3.561 %, gap 0.191: the plain boots.
+# Run-time rule on the five-boot mean, 0.12 points: mruby tick +3.496 % vs plain +3.683 %, gap 0.187: the plain boots.
