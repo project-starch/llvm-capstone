@@ -1,0 +1,60 @@
+# orch-ft22.sh (4300174cb001cbd0) dry runs, nested lane, 2026-12-26 18:27-18:31 +08, against PREREG 4c6baf480da2.
+# Board calls stubbed (flash, book, readback, runner; fake console = tktwin/ft22-on/boot.log 155c680a948751a6).
+# Gates, preflight, chain grader, results-ft, ft-read-gate and ft-tick-read ran for real. Script: dry-run-ft22.sh.
+# The bound reaches the runner unchanged: run-one-i-rt.sh passes BND=40000 to run-one-i.sh, which runs
+# 'timeout 40900 run_sup_bare-linux5.py' with LX_BOUND=${LX_BOUND:-40000} and LX_SILENCE_S=${LX_SILENCE_S:-1200}; booking 686 min.
+# So the session must be armed with neither LX_BOUND nor LX_SILENCE_S in its environment.
+RESULT D1 rc=0
+RESULT D2 rc=3
+RESULT D3 rc=1
+RESULT D4 rc=1
+RESULT D5 rc=1
+RESULT DRY-DONE
+## D1
+armed dry=1 board 1 ft22 arm F (Full on e4040462f; groups ft22) (PREREG 4c6baf480da2; leaves b42c8c644); waits for <hdd>/capstone/nested/t3lpf/ft22read/dry/pred.done
+the previous session ended: 'pred done (dry)'
+gates PASS: PREREG 4c6baf480da2 on origin/nested-workloads, image rows and (c) DTB daf7b7ffffc3afd2 for: ft22; graders and gates at the Dec-7 campaign's hashes; ft-tick-read.py 9634bf46ca362f3f; preflight 18a42a151b49; seal e4040462f
+IDLE: board free after 0 s
+FLASH-F: rc=0: FLASH END <seal> READBACK after flash = <seal> RESULT e4040462f RESIDENT on board 1 (<seal>
+FLASH-F: e4040462f RESIDENT
+01 TK-SC-LPF-ft22: PREFLIGHT exit 1 BLOCKED at 10:27:52Z by C10's 20 MB working budget only: 23759368 B, the size the Dec-7 campaign's images ran at; bound 40000 s
+IDLE: board free after 5 s
+01 TK-SC-LPF-ft22: 23 RUN END rc=0 [lx 18:28:23] end: TRAPTEST: done seen; 6678818 chars 23 READBACK after = <seal> 24 GRADE rc=1 B5B2-SPECCHAIN C=ok B5TL1
+01 TK-SC-LPF-ft22: ft-read-gate B5TL1-500.perlbench_r rc=0: FT-READ-GATE PASS
+01 TK-SC-LPF-ft22: ft-read-gate B5TL1P-500.perlbench_r rc=0: FT-READ-GATE PASS
+01 TK-SC-LPF-ft22: ft-tick-read rc=0: GRADE OK; PAIR stage run time: stock 11,583.13 heads 11,894.94 change +2.692 % (first in boot: stock) PAIR stage cycles outside the kernel: stock 85,275,630,964.00 heads 87,543,021,054.00 change +2.659 % (first in boot: st 
+01 TK-SC-LPF-ft22: READ: B5B2-SPECCHAIN C=ok B5TL1-500.perlbench_r=MISS B5TL1P-500.perlbench_r=MISS ZZ-TICK-dump=MISS done=yes; run0: rc 0 377.04 s instret None cycles 
+FLASH-BACK: rc=0: FLASH END <seal> READBACK after flash = <seal> RESULT b42c8c644 RESIDENT on board 1 (<seal>
+FLASH-BACK: b42c8c644 RESIDENT
+FT22 SESSION END: board 1, b42c8c644 resident; no reading: none
+## D2
+armed dry=1 board 1 ft22 arm F (Full on e4040462f; groups ft22) (PREREG 4c6baf480da2; leaves b42c8c644); waits for <hdd>/capstone/nested/t3lpf/ft22read/dry/pred.done
+the previous session ended: 'pred done (dry)'
+gates PASS: PREREG 4c6baf480da2 on origin/nested-workloads, image rows and (c) DTB daf7b7ffffc3afd2 for: ft22; graders and gates at the Dec-7 campaign's hashes; ft-tick-read.py 9634bf46ca362f3f; preflight 18a42a151b49; seal e4040462f
+IDLE: board free after 0 s
+FLASH-F: rc=0: FLASH END <seal> READBACK after flash = <seal> RESULT e4040462f RESIDENT on board 1 (<seal>
+FLASH-F: e4040462f RESIDENT
+01 TK-SC-LPF-ft22: PREFLIGHT exit 1 BLOCKED at 10:28:32Z by C10's 20 MB working budget only: 23759368 B, the size the Dec-7 campaign's images ran at; bound 40000 s
+IDLE: board free after 5 s
+01 TK-SC-LPF-ft22: 02 RUN END rc=0 [lx 18:29:02] end: TRAPTEST: done seen; 6678818 chars 02 READBACK after = <seal> 03 GRADE rc=1 B5B2-SPECCHAIN C=ok B5TL1
+01 TK-SC-LPF-ft22: ft-read-gate B5TL1-500.perlbench_r rc=0: FT-READ-GATE PASS
+01 TK-SC-LPF-ft22: ft-read-gate B5TL1P-500.perlbench_r rc=0: FT-READ-GATE PASS
+01 TK-SC-LPF-ft22: ft-tick-read rc=1: GRADE BAD (4): TIER1 FAIL B5TL1-500.perlbench_r makerand | TIER1 FAIL B5TL1-500.perlbench_r test.pl | TIER1 FAIL B5TL1P-500.perlbench_r makerand | TIER1 FAIL B5; PAIR stage run time: stock 11,583.13 heads 11,894.94 change +2.692 % (first in boot: stock) PAIR stage cycles
+01 TK-SC-LPF-ft22: NO READING: the full test's read gate or the tick reader failed (ft-tick-read.py rc=1: GRADE BAD (4): TIER1 FAIL B5TL1-500.perlbench_r makerand | TIER1 FAIL B5TL1-500.perlbench_r test.pl | TIER1 FAIL B5TL1P-500.perlbench_r makerand | TIER1 FAIL B5)
+FLASH-BACK: rc=0: FLASH END <seal> READBACK after flash = <seal> RESULT b42c8c644 RESIDENT on board 1 (<seal>
+FLASH-BACK: b42c8c644 RESIDENT
+FT22 SESSION END: board 1, b42c8c644 resident; no reading: 01-TK-SC-LPF-ft22
+## D3
+armed dry=1 board 1 ft22 arm F (Full on e4040462f; groups ft22) (PREREG 96d77029524d; leaves b42c8c644); waits for <hdd>/capstone/nested/t3lpf/ft22read/dry/pred.done
+the previous session ended: 'pred done (dry)'
+STOP: PREREG-board-pl.md at 96d77029524d has no single Amendment 5 (ft22); no boot
+## D4
+armed dry=1 board 1 ft22 arm F (Full on e4040462f; groups ft22) (PREREG dry-d4; leaves b42c8c644); waits for <hdd>/capstone/nested/t3lpf/ft22read/dry/pred.done
+the previous session ended: 'pred done (dry)'
+STOP: TK-SC-LPF-ft22 (8a8fabf57c73b20b, twin 155c680a948751a6) has no single PREREG row; no boot
+## D5
+armed dry=1 board 1 ft22 arm F (Full on e4040462f; groups ft22) (PREREG dry-d5; leaves b42c8c644); waits for <hdd>/capstone/nested/t3lpf/ft22read/dry/pred.done
+the previous session ended: 'pred done (dry)'
+STOP: ft-tick-read.py (9634bf46ca362f3f) has no single PREREG row; no boot
+## D6: DRY_FTR_ARGS set without DRY (no dry stubs): refused before anything ran
+D6 rc=2: DRY_FTR_ARGS is for dry runs only

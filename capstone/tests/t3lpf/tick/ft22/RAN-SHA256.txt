@@ -12,3 +12,4 @@ d3c8faba77d1aa9ea2f983828ac40b37fad5fccce97912f01cbe8606aad16c5f  <hdd>/capstone
 8cc9fd7da52ff02e21e4815d224a16fe9f37e4c497e4103bc96ed86ced434ca8  <hdd>/capstone/nested/t3lpf/ft22twin/tick-twin-ft22-on.sh
 1a81ec77e2923fc392afde3aeaa94c588d358246343b9cc1fb4e109cd157523f  <hdd>/capstone/nested/t3lpf/ft22read/controls.sh
 155c680a948751a6af6c61bc01907d55e87359d68ffec8332840b015f3436f8f  <hdd>/capstone/nested/t3lpf/tktwin/ft22-on/boot.log
+300ab030a309c045997b1dbee76af447fe08d1cb01c9d039e48d26279e960661  <hdd>/capstone/nested/t3lpf/ft22read/dry/run-dry.sh
