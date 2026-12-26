@@ -679,3 +679,59 @@ GRADE BAD (1): TIER1 FAIL t3-sqlite u2
 # Program instructions: SQLite +0.708, +0.706, +0.709 against +0.707 %; mruby +1.712, +1.712, +1.712 against +1.712 %: every boot within 0.02 (held)
 # Run-time rule on the five-boot mean, 0.12 points: SQLite tick +3.370 % vs plain +3.561 %, gap 0.191: the plain boots.
 # Run-time rule on the five-boot mean, 0.12 points: mruby tick +3.496 % vs plain +3.683 %, gap 0.187: the plain boots.
+
+## perl full test (TK-SC-LPF-ft22), Amendment 5 (4c6baf480da2): one board boot, board 3, 2026-12-26 20:01-04:57 +08, regraded at source
+Session b3-FT22-20261226 (runtime lane armed it; orch-ft22.sh 4300174cb001cbd0), e4040462f resident, flash-back to 8db8f9cda.
+Capture uart.txt sha16 d4195e67a32a0f67, 42,121,038 chars. Graders at their pins: grade-spec-chain-v2.py b976d2884c8c42d5,
+results-ft.py f56047dac0156a0c, ft-read-gate.py 0886435ece7b5c44, ft-tick-read.py 9634bf46ca362f3f (read-ticklog.py
+502e7573da1e8adb). The regrade's reader output is byte-equal to the session's.
+B5B2-SPECCHAIN C=ok B5TL1-500.perlbench_r=MISS B5TL1P-500.perlbench_r=MISS ZZ-TICK-dump=MISS done=yes
+FT-READ-GATE B5TL1-500.perlbench_r: results-ft.py rc=0;control smoke.dom rc=7;@@PSEL native rc=138;@@PSEL protected rc=138;@@PSEL protected = native;@@PSEL protected fails=0;makerand.out 539d02dc;test.out d9e88cdc -> FT-READ-GATE PASS
+FT-READ-GATE B5TL1P-500.perlbench_r: results-ft.py rc=0;control smoke.dom rc=7;@@PSEL native rc=138;@@PSEL protected rc=138;@@PSEL protected = native;@@PSEL protected fails=0;makerand.out 539d02dc;test.out d9e88cdc -> FT-READ-GATE PASS
+CAPTURE <hdd>/vkc/run/b3-FT22-20261226-01-TK-SC-LPF-ft22/uart.txt TABLE sha256 45c1863f8ed554f7848d0dcf3571daa2109832091eff424630bbc27858e11b86 n=2385011 cap=4194304 lost=0 fw_ok=1 f=25,000,000 last-interrupt 23908.27 s unit 1/1
+CMD B5TL1-500.perlbench_r makerand rc=0 up0=60.57 up1=305.16 run 244.59 s ticks 24457 (99.99/s) cycles 6,114,499,182 outside-kernel 5,936,718,472 program 2,853,204,403
+TIER1 B5TL1-500.perlbench_r makerand: (ii) MTI from U 0 of 24,457 ticks = 0.000 % ok; (iii) median record delta 250,000.0 (expected 250,000) ok
+CMD B5TL1-500.perlbench_r test.pl rc=0 up0=310.73 up1=11536.65 run 11225.92 s ticks 1120823 (99.84/s) cycles 280,647,746,000 outside-kernel 253,094,242,016 program 82,083,630,871
+TIER1 B5TL1-500.perlbench_r test.pl: (ii) MTI from U 0 of 1,120,823 ticks = 0.000 % ok; (iii) median record delta 249,999.0 (expected 250,000) ok
+CMD B5TL1P-500.perlbench_r makerand rc=0 up0=11726.66 up1=11978.82 run 252.16 s ticks 25214 (99.99/s) cycles 6,303,749,842 outside-kernel 6,118,450,339 program 2,966,056,193
+TIER1 B5TL1P-500.perlbench_r makerand: (ii) MTI from U 0 of 25,214 ticks = 0.000 % ok; (iii) median record delta 249,999.0 (expected 250,000) ok
+CMD B5TL1P-500.perlbench_r test.pl rc=0 up0=11984.06 up1=23732.58 run 11748.52 s ticks 1173056 (99.85/s) cycles 293,712,749,548 outside-kernel 265,034,962,095 program 84,227,888,778
+TIER1 B5TL1P-500.perlbench_r test.pl: (ii) MTI from U 0 of 1,173,056 ticks = 0.000 % ok; (iii) median record delta 250,000.0 (expected 250,000) ok
+PAIR makerand run time: stock 244.59 heads 252.16 change +3.095 % (first in boot: stock)
+PAIR makerand cycles outside the kernel: stock 5,936,718,472.00 heads 6,118,450,339.00 change +3.061 % (first in boot: stock)
+PAIR makerand program instructions: stock 2,853,204,403.00 heads 2,966,056,193.00 change +3.955 % (first in boot: stock)
+PAIR test.pl run time: stock 11,225.92 heads 11,748.52 change +4.655 % (first in boot: stock)
+PAIR test.pl cycles outside the kernel: stock 253,094,242,016.00 heads 265,034,962,095.00 change +4.718 % (first in boot: stock)
+PAIR test.pl program instructions: stock 82,083,630,871.00 heads 84,227,888,778.00 change +2.612 % (first in boot: stock)
+PAIR stage run time: stock 11,470.51 heads 12,000.68 change +4.622 % (first in boot: stock)
+PAIR stage cycles outside the kernel: stock 259,030,960,488.00 heads 271,153,412,434.00 change +4.680 % (first in boot: stock)
+PAIR stage program instructions: stock 84,936,835,274.00 heads 87,193,944,971.00 change +2.657 % (first in boot: stock)
+GRADE OK
+READ: every criterion of the READ list holds (payload row and (c) DTB at the gates, sstc line, readback e4040462f, C=ok,
+  both perl stages MISS, FT-READ-GATE PASS on both, ft-tick-read.py exit 0 with Tier 1 part 2 ok on all four commands).
+ZZ-TICK-dump=MISS is the pre-registered grade: "ZZ-TICK-dump reads MISS because it is not a SPEC stage, as in the memory twin".
+# P1, makerand program instructions, +3.93 +- 0.02 %: board +3.955 %, 0.005 above the band. P1 FAILED as pre-registered.
+# P2, test.pl program instructions, within 0.2 points of +2.612 %: board +2.612 % (held).
+# Cause of the P1 miss (found after the reading; the reading is not changed by it). The reader counts every U-mode
+#   instruction in a command's window as program instructions. /init runs a user-mode loop, every ~120.5 s
+#   `sleep 120; echo "TRAPTEST: tick $(cut -d' ' -f1 /proc/uptime)"`, and its passes land in whatever window is open.
+#   A ~245-252 s makerand window holds 2 or 3 of them. count-window-ticks.py (885be8b94751cbe2) on each capture:
+#     ft22 board:  stock makerand 2 [163.4, 283.9], heads makerand 3 [11730.9, 11851.4, 11971.8]
+#     ft22-on twin: stock makerand 3 [236.6, 357.0, 477.4], heads makerand 3 [12037.5, 12157.9, 12278.3]
+#     t3pl tick boots (b1 2026-12-19, b3 2026-12-24): all four perlmk windows 2 each (b1: 381.9/502.4, 622.9/743.3, 863.8/984.2, 1225.2/1345.7)
+#   One pass is ~0.63-0.65 M program instructions, from three differences:
+#     twin stock (3 passes) - board stock (2): 2,853,834,122 - 2,853,204,403 = 629,719
+#     board heads (3) - t3pl board protected (2): 2,966,056,193 - 2,965,404,777 = 651,416 (board stock (2) - t3pl stock (2) = 15,219 to 20,093)
+#     (board heads - board stock) - (twin heads - twin stock) = 112,851,790 - 112,219,217 = 632,573
+#   0.63 M is 0.022 % of makerand. Every reading P1 was set from had equal passes per arm (twins 3/3, t3pl 2/2); this boot
+#   had 2/3. Adding one pass to the board's stock arm gives +3.932 % (post hoc, not a reading). test.pl's windows held
+#   93/97 passes (twin 93/95): ~0.003 points on test.pl, inside P2's band. Run time and cycles carry the same passes,
+#   about 0.02 % per pass on makerand, well inside their run-to-run spread.
+# Run time and cycles (no point prediction; tickc22p is its own layout): stage run time +4.622 %, stage cycles outside the
+#   kernel +4.680 %; makerand +3.095 % / +3.061 %; test.pl +4.655 % / +4.718 %. Beside ftsv's stage run time +4.691 %
+#   (kcf, three boots, its own layout). kffA/kffB (Amendment 4) are not yet read.
+# The dump and the bound: table 104,941,108 B, n = 2,385,011 (57 % of the cap), lost 0; the dump stage printed 41.3 M
+#   chars (17.3 per record; 29-50 M predicted) from test.pl's end at 23,733 s to the halt at 31,878 s of uptime, ~8,100 s, ~5,100 chars/s
+#   (1.13 times slower than t3pg's flat 5,778, inside the 1.7x allowance). The run ended 8,100 s inside the 40,000 s
+#   bound. Longest gap between tick lines over the whole boot 121.2 s, against the 1,200 s silence stop.
+# N = 1, one board: no spread is measured.

@@ -13,3 +13,5 @@ d3c8faba77d1aa9ea2f983828ac40b37fad5fccce97912f01cbe8606aad16c5f  <hdd>/capstone
 1a81ec77e2923fc392afde3aeaa94c588d358246343b9cc1fb4e109cd157523f  <hdd>/capstone/nested/t3lpf/ft22read/controls.sh
 155c680a948751a6af6c61bc01907d55e87359d68ffec8332840b015f3436f8f  <hdd>/capstone/nested/t3lpf/tktwin/ft22-on/boot.log
 300ab030a309c045997b1dbee76af447fe08d1cb01c9d039e48d26279e960661  <hdd>/capstone/nested/t3lpf/ft22read/dry/run-dry.sh
+885be8b94751cbe234f47213b9097f190d03d24754a00d8263266ac5e0109359  <hdd>/capstone/nested/t3lpf/ft22read/board/count-window-ticks.py
+d4195e67a32a0f6733ef53a43f493dac5fcd458464cae3f44f7c9025ec2fcb01  <hdd>/capstone/vkc/run/b3-FT22-20261226-01-TK-SC-LPF-ft22/uart.txt
