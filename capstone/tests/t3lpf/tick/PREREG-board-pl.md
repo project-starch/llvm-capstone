@@ -897,3 +897,53 @@ ticks: board 1 at 163.5, 283.9 ... 12,092.7, 12,213.2, 12,333.6, 12,454.2, 12,57
 - **N per board:** one heads-first boot and one or two stock-first boots per board.
 - **Layout:** as in Amendment 5.
 - **Within-board time drift:** the stock-first and heads-first boots on boards 1 and 2 are about 9-18 h apart.
+
+## Amendment 6c: one rerun after a dump lost on the console (2026-12-28, after board 3's ft22B boot ended NO READING, before any rerun and before the ft22B boots on boards 1 and 2 are read; the time is this commit's, in git log)
+
+**What happened on board 3.** The boot ran to its end and took the registered NO READING branch.
+- RUN END rc 0. Grader: C=ok, both perl stages MISS as predicted, ZZ-TICK-dump MISS. FT-READ-GATE PASS on both stages.
+- `@@TICKLOG-SHA` gives bytes = 104,852,668; the kernel froze the table at n = 2,383,001, lost = 0.
+- `ft-tick-read.py` exit 2: `read-ticklog: UNREADABLE: decode failed: CRC check failed`. Regraded at source with the
+  pinned reader, the same exit and line. uart.txt sha16 `2c3e901506e5384c`, 42,036,023 bytes (`ft22/RAN-SHA256.txt`).
+- **The console lost 76 base64 characters, about 57 bytes, inside the dump** (`ft22/dump-lines.py`):
+  - the block holds 535,527 lines: 60 `TRAPTEST: tick` lines, which the reader strips, and 535,467 base64 lines;
+  - every base64 line is 76 characters except the last (28) and three at 34.6 % of the block, 14 lines apart: 48, 54
+    and 126 characters. 126 is two lines joined with their newline lost;
+  - 48 + 54 + 126 = 228 = 3 × 76, so four lines became three, and the block's character count is exactly 76 short of
+    535,467 full lines plus the 28-character tail;
+  - every remaining character is in the base64 alphabet, so only the gzip CRC caught it.
+- uart.partial.txt has the same three lines, byte for byte. The loss is upstream of the capture writer: on the board's
+  transmit path, the wire or the console host. This boot cannot say which.
+- **The table was intact up to the loss** (`ft22/dump-prefix.py`). The base64 before the first damaged line decodes and
+  inflates without error to 36,879,332 bytes, 35.2 % of the table. It starts `TICKLOG3`, and its record count field
+  reads 2,383,001, the kernel's n.
+- **The four earlier ft22 dumps** (board 3's two ft22 boots, boards 1 and 2's 5b boots), each about 40.7 M base64
+  characters, have no damaged line. This is the first loss in five dumps of this size.
+
+**What this lane saw of the lost boot before writing this.** The session log, the grader's verdicts, the line-length
+check, the inflated prefix's header, and `count-window-ticks.py` on the console: heads makerand 252.0 s with ticks at
+163.4 and 283.9, stock makerand 243.1 s with ticks at 12,332.8 and 12,453.3, so h = 2 and s = 2, as projected. No tick
+record was read and no prediction was evaluated. These facts revise nothing below.
+
+**The rule, for any ft22B boot under Amendments 6 and 6b.**
+- **A transport NO READING** is a boot with FT-READ-GATE PASS on both stages, `ft-tick-read.py` exit 2 with
+  `decode failed`, and `dump-lines.py` showing a damaged line inside the dump: a base64 line of other than 76
+  characters before the last, or a foreign line other than `TRAPTEST: tick`. A reader exit on a capture with no damaged
+  line is not one; that capture is regraded, as Amendment 5 provides.
+  - A loss of exactly one whole line with its newline leaves every length at 76 and is invisible to this check. Such a
+    boot is not a transport NO READING under this rule.
+- **A transport NO READING gets one rerun** on the same board: the same image row (Amendment 6a), `orch-ft22b.sh` at
+  `59f874f85088c179`, the same bound, PR = this commit. A dry run against this commit for that board comes first.
+- **Predictions are unchanged.** Board 3: Amendment 6's P1c and P2c. Boards 1 and 2: Amendment 6b's P1d and P2d. In
+  each, h and s are read from the rerun's own capture.
+- **Position and the cell are Amendment 6b's.** A READ rerun stands in for the lost boot, and the board counts once.
+- **A second transport NO READING on the same board ends that board.** 6b's pooled Delta_t is then taken over the boards
+  that are READ.
+- **The lost boot is reported beside the result** and enters no number.
+
+**What this cannot settle.**
+- **The rate.** One loss in five dumps says losses happen, not how often. A rerun may lose bytes again.
+- **The cause.** The board's transmit FIFO, the cable and the console host all fit one 57-byte loss. A dump in chunks,
+  each with its own CRC and index, would turn a loss into a gap the reader can name. That is an image change, needing a
+  new row and a new twin, so it is not made here.
+- **Time drift:** board 3's rerun runs one to two days after its stock-first boots.

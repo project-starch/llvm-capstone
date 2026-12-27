@@ -1,0 +1,52 @@
+# Board 3, TK-SC-LPF-ft22B, the boot lost to console byte loss (PREREG-board-pl.md Amendment 6c). Result lines only.
+# uart.txt sha256 in RAN-SHA256.txt. Paths sanitized.
+## session log (orch-ft22b.sh)
+2026-12-27T07:35:04Z armed dry=0 board 3 ft22B arm F (Full on e4040462f; groups ft22B) (PREREG fb942992b7c6; leaves 8db8f9cda); waits for <hdd>/capstone/vkc/run/b3-FT22b-20261227.done
+2026-12-27T07:35:04Z the previous session ended: 'DONE rc=0 at 2026-12-27T06:12:40Z | last: 2026-12-27T06:12:40Z FT22 SESSION END: board 3, 8db8f9cda resident; no reading: none'
+2026-12-27T07:35:05Z gates PASS: PREREG fb942992b7c6 on origin/nested-workloads, image rows and (c) DTB daf7b7ffffc3afd2 for: ft22B; graders and gates at the Dec-7 campaign's hashes; ft-tick-read.py 9634bf46ca362f3f; preflight 18a42a151b49; seal e4040462f
+2026-12-27T07:35:05Z IDLE: board free after 0 s
+2026-12-27T07:37:18Z FLASH-F: e4040462f RESIDENT
+2026-12-27T07:37:18Z 01 TK-SC-LPF-ft22B: PREFLIGHT exit 1 BLOCKED at 07:37:18Z by C10's 20 MB working budget only: 23759368 B, the size the Dec-7 campaign's images ran at; bound 40000 s
+2026-12-27T07:37:23Z IDLE: board free after 5 s
+2026-12-27T16:32:58Z 01 TK-SC-LPF-ft22B: 55 RUN END rc=0 [lx 00:32:54] end: TRAPTEST: done seen; 42036023 chars 56 READBACK after = caplifive_ids55-native-tagcache-mlp-fpieee-hpmreplay-dynbypass3-dtlb64-shrinkfix-ic32k-r72-stcnoclaim-twc16k-merge-f2-hpmtag-lrscfix-tagoverlap6c-pagedtbl-r76-r 58 GRADE rc=1 B5B2-SPECCHAIN C=ok B5TL1P-500.perlbench_r=MISS B5TL1-500.perlbench_r=MISS ZZ-TICK-dump=MISS done=yes 
+2026-12-27T16:32:59Z 01 TK-SC-LPF-ft22B: ft-read-gate B5TL1P-500.perlbench_r rc=0: FT-READ-GATE PASS
+2026-12-27T16:32:59Z 01 TK-SC-LPF-ft22B: ft-read-gate B5TL1-500.perlbench_r rc=0: FT-READ-GATE PASS
+2026-12-27T16:33:01Z 01 TK-SC-LPF-ft22B: ft-tick-read rc=2: read-ticklog: UNREADABLE: decode failed: CRC check failed; 
+2026-12-27T16:33:01Z 01 TK-SC-LPF-ft22B: NO READING: the full test's read gate or the tick reader failed (ft-tick-read.py rc=2: read-ticklog: UNREADABLE: decode failed: CRC check failed)
+2026-12-27T16:35:14Z FLASH-BACK: 8db8f9cda RESIDENT
+2026-12-27T16:35:14Z FT22B SESSION END: board 3, 8db8f9cda resident; no reading: 01-TK-SC-LPF-ft22B
+## the done file
+STOP rc=3 at 2026-12-27T16:35:14Z | last: 2026-12-27T16:35:14Z FT22B SESSION END: board 3, 8db8f9cda resident; no reading: 01-TK-SC-LPF-ft22B
+## ft-tick-read.py (pinned, regraded at source)
+read-ticklog: UNREADABLE: decode failed: CRC check failed
+## dump-lines.py on the five ft22/ft22B board dumps
+### b3-FT22B-20261227-01-TK-SC-LPF-ft22B
+block: file lines 3337-538863, 535527 lines: 535467 base64, 60 tick, 0 foreign; base64 chars 40695444; last line 28 chars
+lengths: {28: 1, 48: 1, 54: 1, 76: 535463, 126: 1}
+DAMAGED: file line 188645, 48 chars, at 34.6 % of the block
+DAMAGED: file line 188652, 54 chars, at 34.6 % of the block
+DAMAGED: file line 188658, 126 chars, at 34.6 % of the block
+### b3-FT22-20261226-01-TK-SC-LPF-ft22
+block: file lines 3338-539953, 536616 lines: 536556 base64, 60 tick, 0 foreign; base64 chars 40778256; last line 76 chars
+lengths: {76: 536556}
+CLEAN: no damaged line
+### b3-FT22b-20261227-01-TK-SC-LPF-ft22
+block: file lines 3337-539443, 536107 lines: 536047 base64, 60 tick, 0 foreign; base64 chars 40739520; last line 24 chars
+lengths: {24: 1, 76: 536046}
+CLEAN: no damaged line
+### b1-FT22c-20261227-01-TK-SC-LPF-ft22
+block: file lines 3337-539698, 536362 lines: 536302 base64, 60 tick, 0 foreign; base64 chars 40758920; last line 44 chars
+lengths: {44: 1, 76: 536301}
+CLEAN: no damaged line
+### b2-FT22c-20261227-01-TK-SC-LPF-ft22
+block: file lines 3337-539837, 536501 lines: 536440 base64, 61 tick, 0 foreign; base64 chars 40769400; last line 36 chars
+lengths: {36: 1, 76: 536439}
+CLEAN: no damaged line
+## uart.partial.txt, file lines 188640-188660: cmp with uart.txt -> identical
+## dump-prefix.py uart.txt 188645
+base64 chars 14081812, gzip bytes 10561359, inflated bytes 36879332, magic b'TICKLOG3', record count field 2383001
+## count-window-ticks.py
+cmd 0 up0 60.90 up1 312.85 run 252.0 ticks-in-window 2 [163.4, 283.9]
+cmd 1 up0 318.36 up1 12075.84 run 11757.5 ticks-in-window 97 [404.4, 524.8, 645.3, 765.9]
+cmd 0 up0 12264.90 up1 12507.98 run 243.1 ticks-in-window 2 [12332.8, 12453.3]
+cmd 1 up0 12513.17 up1 23712.93 run 11199.8 ticks-in-window 93 [12573.7, 12694.2, 12814.7, 12935.2]
