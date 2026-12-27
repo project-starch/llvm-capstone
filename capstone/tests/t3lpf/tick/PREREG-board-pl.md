@@ -947,3 +947,67 @@ record was read and no prediction was evaluated. These facts revise nothing belo
   each with its own CRC and index, would turn a loss into a gap the reader can name. That is an image change, needing a
   new row and a new twin, so it is not made here.
 - **Time drift:** board 3's rerun runs one to two days after its stock-first boots.
+
+## Amendment 6d: a second boot in each stage order on every board (2026-12-28, after boards 1 and 2's ft22B boots were read, before board 3's 6c rerun is read and before any boot below; the time is this commit's, in git log; asked by the runtime lane)
+
+**Why.** 6b's per-board Delta_t sets one stock-first boot against one heads-first boot. Boards 1 and 2 read −0.243 and
+−0.075 on cycles (`results-board.txt`), and their mean, −0.159, sits at the 0.15 threshold. Board 3's two stock-first
+boots differ by 0.086 on cycles. One boot per order cannot tell a position effect from boot-to-boot variation, and board
+3's rerun would decide the pooled verdict on one boot. So each board gets a second boot in each order.
+
+**The boots.** Each runs in its own session, armed by the runtime lane, after a dry run against this commit.
+- **Boards 1 and 2:** one TK-SC-LPF-ft22B boot (Amendment 6a's row, `orch-ft22b.sh` `59f874f85088c179`), then one
+  TK-SC-LPF-ft22 boot (Amendment 5's row, `orch-ft22.sh` `4300174cb001cbd0`). The ft22 session waits for the same
+  board's ft22B session to end. TAG0 is b42c8c644 (board 1) and 14f2ef81a (board 2).
+  - With the 5b and 6b boots, each board then runs stock-first, heads-first, heads-first, stock-first (ABBA). A drift
+    that is linear in time cancels from Delta_t.
+- **Board 3:** one more TK-SC-LPF-ft22B boot after its 6c rerun, if that rerun is READ. TAG0 8db8f9cda.
+  - If the rerun is a second transport NO READING, board 3 ends, as 6c says. If it is NO READING for any other reason,
+    the work on board 3 stops for that reason to be read first.
+  - Board 3's order in time is stock-first, stock-first, heads-first, heads-first (AABB), so drift does not cancel there.
+- **6c's transport rule applies to every boot here,** ft22 boots included: one rerun on the same board.
+- PR = this commit, bound 40,000 s, graders and reader at their pins, regrade at source, as in Amendments 5 and 6.
+
+**Predictions, for each boot separately.**
+- **P1e, makerand program instructions:** +3.932 + 0.022 × (h − s) points, ± 0.01, with h and s read from the capture
+  by `count-window-ticks.py`. Basis: the six READ boots so far (three at h − s = +1 read +3.955; three at 0 read
+  +3.933). The projected counts are 6b's for ft22B (2/2) and 5b's for ft22 (board 1 2/2, board 2 h = 3, s = 2),
+  but any count is read under the same formula.
+- **P2e, test.pl program instructions:** within 0.2 points of +2.618 %, the mean of the six READ boots (+2.612, +2.618,
+  +2.617, +2.618, +2.619, +2.622).
+
+**Position (replaces 6b's per-board definition once any boot here is READ).**
+- **Per board and order:** the mean of the board's READ boots in that order, for stage run time and for stage cycles
+  outside the kernel. Stock-first: Amendments 5, 5a, 5b and the ft22 boots here. Heads-first: 6b's boots, board 3's 6c
+  rerun and the ft22B boots here. A NO READING boot enters nothing.
+- **Per-board Delta_t** = stock-first mean − heads-first mean. Each is reported on its own, with the number of boots
+  behind each mean.
+- **Pooled Delta_t** = the mean of per-board Delta_t over the boards with at least one READ boot in each order. 6b's
+  thresholds are unchanged:
+  - no position effect: |pooled| ≤ 0.15 on cycles;
+  - heads second reads high or low: pooled > 0.15 or < −0.15;
+  - board-dependent: per-board values of opposite sign, each beyond 0.15, with no pooled verdict.
+- **Boot-to-boot variation, reported beside the verdict:** for each board and order with two READ boots, the difference
+  between them. If |pooled| lies beyond 0.15 by less than the largest such difference, the report says the verdict is
+  within boot-to-boot variation. This adds a statement, not a gate.
+- **Span:** 5b's rule within each board and order. Two boots differing by more than 0.3 on cycles or 0.5 on run time put
+  that board outside the pooled value. Its Delta_t is still reported, and the cause is read before any further boot.
+
+**The cell.** 6b's rule, with the means above in place of single boots:
+- **Order-free estimate:** the mean over boards of (stock-first mean + heads-first mean) / 2, over the boards with a READ
+  boot in each order. It is reported in every case.
+- **If |pooled Delta_t| ≤ 0.15 on cycles:** 5b's cell, the mean of every READ stock-first boot, stands. The heads-first
+  mean and the order-free estimate are reported beside it.
+- **If |pooled Delta_t| > 0.15:** the order-free estimate is the cell, and pooled Delta_t / 2 is the share of position.
+- The same rule applies to run time.
+- **6b's verdict on the boots before this amendment is still reported,** once board 3's rerun is read, as 6b's. This
+  amendment's verdict follows it and replaces it for the cell.
+
+**Expectation, not a gate.** None is stated for the sign or size of the position effect. Before this was written, each
+arm ran 11-22 s faster in second position on boards 1 and 2, and makerand's run-time change read ~0.65 above stock-first
+where 6 expected ~0.2. The extra boots test whether that holds once each order has two boots.
+
+**What this cannot settle.**
+- **N = 2 per order per board,** at best, and board 3's order in time is AABB.
+- **Layout:** tickc22p, as in Amendment 5.
+- **The rate of console loss:** each further boot is another ~40.7 M-character dump.
