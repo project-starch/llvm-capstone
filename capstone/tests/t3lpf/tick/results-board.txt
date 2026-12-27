@@ -782,3 +782,49 @@ Heads against stock, (heads run0 + run1) / (stock run0 + run1) - 1 (kff-read.py,
 # N = 2 per order, one boot of each order on each board.
 Both sessions ended on their fallbacks: board 2 14f2ef81a resident 2026-12-27 06:51:10 +08, board 1 b42c8c644 06:53:37 +08.
 kff-read.py (70b915ed96e182a5) prints the per-boot and per-order lines above from the four captures; their sha256 are in RAN-SHA256.txt.
+
+## perl full test (TK-SC-LPF-ft22), Amendment 5a (9a04b97b92a5): the second board boot, board 3, 2026-12-27 05:12-14:10 +08, regraded at source
+Session b3-FT22b-20261227 (runtime lane armed it; orch-ft22.sh 4300174cb001cbd0), e4040462f resident. Capture uart.txt
+sha16 592f28f42475df91, 42,081,259 chars. Graders at their pins as in Amendment 5's block, count-window-ticks.py
+885be8b94751cbe2. The regrade's gate and reader outputs are byte-equal to the session's.
+B5B2-SPECCHAIN C=ok B5TL1-500.perlbench_r=MISS B5TL1P-500.perlbench_r=MISS ZZ-TICK-dump=MISS done=yes
+FT-READ-GATE B5TL1-500.perlbench_r: results-ft.py rc=0;control smoke.dom rc=7;@@PSEL native rc=138;@@PSEL protected rc=138;@@PSEL protected = native;@@PSEL protected fails=0;makerand.out 539d02dc;test.out d9e88cdc -> FT-READ-GATE PASS
+FT-READ-GATE B5TL1P-500.perlbench_r: results-ft.py rc=0;control smoke.dom rc=7;@@PSEL native rc=138;@@PSEL protected rc=138;@@PSEL protected = native;@@PSEL protected fails=0;makerand.out 539d02dc;test.out d9e88cdc -> FT-READ-GATE PASS
+CAPTURE <hdd>/vkc/run/b3-FT22b-20261227-01-TK-SC-LPF-ft22/uart.txt TABLE sha256 a711e0bce9bce2dce6a3a703099b75da752b9369f44e642d40ae8e6227f0637e n=2383858 cap=4194304 lost=0 fw_ok=1 f=25,000,000 last-interrupt 23896.83 s unit 1/1
+CMD B5TL1-500.perlbench_r makerand rc=0 up0=60.60 up1=305.53 run 244.93 s ticks 24491 (99.99/s) cycles 6,123,000,053 outside-kernel 5,944,227,884 program 2,853,208,100
+TIER1 B5TL1-500.perlbench_r makerand: (ii) MTI from U 0 of 24,491 ticks = 0.000 % ok; (iii) median record delta 249,999.0 (expected 250,000) ok
+CMD B5TL1-500.perlbench_r test.pl rc=0 up0=311.11 up1=11536.30 run 11225.19 s ticks 1120752 (99.84/s) cycles 280,629,498,480 outside-kernel 253,081,646,463 program 82,081,522,325
+TIER1 B5TL1-500.perlbench_r test.pl: (ii) MTI from U 0 of 1,120,752 ticks = 0.000 % ok; (iii) median record delta 250,000.0 (expected 250,000) ok
+CMD B5TL1P-500.perlbench_r makerand rc=0 up0=11726.45 up1=11978.51 run 252.06 s ticks 25205 (100.00/s) cycles 6,301,249,817 outside-kernel 6,115,667,268 program 2,966,057,696
+TIER1 B5TL1P-500.perlbench_r makerand: (ii) MTI from U 0 of 25,205 ticks = 0.000 % ok; (iii) median record delta 250,000.0 (expected 250,000) ok
+CMD B5TL1P-500.perlbench_r test.pl rc=0 up0=11983.73 up1=23721.58 run 11737.85 s ticks 1171981 (99.85/s) cycles 293,445,999,961 outside-kernel 264,810,641,334 program 84,230,772,806
+TIER1 B5TL1P-500.perlbench_r test.pl: (ii) MTI from U 0 of 1,171,981 ticks = 0.000 % ok; (iii) median record delta 250,000.0 (expected 250,000) ok
+PAIR makerand run time: stock 244.93 heads 252.06 change +2.911 % (first in boot: stock)
+PAIR makerand cycles outside the kernel: stock 5,944,227,884.00 heads 6,115,667,268.00 change +2.884 % (first in boot: stock)
+PAIR makerand program instructions: stock 2,853,208,100.00 heads 2,966,057,696.00 change +3.955 % (first in boot: stock)
+PAIR test.pl run time: stock 11,225.19 heads 11,737.85 change +4.567 % (first in boot: stock)
+PAIR test.pl cycles outside the kernel: stock 253,081,646,463.00 heads 264,810,641,334.00 change +4.634 % (first in boot: stock)
+PAIR test.pl program instructions: stock 82,081,522,325.00 heads 84,230,772,806.00 change +2.618 % (first in boot: stock)
+PAIR stage run time: stock 11,470.12 heads 11,989.91 change +4.532 % (first in boot: stock)
+PAIR stage cycles outside the kernel: stock 259,025,874,347.00 heads 270,926,308,602.00 change +4.594 % (first in boot: stock)
+PAIR stage program instructions: stock 84,934,730,425.00 heads 87,196,830,502.00 change +2.663 % (first in boot: stock)
+GRADE OK
+count-window-ticks.py: stock makerand 2 [163.4, 283.9], heads makerand 3 [11731.2, 11851.7, 11972.1]; test.pl 93 / 97
+READ: every criterion of the READ list holds (payload row and (c) DTB at the gates, sstc line, readback e4040462f, C=ok,
+  both perl stages MISS, FT-READ-GATE PASS on both, ft-tick-read.py exit 0 with Tier 1 part 2 ok on all four commands).
+# P1a, makerand program instructions, +3.932 + 0.022 x (h - s) +- 0.01 with s = 2, h = 3: +3.954 +- 0.01; board +3.955 % (held).
+# P2a, test.pl program instructions within 0.2 points of +2.612 %: +2.618 % (held).
+# P3a, stage run time and cycles outside the kernel within 0.25 points of boot 1: run time +4.532 % (boot 1 +4.622,
+#   0.090 apart), cycles +4.594 % (boot 1 +4.680, 0.086 apart) (held).
+# What P1a did and did not test. The tick loop's passes fell at the same uptimes as in boot 1 (163.4 and 283.9 s in
+#   stock makerand; 11,731.2, 11,851.7 and 11,972.1 s in heads, against boot 1's 11,730.9, 11,851.4 and 11,971.8). The
+#   loop starts at a fixed point of the boot and the windows open at nearly the same uptimes, so the counts repeat (2/3)
+#   instead of varying. P1a therefore held at boot 1's own count difference. It shows the makerand count repeats to
+#   ~4 k instructions per arm (stock 2,853,208,100 against 2,853,204,403; heads 2,966,057,696 against 2,966,056,193).
+#   It does not test the 0.022-per-pass term apart from the three post-hoc differences already recorded under
+#   Amendment 5. The 5b boots on boards 1 and 2 start at the same point, so their counts are likely 2/3 as well.
+# The cell under Amendment 5a's rule (two board-3 boots; span <= 0.25, so the mean is the cell): stage cycles outside
+#   the kernel +4.637 % (span 0.086), stage run time +4.577 % (span 0.090). Amendment 5b's rule replaces it if either
+#   5b boot (b1-FT22c, b2-FT22c, running) is READ, so this is board 3's mean, not yet the cell.
+# The dump and the bound: n = 2,383,858 (57 % of the cap), lost 0; ~41.8 M chars from test.pl's end at 23,722 s to the
+#   last kernel line at 31,859 s, ~8,140 s. The run ended inside the 40,000 s bound. Longest gap between tick lines 121.1 s.
