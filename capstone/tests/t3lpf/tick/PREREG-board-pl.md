@@ -670,3 +670,84 @@ under it. If neither boot here is READ, Amendment 5a's rule stands.
 
 The dry runs of `orch-ft22.sh` against this commit, one per board, are appended to `ft22/dry-runs-ft22.txt` before
 either session is armed.
+
+## Amendment 6: TK-SC-LPF-ft22B, the full-test tick boot with the heads stage first, one boot on board 3 (written 2026-12-27 14:40-15:10 +08, after Amendment 5a's boot was read, before the image is built, before its twin and before any boot; asked by the runtime lane)
+
+**Why.** Every ft22 boot runs stock first. Amendment 4 measured stage order on run time on the kcf layout (Delta
+-0.064 points). It did not measure it on tickc22p or on cycles. ft22B is ft22 with the two perl stages swapped, so it
+reads position on the tick cell's own layout. The same boot moves both makerand windows against /init's tick loop, so
+it also checks out of sample the cause given for Amendment 5's P1 miss.
+
+**The image, to be built after this commit.**
+- Overlay `ovlt-ft22B`: `cp -a ovlt-ft22`, then `stages.order` lists B5TL1P (heads) first, B5TL1 (stock) second and
+  ZZ-TICK-dump third. Nothing else changes: `diff -rq` against ovlt-ft22 must show that one file. This is how kffB was
+  made from kffA (Amendment 4).
+- Payload: `tickc22p-make-payload.sh ovlt-ft22B TK-SC-LPF-ft22B`, with the same DTB (fpga-final caplifive-b5b2-sstc.dtb),
+  `FW_FAST_RDTIME=y`, firmware source and kernel tree as ft22.
+- Check before the twin: the new Image's text must match ft22's. That means the same System.map and the same vmlinux
+  section sizes, with differences only in the embedded initramfs and the version banner. If not, the work stops.
+- Twin: `tick-twin-ft22-on.sh` with the kernel and overlay pointed at ft22B. It is run the same way under the QEMU
+  lock, and graded with the pinned graders and `ft-tick-read.py` (`--icount-shift 7 --expect-delta 78125`).
+- Twin prediction: both perl stages MISS on specdiff 1/2 (leaky-magic.t), FT-READ-GATE PASS on both, ZZ-TICK-dump
+  MISS, and ft-tick-read.py exit 0 with every PAIR line saying `first in boot: heads`. A twin that reads otherwise stops
+  the work.
+- Amendment 6a, written after the twin and before any boot, gives the image row (fw_payload sha256 and the twin
+  boot.log sha16) and the orchestrator hash.
+
+**The session.** `orch-ft22b.sh` is a copy of `orch-ft22.sh`. orch-ft22.sh is left alone because it is running the 5b
+sessions. Only these change:
+- the group is ft22B and its image TK-SC-LPF-ft22B;
+- the stages are in boot order (B5TL1P, B5TL1, ZZ-TICK-dump);
+- the twin path is ft22B's;
+- the heading gate is `## Amendment 6: `, which must occur once.
+Everything else is the same as Amendment 5: graders and reader at their pins, the READ list, regrade at source, and the
+40,000 s bound. Board 3: e4040462f flashed with readback, 8db8f9cda left after the session. One boot.
+- **READ additionally requires** every PAIR line of ft-tick-read.py to say `first in boot: heads`.
+
+**Where the tick passes fall, worked out before the build.** /init's loop prints a tick every ~120.5 s. Its uptimes
+repeat between boots to within 0.4 s: Amendment 5's and 5a's boots put ticks at 163.4, 283.9, 404.4 ... 12,092.3/12,092.6,
+12,212.7/12,213.0, 12,333.2/12,333.5, 12,453.9/12,454.0, 12,574.3/12,574.5 s. Projected windows, from those two boots'
+own command lengths and gaps (makerand to test.pl 5.2-5.6 s, stage to stage 190.0-190.2 s):
+- **heads makerand:** [60.6, 312.7] s. It holds the ticks at 163.4 and 283.9, so **h = 2**. The next tick, 404.4, lies
+  92 s past the window's end.
+- **stock makerand:** heads test.pl (11,737.9-11,748.5 s) and the gap put it at [12,246, 12,491] to [12,257, 12,501] s.
+  It holds the ticks at 12,333 and 12,454, so **s = 2**.
+  - The tick at 12,213 would enter only if the window opened 33-44 s earlier, which needs heads test.pl that much
+    shorter.
+  - A third tick needs the window to open within ~4 s before a tick, because three ticks span 241 s and stock makerand
+    runs 245 s.
+  - Amendment 4's heads-first boots support the timeline's shape: their heads-to-stock gap is 186.9-187.2 s, and heads
+    test.pl ran ~4 s longer in the first position than in the second.
+- So **h - s = 0** is expected, not the swap to h - s = -1. Board 3's boots read 2/3 only because heads makerand
+  happened to open 4-5 s before a tick (a 252 s window holds three ticks only if it opens within ~11 s before one).
+
+**Predictions.**
+- **P1c, makerand program instructions:** +3.932 + 0.022 × (h − s) points, ± 0.01, with h and s from
+  count-window-ticks.py on this capture. At the expected 2/2 that is **+3.932 ± 0.01**.
+  - In counts, about stock 2,853.20-2,853.21 M and heads 2,965.40-2,965.43 M. The heads arm loses one pass against
+    board 3's 2,966.06 M and lands where the t3pl boots read with two passes (2,965,404,777).
+  - What this tests: whether the board's makerand change falls from +3.955 % to +3.932 % when the two arms hold equal
+    passes. The tick-loop explanation predicts that; a property of the image or board would keep it at +3.955 %. The
+    two bands are 0.023 apart and do not overlap.
+  - It does not test the term at h − s = −1. Only a 2/3 or 3/2 outcome would. If the counts differ from 2/2, the
+    conditional form still applies to the counts read, and the report says which counts arrived.
+- **P2c, test.pl program instructions:** within 0.2 points of +2.615 % (the mean of +2.612 and +2.618).
+- **P3c, position on tickc22p.** The stage's run time and its cycles outside the kernel are compared with board 3's
+  stock-first mean (+4.577 % and +4.637 %). Delta_t = board 3 mean − ft22B, for each of the two.
+  - **No position effect:** |Delta_t| ≤ 0.15 points, as Amendment 4's threshold. Board 3's two boots differ by 0.086
+    and 0.090. A single boot set against a mean of two therefore resolves Delta_t to about 0.1-0.15 points, and smaller
+    effects are not excluded.
+  - **Heads second reads high (Delta_t > 0.15) or low (Delta_t < -0.15):** reported as such, as in Amendment 4.
+  - **Expectation, not a gate:** no position effect, given Amendment 4's -0.064 on kcf. On makerand alone, the arm
+    that runs second ran ~0.1 % faster in all four kff boots. Here the stock arm runs second, so makerand's run-time
+    change should read ~0.2 points above board 3's +2.91-3.10 %.
+
+**The cell.** ft22B does not enter Amendment 5b's mean. It is the position arm:
+- if |Delta_t| ≤ 0.15 on cycles, 5b's cell stands and ft22B is reported beside it;
+- if |Delta_t| > 0.15, the order-free estimate is the mean of 5b's cell and ft22B, and Delta_t/2 is the share of
+  position. That mean is reported beside the cell, as Amendment 4 prescribes.
+
+**What this cannot settle.**
+- **Board:** ft22B runs on board 3 only. Its comparison with board 3's stock-first mean is within one board.
+- **N = 1** for heads first.
+- **Layout:** as in Amendment 5.
