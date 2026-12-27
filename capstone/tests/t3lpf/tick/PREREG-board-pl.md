@@ -812,3 +812,88 @@ The order the headings claim still holds:
 
 The headings are left as pushed; this table is the correction. From here on, a heading's time is the commit time,
 read from `git log`, not written in the heading.
+
+## Amendment 6b: TK-SC-LPF-ft22B on boards 1 and 2, one boot each (2026-12-27, after Amendment 5b's two boots were read, before Amendment 6's board-3 boot is read and before either boot below; the time is this commit's, in git log; proposed by the runtime lane)
+
+**Why.** Position is the one caveat left on the tick cell. Amendment 6 tests it with one heads-first boot on board 3,
+set against board 3's stock-first mean of two. Boards 1 and 2 now each have one READ stock-first ft22 boot (5b). One
+ft22B boot on each gives a heads-first against stock-first pair within each of the three boards.
+
+**Amendment 5b's reading, for the record here** (regraded at source; the full block goes to `results-board.txt`):
+
+| boot | board | h / s | makerand program instr. | test.pl program instr. | stage run time | stage cycles |
+|---|---|---|---|---|---|---|
+| 5 | 3 | 3 / 2 | +3.955 % | +2.612 % | +4.622 % | +4.680 % |
+| 5a | 3 | 3 / 2 | +3.955 % | +2.618 % | +4.532 % | +4.594 % |
+| 5b | 1 | 2 / 2 | +3.933 % | +2.617 % | +4.589 % | +4.633 % |
+| 5b | 2 | 3 / 2 | +3.955 % | +2.618 % | +4.643 % | +4.696 % |
+
+P1b, P2b and P3b held on both boards. The 5b cell: cycles **+4.651 %** (span 0.102) and run time +4.596 % (span 0.112).
+
+**What is the same as Amendment 6.**
+- Same image, row (Amendment 6a) and twin.
+- `orch-ft22b.sh` runs unchanged (59f874f85088c179). Its gate looks for exactly one `## Amendment 6: ` heading, and this
+  heading does not match it.
+- Same READ list as Amendment 6, including 9 of 9 PAIR lines `first in boot: heads`.
+- Bound 40,000 s; regrade at source; count-window-ticks.py for h and s.
+
+**What differs.** Only the board:
+- board 1: BRD=1, e4040462f flashed with readback, b42c8c644 left after the session;
+- board 2: BRD=2, e4040462f flashed with readback, 14f2ef81a left after the session.
+Each board runs one boot in its own session, armed by the runtime lane. Dry runs against this commit, one per board,
+come before either session is armed.
+
+**Where the tick passes fall, from each board's own 5b command lengths.** The tick loop is phase-locked to boot. 5b's
+ticks: board 1 at 163.5, 283.9 ... 12,092.7, 12,213.2, 12,333.6, 12,454.2, 12,574.7 s; board 2 at 163.4, 283.9 ...
+12,092.0, 12,212.5, 12,333.0, 12,453.5, 12,574.0 s.
+- **Heads makerand** opens at ~60.6 s and runs 251.7 s (board 1) or 252.2 s (board 2), so the window ends at ~312.3 or
+  ~312.7. It holds 163.4 and 283.9, so **h = 2** on both boards.
+- **Stock makerand** opens after:
+  - heads makerand;
+  - a 5.5 s gap;
+  - heads test.pl, 11,736.3 s (board 1) or 11,745.7 s (board 2), plus 0-4 s for running first (Amendment 4);
+  - a stage gap of 190.0-190.2 s.
+  - Board 1: opens 12,244-12,248, runs 244.8 s, closes 12,489-12,493. Holds 12,333.6 and 12,454.2, so **s = 2**.
+    12,213.2 is 31 s before it opens; 12,574.7 is 81 s after it closes.
+  - Board 2: opens 12,254-12,258, runs 245.2 s, closes 12,499-12,503. Holds 12,333.0 and 12,453.5, so **s = 2**.
+    12,212.5 is 41 s before it opens; 12,574.0 is 71 s after it closes.
+- So **h − s = 0** on both boards.
+
+**Predictions, for each boot separately.**
+- **P1d, makerand program instructions:** +3.932 + 0.022 × (h − s), ± 0.01, with h and s read from this capture.
+  - At the expected 2/2 this is **+3.932 ± 0.01**, as board 1's 5b boot read (+3.933).
+  - Other counts are reported as read, under the same formula.
+- **P2d, test.pl program instructions:** within 0.2 points of +2.617 %, the mean of the four READ ft22 boots.
+
+**Position (replaces Amendment 6's P3c reading rule once any boot here is READ).**
+- **Per-board Delta_t:**
+  - definition: the board's stock-first ft22 reading minus its ft22B reading, for stage run time and for stage cycles
+    outside the kernel;
+  - the stock-first reading is board 3's mean of two (+4.577 / +4.637), board 1's 5b boot (+4.589 / +4.633) and board
+    2's 5b boot (+4.643 / +4.696);
+  - each is reported on its own.
+- **Pooled Delta_t:** the mean of the per-board Delta_t over the boards whose ft22B boot is READ.
+  - **No position effect:** |pooled Delta_t| ≤ 0.15 points on cycles, Amendment 4's threshold.
+  - **Heads second reads high or low:** pooled Delta_t > 0.15 or < −0.15. Reported as such.
+  - **Board-dependent:** per-board Delta_t of opposite sign, each beyond 0.15. Reported as board-dependent, with no
+    pooled verdict.
+- **Resolution:** a single boot against a single boot on one board resolves about 0.1-0.15 points. Board 3's two
+  stock-first boots differ by 0.086 on cycles. The pooled value over three boards resolves about 0.1. Smaller effects are
+  not excluded.
+- **Expectation, not a gate:** no position effect. Amendment 4 measured −0.064 on kcf run time. On makerand alone the
+  arm that runs second was ~0.1 % faster in all four kff boots, so makerand's run-time change in ft22B should read ~0.2
+  points above the same board's stock-first boot.
+
+**The cell.**
+- **Order-free estimate:** the mean over boards of each board's (stock-first reading + ft22B reading) / 2, taken over the
+  boards whose ft22B is READ. Reported in every case.
+- **If |pooled Delta_t| ≤ 0.15 on cycles:** 5b's cell (+4.651 %, or 5b's rule recomputed if more stock-first boots are
+  READ) stands. The ft22B mean and the order-free estimate are reported beside it.
+- **If |pooled Delta_t| > 0.15:** the order-free estimate is the cell, with pooled Delta_t / 2 as the share of position.
+- The same rule applies to run time. The span rule of 5b (0.3 / 0.5) applies to the ft22B boots among themselves.
+- **If no ft22B boot is READ:** 5b's cell stands with the position caveat as before.
+
+**What this cannot settle.**
+- **N per board:** one heads-first boot and one or two stock-first boots per board.
+- **Layout:** as in Amendment 5.
+- **Within-board time drift:** the stock-first and heads-first boots on boards 1 and 2 are about 9-18 h apart.
