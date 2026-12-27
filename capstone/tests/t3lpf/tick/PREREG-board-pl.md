@@ -751,3 +751,64 @@ own command lengths and gaps (makerand to test.pl 5.2-5.6 s, stage to stage 190.
 - **Board:** ft22B runs on board 3 only. Its comparison with board 3's stock-first mean is within one board.
 - **N = 1** for heads first.
 - **Layout:** as in Amendment 5.
+
+## Amendment 6a: TK-SC-LPF-ft22B's row, its twin and the orchestrator (2026-12-27, after the twin was read, before any boot; the time is this commit's, in git log)
+
+**The image check passed before the twin** (Amendment 6's stop rule).
+- The Images are the same size, 21,662,208 bytes, and the vmlinux sections are the same size: text 3,383,666,
+  data 10,235,420, bss 347,714.
+- System.map differs in one line only: `__irf_end` moves by one byte, 0x…80e65a0b to 0x…80e65a0c, at the end of the
+  embedded initramfs. `_stext`, `_etext` and `__init_begin` are equal.
+- The differing byte runs of the Image are:
+  - the embedded compressed initramfs (0x8c50b0-0xe65a10);
+  - the two copies of the version banner (#218 to #219, 21 bytes each);
+  - the GNU build-id (20 bytes).
+- `diff -rq` of ovlt-ft22B against ovlt-ft22 shows one file, `stages.order` (B5TL1P, B5TL1, ZZ-TICK-dump).
+- Payload hashes: `ft22/SHA256SUMS-TK-SC-LPF-ft22B.txt`. fw_payload.bin is 23,759,368 bytes, fast-path-refs=2.
+
+**The twin, `tktwin/ft22B-on`** (`ft22/tick-twin-ft22B-on.sh`, 2026-12-27 14:19-15:26 +08, under the QEMU lock). It is
+tick-twin-ft22-on.sh with K and O pointed at ft22B and nothing else changed. Its result lines are in
+`ft22/twin-ft22B-on-result-lines.txt`, graded with the pinned graders:
+- C=ok, both perl stages MISS on specdiff 1/2, ZZ-TICK-dump MISS, FT-READ-GATE PASS on both (PSEL native =
+  protected = 138, makerand.out `539d02dc`, test.out `d9e88cdc`);
+- the tick table was frozen at n = 2,399,250 with lost = 0, and the sha256 decoded from the console matches;
+- ft-tick-read.py exits 0, all four commands pass Tier 1 part 2, and **all 9 PAIR lines say `first in boot: heads`**.
+
+The twin prediction held. The twin's changes, set against ft22's twin (stock first), are QEMU readings, not
+measurements:
+
+| reading | ft22 twin (stock first) | ft22B twin (heads first) |
+|---|---|---|
+| makerand program instructions | +3.932 % | +3.932 % |
+| test.pl program instructions | +2.612 % | +2.617 % |
+| stage cycles outside the kernel | +2.659 % | +2.664 % |
+
+The twin's tick passes are 3 and 3 in makerand. The twin clock is not the board's, so this says nothing about P1c's
+h and s.
+
+**Rows.** The orchestrator's gate needs this row exactly once:
+
+| image | fw_payload.bin sha256 | twin boot.log sha16 |
+|---|---|---|
+| TK-SC-LPF-ft22B | 9e8be9328a9732d754f72ce8b2697771fac0a9be2714e37ff6f8807303ffd484 | 2acbfc3ac562f827 |
+
+ft-tick-read.py's row is Amendment 5's and is not repeated. `orch-ft22b.sh` is `59f874f85088c179` (sanitized copy
+`ft22/orch-ft22b.sh`). It differs from orch-ft22.sh (4300174cb001cbd0) only as Amendment 6 lists. Its dry runs
+come after this commit and are kept in `ft22/dry-runs-ft22.txt`.
+
+**Correction of three headings.** The "written" times in the headings of Amendments 5a, 5b and 6 were set by hand and
+are not the commit times:
+
+| amendment | heading says | commit | committed |
+|---|---|---|---|
+| 5a | 05:10-05:30 +08 | 9a04b97b92a5 | 05:09:42 +08 |
+| 5b | 07:00-07:30 +08 | de734be65666 | 06:56:43 +08 |
+| 6 | 14:40-15:10 +08 | 31412641cd87 | 14:18:09 +08 |
+
+The order the headings claim still holds:
+- 5a and 5b were committed before their boots' gates;
+- 6 was committed and pushed (push 14:18:17 +08) before the build began: ovlt-ft22B's stages.order was written
+  at 14:18:36 and the kernel banner reads 14:18:57.
+
+The headings are left as pushed; this table is the correction. From here on, a heading's time is the commit time,
+read from `git log`, not written in the heading.
