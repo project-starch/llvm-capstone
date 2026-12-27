@@ -913,3 +913,53 @@ READ, both boots: every criterion of the READ list holds (payload row and (c) DT
 # The dumps and the bound: n = 2,382,908 (board 1) and 2,384,213 (board 2), lost 0. The last kernel line is at 31,853 s
 #   and 31,868 s, inside the 40,000 s bound. The longest gap between tick lines is 121.2 s on both. Both sessions ended on
 #   their fallbacks: board 1 b42c8c644 at 16:00:10 +08, board 2 14f2ef81a at 16:01:08 +08.
+
+## perl full test, heads first (TK-SC-LPF-ft22B), Amendment 6b (3d7fe714d4cc): boards 1 and 2, one boot each, 2026-12-27/28, regraded at source
+Board 3's ft22B boot was NO READING (console byte loss, Amendment 6c 59c42e307d45, ft22/lost-boot-b3-ft22B-lines.txt);
+its rerun under 6c is running. This block has no pooled verdict: 6b pools over every board whose ft22B boot is READ.
+### board 1: capture uart.txt sha16 2a3bb6ec9576bb38, 42,074,501 chars
+PAIR makerand run time: stock 243.38 heads 251.99 change +3.538 % (first in boot: heads)
+PAIR makerand cycles outside the kernel: stock 5,910,078,559.00 heads 6,115,938,420.00 change +3.483 % (first in boot: heads)
+PAIR makerand program instructions: stock 2,853,208,749.00 heads 2,965,427,927.00 change +3.933 % (first in boot: heads)
+PAIR test.pl run time: stock 11,197.91 heads 11,758.35 change +5.005 % (first in boot: heads)
+PAIR test.pl cycles outside the kernel: stock 252,673,637,083.00 heads 265,075,746,761.00 change +4.908 % (first in boot: heads)
+PAIR test.pl program instructions: stock 82,079,753,016.00 heads 84,229,778,719.00 change +2.619 % (first in boot: heads)
+PAIR stage run time: stock 11,441.29 heads 12,010.34 change +4.974 % (first in boot: heads)
+PAIR stage cycles outside the kernel: stock 258,583,715,642.00 heads 271,191,685,181.00 change +4.876 % (first in boot: heads)
+PAIR stage program instructions: stock 84,932,961,765.00 heads 87,195,206,646.00 change +2.664 % (first in boot: heads)
+GRADE OK
+count-window-ticks.py: heads makerand 2 [163.4, 283.9], stock makerand 2 [12332.0, 12452.4]; test.pl 97 / 93
+dump-lines.py: CLEAN: no damaged line; table n=2382917 cap=4194304 lost=0
+### board 2: capture uart.txt sha16 aa381a68a5e0a23e, 42,077,117 chars
+PAIR makerand run time: stock 243.33 heads 251.80 change +3.481 % (first in boot: heads)
+PAIR makerand cycles outside the kernel: stock 5,908,145,108.00 heads 6,111,610,729.00 change +3.444 % (first in boot: heads)
+PAIR makerand program instructions: stock 2,853,208,800.00 heads 2,965,426,789.00 change +3.933 % (first in boot: heads)
+PAIR test.pl run time: stock 11,211.10 heads 11,760.25 change +4.898 % (first in boot: heads)
+PAIR test.pl cycles outside the kernel: stock 252,948,684,289.00 heads 265,095,721,763.00 change +4.802 % (first in boot: heads)
+PAIR test.pl program instructions: stock 82,080,526,507.00 heads 84,232,579,988.00 change +2.622 % (first in boot: heads)
+PAIR stage run time: stock 11,454.43 heads 12,012.05 change +4.868 % (first in boot: heads)
+PAIR stage cycles outside the kernel: stock 258,856,829,397.00 heads 271,207,332,492.00 change +4.771 % (first in boot: heads)
+PAIR stage program instructions: stock 84,933,735,307.00 heads 87,198,006,777.00 change +2.666 % (first in boot: heads)
+GRADE OK
+count-window-ticks.py: heads makerand 2 [163.4, 283.9], stock makerand 2 [12332.4, 12452.8]; test.pl 97 / 93
+dump-lines.py: CLEAN: no damaged line; table n=2384362 cap=4194304 lost=0
+READ, both boots: every criterion of the READ list holds (gates PASS at 3d7fe714d4cc, sstc line, readback e4040462f by
+  name, C=ok, both perl stages MISS, FT-READ-GATE PASS on both, ft-tick-read.py exit 0 with Tier 1 ok on all four
+  commands, 9 of 9 PAIR lines "first in boot: heads"). Session and regrade are byte-equal (gates and reader).
+# P1d, makerand program instructions, +3.932 + 0.022 x (h - s) +- 0.01: h = s = 2 on both boards, so +3.932 +- 0.01;
+#   board 1 +3.933 %, board 2 +3.933 % (held).
+# P2d, test.pl program instructions within 0.2 points of +2.617 %: board 1 +2.619 %, board 2 +2.622 % (held).
+# Per-board Delta_t (6b): the board's stock-first ft22 reading minus its ft22B reading, stage cycles / stage run time:
+#   - board 1: +4.633 - +4.876 = -0.243 / +4.589 - +4.974 = -0.385;
+#   - board 2: +4.696 - +4.771 = -0.075 / +4.643 - +4.868 = -0.225.
+#   Same sign on both boards; board 1 is beyond 0.15 on both measures, board 2 on run time only.
+#   The mean over these two boards is -0.159 / -0.305. That is a number, not 6b's verdict: 6b pools over every board whose
+#   ft22B boot is READ, and board 3's rerun (6c) has not ended.
+# Per arm, the stage in each position (stock-first boot from 5b, ft22B boot here), run time in s:
+#   - board 1: heads 11,988.06 second, 12,010.34 first; stock 11,462.12 first, 11,441.29 second;
+#   - board 2: heads 11,997.84 second, 12,012.05 first; stock 11,465.46 first, 11,454.43 second.
+#   Each arm ran faster in second position on both boards (11.0-22.3 s). These are different boots, so boot-to-boot
+#   variation is in each difference; one boot per order per board cannot separate it.
+# Expectation in Amendments 6 and 6b (not a gate): makerand's run-time change ~0.2 points above the same board's
+#   stock-first boot. It read +0.686 (board 1, +3.538 against +2.852) and +0.634 (board 2, +3.481 against +2.847).
+# The sessions ended on their fallbacks: board 1 b42c8c644, board 2 14f2ef81a (DONE rc 0, 2026-12-28 01:05 and 01:06 +08).
