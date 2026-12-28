@@ -8851,6 +8851,9 @@ train inputs. Times are each stage's `runN:` lines summed, as on test (x264: run
 
 ## Table 3's cycles column on Optimized: cycles outside the kernel, protected against stock nested allocator; PostgreSQL +9.54 %, SQLite +4.67 %, mruby +3.50 %, CPython +3.10 %, PHP +2.60 %, memcached +0.07 %, FFmpeg -0.10 %; perl on makerand only, +3.29 % (its run time disagrees across harnesses) (vc4k e4040462f, tick-log kernel under Sstc, boards 1-3, 2026-12-18/19)
 
+**Superseded in part (2026-12-28):** the N = 2 cells, SQLite's and mruby's five-boot cells and perl's cycles cell on
+the full test are in the next section. The N = 1 readings below stay on record.
+
 The nested lane's kit (nested-workloads): PREREG add5fb15726e and the perl (makerand) PREREG 8cb7ad2d655f with its
 Amendments 1 b5e34d2347b7 and 2 9663d16d4ff0, each pushed before its boots; results 2cd4af5b60b6 (seven rows) and
 f0e4e283e54a (perl). Images: the t3lpf rows of the
@@ -8912,6 +8915,100 @@ regraded at source by the nested lane (t3tick-grade.py c8244977) and read at sou
     of about 11,390 s per stage, so this bounds nothing about test.pl; the full test's own caveat (stage order not
     counterbalanced, heads second) stands.
 - **Does not establish:** a perl cycles cell on the full test; why PostgreSQL's cycles rise more than its run time.
+
+## Table 3's cycles column on Optimized at N = 2 (SQLite and mruby N = 5), and perl's cycles cell on the full test: +4.68 % cycles outside the kernel, no stage-order effect on cycles (nested lane, boards 1-3, 2026-12-24/28)
+
+The nested lane's kit (nested-workloads):
+- **Pre-registrations, each pushed before its boots.** `PREREG-board.md` Amendments 1 (248736acc715, a second tick boot
+  per row) and 1b (cc337d7f95bf, three more t3sm boots). `PREREG-board-pl.md` Amendments 4 to 6e (the perl full test).
+  6e is post hoc for one boot, below.
+- **Results:** `tests/t3lpf/tick/results-board.txt` at f7fa6b333fb2.
+- **Regrading:** every capture regraded at source by the nested lane with the pinned graders. The runtime lane armed the
+  sessions and read each capture at source too.
+- **Images:** as in the section above. The perl full test runs on its own tick kernel, below.
+
+**The seven rows and perl (makerand) at N = 2.** Each cell is the mean of the two tick boots' pair changes. N = 1 ran
+on boards 1-3 on 2026-12-18/19. N = 2 ran on 2026-12-26: board 3 for t3mc, t3sm, t3pg, t3ff and t3pl; boards 1 and 2
+for the PHP and CPython halves.
+
+| application | cycles outside the kernel N = 1 | N = 2 | cell | run time, run-time rule on the mean |
+|---|---:|---:|---:|---|
+| PostgreSQL (pgbench-derived) | +9.538 % | +9.539 % | **+9.539 %** | +7.684 %, the tick boot (gap 0.052) |
+| SQLite (speedtest1) | +4.665 % | +4.108 % | **+4.376 %** (5 boots, span 0.557) | plain boots (five-boot gap 0.191) |
+| mruby (ao_render) | +3.498 % | +3.454 % | **+3.477 %** (5 boots, span 0.044) | plain boots (five-boot gap 0.187) |
+| CPython (pyperformance, 7) | +3.096 % | +3.059 % | **+3.078 %** | plain boots (gap 0.437) |
+| PHP (a tenth of bench.php) | +2.599 % | +2.720 % | **+2.660 %** | +2.009 %, the tick boot (gap 0.116) |
+| memcached (mc-crusher, 128 MiB) | +0.074 % | +0.070 % | **+0.072 %** | plain boots (gap 0.148) |
+| FFmpeg (300-frame decode) | -0.098 % | -0.093 % | **-0.096 %** | -0.220 %, the tick boot (gap 0.010) |
+| perl (makerand) | +3.286 % | +3.368 % | **+3.327 %** | (the row's run time is the full test) |
+
+- **Reproduced within 0.25 points (pre-registered).** Seven of eight rows reproduce, in both cycles and run time.
+  Program instructions repeat within 0.02 points in every row.
+- **SQLite did not reproduce** (-0.557 points in cycles, -0.402 in run time). This is a failed prediction of
+  Amendment 1.
+  - Amendment 1b's three more boots on board 3 read +4.531, +4.303 and +4.273 %.
+  - Board 3's four boots span 0.423 points (band 0.25 to 0.5, reported as such). Board 1's single boot, +4.665 %, is
+    0.134 above board 3's highest.
+  - One board 1 boot cannot tell a board difference from an outlier boot.
+  - The cell is the mean of all five READ boots.
+- **PostgreSQL's gap between cycles and run time reproduces.** Cycles +9.539 % against run time +7.684 %, a gap of
+  1.854 points, equal to N = 1's within 0.001. Why its cycles rise more than its run time is still not shown. A further
+  repeat cannot show it.
+- **Twin cells.** memcached and FFmpeg stay below the T1 key's ~0.15 % and are indistinguishable from zero.
+- **The N = 1 readings and their run-time verdicts stay on record** in the section above. SQLite's verdict moved from the
+  tick boot (N = 1) to the plain boots (N = 2 and N = 5).
+
+**perl on the full test: the cycles cell.** The makerand cell above is one ~248 s command. The row's run time is the
+SPEC full test, about 11,400 s per stage. The full test needs a 2^22-record tick log, so the tick kernel is
+**tickc22p**: tickc with TICKLOG_CAP 2^22 and the pselect loader patch that the full test's read gate needs. It is a
+fourth binary layout beside kcf, fpga-final and tickc.
+- **Images.** TK-SC-LPF-ft22 runs the stock stage first. TK-SC-LPF-ft22B is the same image with the heads stage first.
+  Both are on e4040462f with the Sstc DTB daf7b7ff.
+- **The tick log is read on its own console dump,** about 40.7 M characters per boot.
+- **Twelve READ boots, two per stage order on each board:**
+  - board 3: stock-first, stock-first, heads-first, heads-first (AABB in time);
+  - boards 1 and 2: stock-first, heads-first, heads-first, stock-first (ABBA).
+- **Stage order (6b and 6d).** Delta_t is the stock-first mean minus the heads-first mean, per board, pooled over the
+  three boards.
+
+| quantity, whole stage | stock-first, 6 boots | heads-first, 6 boots | pooled Delta_t | 6d verdict | cell |
+|---|---:|---:|---:|---|---:|
+| cycles outside the kernel | +4.679 % (span 0.166) | +4.738 % (span 0.229) | -0.060 | no position effect (\|Delta_t\| <= 0.15) | **+4.679 %** |
+| run time | +4.621 % (span 0.177) | +4.826 % (span 0.237) | -0.205 | heads second reads low, within boot-to-boot variation | **+4.723 %** (order-free) |
+
+- **Per-board Delta_t** (cycles / run time): -0.089 / -0.222, -0.036 / -0.193 and -0.054 / -0.200, all of one sign.
+  The largest difference between two boots of one board and order is 0.181 / 0.206.
+- **The run-time verdict** lies 0.055 beyond the 0.15 threshold, less than that largest difference. So per 6d it is within
+  boot-to-boot variation. The run-time cell is the order-free estimate, with -0.102 as position's share.
+- **The cycles cell** is the mean of the six stock-first boots, by 6d's rule. The order-free estimate is +4.709 %.
+- **On kcf, without the tick log,** Amendment 4 measured the same question with SPEC's own run.sh, two boots per order
+  (CF-SC-LPF-kffA/-kffB, boards 1 and 2):
+  - Delta = -0.064 on stage run time, so no position effect at 0.15. The row's run-time cell +4.69 % stands on kcf.
+  - Its four boots spanned 0.196 points, so a position effect below ~0.15-0.2 points is not excluded there either.
+- **Instructions.** makerand program instructions read +3.933 % in every boot with equal /init tick passes per window.
+  test.pl reads +2.612 to +2.622 %. The three boots whose makerand windows held one more pass in the heads arm (5, 5a
+  and board 2's 5b) read +3.955 %. Amendment 5's P1 band (+3.93 ± 0.02) missed by 0.005 on the first boot for this
+  reason. Later bands condition on the pass count.
+- **Two boots were NO READING by the session's registered rule, and both stay on record.**
+  - **Board 3's first heads-first boot.** The console lost 76 characters of the tick dump (CRC fail). Amendment 6c
+    registered one rerun for such a loss, and the rerun was READ. That is one loss in the 13 tick dumps of ~41 M characters
+    read in this campaign.
+  - **Board 1's second heads-first boot.** The kernel's one-per-boot `random: crng init done` printk split a SPEC-FILE
+    header, so the heads stage's read gate failed. The printk lands in the file dump between the stages in every boot
+    (11,693-11,708 s on ft22, 12,227-12,246 s on ft22B). It split a line in 5 of the 13 captures: three base64 lines,
+    which the grader rejoins; one dmesg replay line, which nothing reads; and this header, the only split that cost a
+    reading. Amendment 6e, post hoc for this boot, takes the train campaign's rule
+    (`strip-crng.py`, runtime/b5b2-linux 9acc68fcfd15, byte-identical copy). It removes exactly that kernel line before
+    the unchanged graders.
+  - 6e's control: on the other READ captures the readings are equal raw and stripped, and board 3's console loss stays
+    NO READING. Without the post-hoc boot, the pooled Delta_t reads -0.090 / -0.239, with the same verdicts.
+- **Against the row's run time.** The full-test run-time change is +4.62 % (stock-first) and +4.83 % (heads-first) on
+  tickc22p, against +4.69 % on kcf. Every perl run-time figure carries the layout caveat in the section above.
+- **Does not establish:**
+  - N > 2 per order per board. Board 3's order in time is AABB, so drift does not cancel there.
+  - Which kernel layout is representative.
+  - Why PostgreSQL's cycles rise more than its run time.
+  - Whether SQLite's board 1 reading is a board difference or an outlier.
 
 ## SPEC train on Optimized (Dec 11), N = 3: geomean Full 1.1131, +Spatial 1.1113, temporal +0.16 %; every stage at or below 1.30; every N = 1 ratio repeats within 0.0011 (runtime lane, boards 1-3, 2026-12-19/23)
 
