@@ -1011,3 +1011,59 @@ where 6 expected ~0.2. The extra boots test whether that holds once each order h
 - **N = 2 per order per board,** at best, and board 3's order in time is AABB.
 - **Layout:** tickc22p, as in Amendment 5.
 - **The rate of console loss:** each further boot is another ~40.7 M-character dump.
+
+## Amendment 6e: the kernel's crng printk removed before the unchanged graders (2026-12-28, POST HOC: after board 1's 6d ft22B boot ended NO READING for this cause and after board 2's 6d ft22B boot was read; before board 3's 6d ft22B and the two 6d ft22 boots are read; the time is this commit's, in git log)
+
+**What happened on board 1.** b1-FT22dB-20261228 ran to its end (RUN END rc 0, readback e4040462f). Its session took
+the registered NO READING branch: FT-READ-GATE FAIL on the heads stage, PASS on the stock stage. The cause is in the
+capture (uart.txt sha16 a0da1c0efac9c498, 42,081,961 chars, equal to uart.partial.txt), at line 1380:
+`@@SPEC-FILE capstone-lifetimes t[12235.930545] random: crng init done` followed by a line `est.out`. The kernel's
+one-per-boot `random: crng init done` printk landed inside the SPEC-FILE header of the heads stage's test.out. The
+grader removed the interleaved kernel text and was left with `est.out` as a foreign line, so it called the in-band block
+unreadable, and results-ft.py found no test.out. The tick dump is CLEAN under dump-lines.py.
+
+**This is not 6c's case.** 6c's transport NO READING needs FT-READ-GATE PASS on both stages and a damaged dump. Here
+the dump is clean and one gate fails. 6d's text gives boards 1 and 2 no rule for any other NO READING.
+
+**Prior art.** The train campaign on Optimized met the same printk splitting a SPEC-FILE header in both Plain x264 boots
+(`docs/ref/fpga-silicon-measurements-for-paper.md` on dev, "Plain x264, Amendment 6 (post hoc)"). Its rule,
+`strip-crng.py` (runtime/b5b2-linux 9acc68fcfd15), removes exactly that kernel line from a capture, byte-exact, before
+the unchanged grader. In this campaign the printk lands at 12,227-12,245 s of uptime in ft22B boots and 11,697-11,708 s
+in ft22 boots, always in the file dump between the two stages; it split a line once in ten boots.
+
+**What was seen before this was written.** The runtime lane ran the pinned ft-tick-read.py on board 1's capture as a
+diagnostic and sent its values (stage cycles +4.695, run time +4.768). This lane saw them. So this rule is post hoc for
+board 1's boot, and says so; it is written before the three boots still running are read.
+
+**The rule.**
+- `ft22/strip-crng.py` (sha16 70ed2770c0e292b6, a copy of the runtime lane's file) runs once on a raw capture. It
+  removes every match of `[<uptime>] random: crng init done` with its line end, and exits 1 if there is more than one
+  match. Every pinned tool then runs unchanged on the stripped file: grade-spec-chain-v2.py, results-ft.py,
+  ft-read-gate.py, ft-tick-read.py, count-window-ticks.py, dump-lines.py.
+- **Scope:** every TK-SC-LPF-ft22 and -ft22B capture of Amendments 5 to 6d, read at regrade. The orchestrators are not
+  changed. A session's own verdict stays on record as the session's; the 6e regrade is the reading.
+- **The READ list is unchanged** and is applied to the stripped capture. A boot READ after the strip is marked
+  "read after strip-crng" wherever it is quoted. Both captures' sha256 go into RAN-SHA256.txt.
+- 6c's transport rule is unchanged, and a transport NO READING is judged on the stripped capture.
+
+**The control, run after this commit is pushed (`ft22/strip-control-6e.sh`, driven by `ft22/run-strip-controls-6e.sh`).** For each capture, every tool runs on the
+raw and on the stripped file, and the readings are compared. The readings are the SPECCHAIN line, the results-ft.py
+output apart from its capture hash, both gate verdicts, the table line, the PAIR lines, GRADE and Tier, the tick counts
+and dump-lines' verdict. The grader's count of interleaved lines removed may drop by one; that is expected and is not a
+reading.
+- **On each of the eight READ captures** (5, 5a, 5b ×2, 6b ×2, board 3's 6c rerun, board 2's 6d ft22B), the strip
+  removes exactly one line and the readings are equal.
+- **Positive control:** on board 1's 6d ft22B the strip removes one line, and the stripped capture meets the whole READ
+  list (both gates PASS, ft-tick-read.py exit 0, 9 of 9 PAIR lines heads-first, dump-lines CLEAN).
+- **Negative control:** board 3's first ft22B (transport loss, 6c) stays NO READING after the strip.
+- **If any of these fails,** this amendment is void: board 1's 6d ft22B stays NO READING, and a rerun needs an amendment
+  of its own.
+
+**If the control holds,** board 1's 6d ft22B enters 6d as a heads-first READ boot, read after strip-crng, and 6d's
+position and cell rules apply unchanged. Its session's NO READING stays on record beside it.
+
+**What this cannot settle.**
+- **Post hoc for board 1.** The rule was chosen after its values were seen. Its basis is the mechanism, the precedent
+  and the control, not the values. The 6d report gives the pooled verdict with and without board 1's 6d ft22B.
+- **Other splices.** The rule covers this one printk. Any other kernel line inside a SPEC-FILE block is still a NO
+  READING.

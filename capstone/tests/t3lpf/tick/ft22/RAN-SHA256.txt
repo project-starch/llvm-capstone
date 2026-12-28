@@ -32,3 +32,5 @@ a5d7e8a0cc95ab7c482b96b739e9b58f21595aed99d0e5c09d34c9092eb510db  <hdd>/capstone
 aa381a68a5e0a23e64ab01d0d31eb0c37a17d9c8c8a3394535e637fbdc1a561d  <hdd>/capstone/vkc/run/b2-FT22B-20261227-01-TK-SC-LPF-ft22B/uart.txt
 ecd25b577518badd492233974b5f61e60aee94c537adbebf00a1a7abcd3aa2ed  <hdd>/capstone/nested/t3lpf/ft22read/dry/run-dry-6d.sh (sanitized copy: dry-run-ft22-6d.sh)
 faff52b6b6fabbc51067f1425f32ccf28314c9bd1df743dbdc685a62e9ccf579  <hdd>/capstone/vkc/run/b3-FT22Br-20261228-01-TK-SC-LPF-ft22B/uart.txt
+e6b2de27f50a05960253cfb1df403d6e3dc74a471da1fd25caebf741b05c0010  <hdd>/capstone/nested/t3lpf/ft22read/strip-control.sh (sanitized copy: strip-control-6e.sh)
+e0dfa5c3713b3680bb57d6d3d637eff8bcc9883f8eca6922dc9c6bc74434476c  <hdd>/capstone/nested/t3lpf/ft22read/run-strip-controls.sh (sanitized copy: run-strip-controls-6e.sh)
