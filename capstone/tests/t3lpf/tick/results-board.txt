@@ -963,3 +963,47 @@ READ, both boots: every criterion of the READ list holds (gates PASS at 3d7fe714
 # Expectation in Amendments 6 and 6b (not a gate): makerand's run-time change ~0.2 points above the same board's
 #   stock-first boot. It read +0.686 (board 1, +3.538 against +2.852) and +0.634 (board 2, +3.481 against +2.847).
 # The sessions ended on their fallbacks: board 1 b42c8c644, board 2 14f2ef81a (DONE rc 0, 2026-12-28 01:05 and 01:06 +08).
+
+## perl full test, heads first (TK-SC-LPF-ft22B), Amendment 6c rerun (59c42e307d45) on board 3, and Amendment 6b's pooled verdict over boards 1-3, regraded at source
+Board 3's first ft22B boot was NO READING (console byte loss); this is its one rerun under 6c, session gate commit
+59c42e307d45, ended DONE rc 0 on 8db8f9cda 2026-12-28 09:45 +08.
+### board 3 rerun: capture uart.txt sha16 faff52b6b6fabbc5, 42,050,625 chars
+PAIR makerand run time: stock 243.49 heads 251.76 change +3.396 % (first in boot: heads)
+PAIR makerand cycles outside the kernel: stock 5,911,690,386.00 heads 6,109,646,798.00 change +3.349 % (first in boot: heads)
+PAIR makerand program instructions: stock 2,853,206,550.00 heads 2,965,428,296.00 change +3.933 % (first in boot: heads)
+PAIR test.pl run time: stock 11,210.64 heads 11,744.99 change +4.766 % (first in boot: heads)
+PAIR test.pl cycles outside the kernel: stock 252,918,756,544.00 heads 264,747,744,220.00 change +4.677 % (first in boot: heads)
+PAIR test.pl program instructions: stock 82,080,835,266.00 heads 84,230,253,401.00 change +2.619 % (first in boot: heads)
+PAIR stage run time: stock 11,454.13 heads 11,996.75 change +4.737 % (first in boot: heads)
+PAIR stage cycles outside the kernel: stock 258,830,446,930.00 heads 270,857,391,018.00 change +4.647 % (first in boot: heads)
+PAIR stage program instructions: stock 84,934,041,816.00 heads 87,195,681,697.00 change +2.663 % (first in boot: heads)
+GRADE OK
+count-window-ticks.py: heads makerand 2 [163.4, 283.9], stock makerand 2 [12332.8, 12453.2]; test.pl 97 / 93
+dump-lines.py: CLEAN: no damaged line (535,654 base64 lines, all 76 chars but the last at 44); table n=2382900 cap=4194304 lost=0
+READ: every criterion of the READ list holds (sstc line, readback e4040462f by name, C=ok, both perl stages MISS,
+  FT-READ-GATE PASS on both, ft-tick-read.py exit 0 with Tier 1 ok on all four commands, 9 of 9 PAIR lines
+  "first in boot: heads"). Session and regrade are byte-equal (gates and reader).
+# P1c, makerand program instructions, +3.932 + 0.022 x (h - s) +- 0.01: h = s = 2, so +3.932 +- 0.01; read +3.933 % (held).
+# P2c, test.pl program instructions within 0.2 points of +2.615 %: read +2.619 % (held).
+# Board 3's Delta_t (6b; stock-first reading = board 3's mean of two, +4.637 cycles / +4.577 run time):
+#   +4.637 - +4.647 = -0.010 on stage cycles, +4.577 - +4.737 = -0.160 on stage run time.
+# Per arm, board 3's stage in each position, run time in s (5 and 5a stock-first, this rerun heads-first):
+#   heads 12,000.68 and 11,989.91 second, 11,996.75 first; stock 11,470.51 and 11,470.12 first, 11,454.13 second.
+#   Stock ran faster second (by 16 s); heads did not (first lies between the two second-position readings).
+# Expectation (not a gate): makerand's run-time change ~0.2 points above the board's stock-first boots. It read +0.393
+#   (+3.396 against the mean +3.003 of +3.095 and +2.911).
+### Amendment 6b's verdict, every board's ft22B boot READ (board 1, board 2 6b; board 3 6c rerun)
+# Per-board Delta_t, stage cycles / stage run time: board 1 -0.243 / -0.385, board 2 -0.075 / -0.225, board 3 -0.010 / -0.160.
+#   All six of one sign; none of opposite sign beyond 0.15, so the board-dependent case does not apply.
+# Pooled Delta_t: cycles -0.109, run time -0.257.
+#   - Cycles: |-0.109| <= 0.15, NO POSITION EFFECT under 6b's rule. It is near the ~0.1 resolution 6b states.
+#   - Run time: -0.257 < -0.15, HEADS SECOND READS LOW under 6b's rule (the ft22B boots read the higher run-time change).
+# Span of the ft22B boots among themselves: cycles 4.876 / 4.771 / 4.647, span 0.229 (rule 0.3, holds); run time
+#   4.974 / 4.868 / 4.737, span 0.237 (rule 0.5, holds).
+# The cell under 6b:
+#   - Cycles: 5b's cell +4.651 % stands (mean of the four READ stock-first boots). Beside it: ft22B mean +4.765 %,
+#     order-free estimate +4.710 % (per board 4.755 / 4.734 / 4.642).
+#   - Run time: the order-free estimate is the cell, +4.731 % (per board 4.782 / 4.756 / 4.657), with pooled Delta_t / 2
+#     = -0.128 as the share of position. 5b's run-time cell was +4.596 %; the ft22B mean is +4.860 %.
+# This verdict is on one heads-first boot per board. Amendment 6d (7147fdbec971) adds a second boot in each order on
+#   boards 1 and 2 and a second ft22B on board 3; 6d's verdict replaces this one for the cell.
