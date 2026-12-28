@@ -1125,3 +1125,14 @@ READ, all three: every criterion of the READ list holds (gates PASS at 7147fdbec
 #     = -0.102 as the share of position. Stock-first mean +4.621 % (span 0.177), heads-first mean +4.826 % (span 0.237).
 #   - 6b's verdict on its boots (cycles -0.109, run time -0.257) agrees in both directions.
 # What this cannot settle: N = 2 per order per board; board 3's order in time is AABB; layout is tickc22p's.
+
+## Correction to Amendment 6e's background (4339ec41ba56): the crng printk split a line in 5 of 13 captures, not once in ten
+6e's text says the crng printk "split a line once in ten boots". That was a peer lane's count, relayed without being
+checked; it described lost readings, not split lines. Read on all 13 TK-SC-LPF-ft22/-ft22B board captures (one match
+each; whether text precedes it on its line):
+- on its own line in 8: b3 FT22 (11,707.4 s), b3 FT22B (12,242.6), b1 FT22B (12,243.4), b2 FT22B (12,245.6), b3 FT22Br
+  (12,230.7), b2 FT22dB (12,227.8), b3 FT22dB (12,229.0), b2 FT22dS (11,696.5);
+- splitting a line in 5: b3 FT22b (a dmesg replay line, 11,708.2 s; nothing reads it), b1 FT22c, b2 FT22c and b1 FT22dS
+  (base64 lines of the in-band file dump, 11,697.0, 11,700.2 and 11,693.3 s; the grader rejoins them, and those boots
+  READ), b1 FT22dB (the SPEC-FILE header, 12,235.9 s; the only split that cost a reading).
+So one reading lost in 13 captures, and a split line in 5. 6e's rule, control and readings do not depend on the rate.
