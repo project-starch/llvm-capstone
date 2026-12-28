@@ -37,3 +37,6 @@ e0dfa5c3713b3680bb57d6d3d637eff8bcc9883f8eca6922dc9c6bc74434476c  <hdd>/capstone
 a0da1c0efac9c4989830375ed4e2736c5ce92fdf50797424c5e698a85c50dae2  <hdd>/capstone/vkc/run/b1-FT22dB-20261228-01-TK-SC-LPF-ft22B/uart.txt
 0fca7c52e7b4d8c6248053da0fad24c00f566eaf2454706aa404bd7b1b26f3f1  <hdd>/capstone/vkc/run/b2-FT22dB-20261228-01-TK-SC-LPF-ft22B/uart.txt
 209483811def669653d8b1b158c95600662b40b177c5ed360c603fa6c273da31  <hdd>/capstone/nested/t3lpf/ft22read/strip6e/b1-FT22dB-20261228/strip/uart.txt (strip-crng.py of b1-FT22dB-20261228's capture)
+61ffc203950a031269c1546a1fc028a8890911817908046f303083e663956003  <hdd>/capstone/vkc/run/b3-FT22dB-20261228-01-TK-SC-LPF-ft22B/uart.txt
+74fe0475d9d25e688338f2501b9c270b99beef727d7af893c45dda6fda9b93a1  <hdd>/capstone/vkc/run/b1-FT22dS-20261228-01-TK-SC-LPF-ft22/uart.txt
+41f003b655fcd5c5c9fe4365784e879c3e492ccfca4a47b9a47585532d07b792  <hdd>/capstone/vkc/run/b2-FT22dS-20261228-01-TK-SC-LPF-ft22/uart.txt

@@ -1053,3 +1053,75 @@ READ, both boots (board 1 after strip-crng): every criterion of the READ list ho
 #   - board 2: +4.771 / +4.868, +4.706 / +4.792; differences 0.065 / 0.076.
 #   Within 6d's span rule (0.3 / 0.5) on both boards. Both second boots read lower than the first.
 # 6d's position verdict waits for the ft22 boots on boards 1 and 2 and board 3's second ft22B.
+
+## perl full test, Amendment 6d (7147fdbec971): board 3's second ft22B and the ft22 (stock-first) boots on boards 1 and 2, regraded at source; 6d's position verdict and the cell
+Sessions ended 2026-12-28 on their fallbacks: board 3 ft22B DONE rc 0 18:46 +08 (8db8f9cda); boards 1 and 2 ft22 DONE rc 0 at
+19:15 and 19:16 +08 (b42c8c644, 14f2ef81a). Every capture also read after strip-crng (6e): one 39-byte line removed,
+readings equal raw and stripped, TIER1 lines identical, on all three.
+### board 3, ft22B: capture uart.txt sha16 61ffc203950a0312, 42,035,599 chars
+PAIR makerand run time: stock 243.74 heads 251.95 change +3.368 % (first in boot: heads)
+PAIR makerand cycles outside the kernel: stock 5,917,956,775.00 heads 6,115,167,618.00 change +3.332 % (first in boot: heads)
+PAIR makerand program instructions: stock 2,853,209,760.00 heads 2,965,426,367.00 change +3.933 % (first in boot: heads)
+PAIR test.pl run time: stock 11,200.35 heads 11,743.30 change +4.848 % (first in boot: heads)
+PAIR test.pl cycles outside the kernel: stock 252,702,689,403.00 heads 264,751,473,031.00 change +4.768 % (first in boot: heads)
+PAIR test.pl program instructions: stock 82,079,033,211.00 heads 84,228,777,776.00 change +2.619 % (first in boot: heads)
+PAIR stage run time: stock 11,444.09 heads 11,995.25 change +4.816 % (first in boot: heads)
+PAIR stage cycles outside the kernel: stock 258,620,646,178.00 heads 270,866,640,649.00 change +4.735 % (first in boot: heads)
+PAIR stage program instructions: stock 84,932,242,971.00 heads 87,194,204,143.00 change +2.663 % (first in boot: heads)
+GRADE OK
+count-window-ticks.py: heads makerand 2 [163.4, 283.9], stock makerand 2 [12332.6, 12453.0]; test.pl 97 / 93
+dump-lines.py: CLEAN: no damaged line; table n=2381815 cap=4194304 lost=0
+### board 1, ft22 (stock first): capture uart.txt sha16 74fe0475d9d25e68, 42,029,093 chars
+PAIR makerand run time: stock 245.20 heads 251.99 change +2.769 % (first in boot: stock)
+PAIR makerand cycles outside the kernel: stock 5,950,952,119.00 heads 6,117,966,578.00 change +2.807 % (first in boot: stock)
+PAIR makerand program instructions: stock 2,853,211,532.00 heads 2,965,428,355.00 change +3.933 % (first in boot: stock)
+PAIR test.pl run time: stock 11,213.79 heads 11,746.55 change +4.751 % (first in boot: stock)
+PAIR test.pl cycles outside the kernel: stock 252,843,448,409.00 heads 264,994,923,365.00 change +4.806 % (first in boot: stock)
+PAIR test.pl program instructions: stock 82,081,426,878.00 heads 84,227,978,491.00 change +2.615 % (first in boot: stock)
+PAIR stage run time: stock 11,458.99 heads 11,998.54 change +4.709 % (first in boot: stock)
+PAIR stage cycles outside the kernel: stock 258,794,400,528.00 heads 271,112,889,943.00 change +4.760 % (first in boot: stock)
+PAIR stage program instructions: stock 84,934,638,410.00 heads 87,193,406,846.00 change +2.659 % (first in boot: stock)
+GRADE OK
+### board 2, ft22 (stock first): capture uart.txt sha16 41f003b655fcd5c5, 42,058,721 chars
+PAIR makerand run time: stock 244.87 heads 251.99 change +2.908 % (first in boot: stock)
+PAIR makerand cycles outside the kernel: stock 5,943,901,264.00 heads 6,116,876,096.00 change +2.910 % (first in boot: stock)
+PAIR makerand program instructions: stock 2,853,204,339.00 heads 2,965,431,437.00 change +3.933 % (first in boot: stock)
+PAIR test.pl run time: stock 11,215.75 heads 11,739.38 change +4.669 % (first in boot: stock)
+PAIR test.pl cycles outside the kernel: stock 252,829,927,732.00 heads 264,846,002,232.00 change +4.753 % (first in boot: stock)
+PAIR test.pl program instructions: stock 82,082,598,617.00 heads 84,230,264,893.00 change +2.616 % (first in boot: stock)
+PAIR stage run time: stock 11,460.62 heads 11,991.37 change +4.631 % (first in boot: stock)
+PAIR stage cycles outside the kernel: stock 258,773,828,996.00 heads 270,962,878,328.00 change +4.710 % (first in boot: stock)
+PAIR stage program instructions: stock 84,935,802,956.00 heads 87,195,696,330.00 change +2.661 % (first in boot: stock)
+GRADE OK
+count-window-ticks.py, board 1: stock makerand 2 [163.4, 283.9], heads makerand 2 [11730.3, 11850.8]; board 2: stock 2
+  [163.4, 283.9], heads 2 [11731.4, 11851.9]. dump-lines.py CLEAN on both; tables n=2383604 and n=2382938, lost=0.
+READ, all three: every criterion of the READ list holds (gates PASS at 7147fdbec971, sstc line, readback e4040462f by
+  name, C=ok, both perl stages MISS, FT-READ-GATE PASS on both, ft-tick-read.py exit 0 with Tier 1 ok on all four
+  commands, 9 of 9 PAIR lines first in boot as the image runs). Sessions and regrades are byte-equal (gates and reader).
+# P1e, makerand program instructions, +3.932 + 0.022 x (h - s) +- 0.01: h = s = 2 in all three (board 2's ft22 read
+#   h = 2, not 5b's 3), so +3.932 +- 0.01; read +3.933 % in all three (held).
+# P2e, test.pl program instructions within 0.2 points of +2.618 %: board 3 +2.619 %, board 1 +2.615 %, board 2 +2.616 % (held).
+### Amendment 6d's verdict (board 1's 6d ft22B read after strip-crng, 6e)
+# Per board and order, mean of the READ boots, stage cycles / stage run time (two boots behind every mean):
+#   - board 1: stock-first (5b, 6d) +4.697 / +4.649; heads-first (6b, 6d) +4.786 / +4.871;
+#   - board 2: stock-first (5b, 6d) +4.703 / +4.637; heads-first (6b, 6d) +4.739 / +4.830;
+#   - board 3: stock-first (5, 5a) +4.637 / +4.577; heads-first (6c rerun, 6d) +4.691 / +4.777.
+# Per-board Delta_t, cycles / run time: board 1 -0.089 / -0.222, board 2 -0.036 / -0.193, board 3 -0.054 / -0.200.
+#   All six of one sign; the board-dependent case does not apply.
+# Boot-to-boot differences within a board and order, cycles / run time: board 1 stock 0.127 / 0.120, heads 0.181 /
+#   0.206; board 2 stock 0.014 / 0.012, heads 0.065 / 0.076; board 3 stock 0.086 / 0.090, heads 0.088 / 0.079.
+#   Every one is within the span rule (0.3 / 0.5), so every board enters the pooled value.
+# Pooled Delta_t: cycles -0.060, run time -0.205.
+#   - Cycles: |-0.060| <= 0.15, NO POSITION EFFECT.
+#   - Run time: -0.205 < -0.15, HEADS SECOND READS LOW (the heads-first boots read the higher run-time change). It lies
+#     beyond 0.15 by 0.055, less than the largest boot-to-boot difference on run time (0.206), so per 6d this verdict is
+#     within boot-to-boot variation.
+# Without board 1's 6d ft22B (6e is post hoc for it): board 1 -0.180 / -0.325; pooled -0.090 / -0.239; the same two
+#   verdicts, and the run-time one again within boot-to-boot variation (0.089 beyond 0.15, largest difference 0.120).
+# The cell (6d, replacing 6b's verdict of 496917481cfd for the cell):
+#   - Cycles: the mean of every READ stock-first boot stands, +4.679 % over six boots (span 0.166). Beside it: the
+#     heads-first mean +4.738 % over six (span 0.229); order-free estimate +4.709 % (per board 4.741 / 4.721 / 4.664).
+#   - Run time: the order-free estimate is the cell, +4.723 % (per board 4.760 / 4.734 / 4.677), with pooled Delta_t / 2
+#     = -0.102 as the share of position. Stock-first mean +4.621 % (span 0.177), heads-first mean +4.826 % (span 0.237).
+#   - 6b's verdict on its boots (cycles -0.109, run time -0.257) agrees in both directions.
+# What this cannot settle: N = 2 per order per board; board 3's order in time is AABB; layout is tickc22p's.

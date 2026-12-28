@@ -52,3 +52,17 @@ READINGS DIFFER
 # strip-control-6e.sh's readings list matched 'Tier' case-sensitively and so did not hold the reader's TIER1 lines.
 # Checked separately on the same output files: the TIER1 lines are identical raw and stripped on all ten captures, and
 # all four read ok on each of the nine captures that decode.
+# Amendment 6e's strip applied at regrade to the three later 6d captures (same script, same comparison).
+## b3-FT22dB-20261228
+PAIR first-in-boot heads (strip): 9 of 9
+removed=1 bytes=39 | raw sha16 61ffc203950a0312 strip sha16 fed4ddfb29e3e71b | bytes 42035599 -> 42035560
+READINGS EQUAL
+## b1-FT22dS-20261228
+PAIR first-in-boot stock (strip): 9 of 9
+removed=1 bytes=39 | raw sha16 74fe0475d9d25e68 strip sha16 6b74ea97f728f4a8 | bytes 42029093 -> 42029054
+READINGS EQUAL
+## b2-FT22dS-20261228
+PAIR first-in-boot stock (strip): 9 of 9
+removed=1 bytes=39 | raw sha16 41f003b655fcd5c5 strip sha16 10694e1b2a38e42a | bytes 42058721 -> 42058682
+READINGS EQUAL
+# TIER1 lines identical raw and stripped on all three; all four ok on each.
