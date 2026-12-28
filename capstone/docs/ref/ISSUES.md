@@ -8,7 +8,7 @@ Convention: **R-n** = RTL/hardware, **C-n** = our compiler/toolchain, **I-n** = 
 software). An S-n is promoted to R-n/C-n only when the origin is demonstrated, never on suspicion.
 Status: `OPEN` · `CHARACTERISED` (mechanism known, unfixed) · `WORKED AROUND` · `FIXED` · `CLOSED`.
 
-Last updated 2026-10-16 (audit pass over the headings against caplifive_sublet_d93a8d66b; see docs/history/16-10-2026_07-00-00_rtl-audit-sublet.md). I-17 added 2026-11-28; I-19 added 2026-12-23. Line B dispositions 2026-11-28 (rtl lane): S-21, S-22, S-25, S-26, S-29, R-44 and R-69 carry their Line B status against b42c8c644, R-77's status leads with "not measured on silicon", and S-35 states its owed control; the other headings have not been re-audited against the Line B seals (b42c8c644, 14f2ef81a). The registry was split on 2026-09-09: this file was meant to list only what is still OPEN, and now also carries FIXED entries whose evidence is recent; resolved and retracted entries are in [`ISSUES-ARCHIVE.md`](ISSUES-ARCHIVE.md), verbatim and by ID. R-26 and R-27 archived 2026-09-09 (fixed in RTL, in the flashed bitstream 66c4e7517).
+Last updated 2026-10-16 (audit pass over the headings against caplifive_sublet_d93a8d66b; see docs/history/16-10-2026_07-00-00_rtl-audit-sublet.md). I-17 added 2026-11-28; I-19 added 2026-12-23; I-20 and I-21 added 2026-12-28. Line B dispositions 2026-11-28 (rtl lane): S-21, S-22, S-25, S-26, S-29, R-44 and R-69 carry their Line B status against b42c8c644, R-77's status leads with "not measured on silicon", and S-35 states its owed control; the other headings have not been re-audited against the Line B seals (b42c8c644, 14f2ef81a). The registry was split on 2026-09-09: this file was meant to list only what is still OPEN, and now also carries FIXED entries whose evidence is recent; resolved and retracted entries are in [`ISSUES-ARCHIVE.md`](ISSUES-ARCHIVE.md), verbatim and by ID. R-26 and R-27 archived 2026-09-09 (fixed in RTL, in the flashed bitstream 66c4e7517).
 
 ---
 
@@ -13903,6 +13903,79 @@ in a session's first group); instance 4-5 is the case where it would have applie
 nothing on it was changed.
 
 Recorded in the kit's RESULTS (runtime/b5b2-linux 1d989726d8d5, "Board 1's failed starts" and "Deviation from I-17's rule").
+
+### I-20 — a board-to-host console capture loses 76 characters inside the ~40 M-character tick-log dump of an ft22B boot on board 3 (four base64 lines become three); the table on the board was intact `OPEN — infra, filed 2026-12-28; 1 of 13 such dumps; the 6c rerun on the same board was READ; where on the path the bytes were lost is not known`
+
+**What is seen.** Board 3, b3-FT22B-20261227 (TK-SC-LPF-ft22B, Full e4040462f, Table 3 perl full test, nested's
+PREREG-board-pl.md Amendment 6). The run itself completed: both perl stages ran to the end, FT-READ-GATE passed on both,
+and the kernel froze the tick log at n = 2,383,001 with lost = 0. The dump that followed, `@@TICKLOG-BEGIN..END`, is
+535,528 lines. Every line is 76 base64 characters except /init's 60 `TRAPTEST: tick` lines, which the reader strips,
+the final short line, and three damaged lines at 34.6 % of the block: 48, 54 and 126 characters. 48 + 54 + 126 = 3 × 76,
+so four lines became three and exactly 76 characters (about 57 bytes) are missing. Every remaining character is in the
+base64 alphabet, so only gzip's CRC caught the loss. ft-tick-read.py exited 2 ("decode failed: CRC check failed"), and
+the orchestrator recorded NO READING, its registered branch.
+
+**Where the loss was.** Not in the table: the base64 before the first damaged line inflates without error to
+36,879,332 bytes (35.2 % of the table), with header TICKLOG3 and count 2,383,001, the kernel's n. Not in our capture
+writer: `uart.partial.txt` is identical to `uart.txt` on those lines. So the bytes were lost between the board's UART
+TX and the capture: the board, the wire or the console host. This boot cannot tell which.
+
+**How often.** The four earlier ft22 dumps of the same size (board 3 twice, boards 1 and 2 once each, 40.7-40.8 M
+characters) have no damaged line, nor do the eight that followed it: b1 and b2 ft22B, board 3's rerun, and Amendment 6d's five boots (dump-lines CLEAN on each). That makes 1 loss in 13 dumps. The July UART-loss notes concern RX (host to board) during uploads,
+the other direction, and are not prior art.
+
+**Blind spot.** A loss of exactly one whole line keeps every line at 76 characters, so the line-length check
+(`dump-lines.py`) does not see it; the CRC still does.
+
+**What to do with a new instance.** Under Amendment 6c, a boot that fails only this way (both FT-READ-GATE PASS,
+ft-tick-read exit 2 on decode, dump-lines.py exit 1) gets one rerun on the same board with the same image and
+orchestrator; a second transport loss on that board ends it. The durable fix would be a chunked dump with a CRC and an
+index per chunk, which needs a new image and twin, so it was not done during this campaign. The rule has fired once: b3-FT22Br-20261228, the rerun, was READ on 2026-12-28 (dump-lines CLEAN, 535,654 base64 lines; uart sha16 faff52b6b6fabbc5).
+
+Evidence: nested-workloads 59c42e307d45 (Amendment 6c, ft22/dump-lines.py ed4fb32153e9233c, ft22/dump-prefix.py
+ac8b8db6e676911e, ft22/lost-boot-b3-ft22B-lines.txt); dry runs 6e8196b4300f; the rerun's read and 6b's three-board verdict 496917481cfd; the measurements doc, dev 1d156c7c29a8. Capture uart sha16 2c3e901506e5384c, kept
+on the HDD, not committed.
+
+### I-21 — the kernel's one-per-boot `random: crng init done` printk can land inside a program's in-band SPEC-FILE block and split a header line, so the binding grader reads NO READING on a run that completed `OPEN — infra, filed 2026-12-28; three boots so far (two in SPEC train, one in Table 3's perl full test); handled by a registered strip of exactly that line; no fix in the image`
+
+**What is seen.** The kernel prints `[<uptime>] random: crng init done` once per boot. On the console it
+interleaves with user-space output mid-line. When it lands while /init is printing the in-band block a stage's outputs come back
+in, it splits whatever line is being printed. Board 1, b1-FT22dB-20261228 (TK-SC-LPF-ft22B, Full e4040462f, nested's
+PREREG-board-pl.md Amendment 6d), line 1380 of the capture (uart sha16 a0da1c0efac9c498):
+`@@SPEC-FILE capstone-lifetimes t[12235.930545] random: crng init done` followed by `est.out`. The splice-tolerant grader
+removed the printk and was left with `est.out` as a foreign line. It called the stage's block unreadable, results-ft
+found no test.out, and FT-READ-GATE failed on that arm. Both perl stages had ended rc=0, and the other arm read PASS.
+
+**Earlier instances.** The SPEC train campaign's two Plain x264 boots read NO READING the same way, with
+the printk splitting a SPEC-FILE header at 27,203.84 s and 27,199.93 s (measurements doc, the train section's
+"Plain x264, Amendment 6 (post hoc)").
+
+**Why it recurs on the same workload.** The printk comes at nearly the same uptime on every boot of one image, and on
+these long boots that uptime falls inside the file dump between two stages. In Table 3's 13 ft22/ft22B captures it landed at
+11,693–11,708 s (ft22) and 12,227–12,246 s (ft22B), every time inside that dump. It split a line in 5 of 13:
+- three times a base64 line, which the grader's splice handling rejoins;
+- once the dmesg replay line, which nothing reads;
+- once a SPEC-FILE header, the only one that cost a reading.
+
+So a plain rerun of the same image can hit it again, which is why the train campaign's registered rerun did not help.
+
+**What is done with an instance.** A post-hoc rule removes exactly that one kernel line, byte-exact, before the
+unchanged graders. The script is `strip-crng.py`, git blob 853bcbf23bc487bb65f58ff6ae630976411d0ed1: train Amendment 6
+on runtime/b5b2-linux, 9acc68fcfd15; Table 3 Amendment 6e on nested-workloads, 4339ec41ba56. It exits 1 on more than
+one match.
+
+Its control (nested-workloads 88b86b8d77f5) ran on ten captures:
+- every READ capture reads identically raw and stripped;
+- the split boot READs after the strip;
+- a capture with a real transport loss (I-20) stays NO READING.
+
+Session verdicts stay on record beside the stripped reading.
+
+**Not done.** Keeping kernel messages off the console while a stage runs would remove the cause. That needs a new
+image and twin, so it was not done during either campaign.
+
+Evidence: nested-workloads 4339ec41ba56 (Amendment 6e), 88b86b8d77f5 (its control, ft22/strip-control-6e.txt),
+cc402228b255 (6d's verdict, with and without the stripped boot). Captures are kept on the HDD, not committed.
 
 ## Compiler / toolchain (ours)
 
