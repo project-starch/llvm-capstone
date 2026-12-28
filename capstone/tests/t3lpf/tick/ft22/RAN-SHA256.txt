@@ -34,3 +34,6 @@ ecd25b577518badd492233974b5f61e60aee94c537adbebf00a1a7abcd3aa2ed  <hdd>/capstone
 faff52b6b6fabbc51067f1425f32ccf28314c9bd1df743dbdc685a62e9ccf579  <hdd>/capstone/vkc/run/b3-FT22Br-20261228-01-TK-SC-LPF-ft22B/uart.txt
 e6b2de27f50a05960253cfb1df403d6e3dc74a471da1fd25caebf741b05c0010  <hdd>/capstone/nested/t3lpf/ft22read/strip-control.sh (sanitized copy: strip-control-6e.sh)
 e0dfa5c3713b3680bb57d6d3d637eff8bcc9883f8eca6922dc9c6bc74434476c  <hdd>/capstone/nested/t3lpf/ft22read/run-strip-controls.sh (sanitized copy: run-strip-controls-6e.sh)
+a0da1c0efac9c4989830375ed4e2736c5ce92fdf50797424c5e698a85c50dae2  <hdd>/capstone/vkc/run/b1-FT22dB-20261228-01-TK-SC-LPF-ft22B/uart.txt
+0fca7c52e7b4d8c6248053da0fad24c00f566eaf2454706aa404bd7b1b26f3f1  <hdd>/capstone/vkc/run/b2-FT22dB-20261228-01-TK-SC-LPF-ft22B/uart.txt
+209483811def669653d8b1b158c95600662b40b177c5ed360c603fa6c273da31  <hdd>/capstone/nested/t3lpf/ft22read/strip6e/b1-FT22dB-20261228/strip/uart.txt (strip-crng.py of b1-FT22dB-20261228's capture)

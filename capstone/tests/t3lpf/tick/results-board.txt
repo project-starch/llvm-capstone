@@ -1007,3 +1007,49 @@ READ: every criterion of the READ list holds (sstc line, readback e4040462f by n
 #     = -0.128 as the share of position. 5b's run-time cell was +4.596 %; the ft22B mean is +4.860 %.
 # This verdict is on one heads-first boot per board. Amendment 6d (7147fdbec971) adds a second boot in each order on
 #   boards 1 and 2 and a second ft22B on board 3; 6d's verdict replaces this one for the cell.
+
+## perl full test, heads first (TK-SC-LPF-ft22B), Amendment 6d (7147fdbec971): the second ft22B boot on boards 1 and 2, regraded at source; board 1 read after strip-crng (Amendment 6e, 4339ec41ba56)
+Both sessions ended 2026-12-28 on their fallbacks: board 1 STOP rc 3 (NO READING, below), b42c8c644, 10:15 +08; board 2
+DONE rc 0, 14f2ef81a, 10:15 +08.
+### board 1: capture uart.txt sha16 a0da1c0efac9c498, 42,081,961 chars; after strip-crng.py sha16 209483811def6696, 42,081,922 (removed=1 bytes=39)
+Session verdict, on record: NO READING. The crng printk split the heads stage's test.out SPEC-FILE header (capture line
+  1380); the grader's B5TL1P was NO READING, results-ft.py rc 2, FT-READ-GATE FAIL on B5TL1P, PASS on B5TL1.
+Reading after strip-crng (6e, post hoc for this boot; 6e's control held, ft22/strip-control-6e.txt):
+PAIR makerand run time: stock 243.74 heads 251.97 change +3.377 % (first in boot: heads)
+PAIR makerand cycles outside the kernel: stock 5,918,688,575.00 heads 6,115,388,202.00 change +3.323 % (first in boot: heads)
+PAIR makerand program instructions: stock 2,853,211,522.00 heads 2,965,425,872.00 change +3.933 % (first in boot: heads)
+PAIR test.pl run time: stock 11,211.85 heads 11,749.80 change +4.798 % (first in boot: heads)
+PAIR test.pl cycles outside the kernel: stock 252,932,096,430.00 heads 264,889,159,926.00 change +4.727 % (first in boot: heads)
+PAIR test.pl program instructions: stock 82,080,111,048.00 heads 84,230,200,778.00 change +2.620 % (first in boot: heads)
+PAIR stage run time: stock 11,455.59 heads 12,001.77 change +4.768 % (first in boot: heads)
+PAIR stage cycles outside the kernel: stock 258,850,785,005.00 heads 271,004,548,128.00 change +4.695 % (first in boot: heads)
+PAIR stage program instructions: stock 84,933,322,570.00 heads 87,195,626,650.00 change +2.664 % (first in boot: heads)
+GRADE OK
+count-window-ticks.py: heads makerand 2 [163.4, 283.9], stock makerand 2 [12332.9, 12453.3]; test.pl 97 / 93
+dump-lines.py: CLEAN: no damaged line; table n=2383577 cap=4194304 lost=0
+### board 2: capture uart.txt sha16 0fca7c52e7b4d8c6, 42,101,981 chars
+PAIR makerand run time: stock 243.79 heads 252.03 change +3.380 % (first in boot: heads)
+PAIR makerand cycles outside the kernel: stock 5,919,486,251.00 heads 6,116,101,465.00 change +3.321 % (first in boot: heads)
+PAIR makerand program instructions: stock 2,853,207,752.00 heads 2,965,428,269.00 change +3.933 % (first in boot: heads)
+PAIR test.pl run time: stock 11,201.98 heads 11,742.26 change +4.823 % (first in boot: heads)
+PAIR test.pl cycles outside the kernel: stock 252,704,308,567.00 heads 264,679,709,961.00 change +4.739 % (first in boot: heads)
+PAIR test.pl program instructions: stock 82,079,122,611.00 heads 84,228,375,426.00 change +2.619 % (first in boot: heads)
+PAIR stage run time: stock 11,445.77 heads 11,994.29 change +4.792 % (first in boot: heads)
+PAIR stage cycles outside the kernel: stock 258,623,794,818.00 heads 270,795,811,426.00 change +4.706 % (first in boot: heads)
+PAIR stage program instructions: stock 84,932,330,363.00 heads 87,193,803,695.00 change +2.663 % (first in boot: heads)
+GRADE OK
+count-window-ticks.py: heads makerand 2 [163.4, 283.9], stock makerand 2 [12332.4, 12452.8]; test.pl 97 / 93
+dump-lines.py: CLEAN: no damaged line; table n=2381795 cap=4194304 lost=0
+READ, both boots (board 1 after strip-crng): every criterion of the READ list holds (gates PASS at 7147fdbec971, sstc
+  line, readback e4040462f by name, C=ok, both perl stages MISS, FT-READ-GATE PASS on both, ft-tick-read.py exit 0 with
+  Tier 1 ok on all four commands, 9 of 9 PAIR lines "first in boot: heads"). Board 2's session and regrade are byte-equal
+  (gates and reader). Board 1's tick reading is the same raw and stripped (6e's control); the runtime lane's diagnostic
+  read of the raw capture gave the same stage values.
+# P1e, makerand program instructions, +3.932 + 0.022 x (h - s) +- 0.01: h = s = 2 on both boards, so +3.932 +- 0.01;
+#   board 1 +3.933 %, board 2 +3.933 % (held).
+# P2e, test.pl program instructions within 0.2 points of +2.618 %: board 1 +2.620 %, board 2 +2.619 % (held).
+# The two heads-first boots per board, stage cycles / stage run time (6b's boot, this boot):
+#   - board 1: +4.876 / +4.974, +4.695 / +4.768; differences 0.181 / 0.206;
+#   - board 2: +4.771 / +4.868, +4.706 / +4.792; differences 0.065 / 0.076.
+#   Within 6d's span rule (0.3 / 0.5) on both boards. Both second boots read lower than the first.
+# 6d's position verdict waits for the ft22 boots on boards 1 and 2 and board 3's second ft22B.

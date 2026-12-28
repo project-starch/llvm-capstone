@@ -1,0 +1,54 @@
+# Amendment 6e's control (4339ec41ba56), run 2026-12-28 by ft22/run-strip-controls-6e.sh; finished 2026-12-28T02:22:36Z.
+# Per capture: strip-crng.py's line, raw and stripped sha16 and size, the PAIR first-in-boot count on the stripped file,
+# and whether the readings (strip-control-6e.sh's list) are equal raw and stripped.
+## b3-FT22-20261226
+PAIR first-in-boot stock (strip): 9 of 9
+removed=1 bytes=39 | raw sha16 d4195e67a32a0f67 strip sha16 e51ffbdbb131e2a1 | bytes 42121038 -> 42120999
+READINGS EQUAL
+## b3-FT22b-20261227
+PAIR first-in-boot stock (strip): 9 of 9
+removed=1 bytes=39 | raw sha16 592f28f42475df91 strip sha16 1691563d2326aecf | bytes 42081259 -> 42081220
+READINGS EQUAL
+## b1-FT22c-20261227
+PAIR first-in-boot stock (strip): 9 of 9
+removed=1 bytes=39 | raw sha16 33ece2686ff9d8aa strip sha16 4df7e9665a56e5fe | bytes 42101169 -> 42101130
+READINGS EQUAL
+## b2-FT22c-20261227
+PAIR first-in-boot stock (strip): 9 of 9
+removed=1 bytes=39 | raw sha16 18f2eba7b1144039 strip sha16 bc84339778a02911 | bytes 42111950 -> 42111911
+READINGS EQUAL
+## b1-FT22B-20261227
+PAIR first-in-boot heads (strip): 9 of 9
+removed=1 bytes=39 | raw sha16 2a3bb6ec9576bb38 strip sha16 f515233b6f1e3346 | bytes 42074501 -> 42074462
+READINGS EQUAL
+## b2-FT22B-20261227
+PAIR first-in-boot heads (strip): 9 of 9
+removed=1 bytes=39 | raw sha16 aa381a68a5e0a23e strip sha16 89680f072be2b05a | bytes 42077117 -> 42077078
+READINGS EQUAL
+## b3-FT22Br-20261228
+PAIR first-in-boot heads (strip): 9 of 9
+removed=1 bytes=39 | raw sha16 faff52b6b6fabbc5 strip sha16 d50ff79783df6c3f | bytes 42050625 -> 42050586
+READINGS EQUAL
+## b2-FT22dB-20261228
+PAIR first-in-boot heads (strip): 9 of 9
+removed=1 bytes=39 | raw sha16 0fca7c52e7b4d8c6 strip sha16 a7911086232ec1cd | bytes 42101981 -> 42101942
+READINGS EQUAL
+## b1-FT22dB-20261228
+PAIR first-in-boot heads (strip): 9 of 9
+removed=1 bytes=39 | raw sha16 a0da1c0efac9c498 strip sha16 209483811def6696 | bytes 42081961 -> 42081922
+READINGS DIFFER
+## b3-FT22B-20261227
+PAIR first-in-boot heads (strip): 0 of 0
+removed=1 bytes=39 | raw sha16 2c3e901506e5384c strip sha16 ce010a1cc0422ba4 | bytes 42036023 -> 42035984
+READINGS DIFFER
+## the two captures whose readings differ
+# b1-FT22dB-20261228 (positive control): raw B5TL1P NO READING (results-ft.py rc 2, no test.out; FT-READ-GATE FAIL);
+#   stripped B5TL1P MISS (specdiff 1/2, leaky-magic.t, as every boot), results-ft.py rc 0, FT-READ-GATE PASS on both
+#   stages, ft-tick-read.py rc 0 GRADE OK, 9 of 9 PAIR lines heads-first, dump-lines CLEAN. Every other reading equal.
+# b3-FT22B-20261227 (negative control): the only change is dump-lines' DAMAGED line numbers, each one lower (the crng
+#   line before the block is gone); lengths 48/54/126 and 34.6 % unchanged; ft-tick-read.py rc 2 and dump-lines rc 1 on
+#   both files. Still a transport NO READING.
+## TIER1 lines
+# strip-control-6e.sh's readings list matched 'Tier' case-sensitively and so did not hold the reader's TIER1 lines.
+# Checked separately on the same output files: the TIER1 lines are identical raw and stripped on all ten captures, and
+# all four read ok on each of the nine captures that decode.
