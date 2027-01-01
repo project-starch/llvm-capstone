@@ -135,3 +135,14 @@ So, until the rtl lane's store arm and a code arm are read:
 - **The cost of a walk** whose page-table entries hit the data cache reads 12.0 cycles in the same simulation. G is printed at 12 as well. The
   rule's c = 20 and its 0.5-point threshold do not change.
 - Everything else stands: L1I, L1D, mispredicts, fetch-empty cycles, kernel time, and the gcc order pair.
+
+## Amendment 3 (2027-01-01, after the two g4mk readings and one VOID): a make-up boot for Full's perl full test
+
+- **The VOID:** b1-TLF-20270101 boot 02, TLBF-ft, board 1. Both starts failed (the GDB attach timed out, no banner, no program ran). This is the
+  shape of ISSUES I-19, which so far is seen on board 1 only. The session went on to TLBF-gtr.
+- **The make-up:** one TLBF-ft boot, same image, same `orch-tlb.sh`, on board 2 after its session b2-LFC-20270101, leaves 14f2ef81a. Board 2 had
+  no failed start in the train campaign. Any other boot of this kit that is VOID for two failed starts gets one make-up the same way.
+- **The reader:** `compare-tlb.py` crashed on its first real input (integer keyword names) and is fixed; it also prints G at c = 12 (Amendment 2).
+  It is not a gate of the sessions. Its arithmetic is unchanged.
+- **Seen before this amendment:** perl makerand, Full against Plain: cycles 1.0688, ITLB events 0.816, mispredicts 1.121 (166 M against 148 M),
+  fetch-empty cycles 1.135, system time 108.8 s against 104.4 s. No rule or prediction above changes because of them.
