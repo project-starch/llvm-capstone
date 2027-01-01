@@ -246,3 +246,24 @@ board 2 under the page cache of gcc's text, which the other kernel image puts el
   - all hashes right and the stage still crashes, and no bad address: memory is not shown to be at fault, and the RTL question reopens;
   - all hashes right and the stage passes: the /init change moved the placement; no reading, and the memory test decides.
 - A clean memory test does not exclude a cell that fails only under another pattern, temperature or access rate.
+
+## Amendment 9 (2027-01-02 SGT): memory reads clean; the same image, printing its registers
+
+- **Read:** board 2's memory test found no bad address: 17 patterns over 0x822011ce-0xac000000 and the free fragments above 0xbc000000. Not covered:
+  the kernel image below that, and the 256 MiB CMA area at 0xac000000. HASH-LFC on board 2: sixteen right hashes of sixteen, and the stage passed
+  (1,693.54 s). **The weak-cell hypothesis is not supported.** The crash is not explained.
+- **Also read:** LFC with the production kernel on board 1, two boots, both PASS: 1,692.04 and 1,692.21 s. DIAG-LFC on board 2: PASS, 1,693.53 s. LFFS on
+  board 1: PASS, 1,709.37 s. So where it runs, LFC is 1.1 % faster than LPF, and the call-graph order, not the function sections, gives it.
+- **PRNT-LFC-gtr:** LFC's production payload with 12 code bytes and one format string of `handle_signal` replaced in place (`patch-print.py`). Same size,
+  nothing moved. The kill message prints pt_regs: epc, ra, sp, gp, tp, t0-t2; status, tval, cause; a0-a7.
+
+| image | sha256 | bytes |
+|---|---|---|
+| PRNT-LFC-gtr | 32c1389fffb2d06eb5f4d0fe9c1d56ac6ab658d647192e46b26eb2d97f6bef14 | 21662216 |
+
+- **Run:** board 2, after the boot in progress: PRNT, LFC, PRNT (`orch-diag4.sh`). The LFFS and DIAG boots of Amendment 8 are dropped there. Then the
+  TLBF-ft make-up of Amendment 3.
+- **Reading:** a crash gives pc, tval and cause, which decide the next step. If all three boots pass, the crash no longer reproduces on board 2 with
+  the image that failed three times of three; it is then reported as unexplained, and every LFC or function-order result carries that note.
+- **Q3 again:** Amendment 5 closed LFC as a lever because of the crash. It may be reopened only by an explanation of the crash that does not involve LFC or
+  the seal, and by the Plain half of the pair (Amendment 1).
