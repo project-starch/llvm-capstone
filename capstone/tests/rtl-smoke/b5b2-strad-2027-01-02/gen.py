@@ -73,7 +73,7 @@ for s, name in enumerate(('cap', 'plain', 'broken')):
             f'\taddi a0, a0, %pcrel_lo(.Lbp{s})', '\tret', f'.Lb{s}:']
 out += ['\tli a0, 0', '\tret',
         # strad_run(addr, ctx): tail-jump to a unit's caller with a0 = ctx
-        '\t.globl strad_run', '\t.type strad_run,@function', 'strad_run:', '\tmv t0, a0', '\tmv a0, a1', '\tjr t0',
+        '\t.globl strad_run', '\t.type strad_run,@function', 'strad_run:', '\tmv t0, a0', '\tmovc a0, a1' if ISA == 'full' else '\tmv a0, a1', '\tjr t0',   # movc: mv keeps only the integer of a capability
         # strad_touch(addr): tail-jump to a unit's A+0 stub (c.jr ra)
         '\t.globl strad_touch', '\t.type strad_touch,@function', 'strad_touch:', '\tjr a0',
                 '\t.section .note.GNU-stack,"",@progbits']

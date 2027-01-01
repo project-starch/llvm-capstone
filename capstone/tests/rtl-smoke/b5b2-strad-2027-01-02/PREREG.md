@@ -53,3 +53,17 @@ CF-SC-STRAD runs on Full, vc4k e4040462f. PLM-SC-STRAD is the same program for R
 ## Does not establish
 
 - The rate in real programs; behaviour when the second page is unmapped too; anything about other processors.
+
+## Amendment 1 (2027-01-02, before any boot): new payloads, twins PASS
+
+- **The payloads in the table above are withdrawn.** On the twin the Full one never ran: a protected program may not start with / as its directory. After that fix, its
+  callers faulted on their context pointer, which was copied with an integer move. Both were faults of the test program. No board ran either image.
+
+| image | sha256 | bytes |
+|---|---|---|
+| CF-SC-STRAD | 8dc4ee9794b8578bc84695cf45bee11f1c64b819ab2bceec713d6b99057c7b8d | 17467912 |
+| PLM-SC-STRAD | 3f37fa92048290f3f6675cc3ee5c938e4bbc99ed5d87afb07585cdd9eafb8b65 | 17467400 |
+
+- **Twins PASS on both arms** (compiler lane; re-read by this lane with strad-read.py): broken fires 3 of 3 with two failed units each; atouch, sib, plain, cold and warm are clean in
+  every run.
+- Rules and predictions are unchanged. Full runs on board 2 after its counter session, Plain on board 3 after the PCG session and before b5b2-libc's Plain boots.

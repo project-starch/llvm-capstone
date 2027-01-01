@@ -8,6 +8,9 @@
 S=$(cd "$(dirname "$0")" && pwd)
 mkdir -p /tmp/nt && { mountpoint -q /tmp/nt || mount -t tmpfs tmpfs /tmp/nt; } || exit 1
 cp "$S/bin/native/strad" /tmp/nt/strad && chmod 755 /tmp/nt/strad || exit 1
+# a domain may not run with cwd / (sublet resource.h: "a whole-filesystem cwd is not a useful confinement grant"),
+# and the kit init starts a stage in /; the SPEC stages cd into /tmp/nt/sr likewise
+rm -rf /tmp/nt/sr && mkdir -p /tmp/nt/sr && cd /tmp/nt/sr || exit 1
 echo "@@STRAD-STAGE $(sha256sum /tmp/nt/strad | cut -c1-16)"
 for mr in broken:${STRAD_RB:-3} atouch:${STRAD_RA:-30} sib:${STRAD_RS:-30} plain:${STRAD_RP:-30} cold:${STRAD_RC:-100} warm:${STRAD_RW:-10}; do
   m=${mr%%:*} r=${mr#*:} i=0 a=0 b=0 c=0 d=0
