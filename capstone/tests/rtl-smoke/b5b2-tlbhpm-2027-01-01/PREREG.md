@@ -180,3 +180,29 @@ So, until the rtl lane's store arm and a code arm are read:
   - the bytes match and are not a legal instruction: control reached data or padding, a software or linker fault.
 - **Same pc in all three boots,** or not, is reported as such. A boot that runs to the end and PASSes is also a reading: the crash then depends on the kernel image.
 - **PCG on Plain (Amendment 1) still runs.** If it crashes too, the cause is not in the Capstone path.
+
+## Amendment 6 (2027-01-02 SGT, while DIAG-LFC boot 01 runs): board and kernel are separated
+
+- **State:** DIAG-LFC-gtr on board 1 ran past the crash point (uptime 62.93 s) and is still running at about 15 minutes. LFC's two crashes were on
+  board 2 with the production kernel. So two things changed at once, the board and the kernel image, and neither is excluded.
+- **The change:** both running sessions end after the boot they are in (the orchestrator is stopped, the boot finishes and is graded by its own
+  runner). Then, by `orch-diag2.sh`:
+
+| board | boots, in order |
+|---|---|
+| 1 | LFC (production kernel), LFC, LFFS |
+| 2 | LFC (production kernel), DIAG-LFC, DIAG-LFC, LFFS |
+
+- CF-SC-LFFS-gtr is the compiler lane's splitting image: LFC's objects (function sections, unused code dropped) without the call-graph order. Its
+  twin passes.
+
+| image | sha256 | bytes |
+|---|---|---|
+| CF-SC-LFFS-gtr | 63277a1a075510882e4d9ec23f310d4d777009109f3faa96f39004676a82e955 | 21662216 |
+
+- **Reading:**
+  - LFC crashes on board 2 and passes on board 1, DIAG-LFC passes on both: the production kernel's image and board 2 are both needed. Report as such.
+  - LFC crashes on both boards, DIAG-LFC passes on both: the kernel image decides (physical placement or timing), not the board.
+  - LFC crashes only on board 2 and DIAG-LFC crashes there too: board 2. LPF's passes there would then need explaining.
+  - LFFS separates function sections from the order on whichever board crashes.
+- TAGF-ft and the TLBF-ft make-up on board 2, and TLBF-g2i and TLBF-g1b on board 1, follow these boots.
