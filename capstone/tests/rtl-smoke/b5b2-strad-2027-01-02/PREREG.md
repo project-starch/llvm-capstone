@@ -1,0 +1,55 @@
+# b5b2-strad-2027-01-02: does silicon lose the page fault of a jump to the last two bytes of an unmapped page? (PREREG)
+
+Runtime lane, 2027-01-02. Written and pushed before any boot of this kit. The program and its twins are the compiler lane's (`gen.py`, `strad.c`, `stage-board.sh`).
+
+## Why
+
+- gcc with reordered functions crashed in 4 of 10 boots on board 2 and in none of 3 on board 1, at the first call of a function that starts at page offset 0xffe
+  (b5b2-tlbhpm, Amendments 5-9). In the twin's page trace this is the only jump in the program to a 4-byte instruction whose first page is unmapped and whose
+  second is mapped.
+- The rtl lane reproduced a defect of that shape in simulation, on both arms: the fetch fault of the first half is dropped, and a stale halfword of the instruction
+  cache, paired with the second half, executes. The logic is stock CVA6.
+- Whether **silicon** does this, and how often, is not measured. That is this kit.
+
+## The program
+
+66 units of two 64 KB fault-around windows each. A caller on page B (mapped, hot) jumps to an entry at A+0xffe (get_best_mode's own bytes). After the return it checks
+sp, the saved ra and s0-s8. Every run is a fresh exec, so every first entry takes a real page fault. Order in the stage:
+
+| mode | runs | units | first page at the entry | expected if the hypothesis holds |
+|---|---:|---|---|---|
+| broken | 3 | 2, a nop in place of the straddler | unmapped | the check fires in every run |
+| atouch | 30 | 48 | mapped, in the ITLB | clean |
+| sib | 30 | 48 | mapped by fault-around, not in the ITLB | clean |
+| plain | 30 | 16, the straddler does not touch sp | unmapped | some runs fail |
+| cold | 100 | 48, as gcc's | unmapped | some runs fail |
+| warm | 10 | 48, twice | unmapped on pass 1 | fails on pass 1 only |
+
+| image | sha256 | bytes |
+|---|---|---|
+| CF-SC-STRAD | 3f1a2e171f32ffed8a195261cb6b5ff49e23f3546ef9cfa010839dc807029e2d | 17467912 |
+| PLM-SC-STRAD | 2b8631462e1bbeaced6997186a35329af208565e683845cb20a9f334f380ed42 | 17467400 |
+
+CF-SC-STRAD runs on Full, vc4k e4040462f. PLM-SC-STRAD is the same program for RV64GC, with Plain's own get_best_mode, on nb-plain 02aef4d75.
+
+## Gate and runs
+
+- No boot before the compiler lane's twin grade of that payload is PASS: on the twin every mode but broken is clean.
+- `orch-st.sh`, one boot per arm: Full on board 2, Plain on board 3, when each is free. Gates and void rules as the Optimized campaign's.
+
+## Reading rules (strad-read.py sha16 b486ad9ccbf8d880)
+
+- **NO READING** if a mode is missing or short, the stage did not end, or broken did not fire in every run.
+- **The hypothesis is confirmed on silicon, for an arm,** if cold fails or dies in at least one run and both sib and atouch are clean.
+- **It is refuted for the gcc crash** if cold is clean in all 100 runs (4,800 entries). The crash is then open again.
+- **Any failure in sib or atouch** means the condition is wider than an unmapped page. The alignment workaround would not be enough, and the measured binaries need a new look.
+- The failure rate per entry is reported for cold, as a lower bound: a run that dies stops counting its later units.
+
+## Predictions (before any boot)
+
+- Both arms: cold and plain fail or die in most runs, because the stale halfword looks like a 4-byte instruction perhaps one time in three, and a run has 48 or 16
+  chances. sib and atouch are clean.
+
+## Does not establish
+
+- The rate in real programs; behaviour when the second page is unmapped too; anything about other processors.
