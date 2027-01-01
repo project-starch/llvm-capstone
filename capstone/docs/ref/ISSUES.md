@@ -4889,6 +4889,52 @@ eb0c93868, read at 82af380a4, s2pre-wt .sup/hdrbad1, dirty=no).
     a real functional risk inside the guarantee for hardening outside it.
   - (A) is closed the same way: fail-open at LCC selector 0 only, row D11 of the format plan's table.
 
+### R-86 — on the Full core, a fetch fault on an instruction ENTERED at an address not aligned to the fetch word (a jump, branch or trap-return target at 2 mod 4 here) reports stval rounded down to the fetch word (A+0xffc for an instruction at A+0xffe); stock CVA6 reports the instruction's address `MEASURED IN SIMULATION 2027-01-02 (vc4k e4040462f, clean; test capstone-ariane walk-lat 692f57d62 xpage-capjal.S; nb-plain 02aef4d75 reads the address); claim-audited; a deviation with no known consumer: the rounded value is always on the same page, so a page-fault handler maps the same page; found by the RTL lane's crash-shape test for the LFC gcc crash`
+
+**Mechanism.**
+- The I$ hands the MMU the fetch address aligned down to the fetch word: `areq_o.fetch_vaddr = (vaddr_q >> FETCH_ALIGN_BITS) << FETCH_ALIGN_BITS`
+  (`cva6_icache.sv:150`). FETCH_ALIGN_BITS is $clog2(FETCH_WIDTH/8) (`build_config_pkg.sv:160-161`): 2 here, 3 on a
+  SuperscalarEn config, which would round to 8 bytes.
+- Every MMU fetch-fault path puts an aligned address in tval:
+  - directly from `fetch_vaddr`: `cva6_mmu.sv:403` (non-canonical), `:439` (TLB-hit permission);
+  - through the walker's `update_vaddr` on a walk error: `:478` on vc4k, `:462` on nb-plain. That is the path this
+    test's unmapped page takes. `update_vaddr` is the same aligned ITLB address (`cva6_ptw.sv:146`).
+  So far both arms are the same.
+- Stock CVA6 (nb-plain 02aef4d75 `frontend.sv:439, :562`) does not use that tval. It reports `icache_vaddr_q`, the
+  I$'s `dreq_o.vaddr`, which is the unaligned requested address (`cva6_icache.sv:180`).
+- Sequential fetch addresses are word-aligned anyway (`icache_dreq_o.vaddr = fetch_address`, nb-plain
+  `frontend.sv:411`). So the two trees differ only when the faulting instruction was ENTERED at an unaligned address.
+- The Full core does use it: `icache_ex_tval_q <= icache_dreq_i.ex.tval` feeds `exception_addr_i` (`frontend.sv:532,
+  :658`). The change is capstone-ariane b9eb1e709 (2026-05-16, "Propagate physical tval from CPMP IF check through
+  frontend pipeline to mtval"). It was made so that a CPMP fetch fault reports its tval. A page fault's tval became the
+  aligned word as a side effect. b9eb1e709 is an ancestor of e4040462f, and the path is unchanged between them (the
+  claim audit: `git log -G` over the four names finds only b9eb1e709). Which sealed bitstreams carry it was not
+  checked.
+
+**Readings** (xpage-capjal.S, 64 rounds per arm; a 4-byte instruction at VA A+0xffe whose first page is not mapped at
+the round's start; S-mode, sv39):
+
+| tree | form | sepc | stval (first-half fault) | stval (second-half fault) |
+|---|---|---|---|---|
+| vc4k e4040462f | cincoffsetimm sp | A+0xffe | **A+0xffc** | B+0x000 |
+| vc4k e4040462f | addi sp (PLAIN) | A+0xffe | **A+0xffc** | B+0x000 |
+| nb-plain 02aef4d75 | addi sp (PLAIN) | A+0xffe | A+0xffe | B+0x000 |
+
+- The rounds are correct in every tree: the handler maps the page, and the instruction re-executes and commits.
+- The instruction form makes no difference: the PLAIN `addi sp` reads the same as the capability form on vc4k.
+
+**Consequence.**
+- Rounding down by 2 never leaves the page, because a page boundary is 4-byte aligned. A handler that needs only the
+  faulting page (Linux's) is unaffected.
+- An exact-address consumer would see the wrong byte: a debugger or a decoder that reads the trapping instruction at
+  stval.
+- The spec asks for the faulting portion's address: the instruction's address for a first-half fault, the second
+  page for a second-half fault.
+- Nothing in our stack is known to depend on it.
+
+**What it is not.** It is not the LFC crash (the runtime lane's gcc train01 with functions reordered). The same test
+reproduced nothing in any of 41 arms.
+
 ### R-85 — the DTLB-miss event (HPM 4) undercounts loads' page walks: it needs the load's request in the cycle the walk starts, and a load that missed with its D$ grant has dropped it; every recorded ev4 is a lower bound — and the ITLB-miss event (HPM 3) misses an instruction walk that starts beside a data access `MEASURED IN SIMULATION 2027-01-01 (e4040462f, clean; tests capstone-ariane walk-lat ee0d421a0): 4,096 store walks read ev4 4,096, 4,096 load walks read ev4 0; 4,096 instruction walks read ev3 4,097 with no data access and 161 with a load before each page crossing; same gating in nb-plain 02aef4d75 by source; found by the RTL lane's walk-latency arm, the ev3 half by the runtime lane's reading of the same always_comb`
 
 **Mechanism.**
