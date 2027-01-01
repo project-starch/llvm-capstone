@@ -1,0 +1,28 @@
+--- a/arch/riscv/kernel/traps.c
++++ b/arch/riscv/kernel/traps.c
+@@ -69,6 +69,25 @@
+ {
+ 	struct task_struct *tsk = current;
+ 
++#ifdef CONFIG_RISCV_CAPSTONE_TRAP
++	/* Diagnostic build only (runtime lane, 2027-01-02): name the trap of a protected program that Linux turns into a signal,
++	 * with the 128 bytes of memory around its pc as the page table maps them. */
++	if (test_thread_flag(TIF_CAPSTONE)) {
++		unsigned long at = (regs->epc & ~63UL) - 32;
++		u8 b[128];
++		int got = access_process_vm(tsk, at, b, sizeof(b), FOLL_FORCE);
++
++		pr_info("DIAG-TRAP sig=%d code=%d cause=%lu pc=0x%lx tval=0x%lx ra=0x%lx s0=0x%lx code=0x%lx-0x%lx\n",
++			signo, code, regs->cause, regs->epc, regs->badaddr, regs->ra, regs->s0,
++			tsk->mm ? tsk->mm->start_code : 0UL, tsk->mm ? tsk->mm->end_code : 0UL);
++		pr_info("DIAG-REGS a0=0x%lx a1=0x%lx a2=0x%lx a3=0x%lx a4=0x%lx a5=0x%lx t0=0x%lx t1=0x%lx t2=0x%lx sp=0x%lx\n",
++			regs->a0, regs->a1, regs->a2, regs->a3, regs->a4, regs->a5, regs->t0, regs->t1, regs->t2, regs->sp);
++		if (got > 0)
++			pr_info("DIAG-MEM 0x%lx %*phN\nDIAG-MEM 0x%lx %*phN\n", at, 64, b, at + 64, 64, b + 64);
++		else
++			pr_info("DIAG-MEM 0x%lx unreadable (%d)\n", at, got);
++	}
++#endif
+ 	if (show_unhandled_signals && unhandled_signal(tsk, signo)
+ 	    && printk_ratelimit()) {
+ 		pr_info("%s[%d]: unhandled signal %d code 0x%x at 0x" REG_FMT,

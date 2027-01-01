@@ -159,3 +159,24 @@ So, until the rtl lane's store arm and a code arm are read:
 - **The make-up:** TLBF-gtr, TLBF-g2i and TLBF-g1b on board 1 (TLBF-ft is on board 2, Amendment 3), same images, by `chain-single.sh`: one
   session per boot, each with its own flash, because no start right after a flash has failed on this board so far. The chain stops at the first
   session that does not end clean. If it stops, the remaining boots move to board 2 after TLBF-ft, and board 1 gets no further boot in this kit.
+
+## Amendment 5 (2027-01-02 SGT, after LFC's two failures): LFC crashes on silicon; what traps
+
+- **Read so far:** LPF 1711.05 s, PASS (boot 01). LFC failed twice on the same board and seal: SIGILL at uptime 62.9329 s (boot 02), SIGSEGV at 62.9343 s
+  (boot 03). No `sublet: fault` line, so no cause 24-30. The same native passes the compiler lane's twin. **Q3 ends here: LFC is not a candidate,** whatever
+  the cause.
+- **Diagnosis:** DIAG-LFC-gtr is CF-SC-LFC-gtr's overlay on a copy of the same kernel tree with one change, `diag-trap.patch`: `do_trap` prints cause, pc,
+  tval, ra, registers and the 128 bytes around the pc for a protected program. Three boots on board 1 (`orch-diag.sh`, group gtrD), after
+  TLBF-gtr. The make-up chain of Amendment 4 is stopped and resumes after them with TLBF-g2i and TLBF-g1b.
+
+| image | sha256 | bytes |
+|---|---|---|
+| DIAG-LFC-gtr | 66ff87f4b1afe53ce4d2e23c9f21336f6cb725864adbefd83e2b87bea175eec4 | 21662216 |
+
+- **What each reading would mean:**
+  - the bytes at pc differ from the ELF's at that address: memory or page-table content is wrong (loader, page cache, a stray store);
+  - the bytes match and are a legal instruction: the processor fetched or decoded it wrongly, which points at the RTL;
+  - pc is outside the code range: a wild jump; ra and the registers name the caller;
+  - the bytes match and are not a legal instruction: control reached data or padding, a software or linker fault.
+- **Same pc in all three boots,** or not, is reported as such. A boot that runs to the end and PASSes is also a reading: the crash then depends on the kernel image.
+- **PCG on Plain (Amendment 1) still runs.** If it crashes too, the cause is not in the Capstone path.
