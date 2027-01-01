@@ -1,0 +1,74 @@
+# b5b2-libc-2027-01-02: the C library with the application's Capstone options, and aligned function entries on both arms (PREREG)
+
+Runtime lane, 2027-01-02. Written and pushed before any boot of this kit. Part of the performance round the lead asked for on 2027-01-01. Builds and twins
+are the compiler lane's.
+
+## Why
+
+- Full's C library, malloc included, is compiled at -O1 like Plain's, but without the Capstone code-generation options the SPEC programs get (direct calls,
+  auipcgp, shrinkto for globals and others). perl's test.pl executes 10.7 % more instructions on Full than on Plain, and 45 % of that gap is in the allocator.
+- A reviewed allocator change of November (trap-route patch 0015: calloc's zero check before the object is issued, an inline unlock test) is on dev but never
+  reached the measured SDK.
+- gcc with reordered functions crashed on silicon at a function whose first 4-byte instruction straddles two pages (b5b2-tlbhpm, Amendments 5-9; cause open).
+  `-mllvm -align-all-functions=2` removes such entries. It is applied to **both arms** here.
+
+## Arms
+
+| arm | build |
+|---|---|
+| LPFAL (Full control) | the Optimized natives plus the alignment flag |
+| L3AL (Full, the libc arm) | LPFAL with the libc rebuilt at the same -O1 with the application's Capstone options and Plain's section flags, plus 0015 |
+| PLMA (Plain) | the Plain natives plus the alignment flag |
+
+- The flag cannot change either arm's libc or the Capstone runtime: they hold no compressed instructions, and the rebuilt objects are byte-identical.
+- Every image has no function entry at 2 mod 4 and none at page offset 0xffe (fentry.py).
+- **Safety, on the twin:** with both changes, 18 heap cases (overflow, use after free, double free, interior free, stale realloc) give the current libc's verdict
+  and fault cause. A libc whose free does not end lifetimes and one that issues objects 16 bytes too large both fail (c4/lp64d/heapq/RESULTS.txt).
+- **Parity debt:** 0015's inline unlock test is generic, and Plain would gain under 0.1 % of test.pl's instructions from it. PLMA does not have it. Before any
+  adoption Plain gets it too, and its effect is measured or bounded.
+
+| image | sha256 | bytes |
+|---|---|---|
+| CF-SC-LPFAL-gtr | 154e2434ed76883c696b036da0ce48f6d3dee1f83ff5610f056dd03689ac35aa | 21662216 |
+| CF-SC-LPFAL-ft | af92548bffcb59f4ecb80b97c8d432723a918186524d21ba3b2e13a6135acf35 | 21662216 |
+| CF-SC-LPFAL-g2i | 35cd583620a9dffd098afe5367f127d0f6093f9ccadeeb697cf6c2fc520e99b7 | 17467912 |
+| CF-SC-L3AL-gtr | 472e189ceb6ae659c8927c8e86cf2bd00581f96222495305913f54209ab6cb12 | 21662216 |
+| CF-SC-L3AL-ft | 0a00adda777b3107f5229d6b5fdfe0a4e3126161d08c14e933471d458effaa8b | 21662216 |
+| CF-SC-L3AL-g2i | d6241ca426a6d812a4dfd75cb434f55db7a1189d2e996d1a05a4427c9894d4e2 | 17467912 |
+| PLM-SC-PLMA-gtr | 53a57d3b7ff4e149703a408517d031100b123539e9885d33d7c953f503447be2 | 21661704 |
+| PLM-SC-PLMA-ft | 3322bcab3f67f0fda4036d2e429c46d2bd8323dec2dafbb63a6d15b1367980df | 21661704 |
+| PLM-SC-PLMA-g2i | d70e23b087a60623886a493f82f44a204cbe9211265c37d42acdc25394c284f6 | 17467400 |
+
+Seals: Full vc4k e4040462f, Plain nb-plain 02aef4d75. (c) DTBs as in the Optimized campaign.
+
+## Gate before arming
+
+A payload boots only after the compiler lane's twin grade for it is PASS (alcheck.py). The arming commit of this branch records the grades.
+
+## Runs (`orch-lc.sh`; gates, void rules and graders as the Optimized campaign's)
+
+- gcc train01 and imagick: A C C A A C per pair on one board (A = LPFAL, C = L3AL), N = 3. perl full test: A and C, N = 3 each, board-constant pairs.
+- Plain: PLMA on gcc train01, imagick and the perl full test, N = 3, on one board.
+- Boards are named when armed. Board 1 takes one boot per flash (b5b2-tlbhpm, Amendment 7).
+
+## Reading rules
+
+- **The libc arm:** l = L3AL / LPFAL per stage, ratio of means. It is a lever for a stage if l <= 0.997, every output PASSes and its spread is at most twice
+  the control's. It is proposed for the Full configuration if it is a lever on perl or gcc and no stage reads above 1.003.
+- **The alignment flag:** a_F = LPFAL / the Optimized Full mean, a_P = PLMA / the Optimized Plain mean. Both are placement changes and are reported as such.
+  The flag's effect on Full/Plain is a_F / a_P.
+- **New Full/Plain** for a stage is L3AL / PLMA, never L3AL against an unaligned Plain.
+- **Any crash or wrong output** ends this kit's use of the image, and goes to b5b2-tlbhpm's crash record.
+
+## Predictions (before any boot)
+
+| quantity | prediction | basis |
+|---|---|---|
+| l, perl full test | [0.965, 0.995] | L1 alone -1.48 % of test.pl's instructions on the twin; perl's time moves with placement |
+| l, gcc train01 | [0.985, 1.000] | the allocator is about 20 % of gcc's 9.8 % gap |
+| l, imagick | [0.99, 1.005] | few allocations |
+| a_F / a_P | [0.985, 1.015] | placement |
+
+## Does not establish
+
+- mcf, lbm, nab, xz and x264; +Spatial; the share of 0015 alone. A cure for the crash.
