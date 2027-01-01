@@ -119,3 +119,19 @@ of 15 overlay members differs, and it passes its twin (`lpfkit-sc/SC-PAYLOADS.tx
     their control's.
   - Otherwise it stays a gain on both arms with no effect on the ratio, and is reported so.
 - **Predictions:** p in [0.993, 0.999]; q in [0.994, 1.001] (the twin's instruction ratio is -0.243 %).
+
+## Amendment 2 (2027-01-01, before any counter boot was read): what ev3 and ev4 count
+
+The rtl lane reports, from source and one simulation reading, that ev4 misses most page walks that loads start. In its directed loop (e4040462f,
+4,096 loads over 128 pages) every load walks and ev4 reads 0. Checked at source by this lane (e4040462f):
+- `dtlb_miss_o` and `itlb_miss_o` are the walk-start pulse, gated by a live request in that same cycle (`cva6_shared_tlb.sv:233-255`);
+- a load that misses enters ABORT_TRANSACTION, which does not raise `translation_req_o` (`load_unit.sv`), so the pulse finds no request;
+- ev3 also requires that no data access is live in that cycle (`:233`), so it can miss instruction walks that overlap a load or store.
+
+So, until the rtl lane's store arm and a code arm are read:
+- **ev4 is a lower bound, not a walk count, on both arms.** No TLB decision is taken from it, in either direction. Its mcf prediction is withdrawn.
+- **ev3 is a lower bound too.** The ITLB rule is applied only if the rtl lane shows in simulation that ev3 counts instruction walks under concurrent
+  loads. Otherwise the ITLB question goes to the rtl lane's model, and this kit reports ev3 without a verdict.
+- **The cost of a walk** whose page-table entries hit the data cache reads 12.0 cycles in the same simulation. G is printed at 12 as well. The
+  rule's c = 20 and its 0.5-point threshold do not change.
+- Everything else stands: L1I, L1D, mispredicts, fetch-empty cycles, kernel time, and the gcc order pair.
