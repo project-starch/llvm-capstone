@@ -1,0 +1,380 @@
+--- a/arch/riscv/kernel/sublet/uaccess-asm.S
++++ b/arch/riscv/kernel/sublet/uaccess-asm.S
+@@ -9,9 +9,13 @@
+  * exception table, and the routine returns what it has done so far.
+  *
+  * No routine issues a misaligned access through a reference: doublewords only where the user
+- * address is 8-byte aligned and the kernel address agrees modulo 8, bytes everywhere else. The
+- * string routines read byte by byte, so a string that ends in its object's last byte passes.
+- * No routine moves t6 past the last byte it accesses. Each clears t6 before it returns.
++ * address is 8-byte aligned. Where the kernel address does not agree modulo 8, the copy routines
++ * access aligned doublewords on both sides and shift. Every doubleword read or written through
++ * the reference lies inside the n bytes of the call, so the processor checks the same bytes
++ * as a byte copy would. The string routines read byte by byte, so a string that ends in its
++ * object's last byte passes. No routine moves t6 past the last byte it accesses. Each clears t6
++ * before it returns. A block that faults is not counted: its exception entry resumes in the byte
++ * loop at the block's start, which stops at the exact byte, as Linux's callers expect.
+  *
+  * The code lies in .sublet.uaccess.text, the only code that may hold a reference in t6 across
+  * a trap (assumption A3 of asm/sublet-uaccess.h).
+@@ -68,21 +72,52 @@
+ 	mv	t5, a3
+ 	beqz	t5, .Lin_out
+ 	sublet_enter a1, a2, .Lin_out
+-	xor	t1, a0, a2
+-	andi	t1, t1, 7
+-	bnez	t1, .Lin_bytes
++	li	t2, 32
++	bltu	t5, t2, .Lin_bytes
++	/* Bytes until the kernel address is aligned. With unlike alignment, 8 bytes more: the first
++	 * aligned doubleword below the user address then lies inside the bytes already copied. */
++	neg	t3, a0
++	andi	t3, t3, 7
++	sub	t4, a2, a0
++	andi	t4, t4, 7
++	beqz	t4, .Lin_head
++	addi	t3, t3, 8
+ .Lin_head:
+-	andi	t1, a2, 7
+-	beqz	t1, .Lin_words
++	beqz	t3, .Lin_body
+ 1:	lb	t1, 0(t6)
+ 	sb	t1, 0(a0)
+ 	addi	a0, a0, 1
+-	addi	a2, a2, 1
+ 	addi	t5, t5, -1
+-	beqz	t5, .Lin_out
++	addi	t3, t3, -1
+ 	li	t2, 1
+ 2:	INC(t6, t6, t2)
+ 	j	.Lin_head
++.Lin_body:
++	bnez	t4, .Lin_shift
++	li	t2, 64
++.Lin_block:
++	bltu	t5, t2, .Lin_words
++10:	ld	a1, 0(t6)
++11:	ld	a2, 8(t6)
++12:	ld	a3, 16(t6)
++13:	ld	a4, 24(t6)
++14:	ld	a5, 32(t6)
++15:	ld	a6, 40(t6)
++16:	ld	a7, 48(t6)
++17:	ld	t1, 56(t6)
++	sd	a1, 0(a0)
++	sd	a2, 8(a0)
++	sd	a3, 16(a0)
++	sd	a4, 24(a0)
++	sd	a5, 32(a0)
++	sd	a6, 40(a0)
++	sd	a7, 48(a0)
++	sd	t1, 56(a0)
++	addi	a0, a0, 64
++	addi	t5, t5, -64
++	beqz	t5, .Lin_out
++18:	INC(t6, t6, t2)
++	j	.Lin_block
+ .Lin_words:
+ 	li	t2, 8
+ 	bltu	t5, t2, .Lin_bytes
+@@ -94,22 +129,96 @@
+ 4:	INC(t6, t6, t2)
+ 	j	.Lin_words
+ .Lin_bytes:
++	li	t2, 1
+ 5:	lb	t1, 0(t6)
+ 	sb	t1, 0(a0)
+ 	addi	a0, a0, 1
+ 	addi	t5, t5, -1
+ 	beqz	t5, .Lin_out
+-	li	t2, 1
+ 6:	INC(t6, t6, t2)
+ 	j	.Lin_bytes
++	/* With a0 aligned, t4 = (user - a0) & 7 is the user address's low bits. Point t6 at the
++	 * doubleword that holds the next byte; t3 and t4 are the shifts. */
++.Lin_shift:
++	neg	t2, t4
++20:	INC(t6, t6, t2)
++	slli	t3, t4, 3
++	neg	a5, t3
++21:	ld	a1, 0(t6)
++	li	t2, 32
++.Lin_shift4:
++	addi	t1, t5, -40
++	bltz	t1, .Lin_shift1
++22:	ld	a2, 8(t6)
++23:	ld	a3, 16(t6)
++24:	ld	a4, 24(t6)
++25:	ld	a6, 32(t6)
++	srl	a1, a1, t3
++	sll	a7, a2, a5
++	or	a1, a1, a7
++	sd	a1, 0(a0)
++	srl	a2, a2, t3
++	sll	a7, a3, a5
++	or	a2, a2, a7
++	sd	a2, 8(a0)
++	srl	a3, a3, t3
++	sll	a7, a4, a5
++	or	a3, a3, a7
++	sd	a3, 16(a0)
++	srl	a4, a4, t3
++	sll	a7, a6, a5
++	or	a4, a4, a7
++	sd	a4, 24(a0)
++	mv	a1, a6
++	addi	a0, a0, 32
++	addi	t5, t5, -32
++26:	INC(t6, t6, t2)
++	j	.Lin_shift4
++.Lin_shift1:
++	li	t2, 8
++.Lin_shift1_loop:
++	li	t1, 16
++	bltu	t5, t1, .Lin_shift_end
++27:	ld	a2, 8(t6)
++	srl	a1, a1, t3
++	sll	a7, a2, a5
++	or	a1, a1, a7
++	sd	a1, 0(a0)
++	mv	a1, a2
++	addi	a0, a0, 8
++	addi	t5, t5, -8
++28:	INC(t6, t6, t2)
++	j	.Lin_shift1_loop
++.Lin_shift_end:
++29:	INC(t6, t6, t4)
++	j	.Lin_bytes
+ .Lin_out:
+ 	sublet_leave t5
+ 	_asm_extable	1b, .Lin_out
+ 	_asm_extable	2b, .Lin_out
+-	_asm_extable	3b, .Lin_out
++	_asm_extable	3b, .Lin_bytes
+ 	_asm_extable	4b, .Lin_out
+ 	_asm_extable	5b, .Lin_out
+ 	_asm_extable	6b, .Lin_out
++	_asm_extable	10b, .Lin_bytes
++	_asm_extable	11b, .Lin_bytes
++	_asm_extable	12b, .Lin_bytes
++	_asm_extable	13b, .Lin_bytes
++	_asm_extable	14b, .Lin_bytes
++	_asm_extable	15b, .Lin_bytes
++	_asm_extable	16b, .Lin_bytes
++	_asm_extable	17b, .Lin_bytes
++	_asm_extable	18b, .Lin_out
++	_asm_extable	20b, .Lin_out
++	_asm_extable	21b, .Lin_shift_end
++	_asm_extable	22b, .Lin_shift_end
++	_asm_extable	23b, .Lin_shift_end
++	_asm_extable	24b, .Lin_shift_end
++	_asm_extable	25b, .Lin_shift_end
++	_asm_extable	26b, .Lin_out
++	_asm_extable	27b, .Lin_shift_end
++	_asm_extable	28b, .Lin_out
++	_asm_extable	29b, .Lin_out
+ ENDPROC(__sublet_copy_in)
+ 
+ /*
+@@ -121,21 +230,49 @@
+ 	mv	t5, a3
+ 	beqz	t5, .Lout_out
+ 	sublet_enter a0, a1, .Lout_out
+-	xor	t1, a1, a2
+-	andi	t1, t1, 7
+-	bnez	t1, .Lout_bytes
++	li	t2, 32
++	bltu	t5, t2, .Lout_bytes
++	/* Bytes until the user address is aligned. The kernel source may then sit anywhere in its
++	 * doubleword; its aligned reads stay within the doublewords that hold source bytes. */
++	neg	t3, a1
++	andi	t3, t3, 7
+ .Lout_head:
+-	andi	t1, a1, 7
+-	beqz	t1, .Lout_words
++	beqz	t3, .Lout_body
+ 	lb	t1, 0(a2)
+ 1:	sb	t1, 0(t6)
+-	addi	a1, a1, 1
+ 	addi	a2, a2, 1
+ 	addi	t5, t5, -1
+-	beqz	t5, .Lout_out
++	addi	t3, t3, -1
+ 	li	t2, 1
+ 2:	INC(t6, t6, t2)
+ 	j	.Lout_head
++.Lout_body:
++	andi	t4, a2, 7
++	bnez	t4, .Lout_shift
++	li	t2, 64
++.Lout_block:
++	bltu	t5, t2, .Lout_words
++	ld	a0, 0(a2)
++	ld	a1, 8(a2)
++	ld	a3, 16(a2)
++	ld	a4, 24(a2)
++	ld	a5, 32(a2)
++	ld	a6, 40(a2)
++	ld	a7, 48(a2)
++	ld	t1, 56(a2)
++10:	sd	a0, 0(t6)
++11:	sd	a1, 8(t6)
++12:	sd	a3, 16(t6)
++13:	sd	a4, 24(t6)
++14:	sd	a5, 32(t6)
++15:	sd	a6, 40(t6)
++16:	sd	a7, 48(t6)
++17:	sd	t1, 56(t6)
++	addi	a2, a2, 64
++	addi	t5, t5, -64
++	beqz	t5, .Lout_out
++18:	INC(t6, t6, t2)
++	j	.Lout_block
+ .Lout_words:
+ 	li	t2, 8
+ 	bltu	t5, t2, .Lout_bytes
+@@ -147,22 +284,90 @@
+ 4:	INC(t6, t6, t2)
+ 	j	.Lout_words
+ .Lout_bytes:
++	li	t2, 1
++.Lout_bytes_loop:
+ 	lb	t1, 0(a2)
+ 5:	sb	t1, 0(t6)
+ 	addi	a2, a2, 1
+ 	addi	t5, t5, -1
+ 	beqz	t5, .Lout_out
+-	li	t2, 1
+ 6:	INC(t6, t6, t2)
++	j	.Lout_bytes_loop
++.Lout_shift:
++	sub	a2, a2, t4
++	slli	t3, t4, 3
++	neg	a5, t3
++	ld	a0, 0(a2)
++	li	t2, 32
++.Lout_shift4:
++	/* More than 32 bytes left, so t6 never moves past the last byte. */
++	bgeu	t2, t5, .Lout_shift1
++	ld	a1, 8(a2)
++	ld	a3, 16(a2)
++	ld	a4, 24(a2)
++	ld	a6, 32(a2)
++	srl	a0, a0, t3
++	sll	a7, a1, a5
++	or	a0, a0, a7
++	srl	a1, a1, t3
++	sll	a7, a3, a5
++	or	a1, a1, a7
++	srl	a3, a3, t3
++	sll	a7, a4, a5
++	or	a3, a3, a7
++	srl	a4, a4, t3
++	sll	a7, a6, a5
++	or	a4, a4, a7
++22:	sd	a0, 0(t6)
++23:	sd	a1, 8(t6)
++24:	sd	a3, 16(t6)
++25:	sd	a4, 24(t6)
++	mv	a0, a6
++	addi	a2, a2, 32
++	addi	t5, t5, -32
++26:	INC(t6, t6, t2)
++	j	.Lout_shift4
++.Lout_shift1:
++	li	t2, 8
++.Lout_shift1_loop:
++	bgeu	t2, t5, .Lout_shift_end
++	ld	a1, 8(a2)
++	srl	a0, a0, t3
++	sll	a7, a1, a5
++	or	a0, a0, a7
++27:	sd	a0, 0(t6)
++	mv	a0, a1
++	addi	a2, a2, 8
++	addi	t5, t5, -8
++28:	INC(t6, t6, t2)
++	j	.Lout_shift1_loop
++.Lout_shift_end:
++	add	a2, a2, t4
+ 	j	.Lout_bytes
+ .Lout_out:
+ 	sublet_leave t5
+ 	_asm_extable	1b, .Lout_out
+ 	_asm_extable	2b, .Lout_out
+-	_asm_extable	3b, .Lout_out
++	_asm_extable	3b, .Lout_bytes
+ 	_asm_extable	4b, .Lout_out
+ 	_asm_extable	5b, .Lout_out
+ 	_asm_extable	6b, .Lout_out
++	_asm_extable	10b, .Lout_bytes
++	_asm_extable	11b, .Lout_bytes
++	_asm_extable	12b, .Lout_bytes
++	_asm_extable	13b, .Lout_bytes
++	_asm_extable	14b, .Lout_bytes
++	_asm_extable	15b, .Lout_bytes
++	_asm_extable	16b, .Lout_bytes
++	_asm_extable	17b, .Lout_bytes
++	_asm_extable	18b, .Lout_out
++	_asm_extable	22b, .Lout_shift_end
++	_asm_extable	23b, .Lout_shift_end
++	_asm_extable	24b, .Lout_shift_end
++	_asm_extable	25b, .Lout_shift_end
++	_asm_extable	26b, .Lout_out
++	_asm_extable	27b, .Lout_shift_end
++	_asm_extable	28b, .Lout_out
+ ENDPROC(__sublet_copy_out)
+ 
+ /*
+@@ -185,13 +390,29 @@
+ 2:	INC(t6, t6, t2)
+ 	j	.Lclr_head
+ .Lclr_words:
++	li	t2, 64
++.Lclr_block:
++	bltu	t5, t2, .Lclr_word8
++10:	sd	zero, 0(t6)
++11:	sd	zero, 8(t6)
++12:	sd	zero, 16(t6)
++13:	sd	zero, 24(t6)
++14:	sd	zero, 32(t6)
++15:	sd	zero, 40(t6)
++16:	sd	zero, 48(t6)
++17:	sd	zero, 56(t6)
++	addi	t5, t5, -64
++	beqz	t5, .Lclr_out
++18:	INC(t6, t6, t2)
++	j	.Lclr_block
++.Lclr_word8:
+ 	li	t2, 8
+ 	bltu	t5, t2, .Lclr_bytes
+ 3:	sd	zero, 0(t6)
+ 	addi	t5, t5, -8
+ 	beqz	t5, .Lclr_out
+ 4:	INC(t6, t6, t2)
+-	j	.Lclr_words
++	j	.Lclr_word8
+ .Lclr_bytes:
+ 5:	sb	zero, 0(t6)
+ 	addi	t5, t5, -1
+@@ -203,10 +424,19 @@
+ 	sublet_leave t5
+ 	_asm_extable	1b, .Lclr_out
+ 	_asm_extable	2b, .Lclr_out
+-	_asm_extable	3b, .Lclr_out
++	_asm_extable	3b, .Lclr_bytes
+ 	_asm_extable	4b, .Lclr_out
+ 	_asm_extable	5b, .Lclr_out
+ 	_asm_extable	6b, .Lclr_out
++	_asm_extable	10b, .Lclr_bytes
++	_asm_extable	11b, .Lclr_bytes
++	_asm_extable	12b, .Lclr_bytes
++	_asm_extable	13b, .Lclr_bytes
++	_asm_extable	14b, .Lclr_bytes
++	_asm_extable	15b, .Lclr_bytes
++	_asm_extable	16b, .Lclr_bytes
++	_asm_extable	17b, .Lclr_bytes
++	_asm_extable	18b, .Lclr_out
+ ENDPROC(__sublet_clear)
+ 
+ /*
