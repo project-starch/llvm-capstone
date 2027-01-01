@@ -61,3 +61,12 @@ the (c) DTB daf7b7ffffc3afd2. Seal: vc4k e4040462f.
 ## Does not establish
 
 - Anything on Plain, +Spatial or the train inputs; why imagick's kernel time differs, if s is close to 1.
+
+## Amendment 1 (2027-01-02): the session stopped on my control check; the copy test itself passed
+
+- **b2-FC-20270102, boot 01, UCPY-NEW: VOID by the script's rule.** `orch-fc.sh` wanted the SPEC grader's `C=ok` line, and that grader refuses a stage it does
+  not know. The dry run missed it because its console was an imagick capture with the test's lines added.
+- **What the capture shows:** smoke.dom rc=7 (the control) and the kernel's Sstc line are there, and ucopy-read.py reads PASS: both runs, 56,320 + 56,320 +
+  1,760 cases, no bad one, 67 refusals. It is reported, and it does not count as session 1's reading.
+- **Session 1 runs again in full** with `orch-fc2.sh`, which reads the control from the console for these two images. Its dry run uses this real capture. Nothing
+  else changes, and the rules and predictions stand. It goes ahead of b5b2-tlbhpm's TLBF-ft boot, which was withdrawn before its flash and follows.
