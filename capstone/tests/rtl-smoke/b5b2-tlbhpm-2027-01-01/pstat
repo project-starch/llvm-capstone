@@ -1,0 +1,4 @@
+#!/bin/sh
+# pstat LABEL (runtime lane, 2027-01-01): kernel accounting beside each /hpmread: ticks by mode, forks, faults.
+while read k v; do case $k in cpu|ctxt|processes) echo "@@PSTAT $1 $k $v";; esac; done < /proc/stat
+while read k v; do case $k in pgfault|pgmajfault|pgalloc_*) echo "@@PSTAT $1 $k $v";; esac; done < /proc/vmstat

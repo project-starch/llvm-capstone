@@ -1,0 +1,103 @@
+# b5b2-tlbhpm-2027-01-01: TLB and front-end counters on Optimized, kernel time per stage, and the call-graph order on gcc (PREREG)
+
+Runtime lane, 2027-01-01. Written and pushed before any boot. Asked by the lead on 2027-01-01: look for further performance levers
+beyond Optimized (Dec 11), tested on SPEC test.
+
+## Why
+
+- **The instruction TLB has 16 entries on both arms** (`InstrTlbEntries = 16`, `DataTlbEntries = 64`, `UseSharedTlb = 0` in the config
+  package at e4040462f). Full's code is larger than Plain's. On the twin, a 16-entry ITLB has a capacity cliff on perl at 16-17 hot
+  pages (hot-text-order, 73822829f95f). Full's ITLB misses were read once, on perl makerand on an earlier seal (sstc-full).
+  They were never read on the nb seals: the nbhpm Full event set had no TLB event.
+- **perl's full test has no counter reading on any arm.** In the vkc boots on board 1, test.pl takes 98 % of it and reads 11,140.7 s on
+  Full against 8,830.5 s on Plain (1.262); makerand reads 247.8 against 222.7 (1.113). On Full the tick log puts about 10 % of test.pl's
+  cycles in the kernel. Plain's share was never read.
+- **imagick** costs +13.1 % on the test input (10.7 s against 9.5 s) and +3.5 % on train (about 8 h), so part of the test cost may be fixed.
+- **The call-graph function order (LFC)** passed its four twin gates on gcc train01 (-0.592 % instructions, -23 % modelled ITLB misses
+  against LPF) and was never timed.
+
+## Questions
+
+- **Q1.** ITLB and DTLB misses, mispredicts and fetch-empty cycles per stage, Full against Plain.
+- **Q2.** Kernel time, forks and page faults per stage, Full against Plain, from `/proc/stat` and `/proc/vmstat`.
+- **Q3.** r = LFC / LPF on gcc train01 on silicon.
+- **Q4.** Tag-phase and record-walk cycles of the perl full test on Full.
+
+## Configuration
+
+- **Seals:** Full vc4k e4040462f, Plain nb-plain 02aef4d75, both as in the Optimized campaign (b5b2-vkc-2026-12-10).
+- **Images.** TLBF-* and TAGF-ft are the campaign's CF-SC-LPF-* overlays; TLBP-* are its PLM-SC-* overlays. `build.sh` checks every
+  source overlay file by file against the campaign image. It then changes `/init` (nbhpm's `patch-init.py`, and `patch-pstat.py` for the
+  `/pstat` lines outside the counter window) and adds `/hpmread` (the sstc-full binary) and `/pstat`.
+- **Firmware:** sbi-keep 25b14da6 with the sstc-full kit's HPM patch and these events:
+
+| set | mhpmevent3..8 | meaning |
+|---|---|---|
+| TLB (F and P) | 1, 2, 3, 4, 10, 15 | L1I miss, L1D miss, ITLB miss, DTLB miss, mispredict, fetch-empty cycle |
+| TAG (F, full test) | 2, 22, 24, 28, 30, 31 | L1D miss, issue stall, tag read, tag-phase cycle, table-walk cycle, record access |
+
+- CF-SC-LPF-gtr and CF-SC-LFC-gtr are the compiler lane's (`SC-PAYLOADS.txt`). They differ in one of 15 overlay members, gcc's native.
+
+| image | sha256 | bytes |
+|---|---|---|
+| TLBF-g4mk | 90d92a82f0f85ec9aecda0380911c631c204a6a6720aad5514129db1f43d466a | 19565064 |
+| TLBF-ft | f66efc895d0b3aedb58912e7d4b1158c33bc3d349963f1e439f13f4a7874c45f | 21662216 |
+| TLBF-gtr | 409dccdcdbba15d29cdbe85cabed2e911be93d8918e3d7091f671b7336711fcd | 21662216 |
+| TLBF-g2i | 8578e68ccc37e2536adec995e564d03a2fb1a63a67128c658fc6cb18d8c11b2c | 17467912 |
+| TLBF-g1b | 0b8bf67a693e17457342a036dea5afa1b5aba5220c9d9da2f1334f8d48f477e9 | 19565064 |
+| TLBP-g4mk | d76452a561e933c6cc2bcb72d54148c04a5d2b75d8589a0041187415d457265e | 19564552 |
+| TLBP-ft | 4e9bbc114eb4d9409503172d7904c79a286f5fb85c97b1a1eef8953c4a720e3b | 21661704 |
+| TLBP-gtr | 3bd161cbc2882e0cc8b7b003c5dfb9836730258c316854ea39cb9b93568a4738 | 21661704 |
+| TLBP-g2i | 195e183690dc8152b0f3632e1df11d3e7de928d0752b3ff7aaa621a84396a2e0 | 17467400 |
+| TLBP-g1b | bf750c39ca956a41c7c3ea156e0ec4c1dce63161ec7df118b23f224e3b48c5eb | 19564552 |
+| TAGF-ft | 4ee16930a1e9f23d64e0544c80a48e73d4863583cfc8804e8dd646887519425d | 21662216 |
+| CF-SC-LPF-gtr | a91a7248f79688fcb3221f9f41ab883142e779a2a21274367ad0f95a66d32121 | 21662216 |
+| CF-SC-LFC-gtr | c0283ef6803f6b1ec2efe2d71915554f4a92271234526bbb715796c8ba2a32f7 | 21662216 |
+
+## Sessions (`orch-tlb.sh`, derived from orch-vkc2.sh; one per board)
+
+| board | arm | boots, in order | leaves |
+|---|---|---|---|
+| 1 | F | TLBF g4mk, ft, gtr, g2i, g1b | b42c8c644 |
+| 3 | P | TLBP g4mk, ft, gtr, g2i, g1b | 8db8f9cda |
+| 2 | F | LPF, LFC, LFC, LPF, LPF, LFC (gcc train01), then TAGF-ft | 14f2ef81a |
+
+- **Gates, void rules and graders** are the Optimized campaign's: PREREG on the branch, one row per image, the (c) DTB hash, graders at their
+  hashes, preflight 18a42a151b49 with C10's size rule, the seal's sha256, the readback before and after, C=ok, the kernel's Sstc line, the
+  full test through its read gate. The first boot of a session is its Tier 1.
+- **Readers:** hpm-stage.py sha16 de036f63b29c75da (nbhpm's); pstat-read.py sha16 2655e1a7dd2789c6. Either one failing is NO HPM READING; the
+  stage's timed grade stands.
+
+## Reading rules
+
+- **Representative:** a counter stage's timed run must lie within 1.5 % of its Optimized mean on the same arm, else it is flagged.
+- **An event that reads 0 on every stage of an arm is NOT FIRING,** never zero.
+- **The value of a TLB change, before any RTL:** `compare-tlb.py` prints G(c) = R - (Cf - c Mf) / (Cp - c Mp), in points of Full/Plain,
+  the change of the ratio if every miss of that TLB cost nothing. The cost c per miss is not measured here. 20 cycles is the value the
+  rule uses; 15 and 40 are printed beside it.
+  - **Go to a synthesis-only gate** if G(20) is at least 0.5 points on perl full test, gcc or mcf, for the ITLB, the DTLB or both.
+  - **Otherwise no build** on this evidence. G is a ceiling for a larger TLB, not a prediction.
+- **Kernel time (Q2).** If the extra system time of Full over Plain is at least 10 % of that stage's Full minus Plain time, on the perl full
+  test or imagick, the kernel path is the next lever to take apart. Below that, it is closed for that stage.
+  - **Check of the sampling:** on the full test, Full's system share from `/proc/stat` is compared with the tick log's 9.8 % (test.pl, kernel cycles).
+    A difference above 3 points means the tick sampling does not see protected user mode correctly, and Q2 is not read from it.
+- **LFC (Q3).** r is the ratio of the means of three. LFC is a candidate if r <= 0.997, every output PASSes and LFC's spread is at most twice LPF's.
+  A Full/Plain claim needs the same order on Plain (PCG), timed in a later amendment.
+
+## Predictions (before any boot)
+
+| quantity | prediction | basis |
+|---|---|---|
+| ITLB misses per 1,000 instructions, gcc, Full | above Plain's 3.66 | larger code |
+| ITLB F/P, gcc | [1.0, 1.6] | twin model 3.02 against 2.56 per 1,000 |
+| DTLB F/P, mcf | [1.5, 1.9] | the +Spatial census on nb (430 M against 250 to 290 M) |
+| ITLB F/P, perl full test | above 1.0 (a guess) | none measured |
+| system-time difference, perl full test | no band | none measured |
+| r, LFC / LPF | [0.990, 0.998] | -0.592 % instructions; on gcc about 91 % of LPF's instruction cut showed as time (parg) |
+| every output | PASS | same natives as the campaign, LFC SAME on the twin |
+
+## Does not establish
+
+- The cost of one TLB miss; whether a bigger TLB closes timing; its area.
+- +Spatial (no arm here). Counters are N = 1 per stage and arm, and each arm runs on one board.
+- LFC on any other benchmark, or its Full/Plain.
