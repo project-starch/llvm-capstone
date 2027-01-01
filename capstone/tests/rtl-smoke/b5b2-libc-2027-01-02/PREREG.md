@@ -72,3 +72,12 @@ A payload boots only after the compiler lane's twin grade for it is PASS (alchec
 ## Does not establish
 
 - mcf, lbm, nab, xz and x264; +Spatial; the share of 0015 alone. A cure for the crash.
+
+## Amendment 1 (2027-01-02, before any boot): twin grades and boards
+
+- **Twins, compiler lane, each from the payload's own Image, graded by alcheck.py, read at source by this lane:** CF-SC-LPFAL-gtr, CF-SC-L3AL-gtr, PLM-SC-PLMA-gtr,
+  CF-SC-LPFAL-g2i, CF-SC-L3AL-g2i and PLM-SC-PLMA-g2i: PASS. The three perl full-test twins are still running, and no ft image boots before its grade.
+- **Board 1, Full** (`chain-lc.sh`, one boot per flash, stops at a failed start): gcc train01 LPFAL, L3AL, L3AL, LPFAL, LPFAL, L3AL, then imagick in the same order.
+- **Board 3, Plain** (`orch-lc.sh`), after b5b2-tlbhpm's PCG session: PLMA on gcc train01 three times, then on imagick three times.
+- **The crash that motivated the alignment is explained in simulation** (rtl lane, 2027-01-02): stock CVA6 can lose the page fault of a fetch that jumps to the last
+  two bytes of an unmapped page. Aligned entries avoid it. Both arms carry the same logic.
