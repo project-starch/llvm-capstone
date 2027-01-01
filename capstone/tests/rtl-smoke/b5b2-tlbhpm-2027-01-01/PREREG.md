@@ -101,3 +101,21 @@ beyond Optimized (Dec 11), tested on SPEC test.
 - The cost of one TLB miss; whether a bigger TLB closes timing; its area.
 - +Spatial (no arm here). Counters are N = 1 per stage and arm, and each arm runs on one board.
 - LFC on any other benchmark, or its Full/Plain.
+
+## Amendment 1 (2027-01-01, before any PCG boot): the same function order on Plain
+
+The compiler lane built PLM-SC-PCG-gtr today: PLM-SC-gtr with only gcc's native replaced by PCG, the same call-graph rule applied to Plain. One
+of 15 overlay members differs, and it passes its twin (`lpfkit-sc/SC-PAYLOADS.txt`). On the twin the order saves Plain 0.350 % of instructions.
+
+| image | sha256 | bytes |
+|---|---|---|
+| PLM-SC-gtr | 4b422f4a418089e5f90a143a7920a9227211885c508be07249344008e6cd68dd | 21661704 |
+| PLM-SC-PCG-gtr | b8c56dad6bec46c7b6c9df66cdc7821cde09cc27e54614c95eda3c153fb2d3a2 | 21661704 |
+
+- **Session:** board 3, arm P, after its counter session: PLM, PCG, PCG, PLM, PLM, PCG (gcc train01), leaves 8db8f9cda. `orch-tlb2.sh` is
+  `orch-tlb.sh` with these two images; gates, graders and void rules are the same.
+- **Reading:** p = PCG / PLM, ratio of the means of three. The order's effect on Full/Plain is q = r / p, each taken within its own board.
+  - **The order enters a proposed Optimized configuration, on both arms,** if q <= 0.998, both arms' outputs PASS and both spreads are at most twice
+    their control's.
+  - Otherwise it stays a gain on both arms with no effect on the ratio, and is reported so.
+- **Predictions:** p in [0.993, 0.999]; q in [0.994, 1.001] (the twin's instruction ratio is -0.243 %).
