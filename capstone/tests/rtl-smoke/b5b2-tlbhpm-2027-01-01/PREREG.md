@@ -216,3 +216,33 @@ So, until the rtl lane's store arm and a code arm are read:
 - **The change:** board 1 continues by `chain-single2.sh`, one boot per session, each starting from b42c8c644, so each programs the board:
   LFC, LFC, LFFS, then TLBF-g2i and TLBF-g1b. It stops at the first failed start after a real flash, and then board 1 gets no further boot here.
   Amendment 4's rule was written for that case, and this stop was not one.
+
+## Amendment 8 (2027-01-02 SGT): is board 2's memory at fault?
+
+**Read so far (LFC's native, same bitstream everywhere):**
+
+| | production kernel | diagnostic kernel |
+|---|---|---|
+| board 2 | crash 3 of 3 (signals 4, 11, 11; uptime 62.933, 62.934, 62.929 s) | past that point (1 boot, running) |
+| board 1 | past that point (1 boot, running) | PASS, 1,692.48 s (1 boot) |
+
+The crash needs board 2 and the production kernel image together. The moment is fixed and the symptom is not. **Hypothesis:** a weak memory cell on
+board 2 under the page cache of gcc's text, which the other kernel image puts elsewhere. Not tested yet.
+
+| image | sha256 | bytes |
+|---|---|---|
+| HASH-LFC-gtr | 9a55a0ebc0021dbb5d5d5f51ac423e0f74f744042f436b085840fb4faa3ef25c | 21662216 |
+| MEMT-LFC-gtr | a6cff72c0aa40ffe12dba03e2875ee64571cf1928ee1a01b9412b1a2f65b1ab1 | 21662216 |
+
+- **HASH-LFC-gtr:** the production kernel tree and LFC's overlay. /init also prints the native's sha256 eight times before the stage and eight times
+  after it (`init-hash.diff`). The true value is d8f3326d52df386b....
+- **MEMT-LFC-gtr:** the diagnostic tree with CONFIG_MEMTEST and `memtest=17`: Linux writes and reads 17 patterns over all free memory before it
+  starts, and prints each bad address. Then the same /init and stage.
+- **Run:** board 2, after the boot in progress: gtrH, gtrM, then LFFS and DIAG-LFC (`orch-diag3.sh`). Board 1's chain goes on unchanged.
+- **Reading:**
+  - a wrong hash, in any of the sixteen: the file's memory is corrupt on board 2. The hypothesis holds. Every correct-output run stands on its own
+    output check, and **board 2 gives no further timing** until the address is known and avoided;
+  - `bad mem addr` lines: the same, with the address;
+  - all hashes right and the stage still crashes, and no bad address: memory is not shown to be at fault, and the RTL question reopens;
+  - all hashes right and the stage passes: the /init change moved the placement; no reading, and the memory test decides.
+- A clean memory test does not exclude a cell that fails only under another pattern, temperature or access rate.
