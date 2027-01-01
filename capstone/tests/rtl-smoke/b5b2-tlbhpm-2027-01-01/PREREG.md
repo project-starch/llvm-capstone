@@ -206,3 +206,13 @@ So, until the rtl lane's store arm and a code arm are read:
   - LFC crashes only on board 2 and DIAG-LFC crashes there too: board 2. LPF's passes there would then need explaining.
   - LFFS separates function sections from the order on whichever board crashes.
 - TAGF-ft and the TLBF-ft make-up on board 2, and TLBF-g2i and TLBF-g1b on board 1, follow these boots.
+
+## Amendment 7 (2027-01-02 SGT): DIAG-LFC passes on board 1; board 1's starts need a real flash
+
+- **DIAG-LFC-gtr, board 1, boot 01: PASS,** 1,692.48 s, one run. No trap line. It is 1.1 % below LPF's 1,711 s, on a different kernel image, so it is not
+  a reading of r.
+- **b1-X-20270102 stopped** on two failed starts before any program ran. Its flash step found e4040462f already resident and did not program the
+  board. So on board 1 tonight: the three starts right after a real flash booted, and all ten starts without one failed.
+- **The change:** board 1 continues by `chain-single2.sh`, one boot per session, each starting from b42c8c644, so each programs the board:
+  LFC, LFC, LFFS, then TLBF-g2i and TLBF-g1b. It stops at the first failed start after a real flash, and then board 1 gets no further boot here.
+  Amendment 4's rule was written for that case, and this stop was not one.
