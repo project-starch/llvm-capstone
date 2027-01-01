@@ -4889,6 +4889,101 @@ eb0c93868, read at 82af380a4, s2pre-wt .sup/hdrbad1, dirty=no).
     a real functional risk inside the guarantee for hardening outside it.
   - (A) is closed the same way: fail-open at LCC selector 0 only, row D11 of the format plan's table.
 
+### R-85 — the DTLB-miss event (HPM 4) undercounts loads' page walks: it needs the load's request in the cycle the walk starts, and a load that missed with its D$ grant has dropped it; every recorded ev4 is a lower bound — and the ITLB-miss event (HPM 3) misses an instruction walk that starts beside a data access `MEASURED IN SIMULATION 2027-01-01 (e4040462f, clean; tests capstone-ariane walk-lat ee0d421a0): 4,096 store walks read ev4 4,096, 4,096 load walks read ev4 0; 4,096 instruction walks read ev3 4,097 with no data access and 161 with a load before each page crossing; same gating in nb-plain 02aef4d75 by source; found by the RTL lane's walk-latency arm, the ev3 half by the runtime lane's reading of the same always_comb`
+
+**Mechanism.**
+- ev4 is `dtlb_miss_o` of `cva6_shared_tlb.sv` (always_comb `itlb_dtlb_miss`). It is raised only in a cycle where the
+  DTLB is missing on a live request, `(|v_st_enbl[0]) & dtlb_access_i & ~dtlb_hit_i` with `dtlb_access_i = lsu_req_i`,
+  and its value is `shared_tlb_miss_i`, the PTW's walk-start pulse (`cva6_ptw.sv` IDLE). The PTW starts one cycle AFTER
+  the miss, from the registered `shared_tlb_access_q`.
+- A load that misses the DTLB with its D$ grant goes to `ABORT_TRANSACTION` (`load_unit.sv`, the IDLE and WAIT_GNT
+  branches), and that state does not raise `translation_req_o`; only `WAIT_TRANSLATION` does (`load_unit.sv:794-795`).
+  So in the walk-start cycle `lsu_req_i` is 0 and the pulse is not counted.
+- COUNTED paths (claim-auditor, by source): a store (the store unit holds `translation_req_o` in WAIT_TRANSLATION,
+  store_unit.sv:376-377); a load that had NO D$ grant in its miss cycle (IDLE -> WAIT_GNT, which holds the request,
+  load_unit.sv:543-544, :591); a load whose walk had to wait for a busy PTW (ABORT -> WAIT_TRANSLATION holds the
+  request, and the walk then starts in a cycle where it is presented, :795). NOT COUNTED: a load that missed WITH its
+  grant (IDLE -> ABORT_TRANSACTION, :546-547, :673-674) and a load in WAIT_PAGE_OFFSET (:576-587). The uncounted share
+  therefore depends on the workload's D$ grant rate and PTW contention, and it is unknown on silicon.
+- The walk-start pulse is credited to whichever branch holds in that cycle, not to the requester that caused the walk:
+  an instruction walk that starts while a missing load is presented counts as ev4, and a data walk that starts beside
+  a pending ITLB miss (with no data request that cycle) as ev3 (by source, not exercised; itlb-lat-8-ld1's 9 against
+  ld0's 8 may be one such case).
+- nb-plain (02aef4d75) has the same `ABORT_TRANSACTION` / `WAIT_TRANSLATION` transitions in its load unit, so this holds
+  on BOTH arms of every Full/Plain pair. It is upstream CVA6's event wiring, not a Capstone change.
+- The walks themselves are unaffected here: they happen and cost the same. Only the count is wrong.
+
+**Readings** (capstone-ariane e4040462f, rtl dirty=no; test `verif/tests/custom/capstone/walk-lat.S`, testlist
+`testlist_walk.yaml`; M-mode with MPRV=1, MPP=S, sv39; 4,096 accesses round-robin over N distinct 4 KiB virtual pages
+aliasing one physical page; the PTEs stay in the D$, so the L1D event reads 0; mcycle and HPM 3/4 bracket the window):
+
+| arm | cycles | ev4 (DTLB) | walks |
+|---|---:|---:|---|
+| loads, N = 1 | 45,207 | 0 | none (warm) |
+| loads, N = 128 | 94,482 | **0** | 4,096 (every load; N = 64 reads 45,067 like N = 1, N = 512 reads 94,343 like N = 128, first run) |
+| stores, N = 1 | 41,116 | 0 | none |
+| stores, N = 128 | 90,400 | **4,096** | 4,096 |
+
+- The store arm is the positive control: the same pages, the same walks, counted one for one.
+- Cost read on the side: a walk whose three PTE reads hit the D$ costs **12.03 cycles** over a DTLB hit, for loads
+  ((94,482 − 45,207) / 4,096) and for stores ((90,400 − 41,116) / 4,096). The prediction written in the test before
+  the first run was 15-20. A leaf PTE that misses adds one D$ miss.
+
+**ev3, the ITLB event, has the sibling hole** (the runtime lane's reading, measured here). The same `itlb_dtlb_miss`
+block raises `itlb_miss_o` only when `itlb_access_i & ~itlb_hit_i & ~dtlb_access_i` in the walk-start cycle, so an
+instruction walk that starts while the LSU presents a request is not counted. `itlb-lat.S` (S-mode code over NPG 4 KiB
+code pages at an alias VA, each block in its own I$ set; 4,096 page visits per arm):
+
+| arm | cycles | ev3 (ITLB) | instruction walks |
+|---|---:|---:|---|
+| NPG = 8, no loads | 11,061 | 8 | cold only |
+| NPG = 32, no loads | 59,243 | **4,097** | ~4,096 |
+| NPG = 8, a load before each page crossing | 18,332 | 9 | cold only |
+| NPG = 32, a load before each page crossing | 67,432 | **161** | ~4,096 |
+
+- An instruction walk with resident PTEs costs 11.8-12.0 cycles over an ITLB hit ((59,243 − 11,061) / 4,089 and
+  (67,432 − 18,332) / 4,087), the same as a data walk.
+- ev3's shortfall depends on how often a data access coincides with the walk start, i.e. on the code's load density
+  and timing. It is a lower bound of unknown tightness, and a Full/Plain RATIO of ev3 is not a ratio of walks (the two
+  arms' load densities differ).
+- The first itlb-lat run was VOID (its jumps assembled as j-to-self). The second placed every block at page offset 0,
+  in one 8-way I$ set, so NPG = 32 also missed the I$ (621,608 cycles; ev3 4,097 / 4,052). Both are recorded in the
+  test header.
+
+**What this invalidates (as exact counts; each stands as a LOWER BOUND on walks):**
+- runtime's nbhpm (b5b2-nbhpm-2026-12-09): Plain's ev4 and ev3, e.g. ev4 250,176,272 on mcf and 34,151,917 on xz. Corrected on the
+  runtime lane's side.
+- runtime's tlbhpm (b5b2-tlbhpm-2027-01-01): ev4 and ev3 on both arms. Registered as a lower bound by Amendment 2 (bfe45bb0ec1c)
+  before any counter boot was read, and no TLB decision is taken from it.
+- sstc-full (capstone/tests/rtl-smoke/b5b2-sstc-full-2026-12-02/RESULTS.md): ev4 200,502 / 194,299. Its ev3 +12.71 % ((c) against (b)) and the measurements doc's "ITLB misses: +12 %" (the sstc-full entry) compare two lower bounds whose shortfall depends on load timing, so +12 % is not a measured change in walks.
+- nested-allocator-workloads.md: the "hpm5 DTLB miss" rows (+27.3 %, +24.8 %, +30.2 %). These are in-domain deltas of
+  a lower bound, so they are neither walk counts nor walk ratios.
+- The RTL lane's E2 result (llvm-capstone land/rtl-evariants, 2026-11-08 plan, control C4): "the model's DTLB is
+  2.0-2.3x above silicon, so its DTLB numbers are not used". The silicon side of that comparison was this lower bound,
+  so C4's failure does not show the model is wrong. The model's DTLB figures remain uncalibrated; they are not
+  validated by this either.
+
+- The compiler lane's hot-text-order and capstone-parity-gcc calibrations read the twin's ITLB model against silicon ev3
+  ("Plain ITLB is 0.70× the board"): the silicon side is a lower bound, so the factor is not a calibration.
+
+**Audit (claim-auditor, 2027-01-01).** SUPPORTED for the mechanism and on both arms: cva6_shared_tlb.sv is identical
+at 02aef4d75 (empty diff), and nb-plain's load unit, store unit, `which_op` routing and event wiring have the same
+gating. Every N = 128 load walked: the trace has 4,224 IDLE -> ABORT_TRANSACTION (4,096 + 128 warm, reachable only on a
+DTLB miss) and 4,224 WAIT_TRANSLATION -> WAIT_GNT (only after a fill; every fill is a PTW walk with UseSharedTlb 0).
+The first wording ("does not count a load's walk") was OVERSTATED and is corrected above. The same gate makes the
+UNDERCOUNT MAGNITUDE arm-dependent: Full's and Plain's D$ controllers differ widely, so a Full/Plain ratio of ev4 is
+biased by an unknown amount. The ev3 suppression at NPG = 32 with loads is shown by elimination (fetch_req is held
+through an ITLB miss, cva6_icache.sv :263-270, :380-384); the cycle coincidence itself is not in the trace.
+
+**Fix and the instrument we want.** The cheapest correct count is the PTW's own walk start, split by
+`is_instr_ptw`, with no TLB-side gating, plus a cycle-in-walk event (the PTW state not IDLE). It is observation-only
+and was requested by the runtime lane (2027-01-01) for the next build on BOTH arms. Until then no ev3/ev4 reading is a
+walk count. The walk itself is unaffected: 12 cycles with resident PTEs, instruction or data.
+
+**Prior art.** The tier3-smoke README (vp2 kit, the cause-13 thread) recorded "the ABORT cycle drops the request" as
+a candidate for an exception-delivery hole. The RTL lane's rvk arms later showed that hole was not real for the
+revocation verdict. This entry is the same one-cycle drop seen by a different consumer, the event. It is measured here.
+
 ### R-80 — an LDC whose access faults is not popped: it re-presents every cycle as a capability read on load port 1, starves the write buffer's cache update, and behind a store backlog wedges the core with its fault never taken `OPEN 2026-11-25 — DEMONSTRATED IN RTL SIMULATION (b5b2-ldcexc2, on 47d749153 and 28fcbb646; claim-audited); FIX IN RTL (capstone-ariane b5b2-ldcfix a5c45a46d, a faulting LDC pops), simulated; SYNTHESISED in a5c45a46d and in b42c8c644 (which adds R-77's fix); ON SILICON, NOT YET DISCRIMINATING: the fixed arm b5b2-ldcexc2 reads SR 2 0x18 0x1 (one cause-24 trap, no wedge) AS PREDICTED on a5c45a46d (board 3, board/meas-pw c198c50f159e) and on 14f2ef81a (board 1, f47b2a686ce2; b42c8c644 + the spatial-only parameter, ldcexc2's column equal to b42c8c644's), while the unfixed 28fcbb646 control that must wedge on silicon is unread, so the readings show the fixed arm completing, not the wedge gone; on b42c8c644 itself AS PREDICTED (0x18 0x1, crevcost-bare-2026-11-28, board 3, 2026-11-30); the silicon candidate is S-35 (B5T mcf on 904cd9c6b), its pattern pre-registered for the diagnostic seal 28fcbb646 (llvm-capstone land/rtl-crevoke4b c7877d008be7)`
 
 Siblings: S-35 (the silicon wedge whose shape this is). R-77 (the probe deny's 25 rides the same path and breaks a hang only for
