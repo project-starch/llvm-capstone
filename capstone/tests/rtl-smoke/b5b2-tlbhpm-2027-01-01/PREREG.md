@@ -146,3 +146,16 @@ So, until the rtl lane's store arm and a code arm are read:
   It is not a gate of the sessions. Its arithmetic is unchanged.
 - **Seen before this amendment:** perl makerand, Full against Plain: cycles 1.0688, ITLB events 0.816, mispredicts 1.121 (166 M against 148 M),
   fetch-empty cycles 1.135, system time 108.8 s against 104.4 s. No rule or prediction above changes because of them.
+
+## Amendment 4 (2027-01-01, before any make-up boot): board 1 lost four boots to failed starts
+
+- **What happened:** after TLBF-g4mk, every start on board 1 failed: TLBF-ft, -gtr, -g2i and -g1b, two attempts each, eight in a row (15:07Z to
+  15:21Z). One timed out on the gdb prompt after `reset halt`, seven on the `gdb_state` event. No banner and no program in any. The flash back
+  to b42c8c644 then read back. This is ISSUES I-19's shape, and the longest run of it so far.
+- **Deviation:** I-19 says a rerun that also fails stops the session until the board is checked. `orch-tlb.sh` inherits the older rule (stop only on
+  the first group) and went on for three more boots. Nothing was read, so no number depends on it.
+- **The console host, read-only:** no openocd process left over and no "STILL running" warning in this window; OpenOCD found the JTAG tap and its log
+  ends before the hart is examined. The cause is not established.
+- **The make-up:** TLBF-gtr, TLBF-g2i and TLBF-g1b on board 1 (TLBF-ft is on board 2, Amendment 3), same images, by `chain-single.sh`: one
+  session per boot, each with its own flash, because no start right after a flash has failed on this board so far. The chain stops at the first
+  session that does not end clean. If it stops, the remaining boots move to board 2 after TLBF-ft, and board 1 gets no further boot in this kit.
