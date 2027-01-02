@@ -5,6 +5,7 @@ Also compare the unchanged allocation/release policy functions directly to upstr
 Representation changes (32-byte group header, capability-preserving arithmetic,
 representable alignment and lifetime hooks) are explicit in patch 0009. Patch 0013 moves malloc's body into an
 inline helper, checked token for token against the reviewed body.
+Patch 0016 only orders alloc_group's header stores (a compiler barrier), so the checked policy bodies are unchanged.
 """
 import argparse
 import hashlib
@@ -42,7 +43,8 @@ def main():
         for name in ('0009-virtual-mallocng-capabilities.patch', '0010-virtual-mallocng-meta-area-at-once.patch',
                      '0011-linux-trap-startup.patch', '0012-virtual-mallocng-grow-mmapped-chunks-in-place.patch',
                      '0013-virtual-mallocng-one-call-malloc.patch', '0014-virtual-mallocng-get-meta-inline.patch',
-                     '0015-virtual-mallocng-calloc-and-unlock-without-redundant-work.patch'):
+                     '0015-virtual-mallocng-calloc-and-unlock-without-redundant-work.patch',
+                     '0016-virtual-mallocng-group-header-store-first.patch'):
             if name.startswith('0013'): reviewed=(root/rel/'malloc.c').read_text()
             with (Path(__file__).parent/'musl-patches'/name).open() as patch:
                 subprocess.run(['patch','-s','-p1','--no-backup-if-mismatch','--fuzz=0','-d',str(root)],stdin=patch,check=True)
