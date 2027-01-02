@@ -88,3 +88,35 @@ A payload boots only after the compiler lane's twin grade for it is PASS (alchec
   first; Plain's output equals SPEC's own, as on the board in December.)
 - **First pair on board 2:** LPFAL then L3AL, after b5b2-strad. **Plain's first run on board 3:** PLMA, after b5b2-strad.
 - The remaining runs, up to N = 3 per arm, are armed after these. If a later build replaces L3AL before that, the pair is reported at its N and not completed.
+
+## Amendment 3 (2027-01-02, before any boot of these images): the combined arm, without and with the fast kernel copy
+
+- **L4AL (Full)** = L3AL plus the compiler lane's write-first allocator: the mapping table's home slot and a new group's metadata are written before they are
+  read, so a fresh page takes one fault and not two. No check is removed. On the twin perl's full test takes 499,772 faults against 597,928. All mapping-reuse
+  cases and the mutant read as before (compiler/heap-writefirst 2764ccf5ac46).
+- **FCL4 (Full)** = the same natives on the kernel of b5b2-fcopy (`uaccess-block-copy.patch`). It measures the sum of the software changes of this round.
+- **L3AL is not booted on the perl full test.** L4AL takes its place, as Amendment 2 allows. b2-LCft was withdrawn while it waited, before any boot, and its
+  control LPFAL was armed alone (b2-LCfta).
+
+| image | sha256 | bytes |
+|---|---|---|
+| CF-SC-L4AL-ft | 2973d9cf5a6e7643509b8b71ade7bcfd144655a7c91a9b45e32aafbb3556ff76 | 21662216 |
+| CF-SC-L4AL-gtr | 3974cc5934e26525d0c70795e8116e3d6f17e14387ab3085b68945135c7ba838 | 21662216 |
+| CF-SC-L4AL-g2i | 5dffde34e0928c1bbca305a81257041d915a5df8aadde7addd2cb49cd7bf5486 | 17467912 |
+| FCL4-ft | b5512baa200720274d994d4a32da07ed490c240124c6790c25cb031749d304fa | 21662216 |
+| FCL4-gtr | b677a2c18bee19461d73affe68b82d8023f9e8446e20f22680c12837752f2afe | 21662216 |
+| FCL4-g2i | 0ffd0f16afa7d84fd7b7e3681199513f95ca9f2c9b1e1b0e0ea14559030e41ff | 17467912 |
+
+- **Gate:** as above, each image only after its own twin grade is PASS.
+- **Runs (`orch-l4.sh`, groups d = L4AL, e = FCL4):** board 2, perl full test, after LPFAL: L4AL, then FCL4. Then more rounds of the three, in rotated order, to
+  N = 3. Board 1 (`chain-l4.sh`, one boot per flash), after the L3AL pairs: FCL4 on gcc train01 and imagick, N = 3, read against that board's LPFAL.
+- **Parity:** the kernel copy is generic. Before any adoption Plain gets the same kernel change, the inline unlock test, and its own measurement. Until then
+  FCL4 / LPFAL is a Full-side speed-up and is **not** quoted as a Full/Plain gain.
+- **Rules:** the lever rule above, applied to L4AL / LPFAL, FCL4 / L4AL (perl) and FCL4 / LPFAL.
+
+| quantity | prediction | basis |
+|---|---|---|
+| L4AL / LPFAL, perl full test | [0.970, 0.995] | libc -1.9 % of user instructions; 98,156 faults at 15-25 k cycles are 0.5-0.9 % |
+| FCL4 / L4AL, perl full test | [0.985, 1.003] | not modelled |
+| FCL4 / LPFAL, gcc train01 | [0.985, 0.999] | L3AL's first two readings are 0.4 % below LPFAL's first |
+| FCL4 / LPFAL, imagick | [0.960, 0.985] | the copy alone is -2.8 % |
