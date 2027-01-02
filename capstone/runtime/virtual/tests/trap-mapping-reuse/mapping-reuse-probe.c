@@ -97,6 +97,26 @@ static int mode_reuse(void)
     return 0;
 }
 
+/* reindex (2027-01-02, the write-first index change): free and reallocate one mapped block until its address comes back.
+ * Its page-index entries were set, cleared at the free and are set again, so __heap_mapping's "no owner yet" check runs
+ * on index pages that are no longer fresh (reuse on: the cached mapping is reissued; reuse off: munmap, then the kernel
+ * hands back the same range). Every cycle writes the block's first and last bytes through the new reference. */
+static int mode_reindex(void)
+{
+    unsigned long first = 0, same = 0, h0 = __heap_reuse_hits;
+    for (int i = 0; i < 64; i++) {
+        unsigned char *p = p_malloc(10 * G);
+        if (!p) return fail("reindex", "malloc");
+        p[0] = 0x5a; p[10 * G - 1] = 0x5a;
+        if (p[0] != 0x5a || p[10 * G - 1] != 0x5a) return fail("reindex", "the block is not usable");
+        if (!i) first = cursor(p); else same += cursor(p) == first;
+        p_free(p);
+    }
+    counters("reindex");
+    printf("UAF-REINDEX-OK same_address=%lu of 63 hits=%lu\n", same, __heap_reuse_hits - h0); fflush(stdout);
+    return 0;
+}
+
 static char *volatile alias_global;
 static int mode_alias(void)
 {
@@ -207,5 +227,6 @@ int main(int argc, char **argv)
     if (!strcmp(mode, "saturate")) return mode_saturate();
     if (!strcmp(mode, "realloc")) return mode_realloc();
     if (!strcmp(mode, "pressure")) return mode_pressure();
+    if (!strcmp(mode, "reindex")) return mode_reindex();
     return mode_stale(mode);
 }

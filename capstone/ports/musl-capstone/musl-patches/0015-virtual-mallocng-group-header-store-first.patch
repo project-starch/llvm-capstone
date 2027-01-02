@@ -1,0 +1,16 @@
+Lean virtual mallocng, part 3: alloc_group stores a fresh group's meta pointer before the active_idx bitfield's read-modify-write. The compiler had scheduled the bitfield's byte load first, so on a fresh mapping the read mapped the zero page and the first store then took a second, copy-on-write fault. A compiler barrier orders the two; no check and no field changes.
+
+--- a/src/malloc/mallocng/malloc.c
++++ b/src/malloc/mallocng/malloc.c
+@@ -268,6 +268,11 @@
+ 	m->freed_mask = (2u<<(cnt-1))-1 - m->avail_mask;
+ 	m->mem = (void *)p;
+ 	m->mem->meta = m;
++	/* The header's first store must reach memory before the active_idx
++	 * bitfield's read-modify-write: on a fresh mapping a read first maps
++	 * the zero page, and the store then takes a second, copy-on-write
++	 * fault. */
++	__asm__ volatile ("" ::: "memory");
+ 	m->mem->active_idx = active_idx;
+ 	m->last_idx = cnt-1;
+ 	m->freeable = 1;

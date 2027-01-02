@@ -4,6 +4,7 @@
 #include <stdint.h>
 #include <sys/mman.h>
 #include <string.h>
+#include <stddef.h>
 #include <sched.h>
 #include <heap_sublet.h>
 
@@ -98,8 +99,15 @@ static void mr_remove(struct mr_rec *r)
     }
     mr_live[i] = (struct mr_rec){0, 0, 0, 0};
 }
+/* The last byte of a record is padding, outside the owner's granule. */
+_Static_assert(offsetof(struct mr_rec, noreuse) + sizeof(unsigned) < sizeof(struct mr_rec) &&
+               offsetof(struct mr_rec, owner) + sizeof(void *) < sizeof(struct mr_rec) - 1, "mr_rec tail padding");
 static int mr_record(size_t base, size_t bytes, void *owner)
 {
+    /* The probe reads slots before it writes one. On a table page no mapping has used yet, that read maps the zero
+     * page and the insert then takes a second, copy-on-write fault. Store to the home slot's padding first, so the
+     * page is private and writable before any slot is read. Every slot is still checked. */
+    ((volatile unsigned char *)&mr_live[mr_slot(base)])[sizeof(struct mr_rec) - 1] = 0;
     for (unsigned i = mr_slot(base), k = 0; k < MR_LIVE; i = (i + 1) & (MR_LIVE - 1), ++k)
         if (!mr_live[i].base) { mr_live[i] = (struct mr_rec){base, bytes, owner, 0}; return 0; }
     ++__heap_reuse_untracked;
