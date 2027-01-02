@@ -203,3 +203,18 @@ A payload boots only after the compiler lane's twin grade for it is PASS (alchec
 | PLMULA / Optimized Plain: each of the five | [0.997, 1.005] | gcc 0.9993, perl 1.0032 |
 | CRVC-L5AL / FCL4: each of the five | [0.993, 1.004] | small programs, few L1I misses |
 | Full/Plain, mcf | [1.27, 1.30] | 1.289 on Optimized; no lever of this round touches its data layout |
+
+## Amendment 8 (2027-01-02, before any boot of an x264 image of this kit): Full's two x264 images are replaced
+
+- **Withdrawn, never booted:** FCL4-x264 and CRVC-SC-L5AL-x264 of Amendment 7. They were built from the stock x264 source. Every measured Full x264 of this campaign
+  is x264w, whose one source difference is WORD_SIZE = sizeof(intptr_t) in osdep.h (b5b2-x264w-2026-12-01). Without it the program writes a malformed stream on
+  16-byte pointers, and the twin of FCL4-x264 failed on exactly that (BuckBunny_New.264 = 0e453c44).
+- **Replacements:** the same arms with x264w's osdep.h. The same replay with the stock header reproduces the withdrawn L4AL native byte for byte.
+
+| image | sha256 | bytes |
+|---|---|---|
+| FCL4-x264w | c4746f5b106afa947aefa2d6ff9e88ad6a4686f2f9dddde1ad1ace28c6a230a7 | 21662216 |
+| CRVC-SC-L5AL-x264w | deb9c2549617ab6640e733763025af45157bffc257752cd5727d555393aad253 | 21662216 |
+
+- Plain's PLM-SC-PLMULA-x264 stands: the measured Plain x264 is built from the stock source, and its twin is PASS.
+- **Runs:** `orch-l8.sh` (groups eX fX); everything else in Amendment 7 is unchanged, its gates, N and predictions included.
