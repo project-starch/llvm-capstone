@@ -163,3 +163,12 @@ A payload boots only after the compiler lane's twin grade for it is PASS (alchec
 | CRVC-L5AL / FCL4, gcc train01 | [0.980, 0.995] | -1.41 % on the December seal, N = 1 |
 | CRVC-L5AL / FCL4, perl full test | [0.980, 1.000] | 8 % less code; 22.9 L1I misses per 1,000 instructions |
 | CRVC-L5AL / FCL4, imagick | [0.990, 1.005] | flat in December |
+
+## Amendment 6 (2027-01-02, before any perl full-test boot of CRVC-L5AL): the CRVC / FCL4 perl pairs on board 1 as well
+
+- **Read so far on board 1, N = 3 each:** CRVC-L5AL gcc train01 1677.94, 1677.97, 1678.37 s and imagick 10.38, 10.38, 10.38 s; all PASS, k1check.py PASS on every
+  boot. Against FCL4's means (1702.23 s, 10.353 s) that is 0.9858 and 1.0026.
+- **Added:** board 1 runs the perl full test as pairs on one board, CRVC-SC-L5AL-ft then FCL4-ft, three times (`chain-l6.sh`, groups fF eF fF eF fF eF). Images,
+  gates, bounds and graders are Amendment 5's and Amendment 3's, unchanged. Board 2's queue stays as armed.
+- **Reading:** CRVC-L5AL / FCL4 on perl is the ratio of means over board 1's own pairs. Board 2's readings of the same images are reported beside it and not pooled.
+- **Prediction:** unchanged, [0.980, 1.000].
