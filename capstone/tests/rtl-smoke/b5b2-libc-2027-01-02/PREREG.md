@@ -120,3 +120,21 @@ A payload boots only after the compiler lane's twin grade for it is PASS (alchec
 | FCL4 / L4AL, perl full test | [0.985, 1.003] | not modelled |
 | FCL4 / LPFAL, gcc train01 | [0.985, 0.999] | L3AL's first two readings are 0.4 % below LPFAL's first |
 | FCL4 / LPFAL, imagick | [0.960, 0.985] | the copy alone is -2.8 % |
+
+## Amendment 4 (2027-01-02, before any boot of these images): Plain's final arm, and a correction on parity
+
+- **Correction to Amendment 3.** It said the kernel copy is generic and Plain must get it too. That is wrong. The patch changes only Full's own routine
+  (`kernel/sublet/uaccess-asm.S`). Plain already runs Linux's unrolled and shifting copy, as b5b2-fcopy's PREREG says. There is no parity debt on the copy.
+- **The one parity debt is the inline unlock test, and it is paid here:** PLMULA (Plain) = PLMA linked against the matched musl with that test. Every application
+  object is byte-identical to PLMA's. No function entry is at 2 mod 4.
+- **New Full/Plain** for a stage is therefore FCL4 / PLMULA, N = 3 on each side. It is a candidate configuration and not the Optimized one.
+
+| image | sha256 | bytes |
+|---|---|---|
+| PLM-SC-PLMULA-ft | eb01ad020a1c429b0b3d2d04360ae95b00ffbadabe94750945b696a8eede0b74 | 21661704 |
+| PLM-SC-PLMULA-gtr | 9f85d4893c5403ee69fb7fe2646bcc1752048d6d86ae91ed1216ea24abeff087 | 21661704 |
+| PLM-SC-PLMULA-g2i | eeb5bb19f84c9d05178c1b6a4b6aca6424b811f3e7a6069808534f576535c340 | 17467400 |
+
+- **Gate:** each image only after its own twin grade is PASS. **Runs (`orch-l5.sh`, groups uF uG uI):** board 3. uF takes the place of PLMA's waiting perl run if its
+  twin passes in time; otherwise PLMA's run stands and uF follows.
+- **Prediction:** PLMULA / PLMA in [0.995, 1.003] on each stage.
