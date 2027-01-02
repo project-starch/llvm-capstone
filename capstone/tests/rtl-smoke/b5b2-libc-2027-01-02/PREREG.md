@@ -81,3 +81,10 @@ A payload boots only after the compiler lane's twin grade for it is PASS (alchec
 - **Board 3, Plain** (`orch-lc.sh`), after b5b2-tlbhpm's PCG session: PLMA on gcc train01 three times, then on imagick three times.
 - **The crash that motivated the alignment is explained in simulation** (rtl lane, 2027-01-02): stock CVA6 can lose the page fault of a fetch that jumps to the last
   two bytes of an unmapped page. Aligned entries avoid it. Both arms carry the same logic.
+
+## Amendment 2 (2027-01-02, before any perl full-test boot): perl's twins and boards
+
+- **Twins PASS, read at source:** CF-SC-LPFAL-ft, CF-SC-L3AL-ft, and PLM-SC-PLMA-ft on its corrected grade. (The grader knew only Full's reference hash for test.out at
+  first; Plain's output equals SPEC's own, as on the board in December.)
+- **First pair on board 2:** LPFAL then L3AL, after b5b2-strad. **Plain's first run on board 3:** PLMA, after b5b2-strad.
+- The remaining runs, up to N = 3 per arm, are armed after these. If a later build replaces L3AL before that, the pair is reported at its N and not completed.
