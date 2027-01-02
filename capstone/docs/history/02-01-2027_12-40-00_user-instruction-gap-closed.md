@@ -60,3 +60,20 @@ codegen 1.
 Closed on cost and risk, not on the 0.5 % rule (the whole of "neither" exceeds it): the largest part, a lookup cache,
 would sit in front of free's liveness and base checks and needs invalidation that is right in every case, where an
 error is a temporal-safety hole, for at most about 0.4 % of one stage's time. The codegen part alone is 0.32 %.
+
+## LTO and IPRA on both arms (closed the same day)
+
+Full L4AL and Plain PLMULA, each arm's measured compile and link lines replayed with `-flto` alone (full LTO, O2 at the link,
+every profile and arm option handed to the LTO code generator; the application only, the C libraries stay ordinary
+archives on both arms). Twin censuses of each arm's own payload image, with every output check passing:
+
+| stage | Full instructions | Plain instructions | Full/Plain |
+|---|---:|---:|---:|
+| gcc train01 | −5.29 % | −5.54 % | 1.0904 → 1.0934 (+0.27 %) |
+| perl makerand | +2.26 % | +1.44 % | 1.0338 → 1.0422 (+0.81 %) |
+| perl test.pl | −3.45 % | −4.19 % | 1.0731 → 1.0814 (+0.78 %) |
+
+LTO helps Plain more than Full on every stage, so Full/Plain gets worse; closed under the runtime lane's kill gate (an
+improvement under 0.5 % on both stages). IPRA cannot be tried: `-enable-ipra` trips an assertion in the Capstone assembly
+printer on the synthesized `__capstone_cap_init` in any module with an address-initialized pointer global, with or without
+LTO (not root-caused). PGO was excluded up front: the gcc stage is a train input.
