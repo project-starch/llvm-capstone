@@ -46,3 +46,10 @@ on malloc.c; try_avail and alloc_slot still equal upstream token for token.
 On dev's series (0015 = calloc/unlock): 0016 applies with fuzz 0 to the L3 musl tree (0015 applied), and dev's
 check-mallocng-policy.py with 0016 listed passes that tree (0 FAIL) and fails it without 0016. The measurements above
 were taken on the 0014 series (a37ed94c5a89); the two patches touch disjoint functions.
+
+Gates re-run on dev's tree (f357e5324187, 2027-01-02). dev does not carry the lp64d switch (compiler/lp64d-virtual; dev's
+runtime cmake has no lp64d assembly rule), so this boot ran on dev's default virtual ABI, lp64: musl prepared by dev's
+prepare-musl-capstone.sh (series through 0015; + 0016), libc built lp64 with llvm-c9 (only malloc.o differs between the two),
+runtimes from dev (on-ctl) and from this branch (on, off, nozero, live64), probes linked lp64. All 45 rows (5 variants x 9 modes)
+are identical to the 0014-series boot above, including on-ctl = on in every mode, the nozero mutant's reuse failure and
+control-mode fault, live64's saturation counts, and reindex 63 of 63.
