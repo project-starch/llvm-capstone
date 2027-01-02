@@ -138,3 +138,28 @@ A payload boots only after the compiler lane's twin grade for it is PASS (alchec
 - **Gate:** each image only after its own twin grade is PASS. **Runs (`orch-l5.sh`, groups uF uG uI):** board 3. uF takes the place of PLMA's waiting perl run if its
   twin passes in time; otherwise PLMA's run stands and uF follows.
 - **Prediction:** PLMULA / PLMA in [0.995, 1.003] on each stage.
+
+## Amendment 5 (2027-01-02, before any boot of these images): compressed capability code on top
+
+- **CRVC-L5AL (Full)** = L4AL's natives with the compiler lane's compressed capability code (`+cap-crvc`) in the application only. libc, runtime and every other
+  flag are L4AL's. .text: gcc -9.53 %, perl -8.11 %, imagick -6.14 %. The seal e4040462f already decodes it. Plain needs nothing for it: its application code is
+  compressed already.
+- **Differences from FCL4:** the compressed code; five kernel files that switch the mode on per process; the firmware build with the mode's redirect; one extra
+  control stage (K-crvcmis, under 1 s) after the SPEC stage. Same DTB, same kernel configuration, same fast copy.
+
+| image | sha256 | bytes |
+|---|---|---|
+| CRVC-SC-L5AL-gtr | 5f887f4148630c3ee465ad8df02f6979cd0d528e4b18b2ac8879e2ded3e376ea | 21662216 |
+| CRVC-SC-L5AL-g2i | f646cd2b5083f350b2286508de45aa9c0e980772c168dfafc1c47c89a066b2e5 | 17467912 |
+| CRVC-SC-L5AL-ft | 6eeff7b5103a688fb3653cc2d63d91dee6243320f900d8da94d5cbb88eef17b4 | 21662216 |
+
+- **Gate:** each image only after its twin passes k1check.py, and gcc and perl also only after the page trace of that image shows no exposed entry (the trace that
+  the other images passed). **Runs (`orch-l6.sh`, `chain-l6.sh`, groups fG fF fI):** board 1, gcc train01 and imagick, N = 3, after FCL4's; board 2, the perl full test.
+- **A reading needs** everything above plus k1check.py PASS on the board's console.
+- **Rule:** the lever rule above for CRVC-L5AL / FCL4, per stage, on the same board. Whether it joins the main configuration is the lead's decision.
+
+| quantity | prediction | basis |
+|---|---|---|
+| CRVC-L5AL / FCL4, gcc train01 | [0.980, 0.995] | -1.41 % on the December seal, N = 1 |
+| CRVC-L5AL / FCL4, perl full test | [0.980, 1.000] | 8 % less code; 22.9 L1I misses per 1,000 instructions |
+| CRVC-L5AL / FCL4, imagick | [0.990, 1.005] | flat in December |
