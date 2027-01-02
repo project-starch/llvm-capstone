@@ -5,7 +5,9 @@
  *   atouch  set cap: run the stub at A+0 first (A mapped and in the ITLB; the I$ line of A+0xfc0 cold), then the unit
  *   warm    set cap: pass 1 as cold, then pass 2 over the same units in the same process (the control)
  *   plain   set plain (the straddler is a 4-byte addi t6,t6,1; cincoffsetimm sp follows on B), one pass, A unmapped
- *   broken  set broken (the straddler is a 4-byte nop: sp never drops): the check must fire on every unit
+ *   broken  set broken (the straddler is a 4-byte nop: sp never drops), each unit's A+0 stub run first as atouch, so A
+ *           is mapped and in the ITLB and the missing straddler is the only fault: the check must fire on every unit
+ *           (2027-01-02, runtime: a cold broken unit could hit the defect itself and die before the check)
  * Prints STRAD-FAIL for each failing unit, STRAD-PASS per pass and STRAD-END. Output unbuffered, so a trap mid-pass
  * leaves every line printed before it; the trap pc names the unit (unit i = set base + i * 0x20000).
  * Exit 0 if no unit failed, 3 otherwise, 2 on bad usage. */
@@ -51,7 +53,7 @@ int main(int argc, char **argv) {
     else if (!strcmp(m, "atouch")) f = pass(m, 0, "cap", N(NCAP), 1, A_OFF);
     else if (!strcmp(m, "warm")) { f = pass(m, 0, "cap", N(NCAP), 1, 0); f += pass(m, 0, "cap", N(NCAP), 2, 0); }
     else if (!strcmp(m, "plain")) f = pass(m, 1, "plain", N(NPLAIN), 1, 0);
-    else if (!strcmp(m, "broken")) f = pass(m, 2, "broken", N(NBROKEN), 1, 0);
+    else if (!strcmp(m, "broken")) f = pass(m, 2, "broken", N(NBROKEN), 1, A_OFF);   /* A mapped and in the ITLB first */
     else { printf("unknown mode %s\n", m); return 2; }
     printf("STRAD-END mode=%s fail=%d\n", m, f);
     return f ? 3 : 0;

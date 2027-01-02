@@ -67,3 +67,17 @@ CF-SC-STRAD runs on Full, vc4k e4040462f. PLM-SC-STRAD is the same program for R
 - **Twins PASS on both arms** (compiler lane; re-read by this lane with strad-read.py): broken fires 3 of 3 with two failed units each; atouch, sib, plain, cold and warm are clean in
   every run.
 - Rules and predictions are unchanged. Full runs on board 2 after its counter session, Plain on board 3 after the PCG session and before b5b2-libc's Plain boots.
+
+## Amendment 2 (2027-01-02): a better broken control; both arms again
+
+- **Why:** the first boots ran Full on board 1 (not board 2 as planned; it was free earlier) and Plain on board 3. Plain's is NO READING by the rule above: broken did
+  not fire in every run. The broken units were cold like the others, so they could meet the condition under test before their own check.
+- **The change:** mode broken first runs a stub on each unit's page A, as atouch does. Only the missing straddler is then wrong. The units are byte-identical.
+
+| image | sha256 | bytes |
+|---|---|---|
+| CF-SC-STRAD | 173c545a818e617ce6d0edae2f103a5a42ea03e2a68fcaa9d4e27814a009ff9d | 17467912 |
+| PLM-SC-STRAD | 58993ccddb2ae8022fda157611464e132eb2f93e5fe7b8b710d86f9b6708e764 | 17467400 |
+
+- Twins PASS on both arms. Rules, predictions and `orch-st.sh` are unchanged. Full on board 2 after its counter session, Plain on board 3 after b5b2-libc's Plain boots.
+- The readings are reported in RESULTS when the kit is complete.
