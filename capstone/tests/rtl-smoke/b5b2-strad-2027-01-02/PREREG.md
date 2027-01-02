@@ -81,3 +81,16 @@ CF-SC-STRAD runs on Full, vc4k e4040462f. PLM-SC-STRAD is the same program for R
 
 - Twins PASS on both arms. Rules, predictions and `orch-st.sh` are unchanged. Full on board 2 after its counter session, Plain on board 3 after b5b2-libc's Plain boots.
 - The readings are reported in RESULTS when the kit is complete.
+
+## Amendment 3 (2027-01-02): payload v5
+
+- v5 adds two modes after the others, 100 runs each, and replaces v4. The other modes, their counts and the rules are unchanged. The twins PASS on both arms.
+- The question and the rule for the new modes are in a note that stays local for now, sha256
+  4d05eee7e11911a7a548b4522d0c8fe065aeb43e9152664c1f56e7c5ff44d269. The reader is strad-read5.py sha16 2b2418cfff886c69, run by `orch-st5.sh`.
+
+| image | sha256 | bytes |
+|---|---|---|
+| CF-SC-STRAD | 55846577e77f3a30eb37daa284e7b7e13347332b7d36f7a9c7acb9860a2a4404 | 17467912 |
+| PLM-SC-STRAD | 8583a4ce7a5f5f42964a35a98a291626963041db77fdeed100a4a30360d0e190 | 17467400 |
+
+- Full on board 2 before the compressed perl run of b5b2-libc, Plain on board 3 after b5b2-libc's Plain runs.
