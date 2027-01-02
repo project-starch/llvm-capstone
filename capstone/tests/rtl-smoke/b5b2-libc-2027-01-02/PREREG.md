@@ -218,3 +218,27 @@ A payload boots only after the compiler lane's twin grade for it is PASS (alchec
 
 - Plain's PLM-SC-PLMULA-x264 stands: the measured Plain x264 is built from the stock source, and its twin is PASS.
 - **Runs:** `orch-l8.sh` (groups eX fX); everything else in Amendment 7 is unchanged, its gates, N and predictions included.
+
+## Amendment 9 (2027-01-03, before any boot of this image): why Plain's nab is slower in PLMULA
+
+- **Read on 2027-01-02, N = 1:** PLM-SC-PLMULA-g1b reads nab 627.59 s, 1.0119 of Optimized Plain (620.23 s; PLM-SC-g1b read 620.18, 620.19 and 620.33 s on three
+  boards). Amendment 7 predicted [0.997, 1.005]: **the prediction failed on nab.** mcf 1.0013, xz 1.0007 and lbm 0.9996 held. Full's nab did not move (FCL4 642.20 s,
+  Optimized 642.32 s), so the lower Full/Plain on nab (1.023 against 1.035) comes from a slower Plain and is not counted as a narrowed gap. Until a cause is found
+  both ratios are reported, and the geomean is quoted with the larger one.
+- **Board-free comparison (compiler lane): no cause found.** The hot functions are the same code at shifted addresses, and no static placement measure explains 1.2 %.
+- **This boot:** the two nab natives, unchanged bytes, as four stages OLD1 NEW1 NEW2 OLD2 (OLD = PLM-SC-g1b's 1d8f590910692234, NEW = PLM-SC-PLMULA-g1b's
+  61b0961dc65f77f6) on the tlbhpm kit's Plain counter firmware, events 1, 2, 3, 4, 10, 15 (L1I miss, L1D miss, ITLB miss, DTLB miss, branch mispredict, fetch empty).
+
+| image | sha256 | bytes |
+|---|---|---|
+| PLM-HPM-nab4 | 691dbe1a7ec67bf6e2a418a654c49a3d9ea04e29b8ddd3ee9b10998e494d2b92 | 17467400 |
+
+- **Gate:** its twin grade is PASS (four stages, eight counter brackets). Runner `orch-l9.sh`, group nH, board 3, N = 1; reader `nab4-read.py` (sha16 d83cc66a73d3d49d).
+- **Rules, in this order:**
+  1. Reproduction: both NEW runs slower than both OLD runs, and the means 5 to 10 s apart. Otherwise NOT REPRODUCED, and the counters explain nothing.
+  2. instret of NEW and OLD within 0.1 %. Otherwise DIFFERENT WORK.
+  3. An event is named when both NEW runs exceed both OLD runs and its mean difference, at a generous price, covers at least half of the cycle difference. Prices, in
+     cycles per event: mispredict 8, L1I and L1D miss 60, TLB miss 100. They are ceilings, not measurements, so a named event is consistent with being the cause and
+     not proven. Fetch-empty cycles are shown and never named. No event named: UNRESOLVED, and the question is closed there.
+- **Expectation, weak:** the predictor. +7.4 s is 185 M cycles, or 23 M more mispredicts at 8 cycles, on top of about 40 M in the OLD native (tlbhpm, 2027-01-01).
+- **No image is chosen by this result.** PLMULA stays Plain's final arm.
