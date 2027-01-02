@@ -172,3 +172,34 @@ A payload boots only after the compiler lane's twin grade for it is PASS (alchec
   gates, bounds and graders are Amendment 5's and Amendment 3's, unchanged. Board 2's queue stays as armed.
 - **Reading:** CRVC-L5AL / FCL4 on perl is the ratio of means over board 1's own pairs. Board 2's readings of the same images are reported beside it and not pooled.
 - **Prediction:** unchanged, [0.980, 1.000].
+
+## Amendment 7 (2027-01-02, before any boot of these images): the five remaining stages, so that the 8-stage Full/Plain is measured
+
+- **Why:** gcc, perl and imagick have the candidate configuration on both arms. mcf, xz, nab, lbm and x264 have only Optimized's readings, and the candidate's geomean
+  fills them in from there. These images remove that.
+- **Images** (compiler lane): the three arms' own recipes, flags and libraries with no per-stage exception. Each overlay differs from the measured one in the listed
+  natives only. g1b = lbm, nab, xz, mcf in that order. CRVC adds the K-crvcmis control stage at the end.
+
+| image | sha256 | bytes |
+|---|---|---|
+| FCL4-g1b | 3534797cb301b413c6abf40da47afbe43a63dd14c78a355f349fea8086b339b9 | 19565064 |
+| FCL4-x264 | 0fee3380ab3ed8714615d6f3a84fb0c5fa4c9ce164619d9b4c4e131f53bd65e5 | 21662216 |
+| CRVC-SC-L5AL-g1b | 67a4d6561227660ed116330be54da6a7ab1d00691908fc8a7c64c44b05e8d111 | 19565064 |
+| CRVC-SC-L5AL-x264 | 4031c97dfd343633efb46d1b0a133dbcab781441428fe56c43e2f9ed9465cebd | 21662216 |
+| PLM-SC-PLMULA-g1b | 9b8fb41c12d36a2b2f2e13dfe14caeb7e75e9e3354cb7360c2378a7737673931 | 19564552 |
+| PLM-SC-PLMULA-x264 | 0f999d60a776dd8fc16e71a8273f0e89e758e32c595f9be1adf841100594752e | 21661704 |
+
+- **Gate:** each image only after its own twin grade is PASS. CRVC images also only after their exposure trace shows no exposed entry.
+- **Runs (`orch-l7.sh`, `chain-l7.sh`; suffix M = g1b, X = x264; groups eM eX fM fX uM uX):** Plain on board 3, Full on board 1 or 2, N = 3 for g1b. x264 takes 8.4 h
+  per run, so it is read at N = 1 per arm first and repeated only if a ratio to Optimized lies outside [0.995, 1.005].
+- **A reading needs** every output PASS. CRVC also needs k1check.py PASS and each of the group's natives bound in the CRVC mode.
+- **No aligned control exists for these five** (LPFAL and PLMA have mcf alone, and only for the twin). So a ratio to Optimized is the sum of alignment, libc,
+  allocator and kernel copy, and is not split.
+- **Rule:** the lever rule per stage. A stage where CRVC-L5AL / FCL4 reads above 1.003 is reported as a loss for CRVC.
+
+| quantity | prediction | basis |
+|---|---|---|
+| FCL4 / Optimized Full: mcf, lbm, nab, xz, x264 | [0.990, 1.005] each | the hot loops are the same code; few faults, few kernel copies |
+| PLMULA / Optimized Plain: each of the five | [0.997, 1.005] | gcc 0.9993, perl 1.0032 |
+| CRVC-L5AL / FCL4: each of the five | [0.993, 1.004] | small programs, few L1I misses |
+| Full/Plain, mcf | [1.27, 1.30] | 1.289 on Optimized; no lever of this round touches its data layout |
