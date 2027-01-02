@@ -15,8 +15,11 @@ tables, as the amendments record.
   scc, shrinkto, shrink and movc alike;
 - **+2.25** per pair when a load reads a just-issued FLU op's rs1 (F1);
 - **+1.13** for ldc against ld;
-- **+1.63** for stc against sd;
-- **+0.75** per stc;ldc pair against sd;ld;
+- **+1.63** for stc against sd; **a same-register price, not the price of an stc** (note 2027-01-02): arm 27's body stores one
+  source register eight times (`B_STC`, `STC(s9, s6, 0..112)`, b5b2-optab.S:113 at 6e4460444), and an stc also writes its
+  source (decoder.sv:1547 at b42c8c644, `rd = rs2`), so each stc waits for the previous one. The rtl lane's simulation on
+  e4040462f (relayed by the runtime lane) reads +0.03 per stc over sd for eight different source registers;
+- **+0.75** per stc;ldc pair against sd;ld (its stcs also all store s6, `B_STCLDC`, b5b2-optab.S:115);
 - **+1.0** per global access for the SHRINKTO in B5TL1's global shape.
 - A capability op whose result feeds the next one through rd == rs1 costs nothing extra for cincoffset(imm), scc
   and shrinkto. The exceptions: shrink's rd-in/out chain costs +0.875, and movc's alternating chain +1.63.
@@ -59,7 +62,7 @@ Cycles over 1,024 ops, the second pass, identical on both cores.
 | movc, chain (rd and rs1 alternate) | 3,079 | 1,411 (mv) | +1.629 |
 | shrink, chain (rd in and out) | 3,079 | 2,183 (add) | +0.875 |
 | ldc against ld, same capability base, 8 resident granules | 2,565 | 1,411 | +1.127 |
-| stc against sd | 3,078 | 1,411 | +1.628 |
+| stc against sd (one source register, s6, ×8: a same-register chain; see the note above) | 3,078 | 1,411 | +1.628 |
 | stc;ldc same granule ×4, against sd;ld ×4 | 4,226 | 3,842 | +0.75 per pair |
 | lla; scc; shrinkto; ld, against lla; scc; ld; nop (×2 per body) | 2,821 | 2,565 | +1.0 per global access |
 | F1: cincoffsetimm t0, s6; ld through s6, against the ld through x27 (×4) | 3,333 | 2,182 | +2.25 per pair |
